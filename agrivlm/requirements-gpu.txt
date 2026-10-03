@@ -1,0 +1,8 @@
+# Training / inference — install on the GPU machine, not the laptop
+-r requirements.txt
+transformers>=4.49
+accelerate>=1.0
+peft>=0.13
+datasets>=3.0
+pillow>=10
+qwen-vl-utils

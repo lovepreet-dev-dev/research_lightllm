@@ -1,0 +1,21 @@
+#!/bin/bash
+# First job to run on the NITJ HPC: confirms which GPU instance PBS gives you
+# (a MIG slice or a full H100, and its memory) before any real experiment.
+#
+# ── CONFIRM THESE WITH THE HPC DOCUMENTATION / ADMIN BEFORE SUBMITTING ──
+#   * queue name (-q) and the exact GPU resource syntax (PBS Pro uses select=...:ngpus=1)
+#   * whether a MIG slice must be requested explicitly
+#PBS -N agrivlm_check_gpu
+#PBS -l select=1:ncpus=4:ngpus=1:mem=16gb
+#PBS -l walltime=00:10:00
+#PBS -j oe
+# #PBS -q <queue_name>
+
+set -euo pipefail
+cd "${PBS_O_WORKDIR:-$PWD}"
+echo "== nvidia-smi -L (instances visible to this job) =="
+nvidia-smi -L || true
+echo "== memory =="
+nvidia-smi --query-gpu=index,name,memory.total,memory.used --format=csv || true
+# Activate your environment here, e.g.:  source ~/miniconda3/bin/activate agrivlm
+python scripts/hpc/check_env.py
