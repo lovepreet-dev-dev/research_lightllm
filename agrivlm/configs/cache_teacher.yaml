@@ -1,0 +1,8 @@
+# E3 — teacher top-k cache over the training answers. Keys = flags of scripts/cache_teacher.py.
+teacher: Qwen/Qwen2.5-VL-7B-Instruct
+lora: outputs/teacher_lora/final    # "" to cache the base teacher instead
+train_file: data/processed/train.jsonl
+out_dir: outputs/teacher_cache
+k: 32
+max_pixels: 401408
+shard_size: 2000

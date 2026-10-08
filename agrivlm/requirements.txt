@@ -1,5 +1,7 @@
-# Core — runs on the M1 laptop (losses, routing, scoring, tests)
+# Laptop (M1, 8 GB): data prep, scoring, escalation analysis, tests.
 numpy>=1.26
 pyyaml>=6
 torch>=2.4
+pillow>=10
 pytest>=8
+matplotlib>=3.8      # optional: the cascade-curve figure

@@ -1,0 +1,22 @@
+# E4 — student distillation. Keys = flags of scripts/train_student.py.
+# Run the ablation by overriding --kind (ce | fkl | rkl | skl | srkl) and --rare-beta.
+student: OpenGVLab/InternVL2_5-1B
+train_file: data/processed/train.jsonl
+class_counts: data/processed/class_counts.json
+cache_dir: outputs/teacher_cache
+kind: rkl
+alpha: 0.1                  # skew for skl / srkl (DistiLLM uses 0.1)
+lambda_ce: 1.0
+lambda_kd: 1.0
+rare_beta: 0.0              # 0.999 turns on class-balanced rare-disease weighting
+max_tiles: 6
+freeze_vision: true         # as in the base paper's distilled fine-tuning: ViT frozen
+gradient_checkpointing: true
+lr: 2.0e-5
+epochs: 1.0
+batch_size: 4
+grad_accum: 4               # effective batch 16
+warmup_ratio: 0.03
+save_every: 500
+log_every: 10
+seed: 0

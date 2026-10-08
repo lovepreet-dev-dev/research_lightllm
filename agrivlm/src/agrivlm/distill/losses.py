@@ -117,11 +117,68 @@ def distillation_loss(student_logits: torch.Tensor, teacher_logits: torch.Tensor
     return loss
 
 
+def _coarse_log_probs(top_log_probs: torch.Tensor, eps: float) -> torch.Tensor:
+    """Append a "rest of the vocabulary" bucket: (..., k) -> (..., k + 1) log-probs."""
+    rest = (1.0 - top_log_probs.exp().sum(-1)).clamp_min(eps).log()
+    return torch.cat([top_log_probs, rest.unsqueeze(-1)], dim=-1)
+
+
+def topk_distillation_loss(student_logits: torch.Tensor, teacher_topk_ids: torch.Tensor,
+                           teacher_topk_logprobs: torch.Tensor, mask: torch.Tensor,
+                           kind: str = "rkl", alpha: float = 0.1,
+                           sample_weights: torch.Tensor | None = None,
+                           eps: float = 1e-6) -> torch.Tensor:
+    """Distillation against a cached top-k teacher (offline KD).
+
+    Storing full teacher distributions (152k floats per token) is impossible, so the
+    cache keeps the teacher's k most likely tokens and their log-probabilities. Both
+    distributions are then collapsed onto the same k + 1 outcomes — the teacher's k
+    tokens plus one bucket for everything else — and the chosen divergence is taken on
+    those. By the data-processing inequality the collapsed divergence never exceeds the
+    full one, and it equals it when the teacher's top-k holds all its mass.
+
+    Shapes: student_logits (B, T, V); teacher_topk_ids / _logprobs (B, T, k); mask (B, T).
+    Cached values are at temperature 1, so no temperature argument here.
+    """
+    if teacher_topk_ids.shape != teacher_topk_logprobs.shape:
+        raise ValueError("teacher top-k ids and log-probs must have the same shape")
+    if teacher_topk_ids.shape[:-1] != student_logits.shape[:-1]:
+        raise ValueError("teacher top-k must align with student logits")
+    if mask.shape != student_logits.shape[:-1]:
+        raise ValueError("mask must match logits without the vocab dimension")
+    if int(teacher_topk_ids.max()) >= student_logits.shape[-1]:
+        raise ValueError("teacher token id outside the student vocabulary")
+    student_log_probs = F.log_softmax(student_logits.float(), dim=-1)
+    s_top = student_log_probs.gather(-1, teacher_topk_ids.long())
+    s_coarse = _coarse_log_probs(s_top, eps)
+    t_coarse = _coarse_log_probs(teacher_topk_logprobs.float().detach(), eps)
+    per_tok = token_divergence(s_coarse, t_coarse, kind, alpha, temperature=1.0)
+    per_seq = _per_sequence(per_tok, mask)
+    has_tokens = (mask.sum(-1) > 0).to(per_seq.dtype)
+    w = has_tokens if sample_weights is None else has_tokens * sample_weights.to(per_seq)
+    return (per_seq * w).sum() / w.sum().clamp_min(torch.finfo(per_seq.dtype).tiny)
+
+
 def sequence_cross_entropy(student_logits: torch.Tensor, labels: torch.Tensor,
-                           ignore_index: int = IGNORE_INDEX) -> torch.Tensor:
-    """Mean token cross-entropy against ground-truth labels (aligned, not shifted)."""
-    return F.cross_entropy(student_logits.float().reshape(-1, student_logits.shape[-1]),
-                           labels.reshape(-1), ignore_index=ignore_index)
+                           ignore_index: int = IGNORE_INDEX,
+                           sample_weights: torch.Tensor | None = None) -> torch.Tensor:
+    """Token cross-entropy against ground-truth labels (aligned, not shifted).
+
+    Without ``sample_weights`` this is the plain mean over valid tokens. With them, the
+    loss is averaged within each sequence first, then across sequences by weight —
+    the same weighting :func:`distillation_loss` uses, so rare classes count the same
+    way in both terms.
+    """
+    flat = F.cross_entropy(student_logits.float().reshape(-1, student_logits.shape[-1]),
+                           labels.reshape(-1), ignore_index=ignore_index, reduction="none")
+    if sample_weights is None:
+        valid = labels.reshape(-1).ne(ignore_index)
+        return flat[valid].sum() / valid.sum().clamp_min(1)
+    per_tok = flat.reshape(labels.shape)
+    mask = labels.ne(ignore_index)
+    per_seq = _per_sequence(per_tok, mask)
+    w = (mask.sum(-1) > 0).to(per_seq.dtype) * sample_weights.to(per_seq)
+    return (per_seq * w).sum() / w.sum().clamp_min(torch.finfo(per_seq.dtype).tiny)
 
 
 def shift_for_causal_lm(logits: torch.Tensor, labels: torch.Tensor,

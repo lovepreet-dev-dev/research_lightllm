@@ -1,0 +1,21 @@
+#!/bin/bash
+# E6 — speed / memory at bf16, int8, int4 for the chosen student, and the teacher once.
+#   qsub -v STUDENT=outputs/student_rkl/final 06_deploy.pbs
+#PBS -N agrivlm_E6_deploy
+#PBS -l select=1:ncpus=8:ngpus=1:mem=64gb
+#PBS -l walltime=06:00:00
+#PBS -j oe
+# #PBS -q <gpu_queue>
+source scripts/hpc/env.sh gpu
+STUDENT="${STUDENT:-outputs/student_rkl/final}"
+NAME="$(basename "$(dirname "$STUDENT")")"
+D=data/processed
+for prec in bf16 int8 int4; do
+  python scripts/benchmark_deploy.py --model student --path "$STUDENT" --precision $prec \
+    --n 100 --out "outputs/deploy/${NAME}_${prec}_gpu.json"
+  # accuracy at this precision on the full test split
+  [ "$prec" = bf16 ] || python scripts/predict.py --model student --path "$STUDENT" --precision $prec \
+    --split $D/test.jsonl --answers $D/test_answers.json --out "outputs/preds/${NAME}_${prec}_test.jsonl"
+done
+python scripts/benchmark_deploy.py --model teacher --lora outputs/teacher_lora/final --precision bf16 \
+  --n 50 --out outputs/deploy/teacher_lora_bf16_gpu.json
