@@ -1,0 +1,18 @@
+# E2 — LoRA on the 7B teacher. Keys = flags of scripts/train_teacher_lora.py.
+# Fits one ~40 GB MIG slice: bf16 weights (~17 GB) + LoRA + checkpointed activations, batch 1.
+teacher: Qwen/Qwen2.5-VL-7B-Instruct
+train_file: data/processed/train.jsonl
+out_dir: outputs/teacher_lora
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.05
+max_pixels: 401408          # 512 * 28 * 28 -> at most 512 image tokens
+gradient_checkpointing: true
+lr: 1.0e-4
+epochs: 1.0
+batch_size: 1
+grad_accum: 16              # effective batch 16
+warmup_ratio: 0.03
+save_every: 200
+log_every: 10
+seed: 0

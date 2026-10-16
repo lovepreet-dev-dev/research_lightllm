@@ -1,0 +1,27 @@
+#!/bin/bash
+# Whole pipeline on a handful of examples (~30 min): run this before any real job.
+#PBS -N agrivlm_smoke
+#PBS -l select=1:ncpus=8:ngpus=1:mem=64gb
+#PBS -l walltime=01:00:00
+#PBS -j oe
+# #PBS -q <gpu_queue>
+source scripts/hpc/env.sh gpu
+S=data/smoke; O=outputs/smoke
+python scripts/prepare_data.py --limit 40 --out-dir $S
+python scripts/check_tokenizers.py --train-file $S/train.jsonl --out $O/tokenizers.json || true
+python scripts/predict.py --model student --split $S/test.jsonl --answers $S/test_answers.json \
+  --out $O/preds/student_base_test.jsonl --limit 8
+python scripts/train_teacher_lora.py --config configs/teacher_lora.yaml --train-file $S/train.jsonl \
+  --out-dir $O/teacher_lora --max-steps 2 --grad-accum 2 --limit 8
+python scripts/cache_teacher.py --config configs/cache_teacher.yaml --train-file $S/train.jsonl \
+  --lora $O/teacher_lora/final --out-dir $O/teacher_cache --limit 16
+python scripts/train_student.py --config configs/student_kd.yaml --train-file $S/train.jsonl \
+  --cache-dir $O/teacher_cache --class-counts $S/class_counts.json --kind rkl --rare-beta 0.999 \
+  --out-dir $O/student_rkl --max-steps 2 --batch-size 2 --grad-accum 2 --limit 16
+python scripts/predict.py --model student --path $O/student_rkl/final --split $S/test.jsonl \
+  --answers $S/test_answers.json --out $O/preds/student_rkl_test.jsonl --limit 8
+python scripts/predict.py --model teacher --lora $O/teacher_lora/final --split $S/test.jsonl \
+  --answers $S/test_answers.json --out $O/preds/teacher_lora_test.jsonl --limit 8
+python scripts/benchmark_deploy.py --model student --path $O/student_rkl/final --precision int4 \
+  --split $S/test.jsonl --n 4 --warmup 1 --out $O/deploy/student_rkl_int4.json
+echo "SMOKE TEST PASSED"

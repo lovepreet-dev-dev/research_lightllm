@@ -1,0 +1,16 @@
+#!/bin/bash
+# E1 — zero-shot baselines: base student (test + calib) and base teacher (test).
+# Calibration predictions are only needed for the student: its confidence sets the threshold.
+#PBS -N agrivlm_E1_baselines
+#PBS -l select=1:ncpus=8:ngpus=1:mem=64gb
+#PBS -l walltime=08:00:00
+#PBS -j oe
+# #PBS -q <gpu_queue>
+source scripts/hpc/env.sh gpu
+D=data/processed
+for split in test calib; do
+  python scripts/predict.py --model student --split $D/$split.jsonl --answers $D/${split}_answers.json \
+    --out outputs/preds/student_base_$split.jsonl
+done
+python scripts/predict.py --model teacher --split $D/test.jsonl --answers $D/test_answers.json \
+  --out outputs/preds/teacher_base_test.jsonl

@@ -1,0 +1,10 @@
+#!/bin/bash
+# E3 — cache the LoRA teacher's top-k log-probs on every training answer.
+#PBS -N agrivlm_E3_cache
+#PBS -l select=1:ncpus=8:ngpus=1:mem=64gb
+#PBS -l walltime=12:00:00
+#PBS -j oe
+# #PBS -q <gpu_queue>
+source scripts/hpc/env.sh gpu
+python scripts/cache_teacher.py --config configs/cache_teacher.yaml
+du -sh outputs/teacher_cache

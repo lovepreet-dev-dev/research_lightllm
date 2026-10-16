@@ -1,0 +1,12 @@
+#!/bin/bash
+# E2 — LoRA-tune the 7B teacher. Resubmit with RESUME=outputs/teacher_lora/checkpoint-N if killed.
+#PBS -N agrivlm_E2_teacher_lora
+#PBS -l select=1:ncpus=8:ngpus=1:mem=64gb
+#PBS -l walltime=24:00:00
+#PBS -j oe
+# #PBS -q <gpu_queue>
+source scripts/hpc/env.sh gpu
+python scripts/train_teacher_lora.py --config configs/teacher_lora.yaml ${RESUME:+--resume-from $RESUME}
+D=data/processed
+python scripts/predict.py --model teacher --lora outputs/teacher_lora/final \
+  --split $D/test.jsonl --answers $D/test_answers.json --out outputs/preds/teacher_lora_test.jsonl

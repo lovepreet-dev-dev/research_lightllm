@@ -1,0 +1,19 @@
+#!/bin/bash
+# E4 — one student run, then its test + calib predictions.
+#   qsub -v KIND=rkl 05_student_kd.pbs          # KIND = ce | fkl | rkl | skl | srkl
+#   qsub -v KIND=rkl,RARE=0.999 05_student_kd.pbs
+#PBS -N agrivlm_E4_student
+#PBS -l select=1:ncpus=8:ngpus=1:mem=64gb
+#PBS -l walltime=12:00:00
+#PBS -j oe
+# #PBS -q <gpu_queue>
+source scripts/hpc/env.sh gpu
+KIND="${KIND:-rkl}"; RARE="${RARE:-0}"
+NAME="student_${KIND}"; [ "$RARE" != "0" ] && NAME="${NAME}_rare"
+python scripts/train_student.py --config configs/student_kd.yaml --kind "$KIND" --rare-beta "$RARE" \
+  --out-dir "outputs/$NAME" ${RESUME:+--resume-from $RESUME}
+D=data/processed
+for split in test calib; do
+  python scripts/predict.py --model student --path "outputs/$NAME/final" \
+    --split $D/$split.jsonl --answers $D/${split}_answers.json --out "outputs/preds/${NAME}_$split.jsonl"
+done

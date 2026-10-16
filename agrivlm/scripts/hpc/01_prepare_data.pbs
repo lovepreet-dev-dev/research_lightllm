@@ -1,0 +1,11 @@
+#!/bin/bash
+# Download + unpack Agri-LLaVA data and build data/processed. CPU only.
+#PBS -N agrivlm_prepare
+#PBS -l select=1:ncpus=4:mem=16gb
+#PBS -l walltime=03:00:00
+#PBS -j oe
+# #PBS -q <cpu_queue>
+source scripts/hpc/env.sh cpu
+[ -f data/raw/vqa_bench/agri_llava_vqa_train.json ] || bash scripts/download_data.sh data/raw
+python scripts/prepare_data.py
+python scripts/check_tokenizers.py

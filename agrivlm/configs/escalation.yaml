@@ -1,0 +1,12 @@
+# E5 — escalation analysis (runs on the laptop). Keys = flags of scripts/analyze_escalation.py.
+answers: data/processed/test_answers.json
+test_split: data/processed/test.jsonl
+student: outputs/preds/student_rkl_test.jsonl
+teacher: outputs/preds/teacher_lora_test.jsonl
+calib_answers: data/processed/calib_answers.json
+calib_student: outputs/preds/student_rkl_calib.jsonl
+conf_key: conf
+target_rates: [0.1, 0.2, 0.3]
+network_rtt: 0.3            # seconds; rural 4G round trip, assumption — state it in the thesis
+uplink_bytes: 200000        # one compressed leaf photo + question
+out_dir: outputs/escalation_rkl

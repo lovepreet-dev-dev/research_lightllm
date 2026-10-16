@@ -1,8 +1,15 @@
-# Training / inference — install on the GPU machine, not the laptop
+# GPU machine (NITJ HPC): training, caching, prediction, benchmarks.
+# Versions verified together on 8 Oct 2026 (CPU run of every model path):
+#   torch 2.7.1, torchvision 0.22.1, transformers 4.57.6, peft 0.21.2.
+# transformers 5.x changed APIs the InternVL remote code relies on: stay below 5.
 -r requirements.txt
-transformers>=4.49
+transformers>=4.51,<5
 accelerate>=1.0
 peft>=0.13
-datasets>=3.0
-pillow>=10
-qwen-vl-utils
+torchvision            # must match the installed torch build (Qwen2.5-VL fast image processor)
+timm                   # InternViT (student vision tower)
+einops                 # InternViT
+huggingface_hub>=0.30  # dataset / model downloads
+sentencepiece
+bitsandbytes>=0.43     # int8 / int4 deployment benchmark (CUDA only)
+# optional, faster attention on the H100:  pip install flash-attn --no-build-isolation
