@@ -1,6 +1,7 @@
 \documentclass[conference]{IEEEtran}
 \IEEEoverridecommandlockouts
 \usepackage{amsmath,amssymb}
+\usepackage{newtxtext,newtxmath}
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{multirow}
@@ -16,7 +17,7 @@
 
 \begin{document}
 
-\title{Know When to Ask: A Sub-1B Vision--Language Model with\\Confidence-Routed Cloud Escalation for\\Agricultural Pest and Disease Question Answering}
+\title{Know When to Ask: A Sub-1B Vision--Language Model with Confidence-Routed Cloud Escalation for Agricultural Pest and Disease Question Answering}
 
 \author{\IEEEauthorblockN{Lovepreet}
 \IEEEauthorblockA{Dr B R Ambedkar National Institute of Technology Jalandhar, India\\
@@ -174,7 +175,7 @@ The vision encoder is frozen; the projector and language model are trained.
 \subsection{Token-level distillation}
 For a turn $b$ with answer positions $A_b$ we minimise
 \begin{equation}
-\mathcal{L}_b = \frac{1}{|A_b|}\sum_{t\in A_b}\Big[\mathbb{1}_{\mathrm{gt}}\,\mathrm{CE}_t
+\mathcal{L}_b = \frac{1}{|A_b|}\sum_{t\in A_b}\Big[\mathbf{1}_{\mathrm{gt}}\,\mathrm{CE}_t
  + D\big(q_\theta(\cdot\,|\,x,y_{<t}),\, p_T(\cdot\,|\,x,y_{<t})\big)\Big],
 \end{equation}
 with $D$ one of forward KL, $\mathrm{KL}(p_T\|q_\theta)$~\cite{hinton2015distilling};
@@ -197,7 +198,7 @@ training turns of $c$ and $\beta=0.999$, normalised to mean 1; instruction turns
 prefixes, whereas at test time it conditions on its own outputs~\cite{agarwal2024gkd}. We therefore
 let the SFT student sample one answer per training prompt (temperature 1), score these samples with the
 teacher (a second top-64 cache) and train a fresh student on the ground-truth turns (CE + $D$) plus
-its own samples ($D$ only, $\mathbb{1}_{\mathrm{gt}}=0$), using reverse KL and CB weights.
+its own samples ($D$ only, $\mathbf{1}_{\mathrm{gt}}=0$), using reverse KL and CB weights.
 
 \subsection{Confidence and escalation}
 While answering, the student produces the probabilities of its generated tokens at no extra cost.
