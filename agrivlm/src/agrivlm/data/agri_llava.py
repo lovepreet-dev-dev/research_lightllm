@@ -95,20 +95,33 @@ def holdout_categories(categories: Iterable[str], fraction: float = 0.2, seed: i
     return set(random.Random(seed).sample(cats, k))
 
 
+def vqa_image_subset(images: Iterable[str], fraction: float, seed: int = 0) -> set[str]:
+    """Nested random subset of training images: the 10% subset is inside the 25% one, and so on."""
+    imgs = sorted(set(images))
+    random.Random(seed).shuffle(imgs)
+    return set(imgs[: max(1, round(fraction * len(imgs)))])
+
+
 def build_train_pairs(root: str | Path, sources: Sequence[str] = ("vqa", "instruct"),
-                      exclude_categories: set[str] | None = None) -> list[dict]:
+                      exclude_categories: set[str] | None = None,
+                      vqa_fraction: float = 1.0) -> list[dict]:
     """Deterministic list of training (question, answer) turns with a stable ``uid``.
 
     ``vqa``: VQA-Bench train (category from the image name, answer_type inferred).
     ``instruct``: instruction-tuning conversations (multi-turn; category ``"instruct"``).
-    ``exclude_categories`` drops VQA pairs of held-out categories (E4b).
+    ``exclude_categories`` drops VQA pairs of held-out categories (E4b); ``vqa_fraction`` keeps the
+    VQA pairs of a nested random subset of training images (E7 low-data study).
     """
     root = Path(root).expanduser()
     pairs: list[dict] = []
     if "vqa" in sources:
-        for p in iter_conversation_pairs(load_conversations(root / "vqa" / "agri_llava_vqa_train.json")):
+        vqa = list(iter_conversation_pairs(load_conversations(root / "vqa" / "agri_llava_vqa_train.json")))
+        keep = vqa_image_subset((p["image"] for p in vqa), vqa_fraction) if vqa_fraction < 1.0 else None
+        for p in vqa:
             p["category"] = category_from_image(p["image"])
             if exclude_categories and p["category"] in exclude_categories:
+                continue
+            if keep is not None and p["image"] not in keep:
                 continue
             p.update(uid=f"vqa:{p['sample']}:{p['turn']}", answer_type=answer_type_of(p["answer"]),
                      image_path=str(root / "vqa" / "images" / p["image"]), short_answer=True)

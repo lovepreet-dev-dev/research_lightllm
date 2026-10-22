@@ -20,6 +20,7 @@ def main() -> None:
     ap.add_argument("--out", required=True)
     ap.add_argument("--data", default="~/data/agri_llava")
     ap.add_argument("--sources", default="vqa,instruct")
+    ap.add_argument("--vqa-fraction", type=float, default=1.0, help="nested subset of VQA train images (E7)")
     ap.add_argument("--exclude-categories")
     ap.add_argument("--temperature", type=float, default=1.0)
     ap.add_argument("--max-new-tokens", type=int, default=256)
@@ -35,7 +36,7 @@ def main() -> None:
 
     torch.manual_seed(a.seed)
     exclude = set(json.loads(Path(a.exclude_categories).expanduser().read_text())) if a.exclude_categories else None
-    pairs = build_train_pairs(a.data, a.sources.split(","), exclude)[: a.limit]
+    pairs = build_train_pairs(a.data, a.sources.split(","), exclude, a.vqa_fraction)[: a.limit]
     vlm = load_vlm(a.model)
     tok = vlm.tokenizer
     stop = sorted({tok.convert_tokens_to_ids(END), tok.eos_token_id, tok.pad_token_id} - {None})

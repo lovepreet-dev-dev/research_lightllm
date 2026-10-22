@@ -310,6 +310,50 @@ def main() -> None:
     ax.set_title(f"Spearman $\\rho$ = {rho:.2f} (p = {rho_p:.2f})", fontsize=7); ax.grid(alpha=0.3)
     fig.tight_layout(); fig.savefig(out / "fig_gain_vs_freq.pdf"); plt.close(fig)
 
+    # ---------------- Low-data study (E7) ----------------
+    lowdata = {}
+    for f in ("0.1", "0.25", "0.5", "1.0"):
+        d = "outputs/e7/f" + f if f != "1.0" else None
+        pats = ({"teacher": f"{d}/teacher.jsonl", "sft": f"{d}/sft_s[0-9].jsonl", "ours": f"{d}/gkd_rkl_cb_s[0-9].jsonl"} if d else
+                {"teacher": fam["teacher"], "sft": fam["sft"], "ours": fam["ours"]})
+        try:
+            lr = {k: R.load(v) for k, v in pats.items()}
+        except FileNotFoundError:
+            continue
+        if len(lr["sft"]) < 3 or len(lr["ours"]) < 3:
+            continue
+        m = {k: R.metrics(v) for k, v in lr.items()}
+        lowdata[f] = {k: {"closed": float(np.mean(v["closed"])), "open": float(np.mean(v["open"])),
+                          "closed_sd": float(np.std(v["closed"], ddof=1)) if v["n"] > 1 else 0.0,
+                          "open_sd": float(np.std(v["open"], ddof=1)) if v["n"] > 1 else 0.0} for k, v in m.items()}
+        lowdata[f]["p"] = {t: paired_p(m["ours"]["avg_item"][tm], m["sft"]["avg_item"][tm])
+                           for t, tm in (("closed", closed), ("open", ~closed))}
+    num["lowdata"] = lowdata
+    if lowdata:
+        ll = ["\\begin{tabular}{lcccccc}", "\\toprule",
+              " & \\multicolumn{2}{c}{Teacher} & \\multicolumn{2}{c}{Student SFT} & \\multicolumn{2}{c}{Student on-policy KD} \\\\",
+              "\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\\cmidrule(lr){6-7}",
+              "VQA data & Closed & Open & Closed & Open & Closed & Open \\\\", "\\midrule"]
+        for f, v in lowdata.items():
+            star = lambda t: "$^{*}$" if v["p"][t] < 0.05 else ""
+            ll.append(f"{int(float(f) * 100)}\\% & {v['teacher']['closed']:.1f} & {v['teacher']['open']:.1f} & "
+                      f"{v['sft']['closed']:.1f} $\\pm$ {v['sft']['closed_sd']:.1f} & {v['sft']['open']:.1f} $\\pm$ {v['sft']['open_sd']:.1f} & "
+                      f"{v['ours']['closed']:.1f}{star('closed')} $\\pm$ {v['ours']['closed_sd']:.1f} & "
+                      f"{v['ours']['open']:.1f}{star('open')} $\\pm$ {v['ours']['open_sd']:.1f} \\\\")
+        ll += ["\\bottomrule", "\\end{tabular}"]
+        (out / "tab_lowdata.tex").write_text("\n".join(ll) + "\n")
+        xs = [100 * float(f) for f in lowdata]
+        fig, axes = plt.subplots(1, 2, figsize=(3.4, 1.9))
+        for ax, t, name in ((axes[0], "closed", "closed acc. (%)"), (axes[1], "open", "open F1")):
+            for k, lab, sty in (("teacher", "teacher", ":"), ("sft", "SFT", "-s"), ("ours", "on-policy KD", "-o")):
+                ys = [lowdata[f][k][t] for f in lowdata]
+                es = [lowdata[f][k][f"{t}_sd"] for f in lowdata]
+                ax.errorbar(xs, ys, yerr=es, fmt=sty, ms=3, capsize=2, label=lab)
+            ax.set_xscale("log"); ax.set_xticks(xs); ax.set_xticklabels([f"{x:g}" for x in xs])
+            ax.set_xlabel("% of VQA training images"); ax.set_ylabel(name); ax.grid(alpha=0.3)
+        axes[1].legend(fontsize=6)
+        fig.tight_layout(); fig.savefig(out / "fig_lowdata.pdf"); plt.close(fig)
+
     # ---------------- Deployment (E6) ----------------
     dep = {Path(f).stem: json.loads(Path(f).read_text()) for f in glob.glob("outputs/e6/*.json")}
     num["deploy"] = dep

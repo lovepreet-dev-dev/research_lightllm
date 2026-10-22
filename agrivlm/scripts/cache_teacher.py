@@ -20,6 +20,7 @@ def main() -> None:
     ap.add_argument("--out", required=True)
     ap.add_argument("--data", default="~/data/agri_llava")
     ap.add_argument("--sources", default="vqa,instruct")
+    ap.add_argument("--vqa-fraction", type=float, default=1.0, help="nested subset of VQA train images (E7)")
     ap.add_argument("--exclude-categories")
     ap.add_argument("--top-k", type=int, default=64)
     ap.add_argument("--batch-size", type=int, default=8)
@@ -36,7 +37,7 @@ def main() -> None:
     from agrivlm.vlm import build_training_batch, load_image, load_vlm
 
     exclude = set(json.loads(Path(a.exclude_categories).expanduser().read_text())) if a.exclude_categories else None
-    pairs = build_train_pairs(a.data, a.sources.split(","), exclude)
+    pairs = build_train_pairs(a.data, a.sources.split(","), exclude, a.vqa_fraction)
     if a.student_samples:
         pairs = student_sample_pairs(pairs, a.student_samples)
     pairs = pairs[: a.limit]

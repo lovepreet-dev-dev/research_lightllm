@@ -55,3 +55,12 @@ def test_split_by_categories():
     seen, unseen = split_by_categories(items, {"b"})
     assert len(seen) == 2 and len(unseen) == 1
     assert category_counts(items)["a"] == 2
+
+
+def test_vqa_image_subset_is_nested_and_deterministic():
+    from agrivlm.data.agri_llava import vqa_image_subset
+    imgs = [f"cat_{i}.jpg" for i in range(100)]
+    s10, s25, s50 = (vqa_image_subset(imgs, f) for f in (0.1, 0.25, 0.5))
+    assert len(s10) == 10 and len(s25) == 25 and len(s50) == 50
+    assert s10 <= s25 <= s50
+    assert vqa_image_subset(reversed(imgs), 0.25) == s25

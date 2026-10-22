@@ -26,6 +26,7 @@ def parse() -> argparse.Namespace:
     ap.add_argument("--out", required=True)
     ap.add_argument("--data", default="~/data/agri_llava")
     ap.add_argument("--sources", default="vqa,instruct")
+    ap.add_argument("--vqa-fraction", type=float, default=1.0, help="nested subset of VQA train images (E7)")
     ap.add_argument("--exclude-categories", help="JSON list of held-out categories (E4b)")
     ap.add_argument("--lora", action="store_true", help="LoRA on the language model (teacher)")
     ap.add_argument("--lora-r", type=int, default=64)
@@ -87,7 +88,7 @@ def main() -> None:
     (out / "args.json").write_text(json.dumps(vars(a), indent=1))
 
     exclude = set(json.loads(Path(a.exclude_categories).expanduser().read_text())) if a.exclude_categories else None
-    pairs = build_train_pairs(a.data, a.sources.split(","), exclude)
+    pairs = build_train_pairs(a.data, a.sources.split(","), exclude, a.vqa_fraction)
     if a.student_samples:
         pairs = pairs + student_sample_pairs(pairs, a.student_samples)
     pairs = pairs[: a.limit] if a.limit else pairs
