@@ -1,0 +1,68 @@
+GPU0 dev0 3g.47gb    5734/47488 MiB BUSY
+GPU0 dev1 3g.47gb   36262/47488 MiB BUSY
+GPU1 dev0 3g.47gb   28580/47488 MiB BUSY
+GPU1 dev1 3g.47gb   46220/47488 MiB BUSY
+GPU2 dev0 3g.40gb      47/40448 MiB idle
+GPU2 dev1 3g.40gb    5856/40448 MiB BUSY
+GPU3 dev0 3g.40gb   21580/40448 MiB BUSY
+GPU3 dev1 3g.40gb      47/40448 MiB idle
+GPU4 dev0 1g.24gb    2759/22144 MiB BUSY
+GPU4 dev1 1g.24gb      17/22144 MiB idle
+GPU4 dev2 1g.24gb      17/22144 MiB idle
+GPU4 dev3 1g.24gb      17/22144 MiB idle
+job 35696.master on MIG-c747c071-8b61-5993-a5e0-33f4b566bd6e (Fri Oct 16 12:02:28 IST 2026)
+GPU 0: NVIDIA H100 NVL (UUID: GPU-28bcc0ad-8e90-efc9-645e-b546abe3fefc)
+  MIG 3g.47gb     Device  0: (UUID: MIG-4d38d5cf-c802-5308-80b8-251f3cec7480)
+  MIG 3g.47gb     Device  1: (UUID: MIG-9b919b48-2562-5791-8778-080ddb153351)
+GPU 1: NVIDIA H100 NVL (UUID: GPU-6f505f9b-9b65-a96d-bd8c-8c8671f72cda)
+  MIG 3g.47gb     Device  0: (UUID: MIG-2f219700-5dc6-59eb-81ef-2bb9414d3ec0)
+  MIG 3g.47gb     Device  1: (UUID: MIG-569925cc-5048-5da0-9de5-70d720535aba)
+GPU 2: NVIDIA H100 PCIe (UUID: GPU-63af0eea-3926-506e-5128-9a7f8af88ea6)
+  MIG 3g.40gb     Device  0: (UUID: MIG-c747c071-8b61-5993-a5e0-33f4b566bd6e)
+  MIG 3g.40gb     Device  1: (UUID: MIG-110b5c2d-162d-5ada-814c-2aef6f9812f1)
+GPU 3: NVIDIA H100 PCIe (UUID: GPU-a2ee61d0-205e-2913-d3f8-10c7e81b6304)
+  MIG 3g.40gb     Device  0: (UUID: MIG-5eef67d0-7e58-5016-8973-1bf2618f6d54)
+  MIG 3g.40gb     Device  1: (UUID: MIG-98a11fbb-7fcd-5fc9-b30f-f199445f5ddb)
+GPU 4: NVIDIA H100 NVL (UUID: GPU-f950c0e9-ae75-9970-ac82-b1a4bf5d4299)
+  MIG 1g.24gb     Device  0: (UUID: MIG-004fd09c-9a79-5488-bc35-54fb8de861f1)
+  MIG 1g.24gb     Device  1: (UUID: MIG-32c916d8-1eff-5d16-963e-c216a6b6ba8e)
+  MIG 1g.24gb     Device  2: (UUID: MIG-c7e12075-054a-5bc9-89e9-896eab5f7528)
+  MIG 1g.24gb     Device  3: (UUID: MIG-120f9b9b-0801-5682-9fd3-e1539b9823c6)
+GPU 5: NVIDIA H100 NVL (UUID: GPU-e1df975a-3c1b-ed1f-8803-08f5c22da8ae)
+GPU 6: NVIDIA H100 NVL (UUID: GPU-494e58c5-04f6-cd47-44b4-50803c2dfacb)
+GPU 7: NVIDIA H100 NVL (UUID: GPU-20df829c-b962-445a-1248-1e4e638cbc38)
+Loading weights:   0%|          | 0/824 [00:00<?, ?it/s]Loading weights: 100%|██████████| 824/824 [00:00<00:00, 8826.53it/s]
+/Data1/it_25201809/agrivlm/.venv/lib/python3.12/site-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+8/429  1s  e.g. 'Yes'
+168/429  25s  e.g. 'Brown spots'
+328/429  49s  e.g. 'Plant death'
+{'model': 'Qwen/Qwen2.5-VL-3B-Instruct', 'adapter': None, 'n': 429, 'seconds': 63.41162133216858, 'peak_mem_gib': 8.664194583892822, 'device': 'NVIDIA H100 PCIe MIG 3g.40gb'}
+Loading weights:   0%|          | 0/729 [00:00<?, ?it/s]Loading weights: 100%|██████████| 729/729 [00:00<00:00, 10586.54it/s]
+/Data1/it_25201809/agrivlm/.venv/lib/python3.12/site-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+8/429  2s  e.g. 'No'
+168/429  24s  e.g. 'disease'
+328/429  52s  e.g. 'Plant disease'
+{'model': 'Qwen/Qwen2.5-VL-7B-Instruct', 'adapter': None, 'n': 429, 'seconds': 67.18411326408386, 'peak_mem_gib': 17.224867820739746, 'device': 'NVIDIA H100 PCIe MIG 3g.40gb'}
+run                                     protocol  closed acc [95% CI]       open F1 [95% CI]          
+zs_internvl3_1b                         official/all 75.24 [ 68.9, 81.1] n=206   10.46 [  7.4, 13.6] n=223
+zs_internvl3_1b                         official/seen 74.16 [ 68.0, 80.3] n=178   10.62 [  7.1, 14.5] n=184
+zs_internvl3_1b                         official/unseen 82.14 [ 67.9, 96.4] n=28     9.71 [  3.8, 16.1] n=39
+zs_internvl3_1b                         strict/all 75.24 [ 68.9, 81.1] n=206   10.46 [  7.4, 13.6] n=223
+zs_internvl3_1b                         strict/seen 74.16 [ 68.0, 80.3] n=178   10.62 [  7.1, 14.5] n=184
+zs_internvl3_1b                         strict/unseen 82.14 [ 67.9, 96.4] n=28     9.71 [  3.8, 16.1] n=39
+zs_qwen25vl_3b                          official/all 78.64 [ 72.8, 84.0] n=206   10.93 [  7.7, 14.2] n=223
+zs_qwen25vl_3b                          official/seen 79.78 [ 73.6, 85.4] n=178   11.46 [  7.8, 15.6] n=184
+zs_qwen25vl_3b                          official/unseen 71.43 [ 53.6, 85.7] n=28     8.42 [  3.3, 14.4] n=39
+zs_qwen25vl_3b                          strict/all 78.64 [ 72.8, 84.0] n=206   10.93 [  7.7, 14.2] n=223
+zs_qwen25vl_3b                          strict/seen 79.78 [ 73.6, 85.4] n=178   11.46 [  7.8, 15.6] n=184
+zs_qwen25vl_3b                          strict/unseen 71.43 [ 53.6, 85.7] n=28     8.42 [  3.3, 14.4] n=39
+zs_qwen25vl_7b                          official/all 73.79 [ 67.5, 79.6] n=206   11.16 [  7.8, 14.9] n=223
+zs_qwen25vl_7b                          official/seen 73.60 [ 67.4, 79.8] n=178   11.32 [  7.5, 15.3] n=184
+zs_qwen25vl_7b                          official/unseen 75.00 [ 57.1, 89.3] n=28    10.43 [  3.4, 19.1] n=39
+zs_qwen25vl_7b                          strict/all 73.79 [ 67.5, 79.6] n=206   11.16 [  7.8, 14.9] n=223
+zs_qwen25vl_7b                          strict/seen 73.60 [ 67.4, 79.8] n=178   11.32 [  7.5, 15.3] n=184
+zs_qwen25vl_7b                          strict/unseen 75.00 [ 57.1, 89.3] n=28    10.43 [  3.4, 19.1] n=39
+base paper (Farm-LightSeek, official): closed 85.9, open F1 28.7; Agri-LLaVA-7B open F1 30.8
+done Fri Oct 16 12:04:56 IST 2026

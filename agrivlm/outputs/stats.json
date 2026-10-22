@@ -1,0 +1,40 @@
+{
+ "test_questions": 429,
+ "test_by_type": {
+  "OPEN": 223,
+  "CLOSED": 206
+ },
+ "test_images": 97,
+ "test_categories": 86,
+ "train_pairs": 1839,
+ "train_by_type": {
+  "CLOSED": 835,
+  "OPEN": 1004
+ },
+ "train_images": 385,
+ "train_categories": 102,
+ "test_categories_not_in_train": [],
+ "train_test_image_overlap": 0,
+ "instruct_samples": 6160,
+ "instruct_pairs": 29273,
+ "missing_images": {
+  "test": 0,
+  "train": 0,
+  "instruct": 0
+ },
+ "train_category_count_quantiles": [
+  4,
+  10,
+  13,
+  15,
+  16,
+  19,
+  20,
+  20,
+  24,
+  25,
+  30
+ ],
+ "heldout_categories": 20,
+ "heldout_test_questions": 67
+}

@@ -2,20 +2,22 @@
 # First job to run on the NITJ HPC: confirms which GPU instance PBS gives you
 # (a MIG slice or a full H100, and its memory) before any real experiment.
 #
-# ── CONFIRM THESE WITH THE HPC DOCUMENTATION / ADMIN BEFORE SUBMITTING ──
-#   * queue name (-q) and the exact GPU resource syntax (PBS Pro uses select=...:ngpus=1)
-#   * whether a MIG slice must be requested explicitly
+# NITJ PBS Pro: single node `master`; GPU queue `workq` (max mem 32gb), CPU queue `cpuq`.
 #PBS -N agrivlm_check_gpu
 #PBS -l select=1:ncpus=4:ngpus=1:mem=16gb
 #PBS -l walltime=00:10:00
 #PBS -j oe
-# #PBS -q <queue_name>
+#PBS -q workq
 
 set -euo pipefail
 cd "${PBS_O_WORKDIR:-$PWD}"
+export PYTHONNOUSERSITE=1          # manual: keep ~/.local packages out
+export HF_HOME="$HOME/hf_cache"    # $HOME is /Data1/<user>, a data directory
+# Manual: pin the job to ONE free MIG instance (PBS does not do this for us).
+MIG=$(.venv/bin/python scripts/hpc/pick_mig.py --min-gib 20) || { echo "No free MIG slice; resubmit later."; exit 1; }
+export CUDA_VISIBLE_DEVICES="$MIG"
 echo "== nvidia-smi -L (instances visible to this job) =="
 nvidia-smi -L || true
 echo "== memory =="
 nvidia-smi --query-gpu=index,name,memory.total,memory.used --format=csv || true
-# Activate your environment here, e.g.:  source ~/miniconda3/bin/activate agrivlm
-python scripts/hpc/check_env.py
+.venv/bin/python scripts/hpc/check_env.py

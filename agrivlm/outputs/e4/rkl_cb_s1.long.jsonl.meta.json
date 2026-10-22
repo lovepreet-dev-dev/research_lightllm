@@ -1,0 +1,8 @@
+{
+ "model": "ckpt/e4/rkl_cb_s1/model",
+ "adapter": null,
+ "n": 429,
+ "seconds": 47.38092565536499,
+ "peak_mem_gib": 4.767616271972656,
+ "device": "NVIDIA H100 NVL MIG 3g.47gb"
+}

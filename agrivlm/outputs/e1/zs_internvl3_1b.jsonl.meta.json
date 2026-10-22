@@ -1,0 +1,8 @@
+{
+ "model": "OpenGVLab/InternVL3-1B-hf",
+ "adapter": null,
+ "n": 429,
+ "seconds": 80.2271089553833,
+ "peak_mem_gib": 5.762669563293457,
+ "device": "NVIDIA H100 PCIe MIG 3g.40gb"
+}

@@ -1,0 +1,26 @@
+#!/bin/bash
+# Generic GPU job (workq): pins ONE free MIG slice, then runs the bash script in $EXP.
+#   qsub -N e1_zeroshot -l walltime=12:00:00 -v EXP=scripts/exp/e1_zeroshot.sh,MIN_GIB=35 scripts/hpc/run_gpu.pbs
+# Chain GPU jobs (one GPU instance per user):  qsub -W depend=afterany:<jobid> ...
+#PBS -q workq
+#PBS -l select=1:ncpus=8:ngpus=1:mem=32gb
+#PBS -l walltime=24:00:00
+#PBS -j oe
+
+set -euo pipefail
+cd "${PBS_O_WORKDIR:-$PWD}"
+export PYTHONNOUSERSITE=1 HF_HOME="$HOME/hf_cache" HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false
+export OMP_NUM_THREADS=8 PYTHONUNBUFFERED=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+export PATH="$PWD/.venv/bin:$PATH"
+: "${EXP:?set EXP=path/to/script.sh}"
+MIN_GIB="${MIN_GIB:-35}"
+for attempt in $(seq 1 60); do      # wait up to ~2 h for a free slice
+  if MIG=$(python scripts/hpc/pick_mig.py --min-gib "$MIN_GIB"); then break; fi
+  echo "no free MIG slice >= ${MIN_GIB} GiB (attempt $attempt); retrying in 120 s"; sleep 120
+done
+[ -n "${MIG:-}" ] || { echo "gave up waiting for a MIG slice"; exit 1; }
+export CUDA_VISIBLE_DEVICES="$MIG"
+echo "job $PBS_JOBID on $CUDA_VISIBLE_DEVICES ($(date))"
+nvidia-smi -L
+bash "$EXP"
+echo "done $(date)"

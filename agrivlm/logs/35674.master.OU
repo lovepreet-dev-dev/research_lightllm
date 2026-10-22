@@ -1,0 +1,93 @@
+GPU0 dev0 3g.47gb    5734/47488 MiB BUSY
+GPU0 dev1 3g.47gb   36262/47488 MiB BUSY
+GPU1 dev0 3g.47gb   28580/47488 MiB BUSY
+GPU1 dev1 3g.47gb   46220/47488 MiB BUSY
+GPU2 dev0 3g.40gb      47/40448 MiB idle
+GPU2 dev1 3g.40gb   10502/40448 MiB BUSY
+GPU3 dev0 3g.40gb   21580/40448 MiB BUSY
+GPU3 dev1 3g.40gb      47/40448 MiB idle
+GPU4 dev0 1g.24gb    2759/22144 MiB BUSY
+GPU4 dev1 1g.24gb      17/22144 MiB idle
+GPU4 dev2 1g.24gb      17/22144 MiB idle
+GPU4 dev3 1g.24gb      17/22144 MiB idle
+job 35674.master on MIG-c747c071-8b61-5993-a5e0-33f4b566bd6e (Fri Oct 16 11:50:07 IST 2026)
+GPU 0: NVIDIA H100 NVL (UUID: GPU-28bcc0ad-8e90-efc9-645e-b546abe3fefc)
+  MIG 3g.47gb     Device  0: (UUID: MIG-4d38d5cf-c802-5308-80b8-251f3cec7480)
+  MIG 3g.47gb     Device  1: (UUID: MIG-9b919b48-2562-5791-8778-080ddb153351)
+GPU 1: NVIDIA H100 NVL (UUID: GPU-6f505f9b-9b65-a96d-bd8c-8c8671f72cda)
+  MIG 3g.47gb     Device  0: (UUID: MIG-2f219700-5dc6-59eb-81ef-2bb9414d3ec0)
+  MIG 3g.47gb     Device  1: (UUID: MIG-569925cc-5048-5da0-9de5-70d720535aba)
+GPU 2: NVIDIA H100 PCIe (UUID: GPU-63af0eea-3926-506e-5128-9a7f8af88ea6)
+  MIG 3g.40gb     Device  0: (UUID: MIG-c747c071-8b61-5993-a5e0-33f4b566bd6e)
+  MIG 3g.40gb     Device  1: (UUID: MIG-110b5c2d-162d-5ada-814c-2aef6f9812f1)
+GPU 3: NVIDIA H100 PCIe (UUID: GPU-a2ee61d0-205e-2913-d3f8-10c7e81b6304)
+  MIG 3g.40gb     Device  0: (UUID: MIG-5eef67d0-7e58-5016-8973-1bf2618f6d54)
+  MIG 3g.40gb     Device  1: (UUID: MIG-98a11fbb-7fcd-5fc9-b30f-f199445f5ddb)
+GPU 4: NVIDIA H100 NVL (UUID: GPU-f950c0e9-ae75-9970-ac82-b1a4bf5d4299)
+  MIG 1g.24gb     Device  0: (UUID: MIG-004fd09c-9a79-5488-bc35-54fb8de861f1)
+  MIG 1g.24gb     Device  1: (UUID: MIG-32c916d8-1eff-5d16-963e-c216a6b6ba8e)
+  MIG 1g.24gb     Device  2: (UUID: MIG-c7e12075-054a-5bc9-89e9-896eab5f7528)
+  MIG 1g.24gb     Device  3: (UUID: MIG-120f9b9b-0801-5682-9fd3-e1539b9823c6)
+GPU 5: NVIDIA H100 NVL (UUID: GPU-e1df975a-3c1b-ed1f-8803-08f5c22da8ae)
+GPU 6: NVIDIA H100 NVL (UUID: GPU-494e58c5-04f6-cd47-44b4-50803c2dfacb)
+GPU 7: NVIDIA H100 NVL (UUID: GPU-20df829c-b962-445a-1248-1e4e638cbc38)
+Loading weights:   0%|          | 0/733 [00:00<?, ?it/s]Loading weights: 100%|██████████| 733/733 [00:00<00:00, 12250.71it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+8/24  1s  e.g. 'Yes'
+{'model': 'OpenGVLab/InternVL3-1B-hf', 'adapter': None, 'n': 24, 'seconds': 1.6525835990905762, 'peak_mem_gib': 2.344752788543701, 'device': 'NVIDIA H100 PCIe MIG 3g.40gb'}
+Loading weights:   0%|          | 0/729 [00:00<?, ?it/s]Loading weights:  87%|████████▋ | 633/729 [00:00<00:00, 6241.51it/s]Loading weights: 100%|██████████| 729/729 [00:00<00:00, 6361.38it/s]
+/Data1/it_25201809/agrivlm/.venv/lib/python3.12/site-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+8/24  2s  e.g. 'No'
+{'model': 'Qwen/Qwen2.5-VL-7B-Instruct', 'adapter': None, 'n': 24, 'seconds': 3.7720136642456055, 'peak_mem_gib': 16.434715270996094, 'device': 'NVIDIA H100 PCIe MIG 3g.40gb'}
+The repository OpenGVLab/InternVL2_5-1B contains custom code which must be executed to correctly load the model. You can inspect the repository content at https://hf.co/OpenGVLab/InternVL2_5-1B .
+ You can inspect the repository content at https://hf.co/OpenGVLab/InternVL2_5-1B.
+You can avoid this prompt in future by passing the argument `trust_remote_code=True`.
+
+Do you wish to run the custom code? [y/N] The repository OpenGVLab/InternVL2_5-1B contains custom code which must be executed to correctly load the model. You can inspect the repository content at https://hf.co/OpenGVLab/InternVL2_5-1B .
+ You can inspect the repository content at https://hf.co/OpenGVLab/InternVL2_5-1B.
+You can avoid this prompt in future by passing the argument `trust_remote_code=True`.
+
+Do you wish to run the custom code? [y/N] [transformers] You are using a model of type `internvl_chat` to instantiate a model of type ``. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+[transformers] The tokenizer you are loading from 'OpenGVLab/InternVL2_5-1B' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+The repository OpenGVLab/InternVL2_5-1B contains custom code which must be executed to correctly load the model. You can inspect the repository content at https://hf.co/OpenGVLab/InternVL2_5-1B .
+ You can inspect the repository content at https://hf.co/OpenGVLab/InternVL2_5-1B.
+You can avoid this prompt in future by passing the argument `trust_remote_code=True`.
+
+Do you wish to run the custom code? [y/N] Traceback (most recent call last):
+  File "/Data1/it_25201809/agrivlm/.venv/lib/python3.12/site-packages/transformers/dynamic_module_utils.py", line 763, in resolve_trust_remote_code
+    answer = input(
+             ^^^^^^
+EOFError: EOF when reading a line
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Data1/it_25201809/agrivlm/scripts/infer_vqa.py", line 57, in <module>
+    main()
+  File "/Data1/it_25201809/agrivlm/scripts/infer_vqa.py", line 34, in main
+    vlm = load_vlm(a.model, adapter=a.adapter, processor_from=a.processor_from)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Data1/it_25201809/agrivlm/src/agrivlm/vlm.py", line 79, in load_vlm
+    model = AutoModelForImageTextToText.from_pretrained(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Data1/it_25201809/agrivlm/.venv/lib/python3.12/site-packages/transformers/models/auto/auto_factory.py", line 345, in from_pretrained
+    config, kwargs = AutoConfig.from_pretrained(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Data1/it_25201809/agrivlm/.venv/lib/python3.12/site-packages/transformers/models/auto/configuration_auto.py", line 409, in from_pretrained
+    trust_remote_code = resolve_trust_remote_code(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Data1/it_25201809/agrivlm/.venv/lib/python3.12/site-packages/transformers/dynamic_module_utils.py", line 775, in resolve_trust_remote_code
+    raise ValueError(
+ValueError: The repository OpenGVLab/InternVL2_5-1B contains custom code which must be executed to correctly load the model. You can inspect the repository content at https://hf.co/OpenGVLab/InternVL2_5-1B .
+ You can inspect the repository content at https://hf.co/OpenGVLab/InternVL2_5-1B.
+Please pass the argument `trust_remote_code=True` to allow custom code to be run.
+InternVL2.5-1B failed to load natively (expected: remote code only)
+run                                     protocol  closed acc [95% CI]       open F1 [95% CI]          
+internvl3_1b                            official   61.54 [ 38.5, 84.6] n=13    21.21 [  3.0, 42.4] n=11
+internvl3_1b                            strict     61.54 [ 38.5, 84.6] n=13    21.21 [  3.0, 42.4] n=11
+qwen25vl_7b                             official   61.54 [ 38.5, 84.6] n=13    18.18 [  0.0, 39.4] n=11
+qwen25vl_7b                             strict     61.54 [ 38.5, 84.6] n=13    18.18 [  0.0, 39.4] n=11
+base paper (Farm-LightSeek, official): closed 85.9, open F1 28.7; Agri-LLaVA-7B open F1 30.8
+{"question_id": 0, "answer_type": "OPEN", "category": "alfalfa_odontothrips_loti", "answer": "Aphidius arthollii", "token_logprobs": [-2.39496, -0.47318, -1.4039, -0.35171, -1.6526, -0.19979, -0.83075, -0.06779], "token_entropies": [4.91949, 1.90962, 2.66711, 1.04431, 5.21182, 1.34192, 3.05926, 0.42141], "logp_yes": -7.892927169799805, "logp_no": -6.203831195831299, "n_tokens": 8, "truncated": false}
+{"question_id": 1, "answer_type": "CLOSED", "category": "alfalfa_odontothrips_loti", "answer": "No", "token_logprobs": [-0.4748], "token_entropies": [0.67157], "logp_yes": -0.9747415781021118, "lodone Fri Oct 16 11:50:36 IST 2026

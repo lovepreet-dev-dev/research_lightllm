@@ -1,0 +1,14 @@
+#!/bin/bash
+# E0: tokenizer alignment check (CPU only -> cpuq). Submit from ~/agrivlm.
+#PBS -N agrivlm_check_tok
+#PBS -q cpuq
+#PBS -l select=1:ncpus=2:mem=8gb
+#PBS -l walltime=00:15:00
+#PBS -j oe
+
+set -euo pipefail
+cd "${PBS_O_WORKDIR:-$PWD}"
+export PYTHONNOUSERSITE=1
+export HF_HOME="$HOME/hf_cache"
+export HF_HUB_DISABLE_PROGRESS_BARS=1
+.venv/bin/python scripts/check_tokenizers.py

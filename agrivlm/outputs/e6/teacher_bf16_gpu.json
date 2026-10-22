@@ -1,0 +1,14 @@
+{
+ "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+ "device": "cuda",
+ "quant": "none",
+ "threads": null,
+ "gpu": "NVIDIA H100 NVL MIG 3g.47gb",
+ "params_m": 8292.166656,
+ "n": 100,
+ "latency_mean_s": 0.14347015926614404,
+ "latency_p50_s": 0.1343481121584773,
+ "latency_p95_s": 0.2519721621647477,
+ "tokens_per_s": 18.261637217114775,
+ "peak_mem_gib": 15.600412368774414
+}

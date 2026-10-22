@@ -1,0 +1,120 @@
+GPU0 dev0 3g.47gb    5700/47488 MiB BUSY
+GPU0 dev1 3g.47gb   36262/47488 MiB BUSY
+GPU1 dev0 3g.47gb      47/47488 MiB idle
+GPU1 dev1 3g.47gb   46220/47488 MiB BUSY
+GPU2 dev0 3g.40gb   17032/40448 MiB BUSY
+GPU2 dev1 3g.40gb   25820/40448 MiB BUSY
+GPU3 dev0 3g.40gb    1456/40448 MiB BUSY
+GPU3 dev1 3g.40gb      47/40448 MiB idle
+GPU4 dev0 1g.24gb      17/22144 MiB idle
+GPU4 dev1 1g.24gb      17/22144 MiB idle
+GPU4 dev2 1g.24gb      17/22144 MiB idle
+GPU4 dev3 1g.24gb      17/22144 MiB idle
+job 35707.master on MIG-2f219700-5dc6-59eb-81ef-2bb9414d3ec0 (Mon Oct 19 12:45:26 IST 2026)
+GPU 0: NVIDIA H100 NVL (UUID: GPU-28bcc0ad-8e90-efc9-645e-b546abe3fefc)
+  MIG 3g.47gb     Device  0: (UUID: MIG-4d38d5cf-c802-5308-80b8-251f3cec7480)
+  MIG 3g.47gb     Device  1: (UUID: MIG-9b919b48-2562-5791-8778-080ddb153351)
+GPU 1: NVIDIA H100 NVL (UUID: GPU-6f505f9b-9b65-a96d-bd8c-8c8671f72cda)
+  MIG 3g.47gb     Device  0: (UUID: MIG-2f219700-5dc6-59eb-81ef-2bb9414d3ec0)
+  MIG 3g.47gb     Device  1: (UUID: MIG-569925cc-5048-5da0-9de5-70d720535aba)
+GPU 2: NVIDIA H100 PCIe (UUID: GPU-63af0eea-3926-506e-5128-9a7f8af88ea6)
+  MIG 3g.40gb     Device  0: (UUID: MIG-c747c071-8b61-5993-a5e0-33f4b566bd6e)
+  MIG 3g.40gb     Device  1: (UUID: MIG-110b5c2d-162d-5ada-814c-2aef6f9812f1)
+GPU 3: NVIDIA H100 PCIe (UUID: GPU-a2ee61d0-205e-2913-d3f8-10c7e81b6304)
+  MIG 3g.40gb     Device  0: (UUID: MIG-5eef67d0-7e58-5016-8973-1bf2618f6d54)
+  MIG 3g.40gb     Device  1: (UUID: MIG-98a11fbb-7fcd-5fc9-b30f-f199445f5ddb)
+GPU 4: NVIDIA H100 NVL (UUID: GPU-f950c0e9-ae75-9970-ac82-b1a4bf5d4299)
+  MIG 1g.24gb     Device  0: (UUID: MIG-004fd09c-9a79-5488-bc35-54fb8de861f1)
+  MIG 1g.24gb     Device  1: (UUID: MIG-32c916d8-1eff-5d16-963e-c216a6b6ba8e)
+  MIG 1g.24gb     Device  2: (UUID: MIG-c7e12075-054a-5bc9-89e9-896eab5f7528)
+  MIG 1g.24gb     Device  3: (UUID: MIG-120f9b9b-0801-5682-9fd3-e1539b9823c6)
+GPU 5: NVIDIA H100 NVL (UUID: GPU-e1df975a-3c1b-ed1f-8803-08f5c22da8ae)
+GPU 6: NVIDIA H100 NVL (UUID: GPU-494e58c5-04f6-cd47-44b4-50803c2dfacb)
+GPU 7: NVIDIA H100 NVL (UUID: GPU-20df829c-b962-445a-1248-1e4e638cbc38)
+skip e4b/sft_s0 (done)
+skip e4b/gkd_rkl_cb_s0 (done)
+skip e4b/sft_s1 (done)
+skip e4b/gkd_rkl_cb_s1 (done)
+skip e4b/sft_s2 (done)
+skip e4b/gkd_rkl_cb_s2 (done)
+run                                     protocol  closed acc [95% CI]       open F1 [95% CI]          
+gkd_rkl_cb_s0                           official/all 87.38 [ 82.0, 91.7] n=206   41.19 [ 35.1, 47.1] n=223
+gkd_rkl_cb_s0                           official/seen 88.76 [ 83.7, 93.3] n=178   43.86 [ 37.6, 50.3] n=184
+gkd_rkl_cb_s0                           official/unseen 78.57 [ 60.7, 92.9] n=28    28.61 [ 16.6, 41.2] n=39
+gkd_rkl_cb_s0                           strict/all 87.38 [ 82.0, 91.7] n=206   41.19 [ 35.1, 47.1] n=223
+gkd_rkl_cb_s0                           strict/seen 88.76 [ 83.7, 93.3] n=178   43.86 [ 37.6, 50.3] n=184
+gkd_rkl_cb_s0                           strict/unseen 78.57 [ 60.7, 92.9] n=28    28.61 [ 16.6, 41.2] n=39
+gkd_rkl_cb_s0.long                      official/all 67.96 [ 61.2, 74.3] n=206    6.48 [  5.1,  7.9] n=223
+gkd_rkl_cb_s0.long                      official/seen 70.22 [ 64.0, 76.4] n=178    6.28 [  4.8,  7.8] n=184
+gkd_rkl_cb_s0.long                      official/unseen 53.57 [ 32.1, 71.4] n=28     7.40 [  4.5, 10.5] n=39
+gkd_rkl_cb_s0.long                      strict/all 61.17 [ 54.4, 67.5] n=206    6.48 [  5.1,  7.9] n=223
+gkd_rkl_cb_s0.long                      strict/seen 62.36 [ 55.6, 69.1] n=178    6.28 [  4.8,  7.8] n=184
+gkd_rkl_cb_s0.long                      strict/unseen 53.57 [ 32.1, 71.4] n=28     7.40 [  4.5, 10.5] n=39
+gkd_rkl_cb_s1                           official/all 87.38 [ 82.5, 91.7] n=206   40.08 [ 33.8, 45.9] n=223
+gkd_rkl_cb_s1                           official/seen 88.76 [ 84.3, 92.7] n=178   42.29 [ 35.7, 48.8] n=184
+gkd_rkl_cb_s1                           official/unseen 78.57 [ 60.7, 92.9] n=28    29.67 [ 16.8, 42.9] n=39
+gkd_rkl_cb_s1                           strict/all 87.38 [ 82.5, 91.7] n=206   40.08 [ 33.8, 45.9] n=223
+gkd_rkl_cb_s1                           strict/seen 88.76 [ 84.3, 92.7] n=178   42.29 [ 35.7, 48.8] n=184
+gkd_rkl_cb_s1                           strict/unseen 78.57 [ 60.7, 92.9] n=28    29.67 [ 16.8, 42.9] n=39
+gkd_rkl_cb_s1.long                      official/all 68.45 [ 61.7, 74.3] n=206    6.25 [  5.0,  7.5] n=223
+gkd_rkl_cb_s1.long                      official/seen 70.79 [ 64.0, 77.5] n=178    6.27 [  4.9,  7.7] n=184
+gkd_rkl_cb_s1.long                      official/unseen 53.57 [ 32.1, 71.4] n=28     6.19 [  3.7,  8.9] n=39
+gkd_rkl_cb_s1.long                      strict/all 62.14 [ 55.3, 68.4] n=206    6.25 [  5.0,  7.5] n=223
+gkd_rkl_cb_s1.long                      strict/seen 63.48 [ 56.2, 70.2] n=178    6.27 [  4.9,  7.7] n=184
+gkd_rkl_cb_s1.long                      strict/unseen 53.57 [ 32.1, 71.4] n=28     6.19 [  3.7,  8.9] n=39
+gkd_rkl_cb_s2                           official/all 88.35 [ 83.5, 92.7] n=206   43.40 [ 37.5, 49.5] n=223
+gkd_rkl_cb_s2                           official/seen 89.89 [ 85.4, 93.8] n=178   46.63 [ 39.9, 53.2] n=184
+gkd_rkl_cb_s2                           official/unseen 78.57 [ 60.7, 92.9] n=28    28.17 [ 15.7, 41.0] n=39
+gkd_rkl_cb_s2                           strict/all 88.35 [ 83.5, 92.7] n=206   43.40 [ 37.5, 49.5] n=223
+gkd_rkl_cb_s2                           strict/seen 89.89 [ 85.4, 93.8] n=178   46.63 [ 39.9, 53.2] n=184
+gkd_rkl_cb_s2                           strict/unseen 78.57 [ 60.7, 92.9] n=28    28.17 [ 15.7, 41.0] n=39
+gkd_rkl_cb_s2.long                      official/all 71.84 [ 65.5, 77.7] n=206    6.91 [  5.4,  8.4] n=223
+gkd_rkl_cb_s2.long                      official/seen 71.91 [ 65.2, 78.1] n=178    6.85 [  5.2,  8.5] n=184
+gkd_rkl_cb_s2.long                      official/unseen 71.43 [ 53.6, 85.7] n=28     7.15 [  4.4, 10.2] n=39
+gkd_rkl_cb_s2.long                      strict/all 64.08 [ 57.3, 70.4] n=206    6.91 [  5.4,  8.4] n=223
+gkd_rkl_cb_s2.long                      strict/seen 64.61 [ 57.9, 71.3] n=178    6.85 [  5.2,  8.5] n=184
+gkd_rkl_cb_s2.long                      strict/unseen 60.71 [ 42.9, 78.6] n=28     7.15 [  4.4, 10.2] n=39
+sft_s0                                  official/all 83.98 [ 78.6, 88.8] n=206   39.11 [ 32.9, 45.2] n=223
+sft_s0                                  official/seen 83.71 [ 78.1, 88.8] n=178   40.27 [ 33.5, 46.6] n=184
+sft_s0                                  official/unseen 85.71 [ 71.4, 96.4] n=28    33.66 [ 20.1, 47.6] n=39
+sft_s0                                  strict/all 83.98 [ 78.6, 88.8] n=206   39.11 [ 32.9, 45.2] n=223
+sft_s0                                  strict/seen 83.71 [ 78.1, 88.8] n=178   40.27 [ 33.5, 46.6] n=184
+sft_s0                                  strict/unseen 85.71 [ 71.4, 96.4] n=28    33.66 [ 20.1, 47.6] n=39
+sft_s0.long                             official/all 68.93 [ 62.1, 74.8] n=206    6.57 [  5.2,  8.0] n=223
+sft_s0.long                             official/seen 69.66 [ 62.4, 76.4] n=178    6.60 [  5.1,  8.2] n=184
+sft_s0.long                             official/unseen 64.29 [ 46.4, 82.1] n=28     6.42 [  3.8,  9.2] n=39
+sft_s0.long                             strict/all 65.05 [ 58.3, 71.4] n=206    6.57 [  5.2,  8.0] n=223
+sft_s0.long                             strict/seen 65.73 [ 58.4, 72.5] n=178    6.60 [  5.1,  8.2] n=184
+sft_s0.long                             strict/unseen 60.71 [ 42.9, 78.6] n=28     6.42 [  3.8,  9.2] n=39
+sft_s1                                  official/all 83.01 [ 78.2, 87.9] n=206   38.66 [ 32.9, 44.7] n=223
+sft_s1                                  official/seen 83.15 [ 77.5, 88.2] n=178   40.03 [ 33.7, 46.5] n=184
+sft_s1                                  official/unseen 82.14 [ 67.9, 96.4] n=28    32.19 [ 19.4, 45.9] n=39
+sft_s1                                  strict/all 83.01 [ 78.2, 87.9] n=206   38.66 [ 32.9, 44.7] n=223
+sft_s1                                  strict/seen 83.15 [ 77.5, 88.2] n=178   40.03 [ 33.7, 46.5] n=184
+sft_s1                                  strict/unseen 82.14 [ 67.9, 96.4] n=28    32.19 [ 19.4, 45.9] n=39
+sft_s1.long                             official/all 71.84 [ 65.5, 77.7] n=206    6.45 [  5.0,  7.8] n=223
+sft_s1.long                             official/seen 71.91 [ 65.2, 78.1] n=178    6.61 [  5.0,  8.2] n=184
+sft_s1.long                             official/unseen 71.43 [ 53.6, 85.7] n=28     5.70 [  3.1,  8.4] n=39
+sft_s1.long                             strict/all 62.14 [ 55.3, 68.4] n=206    6.45 [  5.0,  7.8] n=223
+sft_s1.long                             strict/seen 62.36 [ 55.6, 69.7] n=178    6.61 [  5.0,  8.2] n=184
+sft_s1.long                             strict/unseen 60.71 [ 42.9, 78.6] n=28     5.70 [  3.1,  8.4] n=39
+sft_s2                                  official/all 83.50 [ 78.6, 88.8] n=206   40.12 [ 34.4, 46.2] n=223
+sft_s2                                  official/seen 83.15 [ 77.5, 88.8] n=178   41.68 [ 35.0, 48.4] n=184
+sft_s2                                  official/unseen 85.71 [ 71.4, 96.4] n=28    32.75 [ 19.3, 46.6] n=39
+sft_s2                                  strict/all 83.50 [ 78.6, 88.8] n=206   40.12 [ 34.4, 46.2] n=223
+sft_s2                                  strict/seen 83.15 [ 77.5, 88.8] n=178   41.68 [ 35.0, 48.4] n=184
+sft_s2                                  strict/unseen 85.71 [ 71.4, 96.4] n=28    32.75 [ 19.3, 46.6] n=39
+sft_s2.long                             official/all 64.56 [ 57.8, 70.4] n=206    6.02 [  4.7,  7.4] n=223
+sft_s2.long                             official/seen 66.29 [ 59.0, 73.0] n=178    6.35 [  4.9,  7.9] n=184
+sft_s2.long                             official/unseen 53.57 [ 35.7, 71.4] n=28     4.46 [  2.1,  7.0] n=39
+sft_s2.long                             strict/all 58.74 [ 51.9, 65.0] n=206    6.02 [  4.7,  7.4] n=223
+sft_s2.long                             strict/seen 59.55 [ 52.2, 66.9] n=178    6.35 [  4.9,  7.9] n=184
+sft_s2.long                             strict/unseen 53.57 [ 35.7, 71.4] n=28     4.46 [  2.1,  7.0] n=39
+teacher                                 official/all 91.75 [ 87.9, 95.1] n=206   42.05 [ 36.1, 47.7] n=223
+teacher                                 official/seen 92.13 [ 88.2, 96.1] n=178   44.44 [ 38.0, 50.7] n=184
+teacher                                 official/unseen 89.29 [ 78.6,100.0] n=28    30.78 [ 18.7, 42.9] n=39
+teacher                                 strict/all 91.75 [ 87.9, 95.1] n=206   42.05 [ 36.1, 47.7] n=223
+teacher                                 strict/seen 92.13 [ 88.2, 96.1] n=178   44.44 [ 38.0, 50.7] n=184
+teacher                                 strict/unseen 89.29 [ 78.6,100.0] n=28    30.78 [ 18.7, 42.9] n=39
+base paper (Farm-LightSeek, official): closed 85.9, open F1 28.7; Agri-LLaVA-7B open F1 30.8
+done Mon Oct 19 12:45:28 IST 2026

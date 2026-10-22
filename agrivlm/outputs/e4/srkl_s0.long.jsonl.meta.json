@@ -1,0 +1,8 @@
+{
+ "model": "ckpt/e4/srkl_s0/model",
+ "adapter": null,
+ "n": 429,
+ "seconds": 54.559444427490234,
+ "peak_mem_gib": 4.722230911254883,
+ "device": "NVIDIA H100 PCIe MIG 3g.40gb"
+}

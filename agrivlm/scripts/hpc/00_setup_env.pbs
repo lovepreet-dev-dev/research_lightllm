@@ -1,0 +1,22 @@
+#!/bin/bash
+# Builds the Python environment at ~/agrivlm/.venv on the CPU queue (no GPU needed),
+# so pip installs do not run on the login shell. Submit from ~/agrivlm:
+#   qsub scripts/hpc/00_setup_env.pbs
+#PBS -N agrivlm_setup_env
+#PBS -q cpuq
+#PBS -l select=1:ncpus=4:mem=16gb
+#PBS -l walltime=01:00:00
+#PBS -j oe
+
+set -euo pipefail
+cd "${PBS_O_WORKDIR:-$PWD}"
+export PYTHONNOUSERSITE=1
+PY=/apps/compilers/anaconda3/bin/python
+[ -x .venv/bin/python ] || "$PY" -m venv .venv
+.venv/bin/pip install --no-cache-dir -U pip
+# CUDA 12.4 wheels; driver 580 supports them.
+.venv/bin/pip install --no-cache-dir torch torchvision --index-url https://download.pytorch.org/whl/cu124
+.venv/bin/pip install --no-cache-dir -r requirements-gpu.txt
+.venv/bin/pip install --no-cache-dir -e .
+.venv/bin/python -c "import torch, transformers, peft; print('torch', torch.__version__, 'cuda', torch.version.cuda, '| transformers', transformers.__version__, '| peft', peft.__version__)"
+.venv/bin/python -m pytest -q || true

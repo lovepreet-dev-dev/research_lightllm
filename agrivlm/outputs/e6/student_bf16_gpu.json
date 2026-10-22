@@ -1,0 +1,14 @@
+{
+ "model": "ckpt/e4c/gkd_rkl_cb_s0/model",
+ "device": "cuda",
+ "quant": "none",
+ "threads": null,
+ "gpu": "NVIDIA H100 NVL MIG 3g.47gb",
+ "params_m": 938.193024,
+ "n": 100,
+ "latency_mean_s": 0.1063177639991045,
+ "latency_p50_s": 0.07394067011773586,
+ "latency_p95_s": 0.42770286165177823,
+ "tokens_per_s": 23.232241791887237,
+ "peak_mem_gib": 1.9227323532104492
+}

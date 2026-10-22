@@ -1,0 +1,14 @@
+{
+ "model": "ckpt/e4c/gkd_rkl_cb_s0/model",
+ "device": "cpu",
+ "quant": "none",
+ "threads": 4,
+ "gpu": null,
+ "params_m": 938.193024,
+ "n": 40,
+ "latency_mean_s": 14.015956754516811,
+ "latency_p50_s": 13.033837876282632,
+ "latency_p95_s": 26.83639079844579,
+ "tokens_per_s": 0.15339659201696215,
+ "peak_mem_gib": 5.888927459716797
+}

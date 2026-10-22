@@ -1,0 +1,80 @@
+GPU0 dev0 3g.47gb    5734/47488 MiB BUSY
+GPU0 dev1 3g.47gb   36262/47488 MiB BUSY
+GPU1 dev0 3g.47gb   28580/47488 MiB BUSY
+GPU1 dev1 3g.47gb   46220/47488 MiB BUSY
+GPU2 dev0 3g.40gb      47/40448 MiB idle
+GPU2 dev1 3g.40gb   10502/40448 MiB BUSY
+GPU3 dev0 3g.40gb   21580/40448 MiB BUSY
+GPU3 dev1 3g.40gb      47/40448 MiB idle
+GPU4 dev0 1g.24gb    2759/22144 MiB BUSY
+GPU4 dev1 1g.24gb      17/22144 MiB idle
+GPU4 dev2 1g.24gb      17/22144 MiB idle
+GPU4 dev3 1g.24gb      17/22144 MiB idle
+job 35680.master on MIG-c747c071-8b61-5993-a5e0-33f4b566bd6e (Fri Oct 16 11:52:09 IST 2026)
+GPU 0: NVIDIA H100 NVL (UUID: GPU-28bcc0ad-8e90-efc9-645e-b546abe3fefc)
+  MIG 3g.47gb     Device  0: (UUID: MIG-4d38d5cf-c802-5308-80b8-251f3cec7480)
+  MIG 3g.47gb     Device  1: (UUID: MIG-9b919b48-2562-5791-8778-080ddb153351)
+GPU 1: NVIDIA H100 NVL (UUID: GPU-6f505f9b-9b65-a96d-bd8c-8c8671f72cda)
+  MIG 3g.47gb     Device  0: (UUID: MIG-2f219700-5dc6-59eb-81ef-2bb9414d3ec0)
+  MIG 3g.47gb     Device  1: (UUID: MIG-569925cc-5048-5da0-9de5-70d720535aba)
+GPU 2: NVIDIA H100 PCIe (UUID: GPU-63af0eea-3926-506e-5128-9a7f8af88ea6)
+  MIG 3g.40gb     Device  0: (UUID: MIG-c747c071-8b61-5993-a5e0-33f4b566bd6e)
+  MIG 3g.40gb     Device  1: (UUID: MIG-110b5c2d-162d-5ada-814c-2aef6f9812f1)
+GPU 3: NVIDIA H100 PCIe (UUID: GPU-a2ee61d0-205e-2913-d3f8-10c7e81b6304)
+  MIG 3g.40gb     Device  0: (UUID: MIG-5eef67d0-7e58-5016-8973-1bf2618f6d54)
+  MIG 3g.40gb     Device  1: (UUID: MIG-98a11fbb-7fcd-5fc9-b30f-f199445f5ddb)
+GPU 4: NVIDIA H100 NVL (UUID: GPU-f950c0e9-ae75-9970-ac82-b1a4bf5d4299)
+  MIG 1g.24gb     Device  0: (UUID: MIG-004fd09c-9a79-5488-bc35-54fb8de861f1)
+  MIG 1g.24gb     Device  1: (UUID: MIG-32c916d8-1eff-5d16-963e-c216a6b6ba8e)
+  MIG 1g.24gb     Device  2: (UUID: MIG-c7e12075-054a-5bc9-89e9-896eab5f7528)
+  MIG 1g.24gb     Device  3: (UUID: MIG-120f9b9b-0801-5682-9fd3-e1539b9823c6)
+GPU 5: NVIDIA H100 NVL (UUID: GPU-e1df975a-3c1b-ed1f-8803-08f5c22da8ae)
+GPU 6: NVIDIA H100 NVL (UUID: GPU-494e58c5-04f6-cd47-44b4-50803c2dfacb)
+GPU 7: NVIDIA H100 NVL (UUID: GPU-20df829c-b962-445a-1248-1e4e638cbc38)
+64 training turns; class weights: off; KD: off
+Loading weights:   0%|          | 0/729 [00:00<?, ?it/s]Loading weights:  85%|████████▌ | 623/729 [00:00<00:00, 6198.06it/s]Loading weights: 100%|██████████| 729/729 [00:00<00:00, 5991.64it/s]
+trainable params: 161.5M
+optimizer steps: 4 (warmup 1), batch 4 x accum 1
+{"loss": 4.321181774139404, "ce": 4.321181774139404, "kd": 0.0, "step": 1, "lr": 8.535533905932738e-05, "elapsed_min": 0.04337592522303264, "mem_gib": 18.035471439361572}
+{"loss": 2.4187700748443604, "ce": 2.4187700748443604, "kd": 0.0, "step": 2, "lr": 5e-05, "elapsed_min": 0.07756908337275187, "mem_gib": 19.648311614990234}
+{"loss": 0.27120086550712585, "ce": 0.27120086550712585, "kd": 0.0, "step": 3, "lr": 1.4644660940672627e-05, "elapsed_min": 0.09529282649358113, "mem_gib": 19.648311614990234}
+{"loss": 1.2172996997833252, "ce": 1.2172996997833252, "kd": 0.0, "step": 4, "lr": 0.0, "elapsed_min": 0.13760246435801188, "mem_gib": 19.887747764587402}
+/Data1/it_25201809/agrivlm/.venv/lib/python3.12/site-packages/peft/utils/save_and_load.py:313: UserWarning: Could not find a config file in Qwen/Qwen2.5-VL-7B-Instruct - will assume that the vocabulary was not modified.
+  warnings.warn(
+saved to outputs/smoke/teacher
+Loading weights:   0%|          | 0/729 [00:00<?, ?it/s]Loading weights: 100%|██████████| 729/729 [00:00<00:00, 9629.36it/s]
+8/64 1s top-k mass 0.9713
+{'turns': 64, 'tokens': 228, 'mean_topk_mass': 0.9670431823061224, 'teacher_top1_acc_on_gt': 0.6666666666666666, 'k': 64, 'minutes': 0.08264029820760091}
+64 training turns; class weights: on; KD: rkl
+Loading weights:   0%|          | 0/733 [00:00<?, ?it/s]Loading weights:  15%|█▌        | 113/733 [00:00<00:00, 1041.38it/s]Loading weights:  30%|██▉       | 218/733 [00:00<00:00, 1012.61it/s]Loading weights:  53%|█████▎    | 389/733 [00:00<00:00, 1318.54it/s]Loading weights:  73%|███████▎  | 537/733 [00:00<00:00, 1378.40it/s]Loading weights:  98%|█████████▊| 715/733 [00:00<00:00, 1472.39it/s]Loading weights: 100%|██████████| 733/733 [00:00<00:00, 1396.03it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+froze 304M vision parameters
+trainable params: 634.2M
+optimizer steps: 4 (warmup 1), batch 8 x accum 1
+{"loss": 5.424322605133057, "ce": 3.528465747833252, "kd": 1.9354043006896973, "step": 1, "lr": 1.7071067811865477e-05, "elapsed_min": 0.036289517084757486, "mem_gib": 10.784317016601562}
+{"loss": 1.352770209312439, "ce": 0.800832986831665, "kd": 0.6088143587112427, "step": 2, "lr": 1e-05, "elapsed_min": 0.05542256832122803, "mem_gib": 12.983322143554688}
+{"loss": 4.441615104675293, "ce": 2.389960527420044, "kd": 1.6953086853027344, "step": 3, "lr": 2.9289321881345257e-06, "elapsed_min": 0.06725457509358725, "mem_gib": 12.983322143554688}
+{"loss": 1.8351229429244995, "ce": 0.8055540323257446, "kd": 0.9187539219856262, "step": 4, "lr": 0.0, "elapsed_min": 0.07875699599583943, "mem_gib": 12.983322143554688}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.69s/it]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.69s/it]
+saved to outputs/smoke/student
+Loading weights:   0%|          | 0/733 [00:00<?, ?it/s]Loading weights: 100%|██████████| 733/733 [00:00<00:00, 8871.42it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+8/24  1s  e.g. 'Yes'
+{'model': 'outputs/smoke/student/model', 'adapter': None, 'n': 24, 'seconds': 1.362241506576538, 'peak_mem_gib': 2.344752788543701, 'device': 'NVIDIA H100 PCIe MIG 3g.40gb'}
+Loading weights:   0%|          | 0/729 [00:00<?, ?it/s]Loading weights:  83%|████████▎ | 603/729 [00:00<00:00, 6029.56it/s]Loading weights: 100%|██████████| 729/729 [00:00<00:00, 5897.15it/s]
+8/24  1s  e.g. 'Yes'
+{'model': 'Qwen/Qwen2.5-VL-7B-Instruct', 'adapter': 'outputs/smoke/teacher/adapter', 'n': 24, 'seconds': 3.080289125442505, 'peak_mem_gib': 16.736274242401123, 'device': 'NVIDIA H100 PCIe MIG 3g.40gb'}
+run                                     protocol  closed acc [95% CI]       open F1 [95% CI]          
+student_preds                           official   84.62 [ 61.5,100.0] n=13    22.42 [  6.7, 41.2] n=11
+student_preds                           strict     84.62 [ 61.5,100.0] n=13    22.42 [  6.7, 41.2] n=11
+teacher_preds                           official   76.92 [ 53.8,100.0] n=13    21.21 [  3.0, 42.4] n=11
+teacher_preds                           strict     76.92 [ 53.8,100.0] n=13    21.21 [  3.0, 42.4] n=11
+base paper (Farm-LightSeek, official): closed 85.9, open F1 28.7; Agri-LLaVA-7B open F1 30.8
+{
+ "turns": 64,
+ "tokens": 228,
+ "mean_topk_mass": 0.9670431823061224,
+ "teacher_top1_acc_on_gt": 0.6666666666666666,
+ "k": 64,
+ "minutes": 0.08264029820760091
+}done Fri Oct 16 11:53:28 IST 2026

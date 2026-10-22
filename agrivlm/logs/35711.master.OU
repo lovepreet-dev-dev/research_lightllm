@@ -1,0 +1,20 @@
+student 0.4157  teacher 0.4123  oracle AURC 0.2214
+mean_prob   AURC 0.3462  err-AUROC 0.827  unseen-AUROC 0.504  @20%: 0.4211 vs random 0.4133 (rate 0.23)
+min_prob    AURC 0.3268  err-AUROC 0.872  unseen-AUROC 0.520  @20%: 0.4142 vs random 0.4135 (rate 0.24)
+entropy     AURC 0.3366  err-AUROC 0.840  unseen-AUROC 0.517  @20%: 0.4096 vs random 0.4131 (rate 0.21)
+type_aware  AURC 0.3383  err-AUROC 0.841  unseen-AUROC 0.501  @20%: 0.4211 vs random 0.4132 (rate 0.22)
+| Model | seeds | Closed acc | Open F1 | p vs SFT (closed / open) |
+|---|---|---|---|---|
+| InternVL3-1B (zero-shot) | 1 | 75.2 | 10.5 |  |
+| Qwen2.5-VL-3B (zero-shot) | 1 | 78.6 | 10.9 | 0.300 / 0.774 |
+| Qwen2.5-VL-7B (zero-shot) | 1 | 73.8 | 11.2 | 0.728 / 0.669 |
+| Farm-LightSeek (reported) | - | 85.9 | 28.7 |  |
+| Agri-LLaVA-7B (reported) | - | - | 30.8 |  |
+assets in /tmp/it_25201809-paper_smoke/: ['table_main.md', 'table_main.tex']
+| Model | seeds | Closed acc | Open F1 | p vs SFT (closed / open) |
+|---|---|---|---|---|
+| InternVL3-1B (zero-shot) | 1 | 75.2 | 10.5 |  |
+| Qwen2.5-VL-3B (zero-shot) | 1 | 78.6 | 10.9 | 0.300 / 0.774 |
+| Qwen2.5-VL-7B (zero-shot) | 1 | 73.8 | 11.2 | 0.728 / 0.669 |
+| Farm-LightSeek (reported) | - | 85.9 | 28.7 |  |
+| Agri-LLaVA-7B (reported) | - | - | 30.8 |  |

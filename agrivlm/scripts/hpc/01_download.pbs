@@ -1,0 +1,45 @@
+#!/bin/bash
+# D: download Agri-LLaVA data + model weights, extract images, write stats (CPU only -> cpuq).
+#PBS -N agrivlm_download
+#PBS -q cpuq
+#PBS -l select=1:ncpus=4:mem=16gb
+#PBS -l walltime=06:00:00
+#PBS -j oe
+
+set -euo pipefail
+cd "${PBS_O_WORKDIR:-$PWD}"
+export PYTHONNOUSERSITE=1 HF_HOME="$HOME/hf_cache" HF_HUB_DISABLE_PROGRESS_BARS=1
+PY=.venv/bin/python
+D="$HOME/data/agri_llava"
+mkdir -p "$D"/{vqa,instruct,chatbot}
+
+$PY - <<PYEOF
+from huggingface_hub import snapshot_download
+for repo, sub in [("Agri-LLaVA-Anonymous/Agri_LLaVA_VQA_Bench", "vqa"),
+                  ("Agri-LLaVA-Anonymous/Agricultural_pests_and_diseases_instruction_tuning_data", "instruct"),
+                  ("Agri-LLaVA-Anonymous/Agri_LLaVA_Chatbot_Bench", "chatbot")]:
+    print("dataset", repo, snapshot_download(repo, repo_type="dataset", local_dir="$D/" + sub))
+PYEOF
+
+for sub in vqa instruct chatbot; do
+  if [ -f "$D/$sub/Img.rar" ]; then
+    echo "== $sub archive layout =="; (unrar lb "$D/$sub/Img.rar" | head -3) || true
+    mkdir -p "$D/$sub/images"
+    unrar e -o+ -idq "$D/$sub/Img.rar" "$D/$sub/images/"   # flatten into images/
+    rm -f "$D/$sub/Img.rar"                                 # storage notice: keep only extracted files
+    echo "$sub images: $(ls "$D/$sub/images" | wc -l)"
+  fi
+done
+rm -rf "$D"/*/.cache
+
+$PY - <<'PYEOF'
+from huggingface_hub import snapshot_download
+for m in ["OpenGVLab/InternVL3-1B-hf", "OpenGVLab/InternVL2_5-1B",
+          "Qwen/Qwen2.5-VL-3B-Instruct", "Qwen/Qwen2.5-VL-7B-Instruct"]:
+    print("model", m, snapshot_download(m, allow_patterns=["*.json", "*.safetensors", "*.py", "*.txt", "*.model", "*.jinja"]))
+PYEOF
+
+$PY scripts/check_tokenizers.py --student OpenGVLab/InternVL3-1B-hf || true
+$PY scripts/data_stats.py --root "$D"
+$PY -m pytest -q
+du -sh "$D" "$HF_HOME"; df -h "$HOME" | tail -1

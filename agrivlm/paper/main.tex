@@ -1,0 +1,403 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc}
+\usepackage[hidelinks]{hyperref}
+\usepackage{cite}
+
+\input{generated/numbers.tex}
+\newcommand{\eg}{e.g.,\ }
+\newcommand{\ie}{i.e.,\ }
+
+\begin{document}
+
+\title{Know When to Ask: A Sub-1B Vision--Language Model with\\Confidence-Routed Cloud Escalation for\\Agricultural Pest and Disease Question Answering}
+
+\author{\IEEEauthorblockN{Lovepreet}
+\IEEEauthorblockA{Dr B R Ambedkar National Institute of Technology Jalandhar, India\\
+lovepreets.da.25@nitj.ac.in}}
+
+\maketitle
+
+\begin{abstract}
+Vision--language models (VLMs) can answer farmers' questions about crop pests and diseases, but the
+models that answer best are too large for the edge devices found on farms, while small models lose
+accuracy on free-text answers. We study this trade-off on Agri-LLaVA VQA-Bench with a 0.9B-parameter
+student (InternVL3-1B) and an 8.3B teacher (Qwen2.5-VL-7B adapted with LoRA). First, careful
+supervised fine-tuning makes the 0.9B student stronger than every published system on the benchmark's
+open-ended questions: \sftOpen{} F1 versus 28.7 for the 1B Farm-LightSeek and 30.8 for the 7B
+Agri-LLaVA, at \sftClosed\% closed-question accuracy. Second, we run a controlled study of
+knowledge distillation (four divergences, offline and on-policy, with and without class-balanced
+weighting, three seeds, equal-compute control). With full supervision no variant beats supervised
+fine-tuning, and class-balanced weighting hurts; when 20\% of the categories are withheld from
+training, on-policy distillation improves seen-category accuracy significantly (closed 83.3\,$\to$\,89.1,
+$p<0.001$; open F1 \hoSftSeenOpen\,$\to$\,\hoOursSeenOpen, $p=0.013$). Third, the student's own token
+probabilities predict its errors (AUROC \errAuroc) at no extra cost; escalating the 30\% least
+confident queries to the cloud teacher yields \casThirtySys{} VQA score versus \casThirtyTeacher{}
+for always using the teacher (difference not significant) and \casThirtyRand{} for random escalation,
+while the student needs 8--15$\times$ less GPU memory than the teacher. We also report where the
+approach fails: confidence does not flag questions about unseen diseases, and CPU-only inference is
+still slow. Code, predictions and analysis scripts are released.
+\end{abstract}
+
+\begin{IEEEkeywords}
+smart agriculture, vision--language models, knowledge distillation, edge--cloud inference,
+selective prediction, plant disease diagnosis
+\end{IEEEkeywords}
+
+%======================================================================
+\section{Introduction}
+%======================================================================
+Pests and diseases cause a large share of crop losses, and farmers increasingly photograph a damaged
+plant and ask what is wrong and what to do. Multimodal assistants such as Agri-LLaVA~\cite{wang2024agrillava}
+answer such questions well, but a 7B-parameter model needs a data-centre GPU, and agricultural
+connectivity is often poor. Edge-centric frameworks therefore compress the assistant:
+Farm-LightSeek~\cite{jiang2025farmlightseek} distils a LLaVA-style model into a 1B student with a
+Qwen2.5-0.5B language model and reports 85.9\% accuracy on closed (yes/no) questions of the Agri-LLaVA
+VQA-Bench, but only 28.7 F1 on open-ended questions, behind the 7B Agri-LLaVA (30.8). The authors
+name open-set reasoning and rare categories as the main weaknesses of the compressed model.
+
+This paper asks three questions about that setting.
+\textbf{(Q1)} How strong can a sub-1B VLM become on the benchmark with a modern backbone and plain
+supervised fine-tuning (SFT)?
+\textbf{(Q2)} Does knowledge distillation (KD) from a stronger teacher help such a student, and if so,
+which form and when?
+\textbf{(Q3)} Instead of forcing the edge model to answer everything, can it recognise its own likely
+errors and hand only those queries to a cloud model?
+
+Our answers, all on the official benchmark split with three training seeds and paired significance
+tests, are:
+\begin{itemize}
+\item \textbf{A strong 0.9B baseline.} Supervised fine-tuning of InternVL3-1B~\cite{zhu2025internvl3},
+whose language model is the same Qwen2.5-0.5B used by Farm-LightSeek, reaches
+\sftClosed$\pm$\sftClosedSd\% closed accuracy and \sftOpen$\pm$\sftOpenSd{} open F1, i.e.\
++\gainOverFLS{} F1 over Farm-LightSeek and +11.0 over the 7B Agri-LLaVA (Table~\ref{tab:main}).
+Our LoRA-adapted teacher reaches \teacherClosed\% / \teacherOpen{} F1.
+\item \textbf{A controlled, partly negative KD study.} Across forward, reverse and skew KL divergences,
+offline (teacher-forced) and on-policy distillation, and class-balanced weighting, no variant
+significantly beats SFT when the full training set is available; our pre-registered configuration
+(reverse KL with class-balanced weights) is significantly \emph{worse} on closed questions
+($p=\pRklcbClosed$). When supervision is reduced by withholding 20\% of the categories, on-policy
+distillation significantly improves the categories that remain (Table~\ref{tab:heldout}), and in the
+full setting its per-category gains are larger for rarer categories (Spearman $\rho=\rhoGain$,
+$p=0.01$).
+\item \textbf{Confidence-routed escalation.} Confidence scores computed from the student's own
+generation probabilities detect its errors with AUROC \errAuroc. Escalating 30\% of queries
+recovers most of the student--teacher gap: \casThirtySys{} versus \casThirtyTeacher{} for the
+teacher alone (not significantly different) and \casThirtyRand{} for random escalation
+(Table~\ref{tab:cascade}, Fig.~\ref{fig:cascade}).
+\end{itemize}
+We also report negative results that matter for deployment: the same confidence scores are at chance
+level for questions about held-out categories (AUROC \unseenAuroc), distillation lowers open-answer
+F1 on those categories, and full-precision inference on four CPU cores takes \cpuLat\,s per query.
+
+%======================================================================
+\section{Related Work}
+%======================================================================
+\textbf{Agricultural VLMs.} Agri-LLaVA~\cite{wang2024agrillava} builds a 400k-sample feature-alignment
+corpus, a 6k-conversation instruction set and the VQA-Bench and Chatbot-Bench evaluations used here.
+AgroGPT~\cite{awais2024agrogpt} constructs expert-tuning data from vision-only datasets, and
+CDDM~\cite{liu2024cddm} provides a large crop-disease VQA corpus. Farm-LightSeek~\cite{jiang2025farmlightseek}
+places a distilled 1B LLaVA-style model~\cite{liu2023llava,zhou2024tinyllava} on edge nodes of an
+agricultural IoT system. General VLMs such as Qwen-VL~\cite{bai2023qwenvl},
+Qwen2.5-VL~\cite{bai2025qwen25vl}, Mini-Gemini~\cite{li2024minigemini} and
+InternVL3~\cite{zhu2025internvl3} provide the backbones.
+
+\textbf{Distillation of (multimodal) language models.} Classical KD matches the student to the
+teacher's softened output distribution~\cite{hinton2015distilling}; sequence-level KD trains on teacher
+outputs~\cite{kim2016seqkd}. For autoregressive models, MiniLLM~\cite{gu2024minillm} argues for the
+mode-seeking reverse KL, DistiLLM~\cite{ko2024distillm} for skewed divergences, and
+GKD~\cite{agarwal2024gkd} for training on the student's own samples to remove the train--inference
+mismatch. LLaVA-MoD~\cite{shu2025llavamod} and LLaVA-KD~\cite{cai2024llavakd} extend these ideas to
+multimodal students, and Farm-LightSeek uses a three-stage variant. We evaluate these objectives under
+equal conditions on an agricultural benchmark and add class-balanced weighting~\cite{cui2019cbloss}
+for rare categories.
+
+\textbf{Selective prediction and cascades.} Selective classifiers abstain on low-confidence inputs and
+are evaluated by risk--coverage curves and AURC~\cite{geifman2017selective,geifman2019biasreduced};
+maximum-probability scores are strong baselines~\cite{hendrycks2017baseline}, and language models'
+token probabilities are often informative about correctness~\cite{kadavath2022know}.
+FrugalGPT~\cite{chen2023frugalgpt} cascades LLM APIs to reduce cost. We apply the same principle to
+an edge VLM that escalates to a cloud VLM, and test whether the signal also detects novel categories.
+
+%======================================================================
+\section{Method}
+%======================================================================
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize, >=Stealth,
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=8mm, inner sep=3pt},
+  data/.style={box, fill=gray!10}, model/.style={box, fill=blue!8}, proc/.style={box, fill=orange!10}]
+\node[data] (d) {Agri-LLaVA training data\\VQA-Bench train (\nTrain{} turns)\\+ instruction data (\nInstruct{} turns)};
+\node[model, right=6mm of d] (t) {Teacher\\Qwen2.5-VL-7B\\+ LoRA (8.3B)};
+\node[proc, right=6mm of t] (c) {Top-64 cache of teacher\\log-probs on GT answers\\and on student samples};
+\node[model, right=6mm of c] (s) {Student InternVL3-1B (0.9B)\\SFT / offline KD /\\on-policy KD (+ CB)};
+\draw[->] (d) -- (t); \draw[->] (t) -- (c); \draw[->] (c) -- (s);
+\draw[->] (d.south) |- ++(0,-4mm) -| (s.south);
+\node[above=1mm of $(d.north)!0.5!(s.north)$, font=\footnotesize\bfseries] {Training (NITJ H100 MIG slice, PBS jobs)};
+\node[model, below=14mm of d, xshift=8mm] (edge) {Edge: student\\answers + confidence $c$};
+\node[proc, right=10mm of edge] (dec) {$c \ge \tau_r$ ?};
+\node[box, right=10mm of dec, fill=green!8] (keep) {return edge answer};
+\node[model, below=3mm of keep] (cloud) {Cloud: teacher re-answers};
+\node[data, left=8mm of edge] (q) {farmer: image\\+ question};
+\draw[->] (q) -- (edge); \draw[->] (edge) -- (dec);
+\draw[->] (dec) -- node[above]{yes} (keep);
+\draw[->] (dec) |- node[pos=0.3,left]{no} (cloud);
+\node[right=4mm of keep, align=left, font=\scriptsize] {$\tau_r$: threshold fitted on a\\calibration split to escalate\\a target fraction $r$ of queries};
+\end{tikzpicture}
+\caption{Overview. A LoRA-adapted 7B teacher is distilled into a 0.9B student (top). At inference the
+student answers on the edge device and escalates to the cloud teacher only when its own confidence is
+below a calibrated threshold (bottom).}
+\label{fig:overview}
+\end{figure*}
+
+\subsection{Models}
+The \emph{teacher} is Qwen2.5-VL-7B-Instruct~\cite{bai2025qwen25vl} (8.3B parameters) adapted with
+LoRA~\cite{hu2022lora} (rank 64, $\alpha=128$) on all linear layers of its language model. The
+\emph{student} is InternVL3-1B~\cite{zhu2025internvl3} (0.94B): a 300M InternViT encoder, an MLP
+projector and Qwen2.5-0.5B, the language model used by Farm-LightSeek. Both use the Qwen2 tokenizer;
+we verified that the two vocabularies agree on all ids $0$--$151{,}664$ (the student adds ten image and
+box tokens), so teacher and student distributions over answer tokens are directly comparable.
+
+\subsection{Supervised fine-tuning}
+Each training example is one question--answer turn $(x, y)$ with image, question and, for multi-turn
+conversations, the preceding turns. The answer $y$ and an end-of-turn token are the targets, so for a
+turn with answer tokens $y_{1..n}$ the cross-entropy is
+$\mathrm{CE} = -\frac{1}{n}\sum_{t} \log q_\theta(y_t \mid x, y_{<t})$, where $q_\theta$ is the student.
+The vision encoder is frozen; the projector and language model are trained.
+
+\subsection{Token-level distillation}
+For a turn $b$ with answer positions $A_b$ we minimise
+\begin{equation}
+\mathcal{L}_b = \frac{1}{|A_b|}\sum_{t\in A_b}\Big[\mathbb{1}_{\mathrm{gt}}\,\mathrm{CE}_t
+ + D\big(q_\theta(\cdot\,|\,x,y_{<t}),\, p_T(\cdot\,|\,x,y_{<t})\big)\Big],
+\end{equation}
+with $D$ one of forward KL, $\mathrm{KL}(p_T\|q_\theta)$~\cite{hinton2015distilling};
+reverse KL, $\mathrm{KL}(q_\theta\|p_T)$~\cite{gu2024minillm}; skew KL,
+$\mathrm{KL}(p_T\|\alpha p_T+(1-\alpha)q_\theta)$; and skew reverse KL,
+$\mathrm{KL}(q_\theta\|\alpha q_\theta+(1-\alpha)p_T)$~\cite{ko2024distillm}, with $\alpha=0.1$.
+The batch loss is $\sum_b w_b\mathcal{L}_b / \sum_b w_b$.
+
+\textbf{Offline teacher cache.} Teacher and student do not fit together in one 40\,GB GPU slice, so the
+teacher is run once over all training answers and its top-$k$ ($k=64$) log-probabilities are stored
+(401\,MB). The cached tokens keep their probabilities and the remaining mass is spread uniformly over
+the rest of the vocabulary; the top-64 tokens hold \topkMass\% of the teacher's probability mass on
+average.
+
+\textbf{Class-balanced weighting (CB).} To emphasise rare pests and diseases, turn $b$ of category $c$
+receives $w_b \propto (1-\beta)/(1-\beta^{n_c})$~\cite{cui2019cbloss}, where $n_c$ is the number of
+training turns of $c$ and $\beta=0.999$, normalised to mean 1; instruction turns have $w_b=1$.
+
+\textbf{On-policy distillation.} Teacher-forced distillation only shows the student ground-truth
+prefixes, whereas at test time it conditions on its own outputs~\cite{agarwal2024gkd}. We therefore
+let the SFT student sample one answer per training prompt (temperature 1), score these samples with the
+teacher (a second top-64 cache) and train a fresh student on the ground-truth turns (CE + $D$) plus
+its own samples ($D$ only, $\mathbb{1}_{\mathrm{gt}}=0$), using reverse KL and CB weights.
+
+\subsection{Confidence and escalation}
+While answering, the student produces the probabilities of its generated tokens at no extra cost.
+We compare four scores: the geometric-mean token probability, the minimum token probability,
+one minus the mean normalised token entropy, and a \emph{type-aware} score that uses
+$\max(P_{\mathrm{yes}},P_{\mathrm{no}})/(P_{\mathrm{yes}}+P_{\mathrm{no}})$ at the first generated token for
+closed questions and the geometric-mean token probability for open questions. A query is escalated
+to the cloud teacher when its score is below $\tau_r$, the empirical $r$-quantile of scores on a
+calibration set; the threshold is then frozen. Escalated queries take the teacher's answer.
+
+%======================================================================
+\section{Experimental Setup}
+%======================================================================
+\textbf{Data.} We use the public Agri-LLaVA releases (CC-BY-NC-4.0)~\cite{wang2024agrillava}.
+VQA-Bench contains 2,268 question--answer pairs: \nTrain{} training turns (385 images, 102 categories)
+and \nTest{} test questions (206 closed, 223 open; 97 images, 86 categories), with no image overlap.
+The instruction-tuning set adds 6,160 multi-turn conversations (\nInstruct{} turns, 5,813 images).
+The 400k-sample feature-alignment corpus is not needed because the student is already image-aligned.
+In the public release every test category also occurs in training, so to study unseen diseases we
+construct a \emph{held-out setting}: \nHeldCats{} of the 102 categories (20\%, fixed random seed) are
+removed from all VQA training data, leaving \nHeldQ{} test questions about held-out categories.
+
+\textbf{Evaluation.} Following Agri-LLaVA and Farm-LightSeek, closed questions are scored by accuracy
+and open questions by token-level F1 after the benchmark's normalisation, using Agri-LLaVA's
+scoring code unchanged. A stricter variant that requires the first yes/no word to match gave identical
+numbers for every model. The \emph{VQA score} used for escalation is the mean per-question score
+(hit for closed, F1 for open). All models answer the question followed by ``Answer the question using a
+single word or phrase.'' with greedy decoding. Students are trained with three seeds; we report mean
+$\pm$ sample standard deviation and two-sided $p$-values from a paired bootstrap over test questions
+(10k resamples) on seed-averaged per-question scores. Rows from prior work are copied from
+\cite{jiang2025farmlightseek}; they use their own prompts.
+
+\textbf{Implementation.} Students: full fine-tuning of projector and language model (634M trainable
+parameters) with AdamW, learning rate $2\times10^{-5}$, cosine schedule, 3\% warm-up, effective batch
+16, two epochs, FP32 master weights with BF16 autocast, images as up to four $448^2$ tiles plus a
+thumbnail. Teacher: LoRA, learning rate $10^{-4}$, effective batch 16, two epochs, images resized to at
+most $512\cdot28^2$ pixels. All training and inference ran as PBS batch jobs on one NVIDIA H100 MIG
+3g.40gb slice of the NITJ HPC; training took about 68 slice-hours in total (teacher 6.1\,h; a student run
+1.3--3.6\,h).
+
+%======================================================================
+\section{Results}
+%======================================================================
+\begin{table*}[t]
+\centering
+\caption{Agri-LLaVA VQA-Bench test results (official scorer). Mean $\pm$ sd over seeds; $p$-values
+from a paired bootstrap against Student SFT (only for three-seed rows).}
+\label{tab:main}
+\input{generated/tab_main.tex}
+\end{table*}
+
+\subsection{A strong sub-1B baseline (Q1)}
+Table~\ref{tab:main} shows that zero-shot models, including the 7B teacher, score only 10--11 open F1
+under the short-answer prompt: they know general botany but not the benchmark's vocabulary of pest and
+disease names. Fine-tuning changes this drastically. The 0.9B student reaches \sftClosed\% closed
+accuracy and \sftOpen{} open F1, above every system reported on the benchmark on open questions,
+including the 7B Agri-LLaVA (30.8) and the 1B Farm-LightSeek (28.7), and on par with them on closed
+questions. The LoRA teacher reaches \teacherClosed\% and \teacherOpen{} F1. We attribute the
+student's gain over Farm-LightSeek, which uses the same language model, mainly to the stronger,
+already image-aligned InternVL3 backbone with dynamic high-resolution tiling, and to training on both
+the instruction data and the VQA training split; we did not isolate these factors.
+
+\subsection{Does distillation help? (Q2)}
+\textbf{With full supervision, no.} Neither three-seed offline configuration differs significantly from
+SFT on open F1, and neither is better on average (Table~\ref{tab:main}). Our
+pre-registered configuration, reverse KL with CB weights, is significantly worse on closed questions
+(\rklcbClosed\% vs.\ \sftClosed\%, $p=\pRklcbClosed$), and CB weighting lowers closed accuracy in three of
+five pairs. On-policy distillation, added after these results, gives the highest means among the three-seed rows
+(\oursClosed\% / \oursOpen{}) but the difference to SFT is not significant ($p=\pOursClosed$ /
+$\pOursOpen$), and an SFT run with the same number of optimisation steps reaches \sftTwoOpen{} F1.
+The single-seed FKL, SKL and SRKL rows lie within two standard deviations of SFT and should not be
+read as improvements. A plausible reason is that with 31k supervised turns the ground truth already
+carries most of what the teacher can transfer: the teacher's top-1 prediction matches the ground-truth
+token only 66\% of the time, so its soft targets add noise as well as knowledge.
+
+\begin{table}[t]
+\centering
+\caption{Held-out setting: 20\% of categories removed from all VQA training (teacher, caches and
+students). Seeds: mean $\pm$ sd.}
+\label{tab:heldout}
+\resizebox{\columnwidth}{!}{\input{generated/tab_heldout.tex}}
+\end{table}
+
+\textbf{With less supervision, on-policy distillation helps.} In the held-out setting
+(Table~\ref{tab:heldout}) the students lose training data for 20\% of the categories. On the
+categories that remain, on-policy distillation improves closed accuracy from 83.3\% to 89.1\%
+($p<0.001$) and open F1 from \hoSftSeenOpen{} to \hoOursSeenOpen{} ($p=0.013$), consistently over
+three seeds. On held-out categories it does not help: open F1 falls from \hoSftUnseenOpen{} to
+\hoOursUnseenOpen{} (not significant, $p=0.22$), close to the held-out teacher's own \hoTeacherUnseenOpen{};
+the student imitates a teacher that has not seen these diseases either. In the full setting, the
+per-category gain of on-policy KD over SFT is negatively correlated with the category's training
+frequency (Fig.~\ref{fig:gainfreq}; Spearman $\rho=\rhoGain$, permutation $p=0.01$), i.e.\ distillation
+helps most where labelled data is scarce. Together these results suggest that distillation is useful
+for this task when supervision is limited, not as a default addition to SFT.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\columnwidth]{generated/fig_gain_vs_freq.pdf}
+\caption{Per-category gain of on-policy KD (RKL + CB) over SFT, seed-averaged, against the number of
+training turns of the category. Gains are larger for rare categories.}
+\label{fig:gainfreq}
+\end{figure}
+
+\subsection{Knowing when to ask (Q3)}
+\begin{table}[t]
+\centering
+\caption{Confidence scores. AURC of the risk--coverage curve; AUROC for detecting wrong answers
+(score $<0.5$) and questions about held-out categories. Mean over three seeds.}
+\label{tab:confidence}
+\resizebox{\columnwidth}{!}{\input{generated/tab_confidence.tex}}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Edge--cloud cascade with calibrated thresholds: the threshold for a target escalation rate is
+fitted on half of the test images and evaluated on the other half (20 random splits $\times$ 3 seeds;
+VQA score in \%, mean $\pm$ sd).}
+\label{tab:cascade}
+\resizebox{\columnwidth}{!}{\input{generated/tab_cascade.tex}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\columnwidth]{generated/fig_cascade.pdf}
+\caption{VQA score of the edge--cloud system against the fraction of queries escalated (queries ranked
+by the student's type-aware confidence; mean over three seeds).}
+\label{fig:cascade}
+\end{figure}
+
+All four confidence scores detect the student's wrong answers well, with error AUROC 0.86--0.89
+(Table~\ref{tab:confidence}); entropy and minimum token probability are marginally best, and the
+on-policy student is slightly better calibrated in this sense than the SFT student. When used for
+escalation (Table~\ref{tab:cascade}, Fig.~\ref{fig:cascade}), the calibrated thresholds hit the target
+rates closely (e.g.\ 29.6\% realised for a 30\% target). Escalating 10\%, 20\% and 30\% of queries
+raises the VQA score from \oursQuality{} to \casTenSys, \casTwentySys{} and \casThirtySys{}, against
+\casThirtyRand{} for random escalation at 30\% and \casThirtyTeacher{} for sending every query to the
+teacher. Ranking all test questions by confidence, the 30\% cascade scores \sysThirty{} versus
+\teacherQuality{} for the teacher alone; the difference is not significant ($p=\pSysThirtyTeacher$),
+and the cascade recovers about 84\% of the student--teacher gap where random escalation recovers 30\%.
+
+The same scores do \emph{not} identify questions about held-out categories (AUROC 0.50--0.53): the
+student is as confident about diseases it has never been trained on as about familiar ones. Error
+detection therefore reduces cost on in-distribution queries, but it is not a safeguard against novel
+diseases, which need a dedicated out-of-distribution detector.
+
+\subsection{Deployment cost}
+\begin{table}[t]
+\centering
+\caption{Serving cost at batch size 1 (100 test questions; 40 on CPU).}
+\label{tab:deploy}
+\resizebox{\columnwidth}{!}{\input{generated/tab_deploy.tex}}
+\end{table}
+Table~\ref{tab:deploy} reports serving cost. The student needs \memStudent\,GiB of GPU memory in BF16
+and \memStudentFour\,GiB with NF4 4-bit weights~\cite{dettmers2023qlora}, versus \memTeacher\,GiB for
+the teacher (8--15$\times$ less), which places it within reach of embedded GPUs such as 4--8\,GB Jetson
+modules. On an H100 slice its latency is low (p50 0.07\,s) but not much lower than the teacher's
+(0.13\,s), because short answers make both models latency-bound rather than compute-bound. On four CPU
+cores in FP32, however, the student needs \cpuLat\,s per query (p50), most likely because it encodes
+up to five $448^2$ image tiles (we did not profile this); CPU-only farms would need fewer tiles or integer quantisation, which we have
+not yet evaluated.
+
+%======================================================================
+\section{Discussion and Limitations}
+%======================================================================
+\textbf{Small test set.} VQA-Bench has 429 test questions, so 95\% confidence intervals span about
+$\pm$5 points for closed accuracy and $\pm$6 for open F1. We therefore rely on three seeds and paired
+tests, and we do not interpret single-seed differences.
+
+\textbf{Design decisions and test data.} The benchmark has no validation split. Our pre-registered
+method (reverse KL + CB) was fixed before any result; the on-policy variant was added after the
+seed-0 results of the offline variants and fixed before its own results were seen. No hyper-parameter
+was tuned, but the choice to add on-policy KD was informed by test results, which future work should
+avoid with a validation split carved from the training data.
+
+\textbf{Held-out setting.} Categories are withheld only from VQA training; the instruction data has no
+category labels and may mention the same diseases, so ``held-out'' means unseen in task-specific
+supervision rather than unseen by the model.
+
+\textbf{Comparisons.} Prior-work rows come from their papers with their own prompts; our zero-shot rows
+show that the prompt alone does not explain our gains. Only one benchmark is used; CDDM~\cite{liu2024cddm}
+would test generality but its licence and data access were not settled in time.
+
+%======================================================================
+\section{Conclusion}
+%======================================================================
+A 0.9B vision--language model, fine-tuned with care, already exceeds published 1B and 7B systems on
+open-ended agricultural pest and disease questions. In a controlled study, token-level distillation from
+a 7B teacher did not add to this when supervision was plentiful, but on-policy distillation helped
+significantly when part of the supervision was removed and helped most on rare categories. The
+student's own token probabilities are a free and reliable signal of its errors: escalating its 30\%
+least confident answers to the cloud brings an edge--cloud system to within the noise of always using
+the 7B model while keeping 70\% of queries on a device that needs about 1--2\,GB of GPU memory.
+Detecting genuinely novel diseases and fast CPU-only inference remain open problems.
+
+\section*{Acknowledgment}
+The authors gratefully acknowledge the High Performance Computing (HPC) facility provided by Dr.\ B.\ R.\
+Ambedkar National Institute of Technology Jalandhar (NIT Jalandhar) for supporting the computational
+requirements of this research work.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

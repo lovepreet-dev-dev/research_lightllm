@@ -1,0 +1,8 @@
+{
+ "model": "ckpt/e4c/sft_2x_s0/model",
+ "adapter": null,
+ "n": 429,
+ "seconds": 55.11494040489197,
+ "peak_mem_gib": 5.266862869262695,
+ "device": "NVIDIA H100 PCIe MIG 3g.40gb"
+}

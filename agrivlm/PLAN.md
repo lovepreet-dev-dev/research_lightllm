@@ -28,7 +28,7 @@ on the login node; storage is under pressure (9 Sep 2026 notice). Previous H100 
 |---|---|---|---|
 | Teacher | `Qwen/Qwen2.5-VL-7B-Instruct` | ~8.3B, ~16.6 GB BF16 | strong open VLM; Qwen tokenizer (vocab table 152,064, padded) |
 | Teacher assistant (optional) | `Qwen/Qwen2.5-VL-3B-Instruct` | ~3.8B | capacity-gap ablation; vocab 151,936 |
-| **Student** | `OpenGVLab/InternVL2_5-1B` | ~0.94B | LLM **is `Qwen/Qwen2.5-0.5B-Instruct`** — the base paper's language model; already image-aligned (no 59 GB stage-1); vocab 151,674 = Qwen tokens + InternVL image tokens |
+| **Student** | `OpenGVLab/InternVL3-1B-hf` (was `InternVL2_5-1B`) | ~0.94B | LLM **is `Qwen/Qwen2.5-0.5B-Instruct`** — the base paper's language model; already image-aligned (no 59 GB stage-1); vocab 151,674 = Qwen tokens + InternVL image tokens |
 
 Teacher and student share the Qwen2 BPE vocabulary, so token-level KD is valid on the shared
 prefix (`agrivlm.distill.losses` slices logits). **To verify on HPC:** token ids of the two
@@ -54,20 +54,37 @@ tokenizers match for the first 151,665 ids.
 7B teacher ~17 GB · student ~2 GB · data ~2.5 GB (delete `.rar` after extraction) ·
 teacher top-k cache <1 GB · keep only the best student checkpoint + LoRA adapters.
 
-## Experiments
-| ID | What | Where | Output / success signal |
+## Experiments — paper protocol (revised 16 Oct 2026)
+All runs on the NITJ HPC through PBS (no Mac runs, per Lovepreet). One MIG slice ⇒ GPU jobs run
+**serially** (chained with `qsub -W depend=afterany:<id>`); CPU jobs (download, scoring, analysis) on `cpuq`.
+Every pipeline stage first runs as a **smoke job** (≈20 examples, ≤15 min) before the full job — this is our
+stand-in for the manual's "validate locally" rule.
+
+Student switched to `InternVL3-1B-hf`: same Qwen2.5-0.5B language model, native transformers support
+(InternVL2.5-1B needs remote code that may not load under transformers 5.x). InternVL2.5-1B kept as a
+zero-shot reference if it loads.
+
+| ID | What | Queue | Output / success signal |
 |---|---|---|---|
-| E0 | Check GPU allocation; install env; verify tokenizer alignment | HPC (10-min job) | slice size known; tokenizers match |
-| E1 | Zero-shot baselines: student and teacher on VQA-Bench test | HPC | closed acc / open F1 under the **official** scorer (`scripts/score_vqa.py`) |
-| E2 | LoRA-tune teacher on agri instruction + VQA train | HPC | teacher ≥ base paper's Agri-LLaVA open F1 (30.8) |
-| E3 | Cache teacher top-k log-probs on training answers | HPC | cache file; size check |
-| E4 | Student distillation ablation: CE-only vs FKL vs **RKL** vs SKL/SRKL (± rare-class weights) | HPC | open F1 ↑ vs CE-only; closed acc not ↓; rare-class accuracy |
-| E5 | Escalation: confidence scores, AURC, cascade curve vs random/oracle; held-out categories AUROC | **Mac** (numpy, on E1/E4 outputs) | our curve > random at every rate |
-| E6 | Deployment: quantised student latency/memory; cost model | HPC + Mac (M1 8 GB as an 8 GB edge-class proxy) | all four Objective-4 metrics reported together |
+| E0 ✅ | GPU slice, env, tokenizer alignment | workq/cpuq | 3g.40gb slice; vocab ids 0–151,664 identical |
+| D | Download VQA-Bench, instruction data, Chatbot-Bench; unrar; cache model weights; dataset stats | cpuq | counts of questions / categories; held-out category list (20 %, seed 0) |
+| E1 | Zero-shot: InternVL3-1B, InternVL2.5-1B, Qwen2.5-VL-3B, Qwen2.5-VL-7B on VQA-Bench test | workq | closed acc / open F1 (official + strict), bootstrap 95 % CI |
+| E2 | Teacher LoRA (Qwen2.5-VL-7B) on VQA train + instruction data | workq | teacher open F1 > Agri-LLaVA-7B (30.8) |
+| E3 | Teacher-forced top-k (k = 64) log-prob cache on all training answers | workq | cache + coverage stats (top-k mass) |
+| E4 | Student ablation: SFT-CE · FKL · RKL · SKL · SRKL, each ± class-balanced weights; **3 seeds** for CE / best-KD / ours | workq | open F1 ↑ vs CE, closed acc not ↓, per-category / rare-category gains, paired bootstrap p-values |
+| E4c | **On-policy KD** (added 17 Oct after E4 seed 0 showed offline teacher-forced RKL+CB ≈ SFT: 86.4/40.4 vs 87.4/41.5): SFT student samples its own answers on all training prompts, teacher scores them, student trains on GT (CE+RKL) + own samples (RKL). ours-v2 = gkd_rkl_cb (fixed before results); ablations gkd_rkl, sft_2x (equal-steps control); 3 seeds | workq | open F1 ↑ vs SFT and vs sft_2x |
+| E4b | Held-out-category setting: retrain teacher LoRA + CE + ours without 20 % of categories | workq | seen vs unseen accuracy; unseen-detection AUROC |
+| E5 | Escalation: confidence scores (mean/min token prob, entropy, yes/no margin) → AURC, cascade curve vs random/oracle, calibrated thresholds | cpuq | our curve > random at every rate; quality at 10/20/30 % escalation |
+| E6 | Deployment: latency / peak memory / throughput for BF16 and 4-bit student on the GPU slice and on 4 CPU cores (edge proxy), cost model | workq + cpuq | all Objective-4 metrics in one table |
+| E7 (stretch) | Second benchmark (CDDM, ECCV 2024) if its data and licence can be obtained | — | generality |
 
-Order: E0 → E1 → E2 → E3 → E4 → E5 → E6. E5 analysis code is **already written and tested**.
+**Pre-registered method ("ours")**: RKL + class-balanced weights (β = 0.999), fixed before any E4 result;
+other divergences are ablations. No hyper-parameter is selected on the test set.
 
-## Open items (need Lovepreet)
-- New H100 booking on the Equipment Booking Portal.
-- PBS queue name and exact GPU resource syntax (edit `scripts/hpc/00_check_gpu.pbs`).
-- Whether downloads are allowed from the login node.
+Main paper tables: (1) zero-shot vs fine-tuned vs base-paper numbers; (2) KD ablation with seeds/CI;
+(3) held-out categories; (4) cascade/escalation; (5) deployment cost. Figures: risk–coverage, cascade
+curve, per-category gain vs category frequency.
+
+## Open items
+- Keep the HPC booking renewed (15-day limit, ERP Equipment Booking).
+- CDDM availability/licence (E7).

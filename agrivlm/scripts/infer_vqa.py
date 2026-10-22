@@ -1,0 +1,57 @@
+"""Run a VLM on Agri-LLaVA VQA-Bench test and write predictions + confidence evidence (JSONL).
+
+  python scripts/infer_vqa.py --model Qwen/Qwen2.5-VL-7B-Instruct --out outputs/e1/qwen7b.jsonl
+"""
+import argparse
+import json
+import time
+from pathlib import Path
+
+import torch
+
+from agrivlm.vlm import claim_gpu, generate_answers, load_image, load_vlm
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--model", required=True)
+    ap.add_argument("--adapter")
+    ap.add_argument("--processor-from", help="processor repo when --model is a local checkpoint")
+    ap.add_argument("--data", default="~/data/agri_llava/vqa")
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--limit", type=int)
+    ap.add_argument("--batch-size", type=int, default=16)
+    ap.add_argument("--max-new-tokens", type=int, default=64)
+    ap.add_argument("--no-short-prompt", action="store_true")
+    a = ap.parse_args()
+
+    claim_gpu()
+    from agrivlm.data import load_vqa_bench
+    root = Path(a.data).expanduser()
+    rows = load_vqa_bench(root / "agri_llava_vqa_test_question.jsonl", root / "agri_llava_vqa_test_answer.json")
+    if a.limit:
+        rows = rows[: a.limit]
+    vlm = load_vlm(a.model, adapter=a.adapter, processor_from=a.processor_from)
+    out = Path(a.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    torch.cuda.reset_peak_memory_stats()
+    t0 = time.time()
+    with out.open("w") as f:
+        for i in range(0, len(rows), a.batch_size):
+            batch = rows[i: i + a.batch_size]
+            imgs = [load_image(root / "images" / r["image"]) for r in batch]
+            for r, res in zip(batch, generate_answers(vlm, batch, imgs, a.max_new_tokens,
+                                                      short_answer=not a.no_short_prompt)):
+                f.write(json.dumps({"question_id": r["question_id"], "answer_type": r["answer_type"],
+                                    "category": r["category"], **res}, ensure_ascii=False) + "\n")
+            if i == 0 or (i // a.batch_size) % 20 == 0:
+                print(f"{i + len(batch)}/{len(rows)}  {time.time() - t0:.0f}s  e.g. {res['answer']!r}", flush=True)
+    meta = {"model": a.model, "adapter": a.adapter, "n": len(rows), "seconds": time.time() - t0,
+            "peak_mem_gib": torch.cuda.max_memory_allocated() / 2**30,
+            "device": torch.cuda.get_device_name(0)}
+    Path(str(out) + ".meta.json").write_text(json.dumps(meta, indent=1))
+    print(meta)
+
+
+if __name__ == "__main__":
+    main()

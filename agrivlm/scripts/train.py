@@ -1,0 +1,197 @@
+"""Fine-tune a VLM on Agri-LLaVA training data: SFT (cross-entropy) or offline KD.
+
+Teacher (LoRA):   python scripts/train.py --model Qwen/Qwen2.5-VL-7B-Instruct --lora --out ckpt/teacher
+Student SFT:      python scripts/train.py --model OpenGVLab/InternVL3-1B-hf --out ckpt/sft
+Student KD (ours):python scripts/train.py --model OpenGVLab/InternVL3-1B-hf --kd-cache cache/teacher \
+                    --kd-kind rkl --class-balanced 0.999 --out ckpt/ours
+
+Loss per training turn b (token means over its answer tokens), then a weighted mean over turns:
+    L_b = ce_weight * CE_b + kd_weight * D_b(student || teacher)
+with turn weight w_b = class-balanced weight of its pest/disease category (1 if disabled).
+"""
+import argparse
+import json
+import math
+import random
+import time
+from pathlib import Path
+
+import numpy as np
+import torch
+
+
+def parse() -> argparse.Namespace:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--model", required=True)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--data", default="~/data/agri_llava")
+    ap.add_argument("--sources", default="vqa,instruct")
+    ap.add_argument("--exclude-categories", help="JSON list of held-out categories (E4b)")
+    ap.add_argument("--lora", action="store_true", help="LoRA on the language model (teacher)")
+    ap.add_argument("--lora-r", type=int, default=64)
+    ap.add_argument("--epochs", type=float, default=3)
+    ap.add_argument("--max-steps", type=int, help="optimizer steps cap (smoke tests)")
+    ap.add_argument("--lr", type=float, default=2e-5)
+    ap.add_argument("--warmup", type=float, default=0.03)
+    ap.add_argument("--batch-size", type=int, default=8)
+    ap.add_argument("--grad-accum", type=int, default=2)
+    ap.add_argument("--max-answer-tokens", type=int, default=384)
+    ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--kd-cache", help="teacher top-k cache dir (enables KD)")
+    ap.add_argument("--kd-kind", default="rkl", choices=["fkl", "rkl", "skl", "srkl"])
+    ap.add_argument("--kd-alpha", type=float, default=0.1)
+    ap.add_argument("--kd-weight", type=float, default=1.0)
+    ap.add_argument("--ce-weight", type=float, default=1.0)
+    ap.add_argument("--class-balanced", type=float, default=0.0, help="beta for class-balanced turn weights (0=off)")
+    ap.add_argument("--num-workers", type=int, default=6)
+    ap.add_argument("--limit", type=int, help="first N training turns only (smoke tests)")
+    ap.add_argument("--student-samples", help="add on-policy turns (KD only, no CE) from gen_student.py output")
+    ap.add_argument("--init", help="initialise from this checkpoint dir instead of --model weights")
+    return ap.parse_args()
+
+
+class Pairs(torch.utils.data.Dataset):
+    def __init__(self, pairs):
+        self.pairs = pairs
+
+    def __len__(self):
+        return len(self.pairs)
+
+    def __getitem__(self, i):
+        from agrivlm.vlm import load_image
+        return self.pairs[i], load_image(self.pairs[i]["image_path"])
+
+
+def collate(batch):
+    return [b[0] for b in batch], [b[1] for b in batch]
+
+
+def load_cache(cache_dir: Path) -> dict:
+    cache = {}
+    for shard in sorted(cache_dir.glob("shard_*.pt")):
+        cache.update(torch.load(shard, weights_only=False))
+    return cache
+
+
+def main() -> None:
+    a = parse()
+    from agrivlm.vlm import claim_gpu
+    device = claim_gpu()
+    from agrivlm.data import build_train_pairs, category_counts, student_sample_pairs
+    from agrivlm.distill import class_balanced_weights, token_divergence
+    from agrivlm.train_core import answer_logits, dense_from_topk, freeze_vision, per_row_mean
+    from agrivlm.vlm import build_training_batch, load_vlm
+
+    random.seed(a.seed); np.random.seed(a.seed); torch.manual_seed(a.seed)
+    out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
+    (out / "args.json").write_text(json.dumps(vars(a), indent=1))
+
+    exclude = set(json.loads(Path(a.exclude_categories).expanduser().read_text())) if a.exclude_categories else None
+    pairs = build_train_pairs(a.data, a.sources.split(","), exclude)
+    if a.student_samples:
+        pairs = pairs + student_sample_pairs(pairs, a.student_samples)
+    pairs = pairs[: a.limit] if a.limit else pairs
+    weights = {}
+    if a.class_balanced > 0:
+        counts = category_counts(p for p in pairs if p["category"] != "instruct")
+        weights = class_balanced_weights(counts, a.class_balanced)
+    cache = None
+    if a.kd_cache:
+        cache = {}
+        for d in a.kd_cache.split(","):
+            cache.update(load_cache(Path(d)))
+        missing = [p["uid"] for p in pairs if p["uid"] not in cache]
+        if missing:
+            raise SystemExit(f"{len(missing)} training turns missing from KD cache, e.g. {missing[:3]}")
+    print(f"{len(pairs)} training turns; class weights: {'on' if weights else 'off'}; KD: {a.kd_kind if cache else 'off'}")
+
+    vlm = load_vlm(a.init or a.model, dtype=torch.bfloat16 if a.lora else torch.float32, device=device,
+                   processor_from=a.model if a.init else None)
+    model = vlm.model
+    model.config.use_cache = False
+    if a.lora:
+        from peft import LoraConfig, get_peft_model
+        for p in model.parameters():
+            p.requires_grad_(False)
+        cfg = LoraConfig(r=a.lora_r, lora_alpha=2 * a.lora_r, lora_dropout=0.05, task_type="CAUSAL_LM",
+                         target_modules=r".*language_model.*\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)")
+        model = get_peft_model(model, cfg)
+        for n, p in model.named_parameters():
+            if p.requires_grad:
+                p.data = p.data.float()
+    else:
+        print(f"froze {freeze_vision(model) / 1e6:.0f}M vision parameters")
+    model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+    if a.lora:
+        model.enable_input_require_grads()
+    model.train()
+    params = [p for p in model.parameters() if p.requires_grad]
+    print(f"trainable params: {sum(p.numel() for p in params) / 1e6:.1f}M")
+    opt = torch.optim.AdamW(params, lr=a.lr, weight_decay=0.0, betas=(0.9, 0.999), fused=True)
+
+    g = torch.Generator().manual_seed(a.seed)
+    loader = torch.utils.data.DataLoader(Pairs(pairs), batch_size=a.batch_size, shuffle=True, generator=g,
+                                         collate_fn=collate, num_workers=a.num_workers, drop_last=True,
+                                         persistent_workers=True)
+    total = math.ceil(len(loader) * a.epochs / a.grad_accum)
+    if a.max_steps:
+        total = min(total, a.max_steps)
+    warm = max(1, int(a.warmup * total))
+    sched = torch.optim.lr_scheduler.LambdaLR(
+        opt, lambda s: min(1.0, (s + 1) / warm) * 0.5 * (1 + math.cos(math.pi * min(1.0, s / total))))
+    print(f"optimizer steps: {total} (warmup {warm}), batch {a.batch_size} x accum {a.grad_accum}")
+
+    step, micro, t0 = 0, 0, time.time()
+    log = (out / "train_log.jsonl").open("w")
+    running = {"loss": 0.0, "ce": 0.0, "kd": 0.0, "n": 0}
+    while step < total:
+        for items, images in loader:
+            enc = build_training_batch(vlm, items, images, max_answer_tokens=a.max_answer_tokens).to(device)
+            with torch.autocast("cuda", dtype=torch.bfloat16):
+                logits, targets, row = answer_logits(model, enc)
+            logits = logits.float()
+            B = len(items)
+            ce_tok = torch.nn.functional.cross_entropy(logits, targets, reduction="none")
+            ce = per_row_mean(ce_tok, row, B)
+            kd = torch.zeros_like(ce)
+            if cache is not None:
+                ids = torch.cat([cache[it["uid"]]["ids"] for it in items]).to(device)
+                lps = torch.cat([cache[it["uid"]]["logp"] for it in items]).to(device)
+                if ids.shape[0] != logits.shape[0]:
+                    raise RuntimeError(f"cache/student token mismatch: {ids.shape[0]} vs {logits.shape[0]}")
+                teacher = dense_from_topk(ids, lps, logits.shape[-1])
+                kd = per_row_mean(token_divergence(logits, teacher, a.kd_kind, a.kd_alpha), row, B)
+            w = torch.tensor([weights.get(it["category"], 1.0) for it in items], device=device)
+            use_ce = torch.tensor([float(it.get("ce", True)) for it in items], device=device)
+            loss = ((a.ce_weight * ce * use_ce + a.kd_weight * kd) * w).sum() / w.sum()
+            (loss / a.grad_accum).backward()
+            running["loss"] += loss.item(); running["ce"] += ce.mean().item(); running["kd"] += kd.mean().item()
+            running["n"] += 1
+            micro += 1
+            if micro % a.grad_accum:
+                continue
+            torch.nn.utils.clip_grad_norm_(params, 1.0)
+            opt.step(); sched.step(); opt.zero_grad(set_to_none=True)
+            step += 1
+            if step % 20 == 0 or step == total or step <= 3:
+                rec = {k: running[k] / running["n"] for k in ("loss", "ce", "kd")}
+                rec.update(step=step, lr=sched.get_last_lr()[0], elapsed_min=(time.time() - t0) / 60,
+                           mem_gib=torch.cuda.max_memory_allocated() / 2**30)
+                print(json.dumps(rec), flush=True)
+                log.write(json.dumps(rec) + "\n"); log.flush()
+                running = {"loss": 0.0, "ce": 0.0, "kd": 0.0, "n": 0}
+            if step >= total:
+                break
+
+    model.eval()
+    if a.lora:
+        model.save_pretrained(out / "adapter")
+    else:
+        model.to(torch.bfloat16).save_pretrained(out / "model", safe_serialization=True)
+        vlm.processor.save_pretrained(out / "model")
+    (out / "done.json").write_text(json.dumps({"steps": step, "minutes": (time.time() - t0) / 60}))
+    print(f"saved to {out}")
+
+
+if __name__ == "__main__":
+    main()

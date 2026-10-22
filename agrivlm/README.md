@@ -26,6 +26,17 @@ python3 -m venv .venv && ./.venv/bin/pip install -r requirements.txt
 ```
 Predictions: JSONL `{"question_id": ..., "answer": ...}` in the same order as the answers file.
 
-## HPC
-Only through PBS jobs, one GPU instance. Start with `qsub scripts/hpc/00_check_gpu.pbs`
-after editing its queue/resource lines. `scripts/hpc/check_env.py` stops a job that sees more than one GPU.
+## HPC (NITJ, `it_25201809@10.10.11.201`, campus network)
+Rules: NITJ *HPC User Manual v2.0*. Everything goes through PBS: GPU jobs on `workq` (one MIG
+instance, pinned with `CUDA_VISIBLE_DEVICES`), CPU-only jobs on `cpuq` (≤16 cores). Large files
+stay under `$HOME` = `/Data1/<user>`. Code is tested on the Mac before it is submitted.
+```bash
+rsync -az --exclude .venv --exclude __pycache__ agrivlm/ it_25201809@10.10.11.201:agrivlm/
+qsub scripts/hpc/00_setup_env.pbs        # cpuq: builds ~/agrivlm/.venv (torch cu124)
+qsub scripts/hpc/00_check_gpu.pbs        # workq: picks a free MIG slice, checks 1 GPU visible
+qsub scripts/hpc/00_check_tokenizers.pbs # cpuq: teacher/student vocab alignment
+```
+GPU jobs call `scripts/hpc/pick_mig.py`, which picks the largest idle MIG slice (never a whole GPU).
+
+**E0 result (16 Oct 2026):** job 35663 got one `H100 PCIe MIG 3g.40gb` (39.5 GiB), torch 2.6.0+cu124.
+Tokenizers: Qwen2.5-VL-7B and InternVL2.5-1B agree on all ids 0–151,664; the student adds 9 image/box tokens.

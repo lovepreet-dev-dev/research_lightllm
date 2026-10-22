@@ -1,0 +1,8 @@
+{
+ "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+ "adapter": null,
+ "n": 429,
+ "seconds": 67.18411326408386,
+ "peak_mem_gib": 17.224867820739746,
+ "device": "NVIDIA H100 PCIe MIG 3g.40gb"
+}
