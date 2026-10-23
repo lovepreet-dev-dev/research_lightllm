@@ -21,7 +21,7 @@ full training set with 3 seeds and evaluated once on test against the existing S
 | `vis`        | 4 | trainable, lr 2e-6 |
 | `tiles8_vis` | 8 | trainable, lr 2e-6 |
 
-**Run** (from `~/agrivlm` on the HPC):
+**Run** (from `~/agrivlm` on the HPC; one 47 h job + one resume job, to avoid queue waits):
 ```bash
 bash future/01_stronger_student/run.sh          # submits grid -> select -> final -> compare (serial)
 ```
