@@ -64,3 +64,19 @@ def test_vqa_image_subset_is_nested_and_deterministic():
     assert len(s10) == 10 and len(s25) == 25 and len(s50) == 50
     assert s10 <= s25 <= s50
     assert vqa_image_subset(reversed(imgs), 0.25) == s25
+
+
+def test_val_split_disjoint_from_training(tmp_path):
+    import json as _j
+    from agrivlm.data import build_train_pairs, load_val_rows, val_images
+    conv = [{"image": f"cat{i % 7}_{i}.jpg", "conversations": [{"from": "human", "value": "Q?"},
+                                                              {"from": "gpt", "value": "Yes" if i % 2 else "aphid"}]}
+            for i in range(40)]
+    (tmp_path / "vqa").mkdir()
+    (tmp_path / "vqa" / "agri_llava_vqa_train.json").write_text(_j.dumps(conv))
+    val = val_images(tmp_path)
+    assert len(val) == 6
+    train_imgs = {p["image"] for p in build_train_pairs(tmp_path, ["vqa"], exclude_val=True)}
+    assert not (train_imgs & val) and len(train_imgs) == 34
+    rows = load_val_rows(tmp_path)
+    assert {r["image"] for r in rows} == val and {r["answer_type"] for r in rows} <= {"OPEN", "CLOSED"}

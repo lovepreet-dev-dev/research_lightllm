@@ -48,6 +48,9 @@ def parse() -> argparse.Namespace:
     ap.add_argument("--limit", type=int, help="first N training turns only (smoke tests)")
     ap.add_argument("--student-samples", help="add on-policy turns (KD only, no CE) from gen_student.py output")
     ap.add_argument("--init", help="initialise from this checkpoint dir instead of --model weights")
+    ap.add_argument("--max-patches", type=int, default=4, help="InternVL image tiles (+ thumbnail)")
+    ap.add_argument("--vision-lr", type=float, default=0.0, help=">0 unfreezes the vision encoder at this LR")
+    ap.add_argument("--exclude-val", action="store_true", help="hold out the fixed validation images")
     return ap.parse_args()
 
 
@@ -88,7 +91,7 @@ def main() -> None:
     (out / "args.json").write_text(json.dumps(vars(a), indent=1))
 
     exclude = set(json.loads(Path(a.exclude_categories).expanduser().read_text())) if a.exclude_categories else None
-    pairs = build_train_pairs(a.data, a.sources.split(","), exclude, a.vqa_fraction)
+    pairs = build_train_pairs(a.data, a.sources.split(","), exclude, a.vqa_fraction, a.exclude_val)
     if a.student_samples:
         pairs = pairs + student_sample_pairs(pairs, a.student_samples)
     pairs = pairs[: a.limit] if a.limit else pairs
@@ -107,7 +110,7 @@ def main() -> None:
     print(f"{len(pairs)} training turns; class weights: {'on' if weights else 'off'}; KD: {a.kd_kind if cache else 'off'}")
 
     vlm = load_vlm(a.init or a.model, dtype=torch.bfloat16 if a.lora else torch.float32, device=device,
-                   processor_from=a.model if a.init else None)
+                   processor_from=a.model if a.init else None, max_patches=a.max_patches)
     model = vlm.model
     model.config.use_cache = False
     if a.lora:
@@ -120,7 +123,7 @@ def main() -> None:
         for n, p in model.named_parameters():
             if p.requires_grad:
                 p.data = p.data.float()
-    else:
+    elif a.vision_lr <= 0:
         print(f"froze {freeze_vision(model) / 1e6:.0f}M vision parameters")
     model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
     if a.lora:
@@ -128,7 +131,13 @@ def main() -> None:
     model.train()
     params = [p for p in model.parameters() if p.requires_grad]
     print(f"trainable params: {sum(p.numel() for p in params) / 1e6:.1f}M")
-    opt = torch.optim.AdamW(params, lr=a.lr, weight_decay=0.0, betas=(0.9, 0.999), fused=True)
+    groups = [{"params": params, "lr": a.lr}]
+    if a.vision_lr > 0 and not a.lora:
+        vis = {id(p) for n, p in model.named_parameters() if ".vision_tower." in f".{n}" or ".visual." in f".{n}"}
+        groups = [{"params": [p for p in params if id(p) not in vis], "lr": a.lr},
+                  {"params": [p for p in params if id(p) in vis], "lr": a.vision_lr}]
+        print(f"vision encoder unfrozen: {sum(p.numel() for p in groups[1]['params']) / 1e6:.0f}M params at lr {a.vision_lr}")
+    opt = torch.optim.AdamW(groups, weight_decay=0.0, betas=(0.9, 0.999), fused=True)
 
     g = torch.Generator().manual_seed(a.seed)
     loader = torch.utils.data.DataLoader(Pairs(pairs), batch_size=a.batch_size, shuffle=True, generator=g,

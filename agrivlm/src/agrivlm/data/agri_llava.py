@@ -102,9 +102,32 @@ def vqa_image_subset(images: Iterable[str], fraction: float, seed: int = 0) -> s
     return set(imgs[: max(1, round(fraction * len(imgs)))])
 
 
+VAL_FRACTION, VAL_SEED = 0.15, 1
+
+
+def val_images(root: str | Path, fraction: float = VAL_FRACTION, seed: int = VAL_SEED) -> set[str]:
+    """Fixed validation split: a random 15% of VQA-Bench *training* images (never test images)."""
+    root = Path(root).expanduser()
+    imgs = {p["image"] for p in iter_conversation_pairs(load_conversations(root / "vqa" / "agri_llava_vqa_train.json"))}
+    return vqa_image_subset(imgs, fraction, seed)
+
+
+def load_val_rows(root: str | Path) -> list[dict]:
+    """Validation questions in the same format as :func:`load_vqa_bench` rows (for scoring)."""
+    root = Path(root).expanduser()
+    keep = val_images(root)
+    rows = []
+    for p in iter_conversation_pairs(load_conversations(root / "vqa" / "agri_llava_vqa_train.json")):
+        if p["image"] in keep:
+            rows.append({"question_id": len(rows), "image": p["image"], "question": p["question"],
+                         "answer": p["answer"], "answer_type": answer_type_of(p["answer"]),
+                         "category": category_from_image(p["image"])})
+    return rows
+
+
 def build_train_pairs(root: str | Path, sources: Sequence[str] = ("vqa", "instruct"),
                       exclude_categories: set[str] | None = None,
-                      vqa_fraction: float = 1.0) -> list[dict]:
+                      vqa_fraction: float = 1.0, exclude_val: bool = False) -> list[dict]:
     """Deterministic list of training (question, answer) turns with a stable ``uid``.
 
     ``vqa``: VQA-Bench train (category from the image name, answer_type inferred).
@@ -117,7 +140,10 @@ def build_train_pairs(root: str | Path, sources: Sequence[str] = ("vqa", "instru
     if "vqa" in sources:
         vqa = list(iter_conversation_pairs(load_conversations(root / "vqa" / "agri_llava_vqa_train.json")))
         keep = vqa_image_subset((p["image"] for p in vqa), vqa_fraction) if vqa_fraction < 1.0 else None
+        held_val = val_images(root) if exclude_val else set()
         for p in vqa:
+            if p["image"] in held_val:
+                continue
             p["category"] = category_from_image(p["image"])
             if exclude_categories and p["category"] in exclude_categories:
                 continue

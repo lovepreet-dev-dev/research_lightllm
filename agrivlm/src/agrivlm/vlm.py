@@ -99,6 +99,15 @@ def load_vlm(name: str, adapter: str | None = None, merge_adapter: bool = True,
     return vlm
 
 
+def quantize_int8_cpu(vlm: VLM) -> VLM:
+    """Dynamic int8 quantisation of every nn.Linear (weights int8, activations quantised on the fly).
+
+    CPU-only (PyTorch dynamic quantisation); used for the edge-latency study (plan 03).
+    """
+    vlm.model = torch.ao.quantization.quantize_dynamic(vlm.model.float().cpu(), {torch.nn.Linear}, dtype=torch.qint8)
+    return vlm
+
+
 def load_image(path: str | Path) -> Image.Image:
     with Image.open(path) as im:
         return im.convert("RGB")

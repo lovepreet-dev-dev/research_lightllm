@@ -23,18 +23,34 @@ def main() -> None:
     ap.add_argument("--batch-size", type=int, default=16)
     ap.add_argument("--max-new-tokens", type=int, default=64)
     ap.add_argument("--no-short-prompt", action="store_true")
+    ap.add_argument("--max-patches", type=int, default=4)
+    ap.add_argument("--split", default="test", choices=["test", "val"])
+    ap.add_argument("--device", default="cuda", choices=["cuda", "cpu"])
+    ap.add_argument("--int8", action="store_true", help="dynamic int8 quantisation (CPU only)")
+    ap.add_argument("--threads", type=int, default=4)
     a = ap.parse_args()
 
-    claim_gpu()
-    from agrivlm.data import load_vqa_bench
+    if a.device == "cuda":
+        claim_gpu()
+    else:
+        torch.set_num_threads(a.threads)
+    from agrivlm.data import load_val_rows, load_vqa_bench
     root = Path(a.data).expanduser()
-    rows = load_vqa_bench(root / "agri_llava_vqa_test_question.jsonl", root / "agri_llava_vqa_test_answer.json")
+    if a.split == "val":  # validation images live with the training images
+        rows = load_val_rows(root.parent)
+    else:
+        rows = load_vqa_bench(root / "agri_llava_vqa_test_question.jsonl", root / "agri_llava_vqa_test_answer.json")
     if a.limit:
         rows = rows[: a.limit]
-    vlm = load_vlm(a.model, adapter=a.adapter, processor_from=a.processor_from)
+    vlm = load_vlm(a.model, adapter=a.adapter, processor_from=a.processor_from, max_patches=a.max_patches,
+                   device=a.device, dtype=torch.bfloat16 if a.device == "cuda" else torch.float32)
+    if a.int8:
+        from agrivlm.vlm import quantize_int8_cpu
+        vlm = quantize_int8_cpu(vlm)
     out = Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
-    torch.cuda.reset_peak_memory_stats()
+    if a.device == "cuda":
+        torch.cuda.reset_peak_memory_stats()
     t0 = time.time()
     with out.open("w") as f:
         for i in range(0, len(rows), a.batch_size):
@@ -47,8 +63,9 @@ def main() -> None:
             if i == 0 or (i // a.batch_size) % 20 == 0:
                 print(f"{i + len(batch)}/{len(rows)}  {time.time() - t0:.0f}s  e.g. {res['answer']!r}", flush=True)
     meta = {"model": a.model, "adapter": a.adapter, "n": len(rows), "seconds": time.time() - t0,
-            "peak_mem_gib": torch.cuda.max_memory_allocated() / 2**30,
-            "device": torch.cuda.get_device_name(0)}
+            "peak_mem_gib": torch.cuda.max_memory_allocated() / 2**30 if a.device == "cuda" else None,
+            "device": torch.cuda.get_device_name(0) if a.device == "cuda" else f"cpu x{a.threads}",
+            "max_patches": a.max_patches, "int8": a.int8}
     Path(str(out) + ".meta.json").write_text(json.dumps(meta, indent=1))
     print(meta)
 

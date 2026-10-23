@@ -18,7 +18,8 @@ def main() -> None:
     ap.add_argument("--model", required=True)
     ap.add_argument("--adapter")
     ap.add_argument("--device", default="cuda", choices=["cuda", "cpu"])
-    ap.add_argument("--quant", default="none", choices=["none", "8bit", "4bit"])
+    ap.add_argument("--quant", default="none", choices=["none", "8bit", "4bit", "int8cpu"])
+    ap.add_argument("--max-patches", type=int, default=4)
     ap.add_argument("--threads", type=int, default=4)
     ap.add_argument("--n", type=int, default=100)
     ap.add_argument("--warmup", type=int, default=5)
@@ -37,8 +38,11 @@ def main() -> None:
     rows = rows[:: max(1, len(rows) // (a.n + a.warmup))][: a.n + a.warmup]
 
     dtype = torch.bfloat16 if a.device == "cuda" else torch.float32
-    if a.quant == "none":
-        vlm = load_vlm(a.model, adapter=a.adapter, dtype=dtype, device=a.device)
+    if a.quant in ("none", "int8cpu"):
+        vlm = load_vlm(a.model, adapter=a.adapter, dtype=dtype, device=a.device, max_patches=a.max_patches)
+        if a.quant == "int8cpu":
+            from agrivlm.vlm import quantize_int8_cpu
+            vlm = quantize_int8_cpu(vlm)
     else:
         from transformers import AutoModelForImageTextToText, BitsAndBytesConfig
         vlm = load_vlm(a.model, adapter=a.adapter, dtype=dtype, device="cpu")
@@ -64,7 +68,7 @@ def main() -> None:
     peak = (torch.cuda.max_memory_allocated() / 2**30 if a.device == "cuda"
             else resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 2**20)
     q = statistics.quantiles(lat, n=20)
-    out = {"model": a.model, "device": a.device, "quant": a.quant, "threads": a.threads if a.device == "cpu" else None,
+    out = {"model": a.model, "device": a.device, "quant": a.quant, "max_patches": a.max_patches, "threads": a.threads if a.device == "cpu" else None,
            "gpu": torch.cuda.get_device_name(0) if a.device == "cuda" else None, "params_m": n_params / 1e6,
            "n": len(lat), "latency_mean_s": statistics.mean(lat), "latency_p50_s": statistics.median(lat),
            "latency_p95_s": q[18], "tokens_per_s": sum(toks) / sum(lat), "peak_mem_gib": peak}
