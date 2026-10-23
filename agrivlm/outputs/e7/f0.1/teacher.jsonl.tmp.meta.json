@@ -1,0 +1,8 @@
+{
+ "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+ "adapter": "ckpt/e7/f0.1/teacher/adapter",
+ "n": 429,
+ "seconds": 54.843570947647095,
+ "peak_mem_gib": 16.46327304840088,
+ "device": "NVIDIA H100 NVL MIG 3g.47gb"
+}
