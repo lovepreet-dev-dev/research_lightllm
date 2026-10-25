@@ -1,0 +1,10 @@
+{
+ "model": "ckpt/f01/val_vis/model",
+ "adapter": null,
+ "n": 277,
+ "seconds": 32.032015562057495,
+ "peak_mem_gib": 3.621194839477539,
+ "device": "NVIDIA H100 PCIe MIG 3g.40gb",
+ "max_patches": 4,
+ "int8": false
+}

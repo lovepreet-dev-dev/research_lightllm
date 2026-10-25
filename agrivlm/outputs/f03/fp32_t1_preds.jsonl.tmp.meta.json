@@ -1,0 +1,10 @@
+{
+ "model": "ckpt/e4c/gkd_rkl_cb_s0/model",
+ "adapter": null,
+ "n": 429,
+ "seconds": 2128.2008883953094,
+ "peak_mem_gib": null,
+ "device": "cpu x4",
+ "max_patches": 1,
+ "int8": false
+}

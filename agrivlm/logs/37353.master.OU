@@ -1,0 +1,23 @@
+base         VQA 62.28  closed 88.72  open F1 37.85  (n=277)
+tiles8       VQA 62.86  closed 88.72  open F1 38.98  (n=277)
+vis          VQA 64.32  closed 87.22  open F1 43.18  (n=277)
+Loading weights:   0%|          | 0/733 [00:00<?, ?it/s]Loading weights:  33%|███▎      | 244/733 [00:00<00:00, 2416.42it/s]Loading weights: 100%|█████████▉| 731/733 [00:00<00:00, 3819.25it/s]Loading weights: 100%|██████████| 733/733 [00:00<00:00, 3607.29it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+{'model': 'ckpt/e4c/gkd_rkl_cb_s0/model', 'device': 'cpu', 'quant': 'none', 'max_patches': 4, 'threads': 4, 'gpu': None, 'params_m': 938.193024, 'n': 40, 'latency_mean_s': 12.548842003243044, 'latency_p50_s': 11.773071602918208, 'latency_p95_s': 21.775284965429456, 'tokens_per_s': 0.17133054981841092, 'peak_mem_gib': 5.900142669677734}
+Loading weights:   0%|          | 0/733 [00:00<?, ?it/s]Loading weights:  35%|███▍      | 256/733 [00:00<00:00, 2545.53it/s]Loading weights: 100%|██████████| 733/733 [00:00<00:00, 3826.99it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+8/429  81s  e.g. 'Yes'
+168/429  2034s  e.g. 'Lesions'
+328/429  4453s  e.g. 'Withering'
+{'model': 'ckpt/e4c/gkd_rkl_cb_s0/model', 'adapter': None, 'n': 429, 'seconds': 5559.446582078934, 'peak_mem_gib': None, 'device': 'cpu x4', 'max_patches': 4, 'int8': False}
+\begin{tabular}{lcccc}
+\toprule
+Setting & p50 latency (s) & Peak mem.\ (GiB) & Closed & Open F1 \\
+\midrule
+GPU reference (BF16, 4 tiles) & 0.07 & 1.92 & 88.8 & 43.3 \\
+CPU FP32, 4 tiles & 11.77 & 5.90 & 88.8 & 43.6 \\
+CPU FP32, 1 tile & 5.28 & 5.88 & 88.3 & 42.3 \\
+CPU int8, 4 tiles & 4.70 & 8.70 & 83.5 & 37.1 \\
+CPU int8, 1 tile & 1.79 & 8.70 & 83.0 & 33.8 \\
+\bottomrule
+\end{tabular}

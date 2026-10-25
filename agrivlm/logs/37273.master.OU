@@ -1,0 +1,50 @@
+GPU0 dev0 3g.47gb   35998/47488 MiB BUSY
+GPU0 dev1 3g.47gb   37462/47488 MiB BUSY
+GPU1 dev0 3g.47gb   23372/47488 MiB BUSY
+GPU1 dev1 3g.47gb      47/47488 MiB idle
+GPU2 dev0 3g.40gb      47/40448 MiB idle
+GPU2 dev1 3g.40gb    7328/40448 MiB BUSY
+GPU3 dev0 3g.40gb   17418/40448 MiB BUSY
+GPU3 dev1 3g.40gb   17476/40448 MiB BUSY
+GPU4 dev0 1g.24gb    2553/22144 MiB BUSY
+GPU4 dev1 1g.24gb      17/22144 MiB idle
+GPU4 dev2 1g.24gb      17/22144 MiB idle
+GPU4 dev3 1g.24gb      17/22144 MiB idle
+job 37273.master on MIG-569925cc-5048-5da0-9de5-70d720535aba (Sat Oct 24 21:58:57 IST 2026)
+GPU 0: NVIDIA H100 NVL (UUID: GPU-28bcc0ad-8e90-efc9-645e-b546abe3fefc)
+  MIG 3g.47gb     Device  0: (UUID: MIG-4d38d5cf-c802-5308-80b8-251f3cec7480)
+  MIG 3g.47gb     Device  1: (UUID: MIG-9b919b48-2562-5791-8778-080ddb153351)
+GPU 1: NVIDIA H100 NVL (UUID: GPU-6f505f9b-9b65-a96d-bd8c-8c8671f72cda)
+  MIG 3g.47gb     Device  0: (UUID: MIG-2f219700-5dc6-59eb-81ef-2bb9414d3ec0)
+  MIG 3g.47gb     Device  1: (UUID: MIG-569925cc-5048-5da0-9de5-70d720535aba)
+GPU 2: NVIDIA H100 PCIe (UUID: GPU-63af0eea-3926-506e-5128-9a7f8af88ea6)
+  MIG 3g.40gb     Device  0: (UUID: MIG-c747c071-8b61-5993-a5e0-33f4b566bd6e)
+  MIG 3g.40gb     Device  1: (UUID: MIG-110b5c2d-162d-5ada-814c-2aef6f9812f1)
+GPU 3: NVIDIA H100 PCIe (UUID: GPU-a2ee61d0-205e-2913-d3f8-10c7e81b6304)
+  MIG 3g.40gb     Device  0: (UUID: MIG-5eef67d0-7e58-5016-8973-1bf2618f6d54)
+  MIG 3g.40gb     Device  1: (UUID: MIG-98a11fbb-7fcd-5fc9-b30f-f199445f5ddb)
+GPU 4: NVIDIA H100 NVL (UUID: GPU-f950c0e9-ae75-9970-ac82-b1a4bf5d4299)
+  MIG 1g.24gb     Device  0: (UUID: MIG-004fd09c-9a79-5488-bc35-54fb8de861f1)
+  MIG 1g.24gb     Device  1: (UUID: MIG-32c916d8-1eff-5d16-963e-c216a6b6ba8e)
+  MIG 1g.24gb     Device  2: (UUID: MIG-c7e12075-054a-5bc9-89e9-896eab5f7528)
+  MIG 1g.24gb     Device  3: (UUID: MIG-120f9b9b-0801-5682-9fd3-e1539b9823c6)
+GPU 5: NVIDIA H100 NVL (UUID: GPU-e1df975a-3c1b-ed1f-8803-08f5c22da8ae)
+GPU 6: NVIDIA H100 NVL (UUID: GPU-494e58c5-04f6-cd47-44b4-50803c2dfacb)
+GPU 7: NVIDIA H100 NVL (UUID: GPU-20df829c-b962-445a-1248-1e4e638cbc38)
+skip base
+skip tiles8
+skip vis
+skip tiles8_vis
+base         VQA 62.28  closed 88.72  open F1 37.85  (n=277)
+tiles8       VQA 62.86  closed 88.72  open F1 38.98  (n=277)
+tiles8_vis   VQA 63.13  closed 87.22  open F1 40.89  (n=277)
+vis          VQA 64.32  closed 87.22  open F1 43.18  (n=277)  <- best
+best config on validation: vis (--max-patches 4 --vision-lr 2e-6)
+skip outputs/f01_test/vis_s0.jsonl
+skip outputs/f01_test/vis_s1.jsonl
+skip outputs/f01_test/vis_s2.jsonl
+best config: vis
+closed  new 87.1 $\pm$ 0.6  vs SFT 87.7 $\pm$ 1.5  p=0.287
+open F1 new 42.6 $\pm$ 1.5  vs SFT 41.8 $\pm$ 1.0  p=0.419
+cascade@30%: {"new": 68.56587856587856, "sft": 68.3871683871684, "teacher": 69.17693417693417, "p_new_vs_teacher": 0.5602, "p_new_vs_sft_cascade": 0.7286}
+done Sat Oct 24 21:58:58 IST 2026
