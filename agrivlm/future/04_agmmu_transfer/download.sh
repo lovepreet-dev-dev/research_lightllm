@@ -15,11 +15,11 @@ for q in d:
     for p in q["images"]:
         print("*" + p.lstrip("./"))
 PY
-if [ "$(find $D/images -type f 2>/dev/null | wc -l)" -lt "$(wc -l < $D/patterns.txt)" ]; then
+if [ "$(find $D/images $D/copied_images -type f 2>/dev/null | wc -l)" -lt "$(wc -l < $D/patterns.txt)" ]; then
   [ -f $D/images.tar.gz ] || python -c "from huggingface_hub import hf_hub_download as h; print(h('AgMMU/AgMMU_v1', 'images.tar.gz', repo_type='dataset', local_dir='$D'))"
   (tar -tzf $D/images.tar.gz | head -3) || true
   tar -xzf $D/images.tar.gz -C $D --wildcards -T $D/patterns.txt || echo "tar reported missing members (checked below)"
 fi
-echo "extracted $(find $D/images -type f | wc -l) of $(wc -l < $D/patterns.txt) evaluation images"
+echo "extracted $(find $D/images $D/copied_images -type f 2>/dev/null | wc -l) of $(wc -l < $D/patterns.txt) evaluation images"
 rm -f $D/images.tar.gz; rm -rf $D/.cache
 du -sh $D
