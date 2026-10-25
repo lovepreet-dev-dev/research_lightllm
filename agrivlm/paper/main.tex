@@ -42,8 +42,8 @@ probabilities predict its errors (AUROC \errAuroc) at no extra cost; escalating 
 confident queries to the cloud teacher yields \casThirtySys{} VQA score versus \casThirtyTeacher{}
 for always using the teacher (difference not significant) and \casThirtyRand{} for random escalation,
 while the student needs 8--15$\times$ less GPU memory than the teacher. We also report where the
-approach fails: confidence does not flag questions about unseen diseases, and CPU-only inference is
-still slow. Code, predictions and analysis scripts are released.
+approach fails: confidence does not flag questions about unseen diseases, and CPU-only inference still needs
+\cpuLatOne\,s per query with a single image tile. Code, predictions and analysis scripts are released.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -95,7 +95,8 @@ teacher alone (not significantly different) and \casThirtyRand{} for random esca
 \end{itemize}
 We also report negative results that matter for deployment: the same confidence scores are at chance
 level for questions about held-out categories (AUROC \unseenAuroc), distillation lowers open-answer
-F1 on those categories, and full-precision inference on four CPU cores takes \cpuLat\,s per query.
+F1 on those categories, and full-precision inference on four CPU cores takes \cpuLatOne\,s per query
+even with a single image tile.
 
 %======================================================================
 \section{Related Work}
@@ -291,8 +292,12 @@ three seeds. On held-out categories it does not help: open F1 falls from \hoSftU
 the student imitates a teacher that has not seen these diseases either. In the full setting, the
 per-category gain of on-policy KD over SFT is negatively correlated with the category's training
 frequency (Fig.~\ref{fig:gainfreq}; Spearman $\rho=\rhoGain$, permutation $p=0.01$), i.e.\ distillation
-helps most where labelled data is scarce. Together these results suggest that distillation is useful
-for this task when supervision is limited, not as a default addition to SFT.
+helps most where labelled data is scarce. Scarcity alone is not sufficient, however: when only 10\% of
+the VQA training images are used and the teacher is retrained on the same subset, on-policy KD and SFT
+are indistinguishable (open F1 24.8 vs.\ 25.1, closed 84.3\% vs.\ 84.6\%, three seeds each), because the
+teacher itself falls to 30.0 F1. Together these results suggest that distillation is useful for this
+task when supervision is limited \emph{and} the teacher remains clearly stronger than what the student
+learns from the labels, not as a default addition to SFT.
 
 \begin{figure}[t]
 \centering
@@ -356,9 +361,28 @@ and \memStudentFour\,GiB with NF4 4-bit weights~\cite{dettmers2023qlora}, versus
 the teacher (8--15$\times$ less), which places it within reach of embedded GPUs such as 4--8\,GB Jetson
 modules. On an H100 slice its latency is low (p50 0.07\,s) but not much lower than the teacher's
 (0.13\,s), because short answers make both models latency-bound rather than compute-bound. On four CPU
-cores in FP32, however, the student needs \cpuLat\,s per query (p50), most likely because it encodes
-up to five $448^2$ image tiles (we did not profile this); CPU-only farms would need fewer tiles or integer quantisation, which we have
-not yet evaluated.
+cores in FP32 the student needs \cpuLat\,s per query (p50) with up to five $448^2$ image tiles. Using a
+single tile halves this to \cpuLatOne\,s at \cpuOneClosed\% closed accuracy and \cpuOneOpen{} open F1, within
+1.3 points of the four-tile setting on the same CPU; dynamic int8 weights reach 1.8\,s but cost 5--10
+points (Table~\ref{tab:extra}).
+
+\subsection{Additional analyses}
+\begin{table}[t]
+\centering
+\caption{Additional analyses (Agri-LLaVA VQA-Bench test). All rows use the on-policy KD student except the
+first, which is selected on a held-out validation split of the training data.}
+\label{tab:extra}
+\resizebox{\columnwidth}{!}{\input{generated/tab_extra.tex}}
+\end{table}
+\textbf{A stronger student?} Selected on a validation split carved from 15\% of the training images,
+unfreezing the vision encoder (learning rate $2\times10^{-6}$) was the best of four variants (4 or 8
+tiles, frozen or trainable encoder), +5.3 open F1 over the default on validation. On the test set,
+with three seeds, the gain disappears (\visOpen{} vs.\ \sftOpen{} F1, $p=\pVisOpen$; Table~\ref{tab:extra}),
+a reminder that single-seed validation differences on a few hundred questions are unreliable.
+\textbf{A learned router?} A logistic router over edge-side features (token probabilities and
+entropies, yes/no margin, answer length, question form), trained with image-grouped cross-fitting,
+does not beat the type-aware confidence score (\routerThirty{} vs.\ \casThirtySys{} at 30\%, $p=\pRouter$):
+the free confidence signal is already sufficient.
 
 %======================================================================
 \section{Discussion and Limitations}
@@ -391,7 +415,8 @@ significantly when part of the supervision was removed and helped most on rare c
 student's own token probabilities are a free and reliable signal of its errors: escalating its 30\%
 least confident answers to the cloud brings an edge--cloud system to within the noise of always using
 the 7B model while keeping 70\% of queries on a device that needs about 1--2\,GB of GPU memory.
-Detecting genuinely novel diseases and fast CPU-only inference remain open problems.
+Detecting genuinely novel diseases and faster CPU-only inference (currently \cpuLatOne\,s per query)
+remain open problems.
 
 \section*{Acknowledgment}
 The authors gratefully acknowledge the High Performance Computing (HPC) facility provided by Dr.\ B.\ R.\

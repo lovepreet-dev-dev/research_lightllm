@@ -88,3 +88,10 @@ curve, per-category gain vs category frequency.
 ## Open items
 - Keep the HPC booking renewed (15-day limit, ERP Equipment Booking).
 - CDDM availability/licence (E7).
+
+## Status (25 Oct 2026)
+E0–E6 done and in the paper (`paper/main.pdf`). E7 low-data: 10% fraction done (no KD gain; teacher too weak),
+25%/50% cancelled. Future plans (`future/`): 01 stronger student — validation winner (unfrozen vision) gives no
+significant test gain; 02 learned router — no gain over the confidence heuristic; 03 fast edge — 1 tile FP32
+5.3 s/query at −0.5/−1.3 points; 04 AgMMU cross-benchmark transfer — running. All numbers regenerate with
+`scripts/paper_numbers.py` (cpuq).

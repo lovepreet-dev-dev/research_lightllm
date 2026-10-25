@@ -40,3 +40,8 @@ GPU jobs call `scripts/hpc/pick_mig.py`, which picks the largest idle MIG slice 
 
 **E0 result (16 Oct 2026):** job 35663 got one `H100 PCIe MIG 3g.40gb` (39.5 GiB), torch 2.6.0+cu124.
 Tokenizers: Qwen2.5-VL-7B and InternVL2.5-1B agree on all ids 0–151,664; the student adds 9 image/box tokens.
+
+## Paper
+`paper/main.tex` (+ `paper/main.pdf`); every number comes from `paper/generated/`, produced by
+`python scripts/paper_numbers.py --out paper/generated` (run on cpuq: `qsub -v EXP=scripts/exp/paper_numbers.sh scripts/hpc/cpu_job.pbs`).
+Follow-up experiments live in `future/<plan>/` with their own README and `run.sh`.

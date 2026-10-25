@@ -354,6 +354,29 @@ def main() -> None:
         axes[1].legend(fontsize=6)
         fig.tight_layout(); fig.savefig(out / "fig_lowdata.pdf"); plt.close(fig)
 
+    # ---------------- Additional analyses (future plans 01-03) ----------------
+    extra = []
+    f01, f02, f03 = (Path("outputs/f01_test/compare.json"), Path("outputs/f02/router.json"), Path("outputs/f03/summary.json"))
+    if f01.exists():
+        c = json.loads(f01.read_text())
+        num["f01"] = c
+        extra.append(f"Student SFT, unfrozen vision encoder (val.-selected, 3 seeds) & {np.mean(c['new']['closed']):.1f} & "
+                     f"{np.mean(c['new']['open']):.1f} & $p$ = {c['p_closed']:.2f} / {c['p_open']:.2f} vs.\\ SFT \\\\")
+    if f02.exists():
+        r = json.loads(f02.read_text())["students"]["ours"]
+        num["f02"] = r
+        extra.append(f"Learned router (logistic), 30\\% escalated & \\multicolumn{{2}}{{c}}{{VQA {r['logistic']['0.3']:.1f} vs.\\ {r['heuristic']['0.3']:.1f} heuristic}} & "
+                     f"$p$ = {r['p_logistic_vs_heuristic']['0.3']:.2f} \\\\")
+    if f03.exists():
+        e = json.loads(f03.read_text())
+        num["f03"] = e
+        for k, lab in (("fp32_t1", "CPU FP32, 1 tile"), ("int8_t1", "CPU int8, 1 tile")):
+            if k in e:
+                extra.append(f"{lab} (p50 {e[k]['p50_s']:.1f}\\,s/query) & {e[k]['closed']:.1f} & {e[k]['open']:.1f} & \\\\")
+    if extra:
+        (out / "tab_extra.tex").write_text("\n".join(["\\begin{tabular}{lccc}", "\\toprule",
+            "Variant & Closed & Open F1 & Note \\\\", "\\midrule", *extra, "\\bottomrule", "\\end{tabular}"]) + "\n")
+
     # ---------------- Deployment (E6) ----------------
     dep = {Path(f).stem: json.loads(Path(f).read_text()) for f in glob.glob("outputs/e6/*.json")}
     num["deploy"] = dep
@@ -417,6 +440,13 @@ def main() -> None:
         f"\\newcommand{{\\nHeldCats}}{{{len(held)}}}", f"\\newcommand{{\\nHeldQ}}{{{int(unseen.sum())}}}",
         mac("rhoGain", rho, 2),
     ]
+    if "f03" in num and "fp32_t1" in num["f03"]:
+        macros += [mac("cpuLatOne", num["f03"]["fp32_t1"]["p50_s"], 1), mac("cpuOneClosed", num["f03"]["fp32_t1"]["closed"]),
+                   mac("cpuOneOpen", num["f03"]["fp32_t1"]["open"])]
+    if "f01" in num:
+        macros += [mac("visOpen", float(np.mean(num["f01"]["new"]["open"]))), mac("pVisOpen", num["f01"]["p_open"], 2)]
+    if "f02" in num:
+        macros += [mac("routerThirty", num["f02"]["logistic"]["0.3"]), mac("pRouter", num["f02"]["p_logistic_vs_heuristic"]["0.3"], 2)]
     (out / "numbers.tex").write_text("\n".join(m for m in macros if m) + "\n")
     (out / "numbers.json").write_text(json.dumps(num, indent=1, default=lambda o: o.tolist() if hasattr(o, "tolist") else str(o)))
     print(json.dumps({k: num[k] for k in ("sft", "ours", "teacher", "rkl_cb", "sft_2x", "p_ours", "p_rkl_cb", "heldout", "gain_vs_freq")},

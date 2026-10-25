@@ -176,6 +176,32 @@ def build_training_batch(vlm: VLM, items: Sequence[dict], images: Sequence[Image
     return enc
 
 
+@torch.no_grad()
+def mcq_letter_probs(vlm: VLM, prompts: Sequence[str], images: Sequence[Sequence[Image.Image]],
+                     letters: str = "ABCD") -> torch.Tensor:
+    """P(letter) for multiple-choice prompts from one forward pass, renormalised over ``letters``.
+
+    Each prompt may come with several images (all placed before the text in one user turn).
+    Returns a (B, len(letters)) tensor on CPU.
+    """
+    tok = vlm.tokenizer
+    texts = []
+    for p, ims in zip(prompts, images):
+        msgs = [{"role": "user", "content": [{"type": "image"} for _ in ims] + [{"type": "text", "text": p}]}]
+        texts.append(vlm.processor.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True))
+    enc = _encode(vlm, texts, [list(ims) for ims in images], padding_side="left").to(vlm.device)
+    logits = vlm.model(**enc, use_cache=False, logits_to_keep=1).logits[:, -1].float()
+    ids = []
+    for L in letters:
+        cand = _variant_ids(tok, [L, " " + L])
+        if not cand:
+            raise ValueError(f"letter {L!r} is not a single token")
+        ids.append(cand)
+    lp = torch.log_softmax(logits, -1)
+    per = torch.stack([torch.logsumexp(lp[:, c], -1) for c in ids], -1)
+    return torch.softmax(per, -1).cpu()
+
+
 def _variant_ids(tok, words: Sequence[str]) -> list[int]:
     out = set()
     for w in words:
