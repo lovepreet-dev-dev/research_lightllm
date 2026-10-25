@@ -14,7 +14,8 @@ export OMP_NUM_THREADS=8 PYTHONUNBUFFERED=1 PYTORCH_CUDA_ALLOC_CONF=expandable_s
 export PATH="$PWD/.venv/bin:$PATH"
 : "${EXP:?set EXP=path/to/script.sh}"
 MIN_GIB="${MIN_GIB:-35}"
-for attempt in $(seq 1 60); do      # wait up to ~2 h for a free slice
+MAX_WAIT_MIN="${MAX_WAIT_MIN:-120}"    # how long to wait for a free MIG slice (other users may hold all of them)
+for attempt in $(seq 1 $(( MAX_WAIT_MIN / 2 ))); do
   if MIG=$(python scripts/hpc/pick_mig.py --min-gib "$MIN_GIB"); then break; fi
   echo "no free MIG slice >= ${MIN_GIB} GiB (attempt $attempt); retrying in 120 s"; sleep 120
 done

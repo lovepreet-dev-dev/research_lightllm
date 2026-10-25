@@ -12,11 +12,12 @@ declare -A M=(
 )
 if [ ! -f $O/.smoke_ok ]; then
   python scripts/eval_agmmu.py ${M[ours_s0]} --limit 8 --out $O/smoke_student.jsonl
-  python scripts/eval_agmmu.py ${M[teacher]} --limit 8 --out $O/smoke_teacher.jsonl
+  python scripts/eval_agmmu.py ${M[teacher]} --limit 8 --batch-size 2 --out $O/smoke_teacher.jsonl
   rm -f $O/smoke_*; touch $O/.smoke_ok
 fi
 for k in zs_internvl3_1b sft_s0 ours_s0 vis_s0 zs_qwen7b teacher; do
   [ -s $O/$k.jsonl ] && { echo "skip $k"; continue; }
-  python scripts/eval_agmmu.py ${M[$k]} --out $O/$k.jsonl
+  bs=4; [[ $k == zs_qwen7b || $k == teacher ]] && bs=2     # 7B fits a 24 GB slice at batch 2
+  python scripts/eval_agmmu.py ${M[$k]} --batch-size $bs --out $O/$k.jsonl
 done
 python future/04_agmmu_transfer/analysis.py
