@@ -21,8 +21,12 @@ def load_agmmu_mcq(root: str | Path, eval_file: str = "agmmu_e_filtered_hf1.json
         opts = q.get("options") or []
         if len(opts) != 4 or q["answer"] not in opts:
             continue
-        imgs = [root / p.lstrip("./") for p in q["images"]]
-        imgs = [p for p in imgs if p.exists()]
+        imgs = []
+        for p in q["images"]:
+            rel = p.lstrip("./")  # "images/<id>/<file>"; the HF archive stores it as "copied_images/<id>/<file>"
+            hit = next((c for c in (root / rel, root / ("copied_" + rel)) if c.exists()), None)
+            if hit is not None:
+                imgs.append(hit)
         if not imgs:
             continue
         rows.append({"question_id": len(rows), "faq_id": q["faq-id"], "qtype": q["qtype"], "images": imgs,
