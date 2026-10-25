@@ -28,14 +28,31 @@ def main() -> None:
     from agrivlm.data import LETTERS, load_agmmu_mcq, mcq_prompt
     from agrivlm.vlm import load_image, load_vlm, mcq_letter_probs
 
-    rows = load_agmmu_mcq(a.data)[: a.limit]
+    from PIL import Image, ImageFile
+    ImageFile.LOAD_TRUNCATED_IMAGES = True   # a few AgMMU PNGs are truncated in the public archive
+
+    def readable(p):
+        try:
+            with Image.open(p) as im:
+                im.convert("RGB").load()
+            return True
+        except Exception:
+            return False
+
+    rows = []
+    for r in load_agmmu_mcq(a.data):
+        r["images"] = [p for p in r["images"] if readable(p)][: a.max_images]
+        if r["images"]:
+            rows.append(r)
+    rows = rows[: a.limit]
+    print(f"{len(rows)} questions with at least one readable image")
     vlm = load_vlm(a.model, adapter=a.adapter, max_patches=a.max_patches, max_pixels=256 * 28 * 28)
     out = Path(a.out); out.parent.mkdir(parents=True, exist_ok=True)
     t0, hits, by_type = time.time(), 0, defaultdict(list)
     with open(str(out) + ".tmp", "w") as f:
         for i in range(0, len(rows), a.batch_size):
             batch = rows[i: i + a.batch_size]
-            ims = [[load_image(p) for p in r["images"][: a.max_images]] for r in batch]
+            ims = [[load_image(p) for p in r["images"]] for r in batch]
             probs = mcq_letter_probs(vlm, [mcq_prompt(r) for r in batch], ims)
             for r, p in zip(batch, probs.tolist()):
                 pred = LETTERS[max(range(4), key=lambda k: p[k])]
