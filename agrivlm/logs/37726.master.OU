@@ -1,0 +1,905 @@
+GPU0 dev0 3g.47gb    5702/47488 MiB BUSY
+GPU0 dev1 3g.47gb   38654/47488 MiB BUSY
+GPU1 dev0 3g.47gb   19236/47488 MiB BUSY
+GPU1 dev1 3g.47gb   17248/47488 MiB BUSY
+GPU2 dev0 3g.40gb    2680/40448 MiB BUSY
+GPU2 dev1 3g.40gb    7328/40448 MiB BUSY
+GPU3 dev0 3g.40gb   24378/40448 MiB BUSY
+GPU3 dev1 3g.40gb    8390/40448 MiB BUSY
+GPU4 dev0 1g.24gb    1845/22144 MiB BUSY
+GPU4 dev1 1g.24gb   12813/22144 MiB BUSY
+GPU4 dev2 1g.24gb    8733/22144 MiB BUSY
+GPU4 dev3 1g.24gb   12813/22144 MiB BUSY
+no free MIG slice with >= 20.0 GiB
+no free MIG slice >= 20 GiB (attempt 1); retrying in 120 s
+GPU0 dev0 3g.47gb    5702/47488 MiB BUSY
+GPU0 dev1 3g.47gb   38654/47488 MiB BUSY
+GPU1 dev0 3g.47gb   19236/47488 MiB BUSY
+GPU1 dev1 3g.47gb   17248/47488 MiB BUSY
+GPU2 dev0 3g.40gb    2680/40448 MiB BUSY
+GPU2 dev1 3g.40gb    7328/40448 MiB BUSY
+GPU3 dev0 3g.40gb   24378/40448 MiB BUSY
+GPU3 dev1 3g.40gb    8390/40448 MiB BUSY
+GPU4 dev0 1g.24gb    1845/22144 MiB BUSY
+GPU4 dev1 1g.24gb   12813/22144 MiB BUSY
+GPU4 dev2 1g.24gb    8733/22144 MiB BUSY
+GPU4 dev3 1g.24gb   12813/22144 MiB BUSY
+no free MIG slice with >= 20.0 GiB
+no free MIG slice >= 20 GiB (attempt 2); retrying in 120 s
+GPU0 dev0 3g.47gb    5702/47488 MiB BUSY
+GPU0 dev1 3g.47gb   38654/47488 MiB BUSY
+GPU1 dev0 3g.47gb   19236/47488 MiB BUSY
+GPU1 dev1 3g.47gb   17248/47488 MiB BUSY
+GPU2 dev0 3g.40gb    2680/40448 MiB BUSY
+GPU2 dev1 3g.40gb    7328/40448 MiB BUSY
+GPU3 dev0 3g.40gb   24378/40448 MiB BUSY
+GPU3 dev1 3g.40gb    8390/40448 MiB BUSY
+GPU4 dev0 1g.24gb    1845/22144 MiB BUSY
+GPU4 dev1 1g.24gb   12813/22144 MiB BUSY
+GPU4 dev2 1g.24gb    8733/22144 MiB BUSY
+GPU4 dev3 1g.24gb   12813/22144 MiB BUSY
+no free MIG slice with >= 20.0 GiB
+no free MIG slice >= 20 GiB (attempt 3); retrying in 120 s
+GPU0 dev0 3g.47gb    5702/47488 MiB BUSY
+GPU0 dev1 3g.47gb   38654/47488 MiB BUSY
+GPU1 dev0 3g.47gb   19236/47488 MiB BUSY
+GPU1 dev1 3g.47gb   17248/47488 MiB BUSY
+GPU2 dev0 3g.40gb    2680/40448 MiB BUSY
+GPU2 dev1 3g.40gb    7328/40448 MiB BUSY
+GPU3 dev0 3g.40gb   24378/40448 MiB BUSY
+GPU3 dev1 3g.40gb    8390/40448 MiB BUSY
+GPU4 dev0 1g.24gb    1845/22144 MiB BUSY
+GPU4 dev1 1g.24gb   12813/22144 MiB BUSY
+GPU4 dev2 1g.24gb    8733/22144 MiB BUSY
+GPU4 dev3 1g.24gb   12813/22144 MiB BUSY
+no free MIG slice with >= 20.0 GiB
+no free MIG slice >= 20 GiB (attempt 4); retrying in 120 s
+GPU0 dev0 3g.47gb    5702/47488 MiB BUSY
+GPU0 dev1 3g.47gb   38654/47488 MiB BUSY
+GPU1 dev0 3g.47gb   19236/47488 MiB BUSY
+GPU1 dev1 3g.47gb   17248/47488 MiB BUSY
+GPU2 dev0 3g.40gb    2680/40448 MiB BUSY
+GPU2 dev1 3g.40gb    7328/40448 MiB BUSY
+GPU3 dev0 3g.40gb   24378/40448 MiB BUSY
+GPU3 dev1 3g.40gb    8390/40448 MiB BUSY
+GPU4 dev0 1g.24gb    1845/22144 MiB BUSY
+GPU4 dev1 1g.24gb   12813/22144 MiB BUSY
+GPU4 dev2 1g.24gb    8733/22144 MiB BUSY
+GPU4 dev3 1g.24gb   12813/22144 MiB BUSY
+no free MIG slice with >= 20.0 GiB
+no free MIG slice >= 20 GiB (attempt 5); retrying in 120 s
+GPU0 dev0 3g.47gb    5702/47488 MiB BUSY
+GPU0 dev1 3g.47gb   38654/47488 MiB BUSY
+GPU1 dev0 3g.47gb   19236/47488 MiB BUSY
+GPU1 dev1 3g.47gb   17248/47488 MiB BUSY
+GPU2 dev0 3g.40gb    2680/40448 MiB BUSY
+GPU2 dev1 3g.40gb    7328/40448 MiB BUSY
+GPU3 dev0 3g.40gb   24378/40448 MiB BUSY
+GPU3 dev1 3g.40gb    8390/40448 MiB BUSY
+GPU4 dev0 1g.24gb    1845/22144 MiB BUSY
+GPU4 dev1 1g.24gb   12813/22144 MiB BUSY
+GPU4 dev2 1g.24gb    8733/22144 MiB BUSY
+GPU4 dev3 1g.24gb   12813/22144 MiB BUSY
+no free MIG slice with >= 20.0 GiB
+no free MIG slice >= 20 GiB (attempt 6); retrying in 120 s
+GPU0 dev0 3g.47gb    5702/47488 MiB BUSY
+GPU0 dev1 3g.47gb   38654/47488 MiB BUSY
+GPU1 dev0 3g.47gb   19236/47488 MiB BUSY
+GPU1 dev1 3g.47gb   17248/47488 MiB BUSY
+GPU2 dev0 3g.40gb    2680/40448 MiB BUSY
+GPU2 dev1 3g.40gb    7328/40448 MiB BUSY
+GPU3 dev0 3g.40gb   24378/40448 MiB BUSY
+GPU3 dev1 3g.40gb    8390/40448 MiB BUSY
+GPU4 dev0 1g.24gb    1845/22144 MiB BUSY
+GPU4 dev1 1g.24gb   12813/22144 MiB BUSY
+GPU4 dev2 1g.24gb    8733/22144 MiB BUSY
+GPU4 dev3 1g.24gb   12813/22144 MiB BUSY
+no free MIG slice with >= 20.0 GiB
+no free MIG slice >= 20 GiB (attempt 7); retrying in 120 s
+GPU0 dev0 3g.47gb    5702/47488 MiB BUSY
+GPU0 dev1 3g.47gb   38654/47488 MiB BUSY
+GPU1 dev0 3g.47gb   19236/47488 MiB BUSY
+GPU1 dev1 3g.47gb   17248/47488 MiB BUSY
+GPU2 dev0 3g.40gb    2680/40448 MiB BUSY
+GPU2 dev1 3g.40gb    7328/40448 MiB BUSY
+GPU3 dev0 3g.40gb   24378/40448 MiB BUSY
+GPU3 dev1 3g.40gb    8390/40448 MiB BUSY
+GPU4 dev0 1g.24gb    1845/22144 MiB BUSY
+GPU4 dev1 1g.24gb   12813/22144 MiB BUSY
+GPU4 dev2 1g.24gb    8733/22144 MiB BUSY
+GPU4 dev3 1g.24gb   12813/22144 MiB BUSY
+no free MIG slice with >= 20.0 GiB
+no free MIG slice >= 20 GiB (attempt 8); retrying in 120 s
+GPU0 dev0 3g.47gb    5702/47488 MiB BUSY
+GPU0 dev1 3g.47gb   38654/47488 MiB BUSY
+GPU1 dev0 3g.47gb   19236/47488 MiB BUSY
+GPU1 dev1 3g.47gb   17248/47488 MiB BUSY
+GPU2 dev0 3g.40gb    2680/40448 MiB BUSY
+GPU2 dev1 3g.40gb    7328/40448 MiB BUSY
+GPU3 dev0 3g.40gb   24378/40448 MiB BUSY
+GPU3 dev1 3g.40gb    8390/40448 MiB BUSY
+GPU4 dev0 1g.24gb    1845/22144 MiB BUSY
+GPU4 dev1 1g.24gb   12813/22144 MiB BUSY
+GPU4 dev2 1g.24gb    8733/22144 MiB BUSY
+GPU4 dev3 1g.24gb   12813/22144 MiB BUSY
+no free MIG slice with >= 20.0 GiB
+no free MIG slice >= 20 GiB (attempt 9); retrying in 120 s
+GPU0 dev0 3g.47gb    5702/47488 MiB BUSY
+GPU0 dev1 3g.47gb   38654/47488 MiB BUSY
+GPU1 dev0 3g.47gb   19236/47488 MiB BUSY
+GPU1 dev1 3g.47gb   17248/47488 MiB BUSY
+GPU2 dev0 3g.40gb    2680/40448 MiB BUSY
+GPU2 dev1 3g.40gb    7328/40448 MiB BUSY
+GPU3 dev0 3g.40gb   24378/40448 MiB BUSY
+GPU3 dev1 3g.40gb    8390/40448 MiB BUSY
+GPU4 dev0 1g.24gb    1845/22144 MiB BUSY
+GPU4 dev1 1g.24gb   12813/22144 MiB BUSY
+GPU4 dev2 1g.24gb    8733/22144 MiB BUSY
+GPU4 dev3 1g.24gb   12813/22144 MiB BUSY
+no free MIG slice with >= 20.0 GiB
+no free MIG slice >= 20 GiB (attempt 10); retrying in 120 s
+GPU0 dev0 3g.47gb    5702/47488 MiB BUSY
+GPU0 dev1 3g.47gb   38654/47488 MiB BUSY
+GPU1 dev0 3g.47gb   19236/47488 MiB BUSY
+GPU1 dev1 3g.47gb   17248/47488 MiB BUSY
+GPU2 dev0 3g.40gb    2680/40448 MiB BUSY
+GPU2 dev1 3g.40gb    7328/40448 MiB BUSY
+GPU3 dev0 3g.40gb   24378/40448 MiB BUSY
+GPU3 dev1 3g.40gb    8390/40448 MiB BUSY
+GPU4 dev0 1g.24gb    1845/22144 MiB BUSY
+GPU4 dev1 1g.24gb   12813/22144 MiB BUSY
+GPU4 dev2 1g.24gb    8733/22144 MiB BUSY
+GPU4 dev3 1g.24gb   12813/22144 MiB BUSY
+no free MIG slice with >= 20.0 GiB
+no free MIG slice >= 20 GiB (attempt 11); retrying in 120 s
+GPU0 dev0 3g.47gb    5702/47488 MiB BUSY
+GPU0 dev1 3g.47gb   38654/47488 MiB BUSY
+GPU1 dev0 3g.47gb   19236/47488 MiB BUSY
+GPU1 dev1 3g.47gb   17248/47488 MiB BUSY
+GPU2 dev0 3g.40gb    2680/40448 MiB BUSY
+GPU2 dev1 3g.40gb    7328/40448 MiB BUSY
+GPU3 dev0 3g.40gb   24378/40448 MiB BUSY
+GPU3 dev1 3g.40gb    8390/40448 MiB BUSY
+GPU4 dev0 1g.24gb    1845/22144 MiB BUSY
+GPU4 dev1 1g.24gb   12813/22144 MiB BUSY
+GPU4 dev2 1g.24gb    8733/22144 MiB BUSY
+GPU4 dev3 1g.24gb   12813/22144 MiB BUSY
+no free MIG slice with >= 20.0 GiB
+no free MIG slice >= 20 GiB (attempt 12); retrying in 120 s
+GPU0 dev0 3g.47gb    5702/47488 MiB BUSY
+GPU0 dev1 3g.47gb   39272/47488 MiB BUSY
+GPU1 dev0 3g.47gb   19236/47488 MiB BUSY
+GPU1 dev1 3g.47gb   17248/47488 MiB BUSY
+GPU2 dev0 3g.40gb    2680/40448 MiB BUSY
+GPU2 dev1 3g.40gb    7328/40448 MiB BUSY
+GPU3 dev0 3g.40gb   24378/40448 MiB BUSY
+GPU3 dev1 3g.40gb    8390/40448 MiB BUSY
+GPU4 dev0 1g.24gb    1845/22144 MiB BUSY
+GPU4 dev1 1g.24gb   12813/22144 MiB BUSY
+GPU4 dev2 1g.24gb    8733/22144 MiB BUSY
+GPU4 dev3 1g.24gb   12813/22144 MiB BUSY
+no free MIG slice with >= 20.0 GiB
+no free MIG slice >= 20 GiB (attempt 13); retrying in 120 s
+GPU0 dev0 3g.47gb    5702/47488 MiB BUSY
+GPU0 dev1 3g.47gb   39272/47488 MiB BUSY
+GPU1 dev0 3g.47gb   19236/47488 MiB BUSY
+GPU1 dev1 3g.47gb   17248/47488 MiB BUSY
+GPU2 dev0 3g.40gb    2680/40448 MiB BUSY
+GPU2 dev1 3g.40gb    7328/40448 MiB BUSY
+GPU3 dev0 3g.40gb   24378/40448 MiB BUSY
+GPU3 dev1 3g.40gb    8390/40448 MiB BUSY
+GPU4 dev0 1g.24gb    1845/22144 MiB BUSY
+GPU4 dev1 1g.24gb   12813/22144 MiB BUSY
+GPU4 dev2 1g.24gb    8733/22144 MiB BUSY
+GPU4 dev3 1g.24gb   12813/22144 MiB BUSY
+no free MIG slice with >= 20.0 GiB
+no free MIG slice >= 20 GiB (attempt 14); retrying in 120 s
+GPU0 dev0 3g.47gb    5702/47488 MiB BUSY
+GPU0 dev1 3g.47gb   39272/47488 MiB BUSY
+GPU1 dev0 3g.47gb   19236/47488 MiB BUSY
+GPU1 dev1 3g.47gb   17248/47488 MiB BUSY
+GPU2 dev0 3g.40gb    2680/40448 MiB BUSY
+GPU2 dev1 3g.40gb    7328/40448 MiB BUSY
+GPU3 dev0 3g.40gb   24378/40448 MiB BUSY
+GPU3 dev1 3g.40gb    8390/40448 MiB BUSY
+GPU4 dev0 1g.24gb    1845/22144 MiB BUSY
+GPU4 dev1 1g.24gb   12813/22144 MiB BUSY
+GPU4 dev2 1g.24gb    8733/22144 MiB BUSY
+GPU4 dev3 1g.24gb   12813/22144 MiB BUSY
+no free MIG slice with >= 20.0 GiB
+no free MIG slice >= 20 GiB (attempt 15); retrying in 120 s
+GPU0 dev0 3g.47gb    5702/47488 MiB BUSY
+GPU0 dev1 3g.47gb   39272/47488 MiB BUSY
+GPU1 dev0 3g.47gb   19236/47488 MiB BUSY
+GPU1 dev1 3g.47gb   17248/47488 MiB BUSY
+GPU2 dev0 3g.40gb    2680/40448 MiB BUSY
+GPU2 dev1 3g.40gb    7328/40448 MiB BUSY
+GPU3 dev0 3g.40gb   24378/40448 MiB BUSY
+GPU3 dev1 3g.40gb    8390/40448 MiB BUSY
+GPU4 dev0 1g.24gb    1845/22144 MiB BUSY
+GPU4 dev1 1g.24gb   12813/22144 MiB BUSY
+GPU4 dev2 1g.24gb    8733/22144 MiB BUSY
+GPU4 dev3 1g.24gb   12813/22144 MiB BUSY
+no free MIG slice with >= 20.0 GiB
+no free MIG slice >= 20 GiB (attempt 16); retrying in 120 s
+GPU0 dev0 3g.47gb    5702/47488 MiB BUSY
+GPU0 dev1 3g.47gb   39274/47488 MiB BUSY
+GPU1 dev0 3g.47gb   19236/47488 MiB BUSY
+GPU1 dev1 3g.47gb   17248/47488 MiB BUSY
+GPU2 dev0 3g.40gb    2680/40448 MiB BUSY
+GPU2 dev1 3g.40gb    7328/40448 MiB BUSY
+GPU3 dev0 3g.40gb   24378/40448 MiB BUSY
+GPU3 dev1 3g.40gb    8390/40448 MiB BUSY
+GPU4 dev0 1g.24gb    1845/22144 MiB BUSY
+GPU4 dev1 1g.24gb   12813/22144 MiB BUSY
+GPU4 dev2 1g.24gb    8733/22144 MiB BUSY
+GPU4 dev3 1g.24gb   12813/22144 MiB BUSY
+no free MIG slice with >= 20.0 GiB
+no free MIG slice >= 20 GiB (attempt 17); retrying in 120 s
+GPU0 dev0 3g.47gb    5702/47488 MiB BUSY
+GPU0 dev1 3g.47gb   39274/47488 MiB BUSY
+GPU1 dev0 3g.47gb   19236/47488 MiB BUSY
+GPU1 dev1 3g.47gb   17248/47488 MiB BUSY
+GPU2 dev0 3g.40gb    2680/40448 MiB BUSY
+GPU2 dev1 3g.40gb    7328/40448 MiB BUSY
+GPU3 dev0 3g.40gb   24378/40448 MiB BUSY
+GPU3 dev1 3g.40gb    8390/40448 MiB BUSY
+GPU4 dev0 1g.24gb    1845/22144 MiB BUSY
+GPU4 dev1 1g.24gb   12813/22144 MiB BUSY
+GPU4 dev2 1g.24gb    8733/22144 MiB BUSY
+GPU4 dev3 1g.24gb   12813/22144 MiB BUSY
+no free MIG slice with >= 20.0 GiB
+no free MIG slice >= 20 GiB (attempt 18); retrying in 120 s
+GPU0 dev0 3g.47gb    5702/47488 MiB BUSY
+GPU0 dev1 3g.47gb   39274/47488 MiB BUSY
+GPU1 dev0 3g.47gb   19236/47488 MiB BUSY
+GPU1 dev1 3g.47gb   17248/47488 MiB BUSY
+GPU2 dev0 3g.40gb    2680/40448 MiB BUSY
+GPU2 dev1 3g.40gb    7328/40448 MiB BUSY
+GPU3 dev0 3g.40gb   24378/40448 MiB BUSY
+GPU3 dev1 3g.40gb    8390/40448 MiB BUSY
+GPU4 dev0 1g.24gb    1845/22144 MiB BUSY
+GPU4 dev1 1g.24gb   12813/22144 MiB BUSY
+GPU4 dev2 1g.24gb    8733/22144 MiB BUSY
+GPU4 dev3 1g.24gb   12813/22144 MiB BUSY
+no free MIG slice with >= 20.0 GiB
+no free MIG slice >= 20 GiB (attempt 19); retrying in 120 s
+GPU0 dev0 3g.47gb    5702/47488 MiB BUSY
+GPU0 dev1 3g.47gb   39274/47488 MiB BUSY
+GPU1 dev0 3g.47gb   19236/47488 MiB BUSY
+GPU1 dev1 3g.47gb   17248/47488 MiB BUSY
+GPU2 dev0 3g.40gb    2680/40448 MiB BUSY
+GPU2 dev1 3g.40gb    7328/40448 MiB BUSY
+GPU3 dev0 3g.40gb   24378/40448 MiB BUSY
+GPU3 dev1 3g.40gb    8390/40448 MiB BUSY
+GPU4 dev0 1g.24gb    1845/22144 MiB BUSY
+GPU4 dev1 1g.24gb   12813/22144 MiB BUSY
+GPU4 dev2 1g.24gb    8733/22144 MiB BUSY
+GPU4 dev3 1g.24gb   12813/22144 MiB BUSY
+no free MIG slice with >= 20.0 GiB
+no free MIG slice >= 20 GiB (attempt 20); retrying in 120 s
+GPU0 dev0 3g.47gb    5702/47488 MiB BUSY
+GPU0 dev1 3g.47gb   39274/47488 MiB BUSY
+GPU1 dev0 3g.47gb   19236/47488 MiB BUSY
+GPU1 dev1 3g.47gb   17248/47488 MiB BUSY
+GPU2 dev0 3g.40gb    2680/40448 MiB BUSY
+GPU2 dev1 3g.40gb    7328/40448 MiB BUSY
+GPU3 dev0 3g.40gb   24378/40448 MiB BUSY
+GPU3 dev1 3g.40gb    8390/40448 MiB BUSY
+GPU4 dev0 1g.24gb    1845/22144 MiB BUSY
+GPU4 dev1 1g.24gb   12813/22144 MiB BUSY
+GPU4 dev2 1g.24gb    8733/22144 MiB BUSY
+GPU4 dev3 1g.24gb   12813/22144 MiB BUSY
+no free MIG slice with >= 20.0 GiB
+no free MIG slice >= 20 GiB (attempt 21); retrying in 120 s
+GPU0 dev0 3g.47gb    5702/47488 MiB BUSY
+GPU0 dev1 3g.47gb   39274/47488 MiB BUSY
+GPU1 dev0 3g.47gb   19236/47488 MiB BUSY
+GPU1 dev1 3g.47gb   17248/47488 MiB BUSY
+GPU2 dev0 3g.40gb    2680/40448 MiB BUSY
+GPU2 dev1 3g.40gb    7328/40448 MiB BUSY
+GPU3 dev0 3g.40gb   24378/40448 MiB BUSY
+GPU3 dev1 3g.40gb    8390/40448 MiB BUSY
+GPU4 dev0 1g.24gb    1845/22144 MiB BUSY
+GPU4 dev1 1g.24gb   12813/22144 MiB BUSY
+GPU4 dev2 1g.24gb    8733/22144 MiB BUSY
+GPU4 dev3 1g.24gb   12813/22144 MiB BUSY
+no free MIG slice with >= 20.0 GiB
+no free MIG slice >= 20 GiB (attempt 22); retrying in 120 s
+GPU0 dev0 3g.47gb    5702/47488 MiB BUSY
+GPU0 dev1 3g.47gb   39274/47488 MiB BUSY
+GPU1 dev0 3g.47gb   19236/47488 MiB BUSY
+GPU1 dev1 3g.47gb   17248/47488 MiB BUSY
+GPU2 dev0 3g.40gb    2680/40448 MiB BUSY
+GPU2 dev1 3g.40gb    7328/40448 MiB BUSY
+GPU3 dev0 3g.40gb   24378/40448 MiB BUSY
+GPU3 dev1 3g.40gb    8390/40448 MiB BUSY
+GPU4 dev0 1g.24gb    1845/22144 MiB BUSY
+GPU4 dev1 1g.24gb   12813/22144 MiB BUSY
+GPU4 dev2 1g.24gb    8733/22144 MiB BUSY
+GPU4 dev3 1g.24gb   12813/22144 MiB BUSY
+no free MIG slice with >= 20.0 GiB
+no free MIG slice >= 20 GiB (attempt 23); retrying in 120 s
+GPU0 dev0 3g.47gb    5702/47488 MiB BUSY
+GPU0 dev1 3g.47gb   39274/47488 MiB BUSY
+GPU1 dev0 3g.47gb   19236/47488 MiB BUSY
+GPU1 dev1 3g.47gb   17248/47488 MiB BUSY
+GPU2 dev0 3g.40gb    2680/40448 MiB BUSY
+GPU2 dev1 3g.40gb    7328/40448 MiB BUSY
+GPU3 dev0 3g.40gb   24378/40448 MiB BUSY
+GPU3 dev1 3g.40gb    8390/40448 MiB BUSY
+GPU4 dev0 1g.24gb    1845/22144 MiB BUSY
+GPU4 dev1 1g.24gb   12813/22144 MiB BUSY
+GPU4 dev2 1g.24gb    8733/22144 MiB BUSY
+GPU4 dev3 1g.24gb   12813/22144 MiB BUSY
+no free MIG slice with >= 20.0 GiB
+no free MIG slice >= 20 GiB (attempt 24); retrying in 120 s
+GPU0 dev0 3g.47gb    5702/47488 MiB BUSY
+GPU0 dev1 3g.47gb   39274/47488 MiB BUSY
+GPU1 dev0 3g.47gb   19236/47488 MiB BUSY
+GPU1 dev1 3g.47gb   17248/47488 MiB BUSY
+GPU2 dev0 3g.40gb    2680/40448 MiB BUSY
+GPU2 dev1 3g.40gb    7328/40448 MiB BUSY
+GPU3 dev0 3g.40gb   24378/40448 MiB BUSY
+GPU3 dev1 3g.40gb    8390/40448 MiB BUSY
+GPU4 dev0 1g.24gb    1845/22144 MiB BUSY
+GPU4 dev1 1g.24gb   12813/22144 MiB BUSY
+GPU4 dev2 1g.24gb    8733/22144 MiB BUSY
+GPU4 dev3 1g.24gb   12813/22144 MiB BUSY
+no free MIG slice with >= 20.0 GiB
+no free MIG slice >= 20 GiB (attempt 25); retrying in 120 s
+GPU0 dev0 3g.47gb    5702/47488 MiB BUSY
+GPU0 dev1 3g.47gb   39274/47488 MiB BUSY
+GPU1 dev0 3g.47gb   19236/47488 MiB BUSY
+GPU1 dev1 3g.47gb   17248/47488 MiB BUSY
+GPU2 dev0 3g.40gb    2680/40448 MiB BUSY
+GPU2 dev1 3g.40gb    7328/40448 MiB BUSY
+GPU3 dev0 3g.40gb   24378/40448 MiB BUSY
+GPU3 dev1 3g.40gb    8390/40448 MiB BUSY
+GPU4 dev0 1g.24gb    1845/22144 MiB BUSY
+GPU4 dev1 1g.24gb   12813/22144 MiB BUSY
+GPU4 dev2 1g.24gb    8733/22144 MiB BUSY
+GPU4 dev3 1g.24gb   12813/22144 MiB BUSY
+no free MIG slice with >= 20.0 GiB
+no free MIG slice >= 20 GiB (attempt 26); retrying in 120 s
+GPU0 dev0 3g.47gb    5702/47488 MiB BUSY
+GPU0 dev1 3g.47gb   39274/47488 MiB BUSY
+GPU1 dev0 3g.47gb   19236/47488 MiB BUSY
+GPU1 dev1 3g.47gb   17248/47488 MiB BUSY
+GPU2 dev0 3g.40gb    2680/40448 MiB BUSY
+GPU2 dev1 3g.40gb    7328/40448 MiB BUSY
+GPU3 dev0 3g.40gb   24378/40448 MiB BUSY
+GPU3 dev1 3g.40gb    8390/40448 MiB BUSY
+GPU4 dev0 1g.24gb    1845/22144 MiB BUSY
+GPU4 dev1 1g.24gb   12813/22144 MiB BUSY
+GPU4 dev2 1g.24gb    8733/22144 MiB BUSY
+GPU4 dev3 1g.24gb   12813/22144 MiB BUSY
+no free MIG slice with >= 20.0 GiB
+no free MIG slice >= 20 GiB (attempt 27); retrying in 120 s
+GPU0 dev0 3g.47gb    5702/47488 MiB BUSY
+GPU0 dev1 3g.47gb   39274/47488 MiB BUSY
+GPU1 dev0 3g.47gb   19236/47488 MiB BUSY
+GPU1 dev1 3g.47gb   17248/47488 MiB BUSY
+GPU2 dev0 3g.40gb    2680/40448 MiB BUSY
+GPU2 dev1 3g.40gb    7328/40448 MiB BUSY
+GPU3 dev0 3g.40gb   24378/40448 MiB BUSY
+GPU3 dev1 3g.40gb    8390/40448 MiB BUSY
+GPU4 dev0 1g.24gb    1845/22144 MiB BUSY
+GPU4 dev1 1g.24gb   12813/22144 MiB BUSY
+GPU4 dev2 1g.24gb    8733/22144 MiB BUSY
+GPU4 dev3 1g.24gb   12813/22144 MiB BUSY
+no free MIG slice with >= 20.0 GiB
+no free MIG slice >= 20 GiB (attempt 28); retrying in 120 s
+GPU0 dev0 3g.47gb    5702/47488 MiB BUSY
+GPU0 dev1 3g.47gb   38340/47488 MiB BUSY
+GPU1 dev0 3g.47gb   19236/47488 MiB BUSY
+GPU1 dev1 3g.47gb   17248/47488 MiB BUSY
+GPU2 dev0 3g.40gb    2680/40448 MiB BUSY
+GPU2 dev1 3g.40gb    7328/40448 MiB BUSY
+GPU3 dev0 3g.40gb   24378/40448 MiB BUSY
+GPU3 dev1 3g.40gb    8390/40448 MiB BUSY
+GPU4 dev0 1g.24gb    1845/22144 MiB BUSY
+GPU4 dev1 1g.24gb   12813/22144 MiB BUSY
+GPU4 dev2 1g.24gb    8733/22144 MiB BUSY
+GPU4 dev3 1g.24gb   12813/22144 MiB BUSY
+no free MIG slice with >= 20.0 GiB
+no free MIG slice >= 20 GiB (attempt 29); retrying in 120 s
+GPU0 dev0 3g.47gb    5702/47488 MiB BUSY
+GPU0 dev1 3g.47gb   38590/47488 MiB BUSY
+GPU1 dev0 3g.47gb   19236/47488 MiB BUSY
+GPU1 dev1 3g.47gb   17248/47488 MiB BUSY
+GPU2 dev0 3g.40gb    2680/40448 MiB BUSY
+GPU2 dev1 3g.40gb    7328/40448 MiB BUSY
+GPU3 dev0 3g.40gb   24378/40448 MiB BUSY
+GPU3 dev1 3g.40gb    8390/40448 MiB BUSY
+GPU4 dev0 1g.24gb    1845/22144 MiB BUSY
+GPU4 dev1 1g.24gb   12813/22144 MiB BUSY
+GPU4 dev2 1g.24gb    8733/22144 MiB BUSY
+GPU4 dev3 1g.24gb   12813/22144 MiB BUSY
+no free MIG slice with >= 20.0 GiB
+no free MIG slice >= 20 GiB (attempt 30); retrying in 120 s
+GPU0 dev0 3g.47gb    5702/47488 MiB BUSY
+GPU0 dev1 3g.47gb   38652/47488 MiB BUSY
+GPU1 dev0 3g.47gb   19236/47488 MiB BUSY
+GPU1 dev1 3g.47gb   17248/47488 MiB BUSY
+GPU2 dev0 3g.40gb    2680/40448 MiB BUSY
+GPU2 dev1 3g.40gb    7328/40448 MiB BUSY
+GPU3 dev0 3g.40gb   24378/40448 MiB BUSY
+GPU3 dev1 3g.40gb    8390/40448 MiB BUSY
+GPU4 dev0 1g.24gb    1845/22144 MiB BUSY
+GPU4 dev1 1g.24gb   12813/22144 MiB BUSY
+GPU4 dev2 1g.24gb    8733/22144 MiB BUSY
+GPU4 dev3 1g.24gb   12813/22144 MiB BUSY
+no free MIG slice with >= 20.0 GiB
+no free MIG slice >= 20 GiB (attempt 31); retrying in 120 s
+GPU0 dev0 3g.47gb    5702/47488 MiB BUSY
+GPU0 dev1 3g.47gb   38652/47488 MiB BUSY
+GPU1 dev0 3g.47gb   19236/47488 MiB BUSY
+GPU1 dev1 3g.47gb   17248/47488 MiB BUSY
+GPU2 dev0 3g.40gb    2680/40448 MiB BUSY
+GPU2 dev1 3g.40gb    7328/40448 MiB BUSY
+GPU3 dev0 3g.40gb   24378/40448 MiB BUSY
+GPU3 dev1 3g.40gb    8390/40448 MiB BUSY
+GPU4 dev0 1g.24gb    1845/22144 MiB BUSY
+GPU4 dev1 1g.24gb   12813/22144 MiB BUSY
+GPU4 dev2 1g.24gb    8733/22144 MiB BUSY
+GPU4 dev3 1g.24gb   12813/22144 MiB BUSY
+no free MIG slice with >= 20.0 GiB
+no free MIG slice >= 20 GiB (attempt 32); retrying in 120 s
+GPU0 dev0 3g.47gb    5702/47488 MiB BUSY
+GPU0 dev1 3g.47gb   38680/47488 MiB BUSY
+GPU1 dev0 3g.47gb   19236/47488 MiB BUSY
+GPU1 dev1 3g.47gb   17248/47488 MiB BUSY
+GPU2 dev0 3g.40gb    2680/40448 MiB BUSY
+GPU2 dev1 3g.40gb    7328/40448 MiB BUSY
+GPU3 dev0 3g.40gb   24378/40448 MiB BUSY
+GPU3 dev1 3g.40gb    8390/40448 MiB BUSY
+GPU4 dev0 1g.24gb    1845/22144 MiB BUSY
+GPU4 dev1 1g.24gb   12813/22144 MiB BUSY
+GPU4 dev2 1g.24gb    8733/22144 MiB BUSY
+GPU4 dev3 1g.24gb   12813/22144 MiB BUSY
+no free MIG slice with >= 20.0 GiB
+no free MIG slice >= 20 GiB (attempt 33); retrying in 120 s
+GPU0 dev0 3g.47gb    5702/47488 MiB BUSY
+GPU0 dev1 3g.47gb   38680/47488 MiB BUSY
+GPU1 dev0 3g.47gb   19236/47488 MiB BUSY
+GPU1 dev1 3g.47gb   17248/47488 MiB BUSY
+GPU2 dev0 3g.40gb    2680/40448 MiB BUSY
+GPU2 dev1 3g.40gb    7328/40448 MiB BUSY
+GPU3 dev0 3g.40gb   24378/40448 MiB BUSY
+GPU3 dev1 3g.40gb    8390/40448 MiB BUSY
+GPU4 dev0 1g.24gb    1845/22144 MiB BUSY
+GPU4 dev1 1g.24gb   12813/22144 MiB BUSY
+GPU4 dev2 1g.24gb    8733/22144 MiB BUSY
+GPU4 dev3 1g.24gb   12813/22144 MiB BUSY
+no free MIG slice with >= 20.0 GiB
+no free MIG slice >= 20 GiB (attempt 34); retrying in 120 s
+GPU0 dev0 3g.47gb    5702/47488 MiB BUSY
+GPU0 dev1 3g.47gb   38680/47488 MiB BUSY
+GPU1 dev0 3g.47gb   19236/47488 MiB BUSY
+GPU1 dev1 3g.47gb   17248/47488 MiB BUSY
+GPU2 dev0 3g.40gb    2680/40448 MiB BUSY
+GPU2 dev1 3g.40gb    7328/40448 MiB BUSY
+GPU3 dev0 3g.40gb   24378/40448 MiB BUSY
+GPU3 dev1 3g.40gb    8390/40448 MiB BUSY
+GPU4 dev0 1g.24gb    1845/22144 MiB BUSY
+GPU4 dev1 1g.24gb   12813/22144 MiB BUSY
+GPU4 dev2 1g.24gb    8733/22144 MiB BUSY
+GPU4 dev3 1g.24gb   12813/22144 MiB BUSY
+no free MIG slice with >= 20.0 GiB
+no free MIG slice >= 20 GiB (attempt 35); retrying in 120 s
+GPU0 dev0 3g.47gb    5702/47488 MiB BUSY
+GPU0 dev1 3g.47gb   38680/47488 MiB BUSY
+GPU1 dev0 3g.47gb   19236/47488 MiB BUSY
+GPU1 dev1 3g.47gb   17248/47488 MiB BUSY
+GPU2 dev0 3g.40gb    2680/40448 MiB BUSY
+GPU2 dev1 3g.40gb    7328/40448 MiB BUSY
+GPU3 dev0 3g.40gb   24378/40448 MiB BUSY
+GPU3 dev1 3g.40gb    8390/40448 MiB BUSY
+GPU4 dev0 1g.24gb    1845/22144 MiB BUSY
+GPU4 dev1 1g.24gb   12813/22144 MiB BUSY
+GPU4 dev2 1g.24gb    8733/22144 MiB BUSY
+GPU4 dev3 1g.24gb   12813/22144 MiB BUSY
+no free MIG slice with >= 20.0 GiB
+no free MIG slice >= 20 GiB (attempt 36); retrying in 120 s
+GPU0 dev0 3g.47gb    5702/47488 MiB BUSY
+GPU0 dev1 3g.47gb   38680/47488 MiB BUSY
+GPU1 dev0 3g.47gb   19236/47488 MiB BUSY
+GPU1 dev1 3g.47gb   17248/47488 MiB BUSY
+GPU2 dev0 3g.40gb    2680/40448 MiB BUSY
+GPU2 dev1 3g.40gb    7328/40448 MiB BUSY
+GPU3 dev0 3g.40gb   24378/40448 MiB BUSY
+GPU3 dev1 3g.40gb    8390/40448 MiB BUSY
+GPU4 dev0 1g.24gb    1845/22144 MiB BUSY
+GPU4 dev1 1g.24gb   12813/22144 MiB BUSY
+GPU4 dev2 1g.24gb    8733/22144 MiB BUSY
+GPU4 dev3 1g.24gb   12813/22144 MiB BUSY
+no free MIG slice with >= 20.0 GiB
+no free MIG slice >= 20 GiB (attempt 37); retrying in 120 s
+GPU0 dev0 3g.47gb    5702/47488 MiB BUSY
+GPU0 dev1 3g.47gb   38680/47488 MiB BUSY
+GPU1 dev0 3g.47gb   19236/47488 MiB BUSY
+GPU1 dev1 3g.47gb   17248/47488 MiB BUSY
+GPU2 dev0 3g.40gb    2680/40448 MiB BUSY
+GPU2 dev1 3g.40gb    7328/40448 MiB BUSY
+GPU3 dev0 3g.40gb   24378/40448 MiB BUSY
+GPU3 dev1 3g.40gb    8390/40448 MiB BUSY
+GPU4 dev0 1g.24gb    1845/22144 MiB BUSY
+GPU4 dev1 1g.24gb   12813/22144 MiB BUSY
+GPU4 dev2 1g.24gb    8733/22144 MiB BUSY
+GPU4 dev3 1g.24gb   12813/22144 MiB BUSY
+no free MIG slice with >= 20.0 GiB
+no free MIG slice >= 20 GiB (attempt 38); retrying in 120 s
+GPU0 dev0 3g.47gb    5702/47488 MiB BUSY
+GPU0 dev1 3g.47gb   38680/47488 MiB BUSY
+GPU1 dev0 3g.47gb   19236/47488 MiB BUSY
+GPU1 dev1 3g.47gb   17248/47488 MiB BUSY
+GPU2 dev0 3g.40gb    2680/40448 MiB BUSY
+GPU2 dev1 3g.40gb    7328/40448 MiB BUSY
+GPU3 dev0 3g.40gb   24378/40448 MiB BUSY
+GPU3 dev1 3g.40gb    8390/40448 MiB BUSY
+GPU4 dev0 1g.24gb    1845/22144 MiB BUSY
+GPU4 dev1 1g.24gb   12813/22144 MiB BUSY
+GPU4 dev2 1g.24gb    8733/22144 MiB BUSY
+GPU4 dev3 1g.24gb   12813/22144 MiB BUSY
+no free MIG slice with >= 20.0 GiB
+no free MIG slice >= 20 GiB (attempt 39); retrying in 120 s
+GPU0 dev0 3g.47gb    5702/47488 MiB BUSY
+GPU0 dev1 3g.47gb   38680/47488 MiB BUSY
+GPU1 dev0 3g.47gb   19236/47488 MiB BUSY
+GPU1 dev1 3g.47gb   17248/47488 MiB BUSY
+GPU2 dev0 3g.40gb    5314/40448 MiB BUSY
+GPU2 dev1 3g.40gb    7328/40448 MiB BUSY
+GPU3 dev0 3g.40gb   24378/40448 MiB BUSY
+GPU3 dev1 3g.40gb    8390/40448 MiB BUSY
+GPU4 dev0 1g.24gb    1845/22144 MiB BUSY
+GPU4 dev1 1g.24gb   12813/22144 MiB BUSY
+GPU4 dev2 1g.24gb      18/22144 MiB idle
+GPU4 dev3 1g.24gb   12813/22144 MiB BUSY
+job 37726.master on MIG-c7e12075-054a-5bc9-89e9-896eab5f7528 (Mon Oct 26 05:59:42 IST 2026)
+GPU 0: NVIDIA H100 NVL (UUID: GPU-28bcc0ad-8e90-efc9-645e-b546abe3fefc)
+  MIG 3g.47gb     Device  0: (UUID: MIG-4d38d5cf-c802-5308-80b8-251f3cec7480)
+  MIG 3g.47gb     Device  1: (UUID: MIG-9b919b48-2562-5791-8778-080ddb153351)
+GPU 1: NVIDIA H100 NVL (UUID: GPU-6f505f9b-9b65-a96d-bd8c-8c8671f72cda)
+  MIG 3g.47gb     Device  0: (UUID: MIG-2f219700-5dc6-59eb-81ef-2bb9414d3ec0)
+  MIG 3g.47gb     Device  1: (UUID: MIG-569925cc-5048-5da0-9de5-70d720535aba)
+GPU 2: NVIDIA H100 PCIe (UUID: GPU-63af0eea-3926-506e-5128-9a7f8af88ea6)
+  MIG 3g.40gb     Device  0: (UUID: MIG-c747c071-8b61-5993-a5e0-33f4b566bd6e)
+  MIG 3g.40gb     Device  1: (UUID: MIG-110b5c2d-162d-5ada-814c-2aef6f9812f1)
+GPU 3: NVIDIA H100 PCIe (UUID: GPU-a2ee61d0-205e-2913-d3f8-10c7e81b6304)
+  MIG 3g.40gb     Device  0: (UUID: MIG-5eef67d0-7e58-5016-8973-1bf2618f6d54)
+  MIG 3g.40gb     Device  1: (UUID: MIG-98a11fbb-7fcd-5fc9-b30f-f199445f5ddb)
+GPU 4: NVIDIA H100 NVL (UUID: GPU-f950c0e9-ae75-9970-ac82-b1a4bf5d4299)
+  MIG 1g.24gb     Device  0: (UUID: MIG-004fd09c-9a79-5488-bc35-54fb8de861f1)
+  MIG 1g.24gb     Device  1: (UUID: MIG-32c916d8-1eff-5d16-963e-c216a6b6ba8e)
+  MIG 1g.24gb     Device  2: (UUID: MIG-c7e12075-054a-5bc9-89e9-896eab5f7528)
+  MIG 1g.24gb     Device  3: (UUID: MIG-120f9b9b-0801-5682-9fd3-e1539b9823c6)
+GPU 5: NVIDIA H100 NVL (UUID: GPU-e1df975a-3c1b-ed1f-8803-08f5c22da8ae)
+GPU 6: NVIDIA H100 NVL (UUID: GPU-494e58c5-04f6-cd47-44b4-50803c2dfacb)
+GPU 7: NVIDIA H100 NVL (UUID: GPU-20df829c-b962-445a-1248-1e4e638cbc38)
+771 questions with at least one readable image
+Loading weights:   0%|          | 0/733 [00:00<?, ?it/s]Loading weights: 100%|██████████| 733/733 [00:00<00:00, 10688.93it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+4/771 acc so far 0.750 4s
+[transformers] The channel dimension is ambiguous. Got image shape torch.Size([3, 1, 1]). Assuming channels are the first dimension. Use the [input_data_format](https://huggingface.co/docs/transformers/main/internal/image_processing_utils#transformers.image_transforms.rescale.input_data_format) parameter to assign the channel dimension.
+204/771 acc so far 0.657 123s
+404/771 acc so far 0.641 240s
+604/771 acc so far 0.644 357s
+{
+ "model": "OpenGVLab/InternVL3-1B-hf",
+ "adapter": null,
+ "n": 771,
+ "accuracy": 0.6381322957198443,
+ "by_qtype": {
+  "insect/pest": 0.6736111111111112,
+  "management instructions": 0.7177914110429447,
+  "species": 0.5517241379310345,
+  "symptom/visual description": 0.7318435754189944,
+  "disease/issue identification": 0.4785714285714286
+ },
+ "seconds": 437.0553066730499,
+ "peak_mem_gib": 2.773937225341797
+}
+771 questions with at least one readable image
+Loading weights:   0%|          | 0/733 [00:00<?, ?it/s]Loading weights:  37%|███▋      | 273/733 [00:00<00:00, 2671.00it/s]Loading weights:  74%|███████▍  | 541/733 [00:00<00:00, 2652.00it/s]Loading weights: 100%|██████████| 733/733 [00:00<00:00, 2881.55it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+4/771 acc so far 0.500 4s
+[transformers] The channel dimension is ambiguous. Got image shape torch.Size([3, 1, 1]). Assuming channels are the first dimension. Use the [input_data_format](https://huggingface.co/docs/transformers/main/internal/image_processing_utils#transformers.image_transforms.rescale.input_data_format) parameter to assign the channel dimension.
+204/771 acc so far 0.475 133s
+404/771 acc so far 0.473 261s
+604/771 acc so far 0.488 385s
+{
+ "model": "ckpt/e4/sft_s0/model",
+ "adapter": null,
+ "n": 771,
+ "accuracy": 0.4876783398184176,
+ "by_qtype": {
+  "insect/pest": 0.4652777777777778,
+  "management instructions": 0.5644171779141104,
+  "species": 0.3793103448275862,
+  "symptom/visual description": 0.6871508379888268,
+  "disease/issue identification": 0.2785714285714286
+ },
+ "seconds": 481.3685371875763,
+ "peak_mem_gib": 2.773937225341797
+}
+771 questions with at least one readable image
+Loading weights:   0%|          | 0/733 [00:00<?, ?it/s]Loading weights: 100%|██████████| 733/733 [00:00<00:00, 9170.13it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+4/771 acc so far 0.250 4s
+[transformers] The channel dimension is ambiguous. Got image shape torch.Size([3, 1, 1]). Assuming channels are the first dimension. Use the [input_data_format](https://huggingface.co/docs/transformers/main/internal/image_processing_utils#transformers.image_transforms.rescale.input_data_format) parameter to assign the channel dimension.
+204/771 acc so far 0.431 128s
+404/771 acc so far 0.455 251s
+604/771 acc so far 0.465 377s
+{
+ "model": "ckpt/e4c/gkd_rkl_cb_s0/model",
+ "adapter": null,
+ "n": 771,
+ "accuracy": 0.46303501945525294,
+ "by_qtype": {
+  "insect/pest": 0.5416666666666666,
+  "management instructions": 0.5460122699386503,
+  "species": 0.3103448275862069,
+  "symptom/visual description": 0.5642458100558659,
+  "disease/issue identification": 0.3142857142857143
+ },
+ "seconds": 467.8203155994415,
+ "peak_mem_gib": 2.773937225341797
+}
+771 questions with at least one readable image
+Loading weights:   0%|          | 0/733 [00:00<?, ?it/s]Loading weights: 100%|██████████| 733/733 [00:00<00:00, 13788.27it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+4/771 acc so far 0.250 4s
+[transformers] The channel dimension is ambiguous. Got image shape torch.Size([3, 1, 1]). Assuming channels are the first dimension. Use the [input_data_format](https://huggingface.co/docs/transformers/main/internal/image_processing_utils#transformers.image_transforms.rescale.input_data_format) parameter to assign the channel dimension.
+204/771 acc so far 0.500 128s
+404/771 acc so far 0.495 255s
+604/771 acc so far 0.500 376s
+{
+ "model": "ckpt/f01/test_vis_s0/model",
+ "adapter": null,
+ "n": 771,
+ "accuracy": 0.5006485084306096,
+ "by_qtype": {
+  "insect/pest": 0.5,
+  "management instructions": 0.5705521472392638,
+  "species": 0.41379310344827586,
+  "symptom/visual description": 0.6759776536312849,
+  "disease/issue identification": 0.2857142857142857
+ },
+ "seconds": 464.43066692352295,
+ "peak_mem_gib": 2.773937225341797
+}
+771 questions with at least one readable image
+Loading weights:   0%|          | 0/729 [00:00<?, ?it/s]Loading weights: 100%|██████████| 729/729 [00:00<00:00, 7807.91it/s]
+/Data1/it_25201809/agrivlm/.venv/lib/python3.12/site-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+2/771 acc so far 1.000 2s
+[transformers] The channel dimension is ambiguous. Got image shape torch.Size([3, 1, 1]). Assuming channels are the first dimension. Use the [input_data_format](https://huggingface.co/docs/transformers/main/internal/image_processing_utils#transformers.image_transforms.rescale.input_data_format) parameter to assign the channel dimension.
+102/771 acc so far 0.843 82s
+202/771 acc so far 0.842 148s
+302/771 acc so far 0.825 219s
+402/771 acc so far 0.818 292s
+502/771 acc so far 0.817 361s
+602/771 acc so far 0.802 432s
+702/771 acc so far 0.796 493s
+{
+ "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+ "adapter": null,
+ "n": 771,
+ "accuracy": 0.7963683527885862,
+ "by_qtype": {
+  "insect/pest": 0.7708333333333334,
+  "management instructions": 0.8404907975460123,
+  "species": 0.8206896551724138,
+  "symptom/visual description": 0.8379888268156425,
+  "disease/issue identification": 0.6928571428571428
+ },
+ "seconds": 533.7979953289032,
+ "peak_mem_gib": 15.78996467590332
+}
+771 questions with at least one readable image
+Loading weights:   0%|          | 0/729 [00:00<?, ?it/s]Loading weights:  90%|████████▉ | 654/729 [00:00<00:00, 6536.73it/s]Loading weights: 100%|██████████| 729/729 [00:00<00:00, 7155.49it/s]
+/Data1/it_25201809/agrivlm/.venv/lib/python3.12/site-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+2/771 acc so far 1.000 2s
+[transformers] The channel dimension is ambiguous. Got image shape torch.Size([3, 1, 1]). Assuming channels are the first dimension. Use the [input_data_format](https://huggingface.co/docs/transformers/main/internal/image_processing_utils#transformers.image_transforms.rescale.input_data_format) parameter to assign the channel dimension.
+102/771 acc so far 0.794 68s
+202/771 acc so far 0.807 129s
+302/771 acc so far 0.795 191s
+402/771 acc so far 0.791 253s
+502/771 acc so far 0.793 315s
+602/771 acc so far 0.799 377s
+702/771 acc so far 0.795 431s
+{
+ "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+ "adapter": "ckpt/e2/teacher/adapter",
+ "n": 771,
+ "accuracy": 0.7976653696498055,
+ "by_qtype": {
+  "insect/pest": 0.7222222222222222,
+  "management instructions": 0.852760736196319,
+  "species": 0.8068965517241379,
+  "symptom/visual description": 0.8715083798882681,
+  "disease/issue identification": 0.7071428571428572
+ },
+ "seconds": 468.08798813819885,
+ "peak_mem_gib": 16.648510456085205
+}
+{
+ "n": 771,
+ "models": {
+  "zs_internvl3_1b": {
+   "acc": 63.81322957198443,
+   "ci": [
+    60.311284046692606,
+    67.18547341115433
+   ],
+   "by_qtype": {
+    "disease/issue identification": 47.85714285714286,
+    "insect/pest": 67.36111111111111,
+    "management instructions": 71.77914110429448,
+    "species": 55.172413793103445,
+    "symptom/visual description": 73.18435754189943
+   },
+   "error_auroc": 0.7712394731474197
+  },
+  "sft_s0": {
+   "acc": 48.76783398184176,
+   "ci": [
+    45.26588845654994,
+    52.2697795071336
+   ],
+   "by_qtype": {
+    "disease/issue identification": 27.857142857142858,
+    "insect/pest": 46.52777777777778,
+    "management instructions": 56.44171779141104,
+    "species": 37.93103448275862,
+    "symptom/visual description": 68.71508379888269
+   },
+   "error_auroc": 0.6779962294640453
+  },
+  "ours_s0": {
+   "acc": 46.30350194552529,
+   "ci": [
+    42.80155642023346,
+    49.80544747081712
+   ],
+   "by_qtype": {
+    "disease/issue identification": 31.428571428571427,
+    "insect/pest": 54.166666666666664,
+    "management instructions": 54.601226993865026,
+    "species": 31.03448275862069,
+    "symptom/visual description": 56.424581005586596
+   },
+   "error_auroc": 0.6765517801323427
+  },
+  "vis_s0": {
+   "acc": 50.06485084306096,
+   "ci": [
+    46.56290531776913,
+    53.56679636835279
+   ],
+   "by_qtype": {
+    "disease/issue identification": 28.57142857142857,
+    "insect/pest": 50.0,
+    "management instructions": 57.05521472392638,
+    "species": 41.37931034482759,
+    "symptom/visual description": 67.59776536312849
+   },
+   "error_auroc": 0.6295471368010228
+  },
+  "zs_qwen7b": {
+   "acc": 79.63683527885863,
+   "ci": [
+    76.7833981841764,
+    82.49027237354085
+   ],
+   "by_qtype": {
+    "disease/issue identification": 69.28571428571428,
+    "insect/pest": 77.08333333333334,
+    "management instructions": 84.04907975460122,
+    "species": 82.06896551724138,
+    "symptom/visual description": 83.79888268156425
+   },
+   "error_auroc": 0.8292184485155294
+  },
+  "teacher": {
+   "acc": 79.76653696498055,
+   "ci": [
+    76.91309987029832,
+    82.61997405966277
+   ],
+   "by_qtype": {
+    "disease/issue identification": 70.71428571428572,
+    "insect/pest": 72.22222222222221,
+    "management instructions": 85.2760736196319,
+    "species": 80.6896551724138,
+    "symptom/visual description": 87.15083798882681
+   },
+   "error_auroc": 0.8441213258286429
+  }
+ },
+ "paired_p": {
+  "sft_s0 vs zs_internvl3_1b": 0.0,
+  "ours_s0 vs zs_internvl3_1b": 0.0,
+  "ours_s0 vs sft_s0": 0.1426,
+  "vis_s0 vs sft_s0": 0.296,
+  "teacher vs zs_qwen7b": 0.9614,
+  "teacher vs ours_s0": 0.0
+ },
+ "cascade": {
+  "ours_s0->teacher": {
+   "0.1": {
+    "cascade": 51.23216601815823,
+    "random": 49.64980544747082,
+    "p_vs_cloud": 0.0
+   },
+   "0.2": {
+    "cascade": 55.6420233463035,
+    "random": 52.996108949416346,
+    "p_vs_cloud": 0.0
+   },
+   "0.3": {
+    "cascade": 59.66277561608301,
+    "random": 56.34241245136187,
+    "p_vs_cloud": 0.0
+   },
+   "0.5": {
+    "cascade": 68.8715953307393,
+    "random": 63.035019455252915,
+    "p_vs_cloud": 0.0
+   },
+   "edge": 46.30350194552529,
+   "cloud": 79.76653696498055
+  },
+  "ours_s0->zs_qwen7b": {
+   "0.1": {
+    "cascade": 51.36186770428015,
+    "random": 49.63683527885863,
+    "p_vs_cloud": 0.0
+   },
+   "0.2": {
+    "cascade": 55.512321660181584,
+    "random": 52.97016861219196,
+    "p_vs_cloud": 0.0
+   },
+   "0.3": {
+    "cascade": 59.143968871595334,
+    "random": 56.30350194552529,
+    "p_vs_cloud": 0.0
+   },
+   "0.5": {
+    "cascade": 67.96368352788586,
+    "random": 62.970168612191955,
+    "p_vs_cloud": 0.0
+   },
+   "edge": 46.30350194552529,
+   "cloud": 79.63683527885863
+  },
+  "zs_internvl3_1b->zs_qwen7b": {
+   "0.1": {
+    "cascade": 66.01815823605706,
+    "random": 65.39559014267185,
+    "p_vs_cloud": 0.0
+   },
+   "0.2": {
+    "cascade": 69.39040207522697,
+    "random": 66.97795071335926,
+    "p_vs_cloud": 0.0
+   },
+   "0.3": {
+    "cascade": 72.37354085603113,
+    "random": 68.56031128404668,
+    "p_vs_cloud": 0.0
+   },
+   "0.5": {
+    "cascade": 77.56160830090792,
+    "random": 71.72503242542152,
+    "p_vs_cloud": 0.0458
+   },
+   "edge": 63.81322957198443,
+   "cloud": 79.63683527885863
+  }
+ }
+}
+done Mon Oct 26 07:24:00 IST 2026

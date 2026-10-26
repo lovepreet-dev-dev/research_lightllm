@@ -1,0 +1,18 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/Data1/it_25201809/data/agmmu/agmmu_e_filtered_hf1.json
+/Data1/it_25201809/data/agmmu/README.md
+772 questions, 1639 image refs
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/Data1/it_25201809/data/agmmu/images.tar.gz
+copied_images/
+copied_images/738049/
+copied_images/738049/738049_3.png
+tar: *images/871135/871135_2.png: Not found in archive
+tar: *images/871135/871135_1.png: Not found in archive
+tar: *images/874748/874748_2.png: Not found in archive
+tar: *images/874748/874748_1.png: Not found in archive
+tar: Exiting with failure status due to previous errors
+tar reported missing members (checked below)
+find: '/Data1/it_25201809/data/agmmu/images': No such file or directory
+extracted 0 of 1639 evaluation images
+17G	/Data1/it_25201809/data/agmmu

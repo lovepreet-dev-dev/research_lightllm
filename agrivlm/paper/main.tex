@@ -41,7 +41,9 @@ $p<0.001$; open F1 \hoSftSeenOpen\,$\to$\,\hoOursSeenOpen, $p=0.013$). Third, th
 probabilities predict its errors (AUROC \errAuroc) at no extra cost; escalating the 30\% least
 confident queries to the cloud teacher yields \casThirtySys{} VQA score versus \casThirtyTeacher{}
 for always using the teacher (difference not significant) and \casThirtyRand{} for random escalation,
-while the student needs 8--15$\times$ less GPU memory than the teacher. We also report where the
+while the student needs 8--15$\times$ less GPU memory than the teacher. On a second benchmark built from
+real farmer questions (AgMMU), escalation still beats random routing, but full fine-tuning lowers the small
+student's zero-shot accuracy there from \agmZs\% to \agmOurs--\agmVis\%, whereas the LoRA teacher loses none. We also report where the
 approach fails: confidence does not flag questions about unseen diseases, and CPU-only inference still needs
 \cpuLatOne\,s per query with a single image tile. Code, predictions and analysis scripts are released.
 \end{abstract}
@@ -366,6 +368,28 @@ single tile halves this to \cpuLatOne\,s at \cpuOneClosed\% closed accuracy and 
 1.3 points of the four-tile setting on the same CPU; dynamic int8 weights reach 1.8\,s but cost 5--10
 points (Table~\ref{tab:extra}).
 
+\subsection{Transfer to a second benchmark (AgMMU)}
+\begin{table}[t]
+\centering
+\caption{Zero-shot transfer to AgMMU~\cite{gauba2025agmmu} (\nAgm{} four-option questions from real
+grower--expert dialogues, 1--3 images each; accuracy in \%, by topic). No model is trained on AgMMU.}
+\label{tab:agmmu}
+\resizebox{\columnwidth}{!}{\input{generated/tab_agmmu.tex}}
+\end{table}
+VQA-Bench is small and was built by the same group as its training data, so we also evaluate all models,
+without further training, on the multiple-choice part of AgMMU~\cite{gauba2025agmmu}, which is distilled
+from real questions that growers sent to Cooperative Extension experts. Predictions are the most probable
+option letter from one forward pass, and that probability is the edge confidence.
+Table~\ref{tab:agmmu} shows a clear cost of specialisation for the small model: InternVL3-1B answers
+\agmZs\% zero-shot, but after full fine-tuning on Agri-LLaVA data our students reach only \agmSft\% (SFT),
+\agmOurs\% (on-policy KD) and \agmVis\% (unfrozen vision encoder), a significant drop ($p<0.001$) that is
+largest for disease identification. The LoRA-adapted teacher, in contrast, keeps its zero-shot accuracy
+(\agmTeacher\% vs.\ \agmZsSeven\%): parameter-efficient adaptation of the large model preserves general
+knowledge, whereas full fine-tuning of the small model overwrites it. Escalation remains useful across
+benchmarks: sending the 30\% least confident questions from the KD student to the teacher gives
+\agmCasThirty\% versus \agmRandThirty\% for random escalation (\agmCasHalf\% vs.\ \agmRandHalf\% at 50\%),
+but the confidence is a weaker error detector here (AUROC \agmErrAuroc{} vs.\ \errAuroc{} in domain).
+
 \subsection{Additional analyses}
 \begin{table}[t]
 \centering
@@ -402,8 +426,12 @@ category labels and may mention the same diseases, so ``held-out'' means unseen 
 supervision rather than unseen by the model.
 
 \textbf{Comparisons.} Prior-work rows come from their papers with their own prompts; our zero-shot rows
-show that the prompt alone does not explain our gains. Only one benchmark is used; CDDM~\cite{liu2024cddm}
-would test generality but its licence and data access were not settled in time.
+show that the prompt alone does not explain our gains. Training uses one benchmark family; AgMMU tests transfer
+but only in multiple-choice form, and CDDM~\cite{liu2024cddm} could not be obtained under a clear licence.
+
+\textbf{Forgetting.} Full fine-tuning makes the 0.9B student a specialist for the Agri-LLaVA question style
+and costs general agricultural knowledge (Table~\ref{tab:agmmu}); a deployed edge model should be adapted
+with a method that preserves it, such as LoRA or weight interpolation~\cite{wortsman2022wiseft}.
 
 %======================================================================
 \section{Conclusion}

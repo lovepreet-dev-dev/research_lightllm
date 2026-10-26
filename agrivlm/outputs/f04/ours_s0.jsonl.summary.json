@@ -1,0 +1,15 @@
+{
+ "model": "ckpt/e4c/gkd_rkl_cb_s0/model",
+ "adapter": null,
+ "n": 771,
+ "accuracy": 0.46303501945525294,
+ "by_qtype": {
+  "insect/pest": 0.5416666666666666,
+  "management instructions": 0.5460122699386503,
+  "species": 0.3103448275862069,
+  "symptom/visual description": 0.5642458100558659,
+  "disease/issue identification": 0.3142857142857143
+ },
+ "seconds": 467.8203155994415,
+ "peak_mem_gib": 2.773937225341797
+}

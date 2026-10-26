@@ -9,6 +9,7 @@ bootstrap over test questions (10k resamples) on seed-averaged per-question scor
 import argparse
 import glob
 import json
+import shutil
 import sys
 from pathlib import Path
 
@@ -377,6 +378,31 @@ def main() -> None:
         (out / "tab_extra.tex").write_text("\n".join(["\\begin{tabular}{lccc}", "\\toprule",
             "Variant & Closed & Open F1 & Note \\\\", "\\midrule", *extra, "\\bottomrule", "\\end{tabular}"]) + "\n")
 
+    # ---------------- Cross-benchmark transfer: AgMMU (plan 04) and WiSE-FT (plan 05) ----------------
+    agm = Path("outputs/f04/agmmu.json")
+    if agm.exists():
+        g = json.loads(agm.read_text())
+        num["agmmu"] = g
+        names = [("zs_internvl3_1b", "InternVL3-1B, zero-shot"), ("sft_s0", "Student SFT (Agri-LLaVA)"),
+                 ("ours_s0", "Student on-policy KD + CB"), ("vis_s0", "Student SFT, unfrozen vision"),
+                 ("zs_qwen7b", "Qwen2.5-VL-7B, zero-shot"), ("teacher", "Teacher (7B + LoRA)")]
+        qt = list(next(iter(g["models"].values()))["by_qtype"])
+        short = {"disease/issue identification": "Disease", "insect/pest": "Insect", "management instructions": "Manage.",
+                 "species": "Species", "symptom/visual description": "Symptom"}
+        al = ["\\begin{tabular}{l" + "c" * (len(qt) + 1) + "}", "\\toprule",
+              "Model & All & " + " & ".join(short.get(t, t) for t in qt) + " \\\\", "\\midrule"]
+        for k, lab in names:
+            if k in g["models"]:
+                m = g["models"][k]
+                al.append(f"{lab} & {m['acc']:.1f} & " + " & ".join(f"{m['by_qtype'][t]:.1f}" for t in qt) + " \\\\")
+        al += ["\\bottomrule", "\\end{tabular}"]
+        (out / "tab_agmmu.tex").write_text("\n".join(al) + "\n")
+    wise = Path("outputs/f05/wise.json")
+    if wise.exists():
+        num["wise"] = json.loads(wise.read_text())
+        shutil.copy("outputs/f05/tab_wise.tex", out / "tab_wise.tex")
+        shutil.copy("outputs/f05/fig_wise.pdf", out / "fig_wise.pdf")
+
     # ---------------- Deployment (E6) ----------------
     dep = {Path(f).stem: json.loads(Path(f).read_text()) for f in glob.glob("outputs/e6/*.json")}
     num["deploy"] = dep
@@ -445,6 +471,13 @@ def main() -> None:
                    mac("cpuOneOpen", num["f03"]["fp32_t1"]["open"])]
     if "f01" in num:
         macros += [mac("visOpen", float(np.mean(num["f01"]["new"]["open"]))), mac("pVisOpen", num["f01"]["p_open"], 2)]
+    if "agmmu" in num:
+        gm, gc = num["agmmu"]["models"], num["agmmu"]["cascade"]["ours_s0->teacher"]
+        macros += [mac("agmZs", gm["zs_internvl3_1b"]["acc"]), mac("agmSft", gm["sft_s0"]["acc"]), mac("agmOurs", gm["ours_s0"]["acc"]),
+                   mac("agmVis", gm["vis_s0"]["acc"]), mac("agmZsSeven", gm["zs_qwen7b"]["acc"]), mac("agmTeacher", gm["teacher"]["acc"]),
+                   mac("agmCasThirty", gc["0.3"]["cascade"]), mac("agmRandThirty", gc["0.3"]["random"]),
+                   mac("agmCasHalf", gc["0.5"]["cascade"]), mac("agmRandHalf", gc["0.5"]["random"]),
+                   mac("agmErrAuroc", gm["ours_s0"]["error_auroc"], 2), f"\\newcommand{{\\nAgm}}{{{num['agmmu']['n']}}}"]
     if "f02" in num:
         macros += [mac("routerThirty", num["f02"]["logistic"]["0.3"]), mac("pRouter", num["f02"]["p_logistic_vs_heuristic"]["0.3"], 2)]
     (out / "numbers.tex").write_text("\n".join(m for m in macros if m) + "\n")

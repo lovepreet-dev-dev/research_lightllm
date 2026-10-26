@@ -1,0 +1,15 @@
+{
+ "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+ "adapter": "ckpt/e2/teacher/adapter",
+ "n": 771,
+ "accuracy": 0.7976653696498055,
+ "by_qtype": {
+  "insect/pest": 0.7222222222222222,
+  "management instructions": 0.852760736196319,
+  "species": 0.8068965517241379,
+  "symptom/visual description": 0.8715083798882681,
+  "disease/issue identification": 0.7071428571428572
+ },
+ "seconds": 468.08798813819885,
+ "peak_mem_gib": 16.648510456085205
+}

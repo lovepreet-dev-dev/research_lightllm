@@ -1,0 +1,177 @@
+{
+ "n": 771,
+ "models": {
+  "zs_internvl3_1b": {
+   "acc": 63.81322957198443,
+   "ci": [
+    60.311284046692606,
+    67.18547341115433
+   ],
+   "by_qtype": {
+    "disease/issue identification": 47.85714285714286,
+    "insect/pest": 67.36111111111111,
+    "management instructions": 71.77914110429448,
+    "species": 55.172413793103445,
+    "symptom/visual description": 73.18435754189943
+   },
+   "error_auroc": 0.7712394731474197
+  },
+  "sft_s0": {
+   "acc": 48.76783398184176,
+   "ci": [
+    45.26588845654994,
+    52.2697795071336
+   ],
+   "by_qtype": {
+    "disease/issue identification": 27.857142857142858,
+    "insect/pest": 46.52777777777778,
+    "management instructions": 56.44171779141104,
+    "species": 37.93103448275862,
+    "symptom/visual description": 68.71508379888269
+   },
+   "error_auroc": 0.6779962294640453
+  },
+  "ours_s0": {
+   "acc": 46.30350194552529,
+   "ci": [
+    42.80155642023346,
+    49.80544747081712
+   ],
+   "by_qtype": {
+    "disease/issue identification": 31.428571428571427,
+    "insect/pest": 54.166666666666664,
+    "management instructions": 54.601226993865026,
+    "species": 31.03448275862069,
+    "symptom/visual description": 56.424581005586596
+   },
+   "error_auroc": 0.6765517801323427
+  },
+  "vis_s0": {
+   "acc": 50.06485084306096,
+   "ci": [
+    46.56290531776913,
+    53.56679636835279
+   ],
+   "by_qtype": {
+    "disease/issue identification": 28.57142857142857,
+    "insect/pest": 50.0,
+    "management instructions": 57.05521472392638,
+    "species": 41.37931034482759,
+    "symptom/visual description": 67.59776536312849
+   },
+   "error_auroc": 0.6295471368010228
+  },
+  "zs_qwen7b": {
+   "acc": 79.63683527885863,
+   "ci": [
+    76.7833981841764,
+    82.49027237354085
+   ],
+   "by_qtype": {
+    "disease/issue identification": 69.28571428571428,
+    "insect/pest": 77.08333333333334,
+    "management instructions": 84.04907975460122,
+    "species": 82.06896551724138,
+    "symptom/visual description": 83.79888268156425
+   },
+   "error_auroc": 0.8292184485155294
+  },
+  "teacher": {
+   "acc": 79.76653696498055,
+   "ci": [
+    76.91309987029832,
+    82.61997405966277
+   ],
+   "by_qtype": {
+    "disease/issue identification": 70.71428571428572,
+    "insect/pest": 72.22222222222221,
+    "management instructions": 85.2760736196319,
+    "species": 80.6896551724138,
+    "symptom/visual description": 87.15083798882681
+   },
+   "error_auroc": 0.8441213258286429
+  }
+ },
+ "paired_p": {
+  "sft_s0 vs zs_internvl3_1b": 0.0,
+  "ours_s0 vs zs_internvl3_1b": 0.0,
+  "ours_s0 vs sft_s0": 0.1426,
+  "vis_s0 vs sft_s0": 0.296,
+  "teacher vs zs_qwen7b": 0.9614,
+  "teacher vs ours_s0": 0.0
+ },
+ "cascade": {
+  "ours_s0->teacher": {
+   "0.1": {
+    "cascade": 51.23216601815823,
+    "random": 49.64980544747082,
+    "p_vs_cloud": 0.0
+   },
+   "0.2": {
+    "cascade": 55.6420233463035,
+    "random": 52.996108949416346,
+    "p_vs_cloud": 0.0
+   },
+   "0.3": {
+    "cascade": 59.66277561608301,
+    "random": 56.34241245136187,
+    "p_vs_cloud": 0.0
+   },
+   "0.5": {
+    "cascade": 68.8715953307393,
+    "random": 63.035019455252915,
+    "p_vs_cloud": 0.0
+   },
+   "edge": 46.30350194552529,
+   "cloud": 79.76653696498055
+  },
+  "ours_s0->zs_qwen7b": {
+   "0.1": {
+    "cascade": 51.36186770428015,
+    "random": 49.63683527885863,
+    "p_vs_cloud": 0.0
+   },
+   "0.2": {
+    "cascade": 55.512321660181584,
+    "random": 52.97016861219196,
+    "p_vs_cloud": 0.0
+   },
+   "0.3": {
+    "cascade": 59.143968871595334,
+    "random": 56.30350194552529,
+    "p_vs_cloud": 0.0
+   },
+   "0.5": {
+    "cascade": 67.96368352788586,
+    "random": 62.970168612191955,
+    "p_vs_cloud": 0.0
+   },
+   "edge": 46.30350194552529,
+   "cloud": 79.63683527885863
+  },
+  "zs_internvl3_1b->zs_qwen7b": {
+   "0.1": {
+    "cascade": 66.01815823605706,
+    "random": 65.39559014267185,
+    "p_vs_cloud": 0.0
+   },
+   "0.2": {
+    "cascade": 69.39040207522697,
+    "random": 66.97795071335926,
+    "p_vs_cloud": 0.0
+   },
+   "0.3": {
+    "cascade": 72.37354085603113,
+    "random": 68.56031128404668,
+    "p_vs_cloud": 0.0
+   },
+   "0.5": {
+    "cascade": 77.56160830090792,
+    "random": 71.72503242542152,
+    "p_vs_cloud": 0.0458
+   },
+   "edge": 63.81322957198443,
+   "cloud": 79.63683527885863
+  }
+ }
+}

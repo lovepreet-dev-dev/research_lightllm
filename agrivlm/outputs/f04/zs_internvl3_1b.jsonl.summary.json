@@ -1,0 +1,15 @@
+{
+ "model": "OpenGVLab/InternVL3-1B-hf",
+ "adapter": null,
+ "n": 771,
+ "accuracy": 0.6381322957198443,
+ "by_qtype": {
+  "insect/pest": 0.6736111111111112,
+  "management instructions": 0.7177914110429447,
+  "species": 0.5517241379310345,
+  "symptom/visual description": 0.7318435754189944,
+  "disease/issue identification": 0.4785714285714286
+ },
+ "seconds": 437.0553066730499,
+ "peak_mem_gib": 2.773937225341797
+}
