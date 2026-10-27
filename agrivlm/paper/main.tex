@@ -43,7 +43,9 @@ confident queries to the cloud teacher yields \casThirtySys{} VQA score versus \
 for always using the teacher (difference not significant) and \casThirtyRand{} for random escalation,
 while the student needs 8--15$\times$ less GPU memory than the teacher. On a second benchmark built from
 real farmer questions (AgMMU), escalation still beats random routing, but full fine-tuning lowers the small
-student's zero-shot accuracy there from \agmZs\% to \agmOurs--\agmVis\%, whereas the LoRA teacher loses none. We also report where the
+student's zero-shot accuracy there from \agmZs\% to \agmOurs--\agmVis\%, whereas the LoRA teacher loses none; interpolating the
+student's fine-tuned and zero-shot weights (WiSE-FT) recovers \wiseHalfAgm\% while keeping \wiseHalfClosed\% / \wiseHalfOpen{}
+on VQA-Bench. We also report where the
 approach fails: confidence does not flag questions about unseen diseases, and CPU-only inference still needs
 \cpuLatOne\,s per query with a single image tile. Code, predictions and analysis scripts are released.
 \end{abstract}
@@ -390,6 +392,28 @@ benchmarks: sending the 30\% least confident questions from the KD student to th
 \agmCasThirty\% versus \agmRandThirty\% for random escalation (\agmCasHalf\% vs.\ \agmRandHalf\% at 50\%),
 but the confidence is a weaker error detector here (AUROC \agmErrAuroc{} vs.\ \errAuroc{} in domain).
 
+\begin{table}[t]
+\centering
+\caption{WiSE-FT~\cite{wortsman2022wiseft}: weights $(1-\alpha)\,\theta_{\mathrm{zero\text{-}shot}} + \alpha\,\theta_{\mathrm{fine\text{-}tuned}}$
+of the 0.9B student (seed 0, no further training), evaluated in domain (VQA-Bench) and out of domain (AgMMU).}
+\label{tab:wise}
+\resizebox{\columnwidth}{!}{\input{generated/tab_wise.tex}}
+\end{table}
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\columnwidth]{generated/fig_wise.pdf}
+\caption{In-domain vs.\ out-of-domain trade-off along the WiSE-FT interpolation path.}
+\label{fig:wise}
+\end{figure}
+\textbf{Undoing the forgetting.} Because the student is fully fine-tuned from InternVL3-1B, the two weight
+sets can simply be interpolated~\cite{wortsman2022wiseft}, with no further training
+(Table~\ref{tab:wise}, Fig.~\ref{fig:wise}). For the on-policy KD student, $\alpha=0.75$ keeps the in-domain
+scores of the fine-tuned model (\wiseTqClosed\% / \wiseTqOpen{}) and raises AgMMU from \agmOurs\% to \wiseTqAgm\%;
+$\alpha=0.5$ gives \wiseHalfClosed\% / \wiseHalfOpen{} on VQA-Bench---still well above every published system's
+open F1---while AgMMU stays within 1.5 points of the zero-shot model (\wiseHalfAgm\% vs.\ \agmZs\%); at
+$\alpha=0.25$ AgMMU even exceeds the zero-shot model (\wiseQAgm\%). The SFT student behaves the same way.
+These are single-seed results, and $\alpha$ was not tuned, so we report the whole curve.
+
 \subsection{Additional analyses}
 \begin{table}[t]
 \centering
@@ -430,8 +454,9 @@ show that the prompt alone does not explain our gains. Training uses one benchma
 but only in multiple-choice form, and CDDM~\cite{liu2024cddm} could not be obtained under a clear licence.
 
 \textbf{Forgetting.} Full fine-tuning makes the 0.9B student a specialist for the Agri-LLaVA question style
-and costs general agricultural knowledge (Table~\ref{tab:agmmu}); a deployed edge model should be adapted
-with a method that preserves it, such as LoRA or weight interpolation~\cite{wortsman2022wiseft}.
+and costs general agricultural knowledge (Table~\ref{tab:agmmu}); weight interpolation with the zero-shot
+model (Table~\ref{tab:wise}) removes most of this cost at no training expense and should be the default for a
+deployed edge model; we have not yet repeated it over seeds.
 
 %======================================================================
 \section{Conclusion}
@@ -443,7 +468,8 @@ significantly when part of the supervision was removed and helped most on rare c
 student's own token probabilities are a free and reliable signal of its errors: escalating its 30\%
 least confident answers to the cloud brings an edge--cloud system to within the noise of always using
 the 7B model while keeping 70\% of queries on a device that needs about 1--2\,GB of GPU memory.
-Detecting genuinely novel diseases and faster CPU-only inference (currently \cpuLatOne\,s per query)
+Full fine-tuning of the small model costs general agricultural knowledge, which simple weight interpolation
+largely restores. Detecting genuinely novel diseases and faster CPU-only inference (currently \cpuLatOne\,s per query)
 remain open problems.
 
 \section*{Acknowledgment}

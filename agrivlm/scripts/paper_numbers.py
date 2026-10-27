@@ -478,6 +478,12 @@ def main() -> None:
                    mac("agmCasThirty", gc["0.3"]["cascade"]), mac("agmRandThirty", gc["0.3"]["random"]),
                    mac("agmCasHalf", gc["0.5"]["cascade"]), mac("agmRandHalf", gc["0.5"]["random"]),
                    mac("agmErrAuroc", gm["ours_s0"]["error_auroc"], 2), f"\\newcommand{{\\nAgm}}{{{num['agmmu']['n']}}}"]
+    if "wise" in num:
+        w = {m: {p["alpha"]: p for p in pts} for m, pts in num["wise"].items()}
+        macros += [mac("wiseHalfClosed", w["ours"][0.5]["closed"]), mac("wiseHalfOpen", w["ours"][0.5]["open"]),
+                   mac("wiseHalfAgm", w["ours"][0.5]["agmmu"]), mac("wiseTqClosed", w["ours"][0.75]["closed"]),
+                   mac("wiseTqOpen", w["ours"][0.75]["open"]), mac("wiseTqAgm", w["ours"][0.75]["agmmu"]),
+                   mac("wiseQAgm", w["ours"][0.25]["agmmu"]), mac("wiseQOpen", w["ours"][0.25]["open"])]
     if "f02" in num:
         macros += [mac("routerThirty", num["f02"]["logistic"]["0.3"]), mac("pRouter", num["f02"]["p_logistic_vs_heuristic"]["0.3"], 2)]
     (out / "numbers.tex").write_text("\n".join(m for m in macros if m) + "\n")

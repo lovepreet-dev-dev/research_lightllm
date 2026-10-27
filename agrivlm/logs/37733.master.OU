@@ -1,0 +1,249 @@
+GPU0 dev0 3g.47gb    5702/47488 MiB BUSY
+GPU0 dev1 3g.47gb   39856/47488 MiB BUSY
+GPU1 dev0 3g.47gb   28643/47488 MiB BUSY
+GPU1 dev1 3g.47gb   17248/47488 MiB BUSY
+GPU2 dev0 3g.40gb    5314/40448 MiB BUSY
+GPU2 dev1 3g.40gb    7328/40448 MiB BUSY
+GPU3 dev0 3g.40gb   24378/40448 MiB BUSY
+GPU3 dev1 3g.40gb    8390/40448 MiB BUSY
+GPU4 dev0 1g.24gb    1921/22144 MiB BUSY
+GPU4 dev1 1g.24gb   12813/22144 MiB BUSY
+GPU4 dev2 1g.24gb      18/22144 MiB idle
+GPU4 dev3 1g.24gb   12813/22144 MiB BUSY
+job 37733.master on MIG-c7e12075-054a-5bc9-89e9-896eab5f7528 (Mon Oct 26 07:33:29 IST 2026)
+GPU 0: NVIDIA H100 NVL (UUID: GPU-28bcc0ad-8e90-efc9-645e-b546abe3fefc)
+  MIG 3g.47gb     Device  0: (UUID: MIG-4d38d5cf-c802-5308-80b8-251f3cec7480)
+  MIG 3g.47gb     Device  1: (UUID: MIG-9b919b48-2562-5791-8778-080ddb153351)
+GPU 1: NVIDIA H100 NVL (UUID: GPU-6f505f9b-9b65-a96d-bd8c-8c8671f72cda)
+  MIG 3g.47gb     Device  0: (UUID: MIG-2f219700-5dc6-59eb-81ef-2bb9414d3ec0)
+  MIG 3g.47gb     Device  1: (UUID: MIG-569925cc-5048-5da0-9de5-70d720535aba)
+GPU 2: NVIDIA H100 PCIe (UUID: GPU-63af0eea-3926-506e-5128-9a7f8af88ea6)
+  MIG 3g.40gb     Device  0: (UUID: MIG-c747c071-8b61-5993-a5e0-33f4b566bd6e)
+  MIG 3g.40gb     Device  1: (UUID: MIG-110b5c2d-162d-5ada-814c-2aef6f9812f1)
+GPU 3: NVIDIA H100 PCIe (UUID: GPU-a2ee61d0-205e-2913-d3f8-10c7e81b6304)
+  MIG 3g.40gb     Device  0: (UUID: MIG-5eef67d0-7e58-5016-8973-1bf2618f6d54)
+  MIG 3g.40gb     Device  1: (UUID: MIG-98a11fbb-7fcd-5fc9-b30f-f199445f5ddb)
+GPU 4: NVIDIA H100 NVL (UUID: GPU-f950c0e9-ae75-9970-ac82-b1a4bf5d4299)
+  MIG 1g.24gb     Device  0: (UUID: MIG-004fd09c-9a79-5488-bc35-54fb8de861f1)
+  MIG 1g.24gb     Device  1: (UUID: MIG-32c916d8-1eff-5d16-963e-c216a6b6ba8e)
+  MIG 1g.24gb     Device  2: (UUID: MIG-c7e12075-054a-5bc9-89e9-896eab5f7528)
+  MIG 1g.24gb     Device  3: (UUID: MIG-120f9b9b-0801-5682-9fd3-e1539b9823c6)
+GPU 5: NVIDIA H100 NVL (UUID: GPU-e1df975a-3c1b-ed1f-8803-08f5c22da8ae)
+GPU 6: NVIDIA H100 NVL (UUID: GPU-494e58c5-04f6-cd47-44b4-50803c2dfacb)
+GPU 7: NVIDIA H100 NVL (UUID: GPU-20df829c-b962-445a-1248-1e4e638cbc38)
+Loading weights:   0%|          | 0/733 [00:00<?, ?it/s]Loading weights:  60%|█████▉    | 439/733 [00:00<00:00, 4388.26it/s]Loading weights: 100%|██████████| 733/733 [00:00<00:00, 4844.63it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+Loading weights:   0%|          | 0/733 [00:00<?, ?it/s]Loading weights:  46%|████▌     | 335/733 [00:00<00:00, 3347.22it/s]Loading weights: 100%|██████████| 733/733 [00:00<00:00, 4260.25it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.62s/it]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.62s/it]
+alpha=0.25: interpolated 295 tensors that differ between zero-shot and fine-tuned -> ckpt/f05/sft_a0.25
+Loading weights:   0%|          | 0/733 [00:00<?, ?it/s]Loading weights: 100%|██████████| 733/733 [00:00<00:00, 8810.75it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+32/429  2s  e.g. 'No'
+{'model': 'ckpt/f05/sft_a0.25', 'adapter': None, 'n': 429, 'seconds': 75.84449315071106, 'peak_mem_gib': 5.751382827758789, 'device': 'NVIDIA H100 NVL MIG 1g.24gb', 'max_patches': 4, 'int8': False}
+771 questions with at least one readable image
+Loading weights:   0%|          | 0/733 [00:00<?, ?it/s]Loading weights: 100%|██████████| 733/733 [00:00<00:00, 11077.21it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+4/771 acc so far 0.250 4s
+[transformers] The channel dimension is ambiguous. Got image shape torch.Size([3, 1, 1]). Assuming channels are the first dimension. Use the [input_data_format](https://huggingface.co/docs/transformers/main/internal/image_processing_utils#transformers.image_transforms.rescale.input_data_format) parameter to assign the channel dimension.
+204/771 acc so far 0.662 122s
+404/771 acc so far 0.656 234s
+604/771 acc so far 0.649 340s
+{
+ "model": "ckpt/f05/sft_a0.25",
+ "adapter": null,
+ "n": 771,
+ "accuracy": 0.6459143968871596,
+ "by_qtype": {
+  "insect/pest": 0.6597222222222222,
+  "management instructions": 0.7239263803680982,
+  "species": 0.5103448275862069,
+  "symptom/visual description": 0.7988826815642458,
+  "disease/issue identification": 0.4857142857142857
+ },
+ "seconds": 414.3145794868469,
+ "peak_mem_gib": 2.773937225341797
+}
+Loading weights:   0%|          | 0/733 [00:00<?, ?it/s]Loading weights:  58%|█████▊    | 425/733 [00:00<00:00, 4189.49it/s]Loading weights: 100%|██████████| 733/733 [00:00<00:00, 4848.94it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+Loading weights:   0%|          | 0/733 [00:00<?, ?it/s]Loading weights:  62%|██████▏   | 456/733 [00:00<00:00, 4559.58it/s]Loading weights: 100%|██████████| 733/733 [00:00<00:00, 4914.67it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.39s/it]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.39s/it]
+alpha=0.5: interpolated 295 tensors that differ between zero-shot and fine-tuned -> ckpt/f05/sft_a0.5
+Loading weights:   0%|          | 0/733 [00:00<?, ?it/s]Loading weights: 100%|██████████| 733/733 [00:00<00:00, 9871.17it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+32/429  2s  e.g. 'No'
+{'model': 'ckpt/f05/sft_a0.5', 'adapter': None, 'n': 429, 'seconds': 78.38386178016663, 'peak_mem_gib': 5.751382827758789, 'device': 'NVIDIA H100 NVL MIG 1g.24gb', 'max_patches': 4, 'int8': False}
+771 questions with at least one readable image
+Loading weights:   0%|          | 0/733 [00:00<?, ?it/s]Loading weights: 100%|██████████| 733/733 [00:00<00:00, 10306.94it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+4/771 acc so far 0.250 4s
+[transformers] The channel dimension is ambiguous. Got image shape torch.Size([3, 1, 1]). Assuming channels are the first dimension. Use the [input_data_format](https://huggingface.co/docs/transformers/main/internal/image_processing_utils#transformers.image_transforms.rescale.input_data_format) parameter to assign the channel dimension.
+204/771 acc so far 0.608 131s
+404/771 acc so far 0.609 261s
+604/771 acc so far 0.611 384s
+{
+ "model": "ckpt/f05/sft_a0.5",
+ "adapter": null,
+ "n": 771,
+ "accuracy": 0.6173800259403373,
+ "by_qtype": {
+  "insect/pest": 0.5833333333333334,
+  "management instructions": 0.7177914110429447,
+  "species": 0.4827586206896552,
+  "symptom/visual description": 0.7988826815642458,
+  "disease/issue identification": 0.44285714285714284
+ },
+ "seconds": 491.1596872806549,
+ "peak_mem_gib": 2.773937225341797
+}
+Loading weights:   0%|          | 0/733 [00:00<?, ?it/s]Loading weights:  65%|██████▌   | 479/733 [00:00<00:00, 4768.45it/s]Loading weights: 100%|██████████| 733/733 [00:00<00:00, 4859.42it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+Loading weights:   0%|          | 0/733 [00:00<?, ?it/s]Loading weights:  58%|█████▊    | 425/733 [00:00<00:00, 4206.48it/s]Loading weights: 100%|██████████| 733/733 [00:00<00:00, 4438.46it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.04s/it]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.04s/it]
+alpha=0.75: interpolated 295 tensors that differ between zero-shot and fine-tuned -> ckpt/f05/sft_a0.75
+Loading weights:   0%|          | 0/733 [00:00<?, ?it/s]Loading weights: 100%|██████████| 733/733 [00:00<00:00, 9431.71it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+32/429  2s  e.g. 'No'
+{'model': 'ckpt/f05/sft_a0.75', 'adapter': None, 'n': 429, 'seconds': 139.00587940216064, 'peak_mem_gib': 5.751382827758789, 'device': 'NVIDIA H100 NVL MIG 1g.24gb', 'max_patches': 4, 'int8': False}
+771 questions with at least one readable image
+Loading weights:   0%|          | 0/733 [00:00<?, ?it/s]Loading weights: 100%|██████████| 733/733 [00:00<00:00, 10024.01it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+4/771 acc so far 0.250 3s
+[transformers] The channel dimension is ambiguous. Got image shape torch.Size([3, 1, 1]). Assuming channels are the first dimension. Use the [input_data_format](https://huggingface.co/docs/transformers/main/internal/image_processing_utils#transformers.image_transforms.rescale.input_data_format) parameter to assign the channel dimension.
+204/771 acc so far 0.583 121s
+404/771 acc so far 0.572 239s
+604/771 acc so far 0.575 357s
+{
+ "model": "ckpt/f05/sft_a0.75",
+ "adapter": null,
+ "n": 771,
+ "accuracy": 0.5732814526588845,
+ "by_qtype": {
+  "insect/pest": 0.5555555555555556,
+  "management instructions": 0.6687116564417178,
+  "species": 0.4482758620689655,
+  "symptom/visual description": 0.7541899441340782,
+  "disease/issue identification": 0.37857142857142856
+ },
+ "seconds": 443.14276671409607,
+ "peak_mem_gib": 2.773937225341797
+}
+Loading weights:   0%|          | 0/733 [00:00<?, ?it/s]Loading weights:  17%|█▋        | 124/733 [00:00<00:00, 1230.66it/s]Loading weights:  36%|███▋      | 266/733 [00:00<00:00, 1337.24it/s]Loading weights:  77%|███████▋  | 568/733 [00:00<00:00, 2071.05it/s]Loading weights: 100%|██████████| 733/733 [00:00<00:00, 2069.84it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+Loading weights:   0%|          | 0/733 [00:00<?, ?it/s]Loading weights:  65%|██████▌   | 479/733 [00:00<00:00, 4758.47it/s]Loading weights: 100%|██████████| 733/733 [00:00<00:00, 5061.11it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.42s/it]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.42s/it]
+alpha=0.25: interpolated 297 tensors that differ between zero-shot and fine-tuned -> ckpt/f05/ours_a0.25
+Loading weights:   0%|          | 0/733 [00:00<?, ?it/s]Loading weights: 100%|██████████| 733/733 [00:00<00:00, 9766.43it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+32/429  2s  e.g. 'No'
+{'model': 'ckpt/f05/ours_a0.25', 'adapter': None, 'n': 429, 'seconds': 81.07492446899414, 'peak_mem_gib': 5.751382827758789, 'device': 'NVIDIA H100 NVL MIG 1g.24gb', 'max_patches': 4, 'int8': False}
+771 questions with at least one readable image
+Loading weights:   0%|          | 0/733 [00:00<?, ?it/s]Loading weights: 100%|██████████| 733/733 [00:00<00:00, 9464.31it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+4/771 acc so far 0.500 4s
+[transformers] The channel dimension is ambiguous. Got image shape torch.Size([3, 1, 1]). Assuming channels are the first dimension. Use the [input_data_format](https://huggingface.co/docs/transformers/main/internal/image_processing_utils#transformers.image_transforms.rescale.input_data_format) parameter to assign the channel dimension.
+204/771 acc so far 0.672 124s
+404/771 acc so far 0.649 237s
+604/771 acc so far 0.657 345s
+{
+ "model": "ckpt/f05/ours_a0.25",
+ "adapter": null,
+ "n": 771,
+ "accuracy": 0.6523994811932555,
+ "by_qtype": {
+  "insect/pest": 0.6736111111111112,
+  "management instructions": 0.6871165644171779,
+  "species": 0.5172413793103449,
+  "symptom/visual description": 0.8100558659217877,
+  "disease/issue identification": 0.5285714285714286
+ },
+ "seconds": 419.52930331230164,
+ "peak_mem_gib": 2.773937225341797
+}
+Loading weights:   0%|          | 0/733 [00:00<?, ?it/s]Loading weights:  60%|█████▉    | 438/733 [00:00<00:00, 4366.01it/s]Loading weights: 100%|██████████| 733/733 [00:00<00:00, 4921.35it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+Loading weights:   0%|          | 0/733 [00:00<?, ?it/s]Loading weights:  46%|████▌     | 335/733 [00:00<00:00, 3349.48it/s]Loading weights: 100%|██████████| 733/733 [00:00<00:00, 4309.88it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.42s/it]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.42s/it]
+alpha=0.5: interpolated 297 tensors that differ between zero-shot and fine-tuned -> ckpt/f05/ours_a0.5
+Loading weights:   0%|          | 0/733 [00:00<?, ?it/s]Loading weights: 100%|██████████| 733/733 [00:00<00:00, 7828.06it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+32/429  2s  e.g. 'No'
+{'model': 'ckpt/f05/ours_a0.5', 'adapter': None, 'n': 429, 'seconds': 77.66255807876587, 'peak_mem_gib': 5.751382827758789, 'device': 'NVIDIA H100 NVL MIG 1g.24gb', 'max_patches': 4, 'int8': False}
+771 questions with at least one readable image
+Loading weights:   0%|          | 0/733 [00:00<?, ?it/s]Loading weights: 100%|██████████| 733/733 [00:00<00:00, 8489.30it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+4/771 acc so far 0.250 3s
+[transformers] The channel dimension is ambiguous. Got image shape torch.Size([3, 1, 1]). Assuming channels are the first dimension. Use the [input_data_format](https://huggingface.co/docs/transformers/main/internal/image_processing_utils#transformers.image_transforms.rescale.input_data_format) parameter to assign the channel dimension.
+204/771 acc so far 0.618 108s
+404/771 acc so far 0.611 207s
+604/771 acc so far 0.618 304s
+{
+ "model": "ckpt/f05/ours_a0.5",
+ "adapter": null,
+ "n": 771,
+ "accuracy": 0.622568093385214,
+ "by_qtype": {
+  "insect/pest": 0.6319444444444444,
+  "management instructions": 0.6993865030674846,
+  "species": 0.47586206896551725,
+  "symptom/visual description": 0.7821229050279329,
+  "disease/issue identification": 0.4714285714285714
+ },
+ "seconds": 377.2411422729492,
+ "peak_mem_gib": 2.773937225341797
+}
+Loading weights:   0%|          | 0/733 [00:00<?, ?it/s]Loading weights:  67%|██████▋   | 489/733 [00:00<00:00, 4889.52it/s]Loading weights: 100%|██████████| 733/733 [00:00<00:00, 5226.24it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+Loading weights:   0%|          | 0/733 [00:00<?, ?it/s]Loading weights:  17%|█▋        | 126/733 [00:00<00:00, 1213.77it/s]Loading weights:  35%|███▍      | 255/733 [00:00<00:00, 1242.10it/s]Loading weights:  69%|██████▉   | 507/733 [00:00<00:00, 1778.67it/s]Loading weights: 100%|██████████| 733/733 [00:00<00:00, 1852.01it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.16s/it]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.16s/it]
+alpha=0.75: interpolated 297 tensors that differ between zero-shot and fine-tuned -> ckpt/f05/ours_a0.75
+Loading weights:   0%|          | 0/733 [00:00<?, ?it/s]Loading weights: 100%|██████████| 733/733 [00:00<00:00, 7845.50it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+32/429  2s  e.g. 'No'
+{'model': 'ckpt/f05/ours_a0.75', 'adapter': None, 'n': 429, 'seconds': 51.24089002609253, 'peak_mem_gib': 5.751382827758789, 'device': 'NVIDIA H100 NVL MIG 1g.24gb', 'max_patches': 4, 'int8': False}
+771 questions with at least one readable image
+Loading weights:   0%|          | 0/733 [00:00<?, ?it/s]Loading weights: 100%|██████████| 733/733 [00:00<00:00, 12990.29it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+4/771 acc so far 0.250 3s
+[transformers] The channel dimension is ambiguous. Got image shape torch.Size([3, 1, 1]). Assuming channels are the first dimension. Use the [input_data_format](https://huggingface.co/docs/transformers/main/internal/image_processing_utils#transformers.image_transforms.rescale.input_data_format) parameter to assign the channel dimension.
+204/771 acc so far 0.564 107s
+404/771 acc so far 0.562 209s
+604/771 acc so far 0.565 313s
+{
+ "model": "ckpt/f05/ours_a0.75",
+ "adapter": null,
+ "n": 771,
+ "accuracy": 0.569390402075227,
+ "by_qtype": {
+  "insect/pest": 0.5555555555555556,
+  "management instructions": 0.6196319018404908,
+  "species": 0.42758620689655175,
+  "symptom/visual description": 0.7318435754189944,
+  "disease/issue identification": 0.4642857142857143
+ },
+ "seconds": 389.32874822616577,
+ "peak_mem_gib": 2.773937225341797
+}
+\begin{tabular}{llccc}
+\toprule
+Student & $\alpha$ & VQA closed & VQA open F1 & AgMMU acc. \\
+\midrule
+SFT & 0 & 75.2 & 10.5 & 63.8 \\
+ & 0.25 & 83.0 & 23.4 & 64.6 \\
+ & 0.5 & 85.4 & 35.5 & 61.7 \\
+ & 0.75 & 87.4 & 41.2 & 57.3 \\
+ & 1 & 87.4 & 41.5 & 48.8 \\
+\midrule
+On-policy KD & 0 & 75.2 & 10.5 & 63.8 \\
+ & 0.25 & 87.4 & 26.5 & 65.2 \\
+ & 0.5 & 88.8 & 39.0 & 62.3 \\
+ & 0.75 & 89.3 & 42.7 & 56.9 \\
+ & 1 & 88.8 & 43.3 & 46.3 \\
+\bottomrule
+\end{tabular}
+done Mon Oct 26 09:02:15 IST 2026
