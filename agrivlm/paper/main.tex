@@ -12,6 +12,7 @@
 \usepackage{cite}
 
 \input{generated/numbers.tex}
+\providecommand{\anonymous}{0}   % 1 = double-blind submission build (see submission.tex)
 \newcommand{\eg}{e.g.,\ }
 \newcommand{\ie}{i.e.,\ }
 
@@ -19,35 +20,32 @@
 
 \title{Know When to Ask: A Sub-1B Vision--Language Model with Confidence-Routed Cloud Escalation for Agricultural Pest and Disease Question Answering}
 
+\ifnum\anonymous=1
+\author{\IEEEauthorblockN{Anonymous Authors}\IEEEauthorblockA{Paper under double-blind review}}
+\else
 \author{\IEEEauthorblockN{Lovepreet}
 \IEEEauthorblockA{Dr B R Ambedkar National Institute of Technology Jalandhar, India\\
 lovepreets.da.25@nitj.ac.in}}
+\fi
 
 \maketitle
 
 \begin{abstract}
-Vision--language models (VLMs) can answer farmers' questions about crop pests and diseases, but the
-models that answer best are too large for the edge devices found on farms, while small models lose
-accuracy on free-text answers. We study this trade-off on Agri-LLaVA VQA-Bench with a 0.9B-parameter
-student (InternVL3-1B) and an 8.3B teacher (Qwen2.5-VL-7B adapted with LoRA). First, careful
-supervised fine-tuning makes the 0.9B student stronger than every published system on the benchmark's
-open-ended questions: \sftOpen{} F1 versus 28.7 for the 1B Farm-LightSeek and 30.8 for the 7B
-Agri-LLaVA, at \sftClosed\% closed-question accuracy. Second, we run a controlled study of
-knowledge distillation (four divergences, offline and on-policy, with and without class-balanced
-weighting, three seeds, equal-compute control). With full supervision no variant beats supervised
-fine-tuning, and class-balanced weighting hurts; when 20\% of the categories are withheld from
-training, on-policy distillation improves seen-category accuracy significantly (closed 83.3\,$\to$\,89.1,
-$p<0.001$; open F1 \hoSftSeenOpen\,$\to$\,\hoOursSeenOpen, $p=0.013$). Third, the student's own token
-probabilities predict its errors (AUROC \errAuroc) at no extra cost; escalating the 30\% least
-confident queries to the cloud teacher yields \casThirtySys{} VQA score versus \casThirtyTeacher{}
-for always using the teacher (difference not significant) and \casThirtyRand{} for random escalation,
-while the student needs 8--15$\times$ less GPU memory than the teacher. On a second benchmark built from
-real farmer questions (AgMMU), escalation still beats random routing, but full fine-tuning lowers the small
-student's zero-shot accuracy there from \agmZs\% to \agmOurs--\agmVis\%, whereas the LoRA teacher loses none; interpolating the
-student's fine-tuned and zero-shot weights (WiSE-FT) recovers 62.3\% while keeping 88.3\% / 37.4 on
-VQA-Bench (three seeds), and an independent LLM judge confirms all conclusions. We also report where the
-approach fails: confidence does not flag questions about unseen diseases, and CPU-only inference still needs
-\cpuLatOne\,s per query with a single image tile. Code, predictions and analysis scripts are released.
+Vision--language models (VLMs) can answer farmers' questions about crop pests and diseases, but accurate
+models are too large for farm edge devices. We study a 0.9B-parameter student and an 8.3B LoRA-adapted
+teacher on Agri-LLaVA VQA-Bench, and test transfer on AgMMU, a benchmark of real farmer questions.
+Supervised fine-tuning alone makes the student stronger than all published systems on open-ended
+questions (\sftOpen{} F1 vs.\ 28.7 for the 1B Farm-LightSeek and 30.8 for the 7B Agri-LLaVA). A controlled
+distillation study (four divergences, offline and on-policy, class-balanced weighting, three seeds,
+equal-compute control) finds no gain under full supervision, but a significant gain for on-policy
+distillation when 20\% of the categories are withheld. The student's token probabilities predict its
+errors (AUROC \errAuroc): escalating its 30\% least confident queries to the teacher gives \casThirtySys{}
+VQA score, statistically indistinguishable from always using the teacher (\casThirtyTeacher) and above
+random escalation (\casThirtyRand). Full fine-tuning, however, makes the small student forget general
+agricultural knowledge (AgMMU \agmZs\% $\to$ 46--51\%), unlike the LoRA teacher; interpolating zero-shot
+and fine-tuned weights restores 62.3\% while keeping 88.3\% / 37.4 on VQA-Bench. An independent LLM judge
+confirms all conclusions. Confidence does not detect unseen diseases, and CPU-only inference still needs
+\cpuLatOne\,s per query. Code, predictions and analysis scripts are released.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -74,6 +72,8 @@ supervised fine-tuning (SFT)?
 which form and when?
 \textbf{(Q3)} Instead of forcing the edge model to answer everything, can it recognise its own likely
 errors and hand only those queries to a cloud model?
+\textbf{(Q4)} Does the specialised edge model still serve real farmer questions it was not tuned for, and
+what does specialisation cost?
 
 Our answers, all on the official benchmark split with three training seeds and paired significance
 tests, are:
@@ -85,7 +85,7 @@ whose language model is the same Qwen2.5-0.5B used by Farm-LightSeek, reaches
 Our LoRA-adapted teacher reaches \teacherClosed\% / \teacherOpen{} F1.
 \item \textbf{A controlled, partly negative KD study.} Across forward, reverse and skew KL divergences,
 offline (teacher-forced) and on-policy distillation, and class-balanced weighting, no variant
-significantly beats SFT when the full training set is available; our pre-registered configuration
+significantly beats SFT when the full training set is available; our configuration fixed in advance
 (reverse KL with class-balanced weights) is significantly \emph{worse} on closed questions
 ($p=\pRklcbClosed$). When supervision is reduced by withholding 20\% of the categories, on-policy
 distillation significantly improves the categories that remain (Table~\ref{tab:heldout}), and in the
@@ -96,6 +96,11 @@ generation probabilities detect its errors with AUROC \errAuroc. Escalating 30\%
 recovers most of the student--teacher gap: \casThirtySys{} versus \casThirtyTeacher{} for the
 teacher alone (not significantly different) and \casThirtyRand{} for random escalation
 (Table~\ref{tab:cascade}, Fig.~\ref{fig:cascade}).
+\item \textbf{Transfer, forgetting and a fix.} On AgMMU~\cite{gauba2025agmmu}, built from real
+grower--expert dialogues, full fine-tuning lowers the student's zero-shot accuracy from \agmZs\% to
+46--51\%, whereas the LoRA teacher keeps its accuracy; weight interpolation (WiSE-FT)~\cite{wortsman2022wiseft}
+restores 62.3\% at 88.3\% / 37.4 on VQA-Bench (three seeds), and escalation still beats random routing.
+An independent LLM judge~\cite{abdin2024phi4} re-scores all open answers and leaves every conclusion unchanged.
 \end{itemize}
 We also report negative results that matter for deployment: the same confidence scores are at chance
 level for questions about held-out categories (AUROC \unseenAuroc), distillation lowers open-answer
@@ -114,6 +119,8 @@ agricultural IoT system. General VLMs such as Qwen-VL~\cite{bai2023qwenvl},
 Qwen2.5-VL~\cite{bai2025qwen25vl}, Mini-Gemini~\cite{li2024minigemini} and
 InternVL3~\cite{zhu2025internvl3} provide the backbones.
 
+AgMMU~\cite{gauba2025agmmu} evaluates VLMs on questions that growers sent to Cooperative Extension experts.
+
 \textbf{Distillation of (multimodal) language models.} Classical KD matches the student to the
 teacher's softened output distribution~\cite{hinton2015distilling}; sequence-level KD trains on teacher
 outputs~\cite{kim2016seqkd}. For autoregressive models, MiniLLM~\cite{gu2024minillm} argues for the
@@ -131,6 +138,11 @@ token probabilities are often informative about correctness~\cite{kadavath2022kn
 FrugalGPT~\cite{chen2023frugalgpt} cascades LLM APIs to reduce cost. We apply the same principle to
 an edge VLM that escalates to a cloud VLM, and test whether the signal also detects novel categories.
 
+\textbf{Robust fine-tuning and evaluation.} Fine-tuning a pre-trained model on a narrow task can erode
+its general and out-of-distribution ability; WiSE-FT~\cite{wortsman2022wiseft} recovers it by interpolating
+zero-shot and fine-tuned weights. Strong LLMs are widely used as judges of free-text answers when
+reference-overlap metrics are too strict~\cite{zheng2023judging}; we use one from an unrelated model family.
+
 %======================================================================
 \section{Method}
 %======================================================================
@@ -145,7 +157,7 @@ an edge VLM that escalates to a cloud VLM, and test whether the signal also dete
 \node[model, right=6mm of c] (s) {Student InternVL3-1B (0.9B)\\SFT / offline KD /\\on-policy KD (+ CB)};
 \draw[->] (d) -- (t); \draw[->] (t) -- (c); \draw[->] (c) -- (s);
 \draw[->] (d.south) |- ++(0,-4mm) -| (s.south);
-\node[above=1mm of $(d.north)!0.5!(s.north)$, font=\footnotesize\bfseries] {Training (NITJ H100 MIG slice, PBS jobs)};
+\node[above=1mm of $(d.north)!0.5!(s.north)$, font=\footnotesize\bfseries] {Training (one H100 MIG slice)};
 \node[model, below=14mm of d, xshift=8mm] (edge) {Edge: student\\answers + confidence $c$};
 \node[proc, right=10mm of edge] (dec) {$c \ge \tau_r$ ?};
 \node[box, right=10mm of dec, fill=green!8] (keep) {return edge answer};
@@ -240,8 +252,8 @@ $\pm$ sample standard deviation and two-sided $p$-values from a paired bootstrap
 parameters) with AdamW, learning rate $2\times10^{-5}$, cosine schedule, 3\% warm-up, effective batch
 16, two epochs, FP32 master weights with BF16 autocast, images as up to four $448^2$ tiles plus a
 thumbnail. Teacher: LoRA, learning rate $10^{-4}$, effective batch 16, two epochs, images resized to at
-most $512\cdot28^2$ pixels. All training and inference ran as PBS batch jobs on one NVIDIA H100 MIG
-3g.40gb slice of the NITJ HPC; training took about 68 slice-hours in total (teacher 6.1\,h; a student run
+most $512\cdot28^2$ pixels. All training and inference ran as batch jobs on one NVIDIA H100 MIG
+3g.40gb slice\ifnum\anonymous=0{} of the NIT Jalandhar HPC\fi; training took about 68 slice-hours in total (teacher 6.1\,h; a student run
 1.3--3.6\,h).
 
 %======================================================================
@@ -269,7 +281,7 @@ the instruction data and the VQA training split; we did not isolate these factor
 \subsection{Does distillation help? (Q2)}
 \textbf{With full supervision, no.} Neither three-seed offline configuration differs significantly from
 SFT on open F1, and neither is better on average (Table~\ref{tab:main}). Our
-pre-registered configuration, reverse KL with CB weights, is significantly worse on closed questions
+configuration fixed in advance, reverse KL with CB weights, is significantly worse on closed questions
 (\rklcbClosed\% vs.\ \sftClosed\%, $p=\pRklcbClosed$), and CB weighting lowers closed accuracy in three of
 five pairs. On-policy distillation, added after these results, gives the highest means among the three-seed rows
 (\oursClosed\% / \oursOpen{}) but the difference to SFT is not significant ($p=\pOursClosed$ /
@@ -487,8 +499,8 @@ the free confidence signal is already sufficient.
 $\pm$5 points for closed accuracy and $\pm$6 for open F1. We therefore rely on three seeds and paired
 tests, and we do not interpret single-seed differences.
 
-\textbf{Design decisions and test data.} The benchmark has no validation split. Our pre-registered
-method (reverse KL + CB) was fixed before any result; the on-policy variant was added after the
+\textbf{Design decisions and test data.} The benchmark has no validation split. Our main method
+(reverse KL + CB) was fixed before any result; the on-policy variant was added after the
 seed-0 results of the offline variants and fixed before its own results were seen. No hyper-parameter
 was tuned, but the choice to add on-policy KD was informed by test results, which future work should
 avoid with a validation split carved from the training data.
@@ -500,6 +512,12 @@ supervision rather than unseen by the model.
 \textbf{Comparisons.} Prior-work rows come from their papers with their own prompts; our zero-shot rows
 show that the prompt alone does not explain our gains. Training uses one benchmark family; AgMMU tests transfer
 but only in multiple-choice form, and CDDM~\cite{liu2024cddm} could not be obtained under a clear licence.
+
+\textbf{Data, licences and reproducibility.} Agri-LLaVA data (CC-BY-NC-4.0) and AgMMU are used for
+non-commercial research only and no images are redistributed. We release the training and evaluation
+code, every prediction file and the analysis script that regenerates every number, table and figure in
+this paper from those files\ifnum\anonymous=1{} (link withheld for review)\fi. All randomness is seeded;
+runs differ only by the reported seeds and GPU non-determinism.
 
 \textbf{Forgetting.} Full fine-tuning makes the 0.9B student a specialist for the Agri-LLaVA question style
 and costs general agricultural knowledge (Table~\ref{tab:agmmu}); weight interpolation with the zero-shot
@@ -520,10 +538,12 @@ Full fine-tuning of the small model costs general agricultural knowledge, which 
 largely restores. Detecting genuinely novel diseases and faster CPU-only inference (currently \cpuLatOne\,s per query)
 remain open problems.
 
+\ifnum\anonymous=0
 \section*{Acknowledgment}
 The authors gratefully acknowledge the High Performance Computing (HPC) facility provided by Dr.\ B.\ R.\
 Ambedkar National Institute of Technology Jalandhar (NIT Jalandhar) for supporting the computational
 requirements of this research work.
+\fi
 
 \bibliographystyle{IEEEtran}
 \bibliography{refs}

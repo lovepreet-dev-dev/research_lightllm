@@ -165,7 +165,7 @@ def main() -> None:
         row("\\quad 2$\\times$ steps (compute control)", "sft_2x", "0.9B"), "\\midrule",
         "\\multicolumn{6}{l}{\\emph{Student + offline token-level KD (CE + divergence on teacher-forced GT)}} \\\\",
         row("FKL", "fkl", "0.9B"), row("FKL + CB", "fkl_cb", "0.9B"),
-        row("RKL", "rkl", "0.9B"), row("RKL + CB (pre-registered)", "rkl_cb", "0.9B"),
+        row("RKL", "rkl", "0.9B"), row("RKL + CB (fixed in advance)", "rkl_cb", "0.9B"),
         row("SKL", "skl", "0.9B"), row("SKL + CB", "skl_cb", "0.9B"),
         row("SRKL", "srkl", "0.9B"), row("SRKL + CB", "srkl_cb", "0.9B"), "\\midrule",
         "\\multicolumn{6}{l}{\\emph{Student + on-policy KD (GT + student samples scored by teacher)}} \\\\",

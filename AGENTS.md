@@ -46,10 +46,12 @@ transfer: full FT makes the student forget (63.8 → 46–51%); WiSE-FT α=0.5 r
 - Agri-LLaVA data is CC-BY-NC: never commit images or model weights; the GitHub repo is private.
 
 ## Status / open items
-- All planned experiments done; paper draft complete (7 pages). Open: author list and department in
-  `agrivlm/paper/main.tex`; renew HPC booking; sync raw `outputs/f06`, `outputs/f07` from the HPC (only the
+- All planned experiments done; final paper in `agrivlm/paper/final/` (anonymous submission + camera-ready,
+  8 pages IEEE incl. refs; `submission.tex` sets `\anonymous`). Open: confirm author list/affiliation in
+  `agrivlm/paper/main.tex` and pick the target venue; renew HPC booking; sync raw `outputs/f06`, `outputs/f07` from the HPC (only the
   summary tables are on the Mac, see `outputs/f06/PROVENANCE.md`).
-- Next project (user request): a separate small-model-for-lawyers project in its own folder.
+- Later project (user, 2026-10-30 — deferred until the paper is submitted): small model for Indian lawyers,
+  statute/precedent finding, both research paper and usable tool, in its own folder.
 
 ## Working rules
 - Commit to `main`, push to `origin` (private GitHub `lovepreet-dev-dev/research_lightllm`) after each step.
