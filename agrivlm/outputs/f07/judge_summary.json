@@ -1,0 +1,18 @@
+{
+ "controls": {
+  "control_reference": 0.9820627802690582,
+  "control_shuffled": 0.026905829596412557
+ },
+ "validity": {
+  "judged_correct_when_exact_match": 0.9722339082877577,
+  "spearman_judge_vs_f1": 0.7205332041565183
+ },
+ "p": {
+  "gkd_rkl_cb vs sft": 0.0942,
+  "rkl_cb vs sft": 0.4248,
+  "rkl vs sft": 0.8774,
+  "lora vs sft": 0.1118,
+  "teacher vs gkd_rkl_cb": 0.0226,
+  "sft vs zs_internvl3_1b": 0.0
+ }
+}

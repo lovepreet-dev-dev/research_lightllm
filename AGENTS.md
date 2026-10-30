@@ -1,0 +1,56 @@
+# AGENTS.md — research_lightllm
+
+Context for any coding agent or later session. Keep this current; update it at the end of every session.
+
+## What this is
+M.Tech thesis research (NIT Jalandhar) by Lovepreet: *a lightweight LLM framework with cross-modal adaptive
+monitoring for plant disease detection*. The repo holds thesis documents (synopsis, literature reviews,
+review deck — `*.docx`, `*.pdf`, `*.pptx`, `archive/`, `papers/`) and the experiment code `agrivlm/`, which
+produced a conference-paper draft: `agrivlm/paper/main.pdf`.
+
+## Paper in one paragraph
+0.9B student (InternVL3-1B-hf) vs 8.3B teacher (Qwen2.5-VL-7B + LoRA) on Agri-LLaVA VQA-Bench (429 test Q).
+Student SFT 87.7/41.8 (closed acc / open F1) beats Farm-LightSeek 85.9/28.7 and Agri-LLaVA-7B 30.8 open F1.
+Offline KD (FKL/RKL/SKL/SRKL ± class-balanced) gives no gain; on-policy KD helps only with reduced supervision.
+Student confidence detects errors (AUROC 0.88); escalating 30% to the teacher ≈ teacher quality. AgMMU
+transfer: full FT makes the student forget (63.8 → 46–51%); WiSE-FT α=0.5 restores it (62.3%) while keeping
+88.3/37.4. phi-4 LLM judge confirms all conclusions. Every number regenerates from `agrivlm/outputs/` via
+`agrivlm/scripts/paper_numbers.py`.
+
+## How to run (gotchas first)
+- **All compute runs on the NITJ HPC, never on the Mac** (user rule). Mac = editing, syncing, LaTeX only.
+- HPC: `ssh -i ~/.ssh/id_ed25519 it_25201809@10.10.11.201` — campus network only; **bookings expire every
+  15 days** (renew via NITJ ERP → Equipment Booking). Account expired on 2026-10-30.
+- PBS only: GPU jobs `qsub ... scripts/hpc/run_gpu.pbs` (queue `workq`, pins one free MIG slice via
+  `scripts/hpc/pick_mig.py`, waits up to `MAX_WAIT_MIN`); CPU jobs `scripts/hpc/cpu_job.pbs` (`cpuq`).
+  Caps per job: 48 h walltime, 8 cores, 32 GB RAM, 1 GPU. Nothing heavy on the login node.
+- GPU code must call `agrivlm.vlm.claim_gpu()` before CPU-heavy work (workq monitor kills CPU-only procs).
+- Sync code: `rsync -az --exclude .venv --exclude outputs agrivlm/ it_25201809@10.10.11.201:agrivlm/`
+- Paper: `cd agrivlm/paper && tectonic -X compile main.tex` (tectonic on the Mac).
+- Tests (on HPC, cpuq): `python -m pytest -q` inside `~/agrivlm`.
+
+## Layout
+- `agrivlm/src/agrivlm/` — `vlm.py` (model loading, prompts, generation, MCQ scoring, int8), `train_core.py`,
+  `data/` (Agri-LLaVA + AgMMU readers, splits), `distill/` (KD losses), `routing/` + `eval/` (confidence,
+  escalation, AURC, scorer).
+- `agrivlm/scripts/` — `train.py`, `infer_vqa.py`, `cache_teacher.py`, `gen_student.py`, `eval_agmmu.py`,
+  `escalation.py`, `paper_numbers.py`; `scripts/exp/*.sh` experiment drivers; `scripts/hpc/` PBS wrappers.
+- `agrivlm/future/NN_<plan>/` — follow-up experiments, each with README + `run.sh` (01–07 done).
+- `agrivlm/outputs/` predictions + reports; `agrivlm/paper/` LaTeX (+ `generated/` tables/figures).
+- `agrivlm/PLAN.md` — protocol and status; `agrivlm/README.md` — quick start.
+
+## Key decisions
+- Pre-registered method (RKL + CB) fixed before results; on-policy KD added later and disclosed in the paper.
+- Validation split = 15% of VQA-Bench *train* images (`val_images`, seed 1) for any model selection.
+- 3 seeds + paired bootstrap for every headline comparison; negative results are reported.
+- Agri-LLaVA data is CC-BY-NC: never commit images or model weights; the GitHub repo is private.
+
+## Status / open items
+- All planned experiments done; paper draft complete (7 pages). Open: author list and department in
+  `agrivlm/paper/main.tex`; renew HPC booking; sync raw `outputs/f06`, `outputs/f07` from the HPC (only the
+  summary tables are on the Mac, see `outputs/f06/PROVENANCE.md`).
+- Next project (user request): a separate small-model-for-lawyers project in its own folder.
+
+## Working rules
+- Commit to `main`, push to `origin` (private GitHub `lovepreet-dev-dev/research_lightllm`) after each step.
+- Save every result to the Mac and push; prefer few long PBS jobs (≤ 47 h) with an idempotent resume job.

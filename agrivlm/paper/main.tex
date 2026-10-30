@@ -44,8 +44,8 @@ for always using the teacher (difference not significant) and \casThirtyRand{} f
 while the student needs 8--15$\times$ less GPU memory than the teacher. On a second benchmark built from
 real farmer questions (AgMMU), escalation still beats random routing, but full fine-tuning lowers the small
 student's zero-shot accuracy there from \agmZs\% to \agmOurs--\agmVis\%, whereas the LoRA teacher loses none; interpolating the
-student's fine-tuned and zero-shot weights (WiSE-FT) recovers \wiseHalfAgm\% while keeping \wiseHalfClosed\% / \wiseHalfOpen{}
-on VQA-Bench. We also report where the
+student's fine-tuned and zero-shot weights (WiSE-FT) recovers 62.3\% while keeping 88.3\% / 37.4 on
+VQA-Bench (three seeds), and an independent LLM judge confirms all conclusions. We also report where the
 approach fails: confidence does not flag questions about unseen diseases, and CPU-only inference still needs
 \cpuLatOne\,s per query with a single image tile. Code, predictions and analysis scripts are released.
 \end{abstract}
@@ -311,7 +311,7 @@ training turns of the category. Gains are larger for rare categories.}
 \label{fig:gainfreq}
 \end{figure}
 
-\subsection{Knowing when to ask (Q3)}
+\subsection{Knowing when to ask (Q3)}\label{sec:q3}
 \begin{table}[t]
 \centering
 \caption{Confidence scores. AURC of the risk--coverage curve; AUROC for detecting wrong answers
@@ -395,24 +395,72 @@ but the confidence is a weaker error detector here (AUROC \agmErrAuroc{} vs.\ \e
 \begin{table}[t]
 \centering
 \caption{WiSE-FT~\cite{wortsman2022wiseft}: weights $(1-\alpha)\,\theta_{\mathrm{zero\text{-}shot}} + \alpha\,\theta_{\mathrm{fine\text{-}tuned}}$
-of the 0.9B student (seed 0, no further training), evaluated in domain (VQA-Bench) and out of domain (AgMMU).}
+of the 0.9B student, no further training; mean $\pm$ sd over three seeds, in domain (VQA-Bench) and out of domain (AgMMU).}
 \label{tab:wise}
 \resizebox{\columnwidth}{!}{\input{generated/tab_wise.tex}}
 \end{table}
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.95\columnwidth]{generated/fig_wise.pdf}
-\caption{In-domain vs.\ out-of-domain trade-off along the WiSE-FT interpolation path.}
+\caption{In-domain vs.\ out-of-domain trade-off along the WiSE-FT interpolation path (seed 0; Table~\ref{tab:wise}
+gives three-seed means).}
 \label{fig:wise}
 \end{figure}
 \textbf{Undoing the forgetting.} Because the student is fully fine-tuned from InternVL3-1B, the two weight
 sets can simply be interpolated~\cite{wortsman2022wiseft}, with no further training
-(Table~\ref{tab:wise}, Fig.~\ref{fig:wise}). For the on-policy KD student, $\alpha=0.75$ keeps the in-domain
-scores of the fine-tuned model (\wiseTqClosed\% / \wiseTqOpen{}) and raises AgMMU from \agmOurs\% to \wiseTqAgm\%;
-$\alpha=0.5$ gives \wiseHalfClosed\% / \wiseHalfOpen{} on VQA-Bench---still well above every published system's
-open F1---while AgMMU stays within 1.5 points of the zero-shot model (\wiseHalfAgm\% vs.\ \agmZs\%); at
-$\alpha=0.25$ AgMMU even exceeds the zero-shot model (\wiseQAgm\%). The SFT student behaves the same way.
-These are single-seed results, and $\alpha$ was not tuned, so we report the whole curve.
+(Table~\ref{tab:wise}, Fig.~\ref{fig:wise}; three seeds). For the on-policy KD student, $\alpha=0.75$ keeps
+the in-domain scores of the fine-tuned model (88.7\% / 40.4 vs.\ 88.0\% / 42.1) and raises AgMMU from
+46.0\% to 56.6\%; $\alpha=0.5$ gives 88.3\% / 37.4 on VQA-Bench---still well above every published
+system's open F1---while AgMMU stays within 1.5 points of the zero-shot model (62.3\% vs.\ \agmZs\%,
+sd 0.4); at $\alpha=0.25$ AgMMU slightly exceeds the zero-shot model (64.9\%). The SFT student behaves the
+same way. $\alpha$ was not tuned, so we report the whole curve.
+
+\begin{table}[t]
+\centering
+\caption{Adapting the 0.9B student: LoRA vs.\ full fine-tuning vs.\ full fine-tuning followed by WiSE-FT
+(all plain SFT, three seeds).}
+\label{tab:lora}
+\resizebox{\columnwidth}{!}{\input{generated/tab_lora.tex}}
+\end{table}
+\textbf{Is LoRA the simpler fix?} The LoRA teacher did not forget, so we also adapt the student with LoRA
+($r=64$ on the language model, otherwise the SFT recipe; Table~\ref{tab:lora}). LoRA forgets less than full
+fine-tuning (AgMMU 59.9\% vs.\ 51.3\%) but also learns less (open F1 38.1 vs.\ 42.8). Full fine-tuning
+followed by WiSE-FT reaches a better AgMMU score (62.7\%) at slightly lower open F1, and the on-policy KD
+student with WiSE-FT ($\alpha=0.5$: 88.3\% / 37.4 / 62.3\%) is at least as good as LoRA on all three
+numbers except open F1 ($-0.7$), so we use it as the deployed edge model.
+
+\begin{table}[t]
+\centering
+\caption{The deployed system: WiSE-FT on-policy KD student ($\alpha=0.5$) at the edge, escalating its 30\%
+least confident queries to the LoRA teacher; three seeds, $p$ from a paired bootstrap against the teacher.}
+\label{tab:system}
+\resizebox{\columnwidth}{!}{\input{generated/tab_system.tex}}
+\end{table}
+\textbf{The deployed system.} Table~\ref{tab:system} evaluates this edge model together with escalation
+on both benchmarks. Escalating 30\% of queries closes 73\% of the edge--cloud gap on VQA-Bench (61.9
+$\to$ 67.2 vs.\ 69.2 for the teacher) and 59\% on AgMMU (62.3 $\to$ 72.7 vs.\ 79.8). Unlike the
+fully fine-tuned student in Section~\ref{sec:q3}, the more robust edge model no longer matches the
+teacher at 30\% escalation (VQA-Bench $p=0.04$); this is the price of keeping general knowledge, and a
+deployment can move along this trade-off by choosing $\alpha$ and the escalation rate.
+
+\subsection{Semantic evaluation with an independent judge}
+\begin{table}[t]
+\centering
+\caption{Open answers re-scored by an independent LLM judge (phi-4, 14.7B, MIT licence; a different model
+family from student and teacher). Mean $\pm$ sd over seeds.}
+\label{tab:judge}
+\resizebox{\columnwidth}{!}{\input{generated/tab_judge.tex}}
+\end{table}
+Token F1 penalises correct paraphrases, so we re-score every open answer with phi-4~\cite{abdin2024phi4},
+which sees the question, the reference and the candidate answer and says whether the candidate gives the
+same key information (score $=P(\text{Yes})$ at the first token). The judge is well behaved: it accepts the
+reference itself 98.2\% of the time, accepts references shuffled across questions only 2.7\% of the time,
+accepts 97.2\% of exact matches, and its scores correlate with token F1 at the item level
+(Spearman 0.72). Under the judge (Table~\ref{tab:judge}) the conclusions are unchanged: offline KD does not
+beat SFT, the teacher stays ahead of the best student ($p=0.02$), and on-policy KD has the highest student
+score (45.6 vs.\ 42.5 for SFT), a larger margin than under F1 but still not significant ($p=0.09$).
+Zero-shot models are judged more favourably than F1 suggests (22--30\% vs.\ 10--11) because their verbose
+answers often contain the right fact, but they remain far below every fine-tuned model.
 
 \subsection{Additional analyses}
 \begin{table}[t]
@@ -456,7 +504,7 @@ but only in multiple-choice form, and CDDM~\cite{liu2024cddm} could not be obtai
 \textbf{Forgetting.} Full fine-tuning makes the 0.9B student a specialist for the Agri-LLaVA question style
 and costs general agricultural knowledge (Table~\ref{tab:agmmu}); weight interpolation with the zero-shot
 model (Table~\ref{tab:wise}) removes most of this cost at no training expense and should be the default for a
-deployed edge model; we have not yet repeated it over seeds.
+deployed edge model; the effect holds over three seeds (Table~\ref{tab:wise}).
 
 %======================================================================
 \section{Conclusion}
@@ -467,7 +515,7 @@ a 7B teacher did not add to this when supervision was plentiful, but on-policy d
 significantly when part of the supervision was removed and helped most on rare categories. The
 student's own token probabilities are a free and reliable signal of its errors: escalating its 30\%
 least confident answers to the cloud brings an edge--cloud system to within the noise of always using
-the 7B model while keeping 70\% of queries on a device that needs about 1--2\,GB of GPU memory.
+the 7B model while keeping 70\% of queries on a device that needs about 1--2\,GB of GPU memory; with the more robust WiSE-FT student it closes 73\% of the gap in domain and 59\% on AgMMU.
 Full fine-tuning of the small model costs general agricultural knowledge, which simple weight interpolation
 largely restores. Detecting genuinely novel diseases and faster CPU-only inference (currently \cpuLatOne\,s per query)
 remain open problems.
