@@ -1,0 +1,49 @@
+# Experiment log — agrivlm (Oct 2026)
+
+Chronological record of what was run on the NITJ HPC, what came out, and why decisions were made.
+Numbers: Agri-LLaVA VQA-Bench test (429 Q: 206 closed / 223 open), official scorer, closed acc / open F1.
+All raw predictions are in `agrivlm/outputs/` (except raw f06/f07 files, still on the HPC).
+
+## Setup (16 Oct)
+- E0: env (torch 2.6 cu124, transformers 5.20) built by a cpuq job; GPU = H100 MIG 3g.40gb (39.5 GiB);
+  teacher/student tokenizers agree on ids 0–151,664.
+- Student switched InternVL2.5-1B → **InternVL3-1B-hf** (native transformers; 2.5 needs remote code).
+- Data: VQA-Bench train 1,839 turns / test 429; instruction set 29,273 turns; held-out list = 20 of 102
+  categories (seed 0, `heldout_categories.json`).
+
+## Main experiments (16–22 Oct)
+| ID | What | Result |
+|---|---|---|
+| E1 | zero-shot InternVL3-1B / Qwen2.5-VL-3B / 7B | 75.2/10.5, 78.6/10.9, 73.8/11.2 |
+| E2 | teacher Qwen2.5-VL-7B LoRA r64, 2 ep, 6.1 h | **92.2 / 47.9** |
+| E3 | teacher top-64 cache on train answers | 98.3% mass, 401 MB |
+| E4 | student ablation (SFT, ±CB, FKL/RKL/SKL/SRKL ±CB) + seeds | SFT 87.7±1.5 / 41.8±1.0; no KD variant better; RKL+CB worse closed (p=0.005) |
+| E4c | on-policy KD (student samples scored by teacher) — added after E4 seed-0, decided before its results | 88.2 / 42.2, n.s. vs SFT; SFT-2× steps 87.4 / 43.2 |
+| E4b | held-out 20% categories (teacher+students retrained) | seen: SFT 83.3/40.7 → on-policy KD 89.1/44.3 (p<0.001 / 0.013); unseen not better |
+| E5 | confidence + escalation | error AUROC 0.88; 30% escalation 68.4 vs teacher 69.5 (n.s.) vs random 65.9; unseen-category AUROC ≈0.5 |
+| E6 | serving cost | student 1.9 GiB BF16 / 1.0 GiB NF4 vs teacher 15.6 GiB; CPU 4 cores 13 s/query |
+| E7 | low-data 10% of VQA images (teacher retrained) | no KD gain (24.8 vs 25.1 F1; teacher 30.0) — 25%/50% cancelled |
+
+## Follow-up plans (`agrivlm/future/`, 23–28 Oct)
+| Plan | Result |
+|---|---|
+| 01 stronger student (4/8 tiles, frozen/unfrozen ViT; chosen on validation split) | unfrozen ViT +5.3 F1 on val, **no test gain** (42.6 vs 41.8, p=0.42) |
+| 02 learned escalation router | no gain over type-aware confidence (68.0 vs 68.4) |
+| 03 fast CPU edge | 1 tile FP32 5.3 s/query at 88.3/42.3; int8 1.8 s but −5–10 pts |
+| 04 AgMMU transfer (771 MCQ) | zero-shot 1B 63.8% → fine-tuned students 46–50% (forgetting); LoRA teacher 79.8 = zero-shot 79.6 |
+| 05 WiSE-FT (seed 0) | α=0.5 keeps VQA, restores AgMMU |
+| 06 LoRA student + 3-seed WiSE-FT + deployed system | LoRA 86.9/38.1, AgMMU 59.9; WiSE ours α=0.5 88.3/37.4, AgMMU 62.3; system +30% escalation closes 73% (VQA) / 59% (AgMMU) of the gap |
+| 07 phi-4 LLM judge | valid (98.2% self, 2.7% shuffled, ρ=0.72 with F1); conclusions unchanged; on-policy KD 45.6 vs SFT 42.5 (p=0.09) |
+
+## Bugs hit and fixed (useful if re-running)
+- Qwen image budget silently uncapped → OOM; fixed in `load_processor`, verified with `check_image_tokens.py`.
+- InternVL left-padding broke label spans → span computed from last real token.
+- `unrar | head` + `pipefail` killed the download job → `(…) || true`.
+- AgMMU archive stores `copied_images/…`; a few PNGs truncated → loader accepts both paths, skips unreadable images.
+- Shell `a || b && c` precedence bug in drivers → braces.
+- Idempotence check `-s file` skipped a partial file → write `*.tmp` then `mv`.
+
+## Protocol decisions (disclosed in the paper)
+- RKL+CB fixed in advance as the main method; on-policy KD added after E4 seed-0 results, fixed before its own.
+- Validation split (15% of train images, seed 1) introduced for plan 01; no hyper-parameter tuned on test.
+- 3 seeds + paired bootstrap (10k) for headline rows; prior-work numbers copied from Farm-LightSeek Table III.

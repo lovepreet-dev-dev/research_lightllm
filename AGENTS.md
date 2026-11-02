@@ -17,6 +17,13 @@ transfer: full FT makes the student forget (63.8 → 46–51%); WiSE-FT α=0.5 r
 88.3/37.4. phi-4 LLM judge confirms all conclusions. Every number regenerates from `agrivlm/outputs/` via
 `agrivlm/scripts/paper_numbers.py`.
 
+## Read these first (other agents)
+- `docs/WORKING_PREFERENCES.md` — how the user wants work done (no Mac compute, paper rigour, push everything).
+- `docs/HPC_GUIDE.md` — HPC access, rules, our PBS wrappers and every gotcha met so far
+  (official manual: `docs/NITJ_HPC_User_Manual_v2.pdf`).
+- `docs/EXPERIMENT_LOG.md` — every experiment, result, bug fix and protocol decision so far.
+- `agrivlm/paper/final/` — the finished paper (anonymous submission + camera-ready).
+
 ## How to run (gotchas first)
 - **All compute runs on the NITJ HPC, never on the Mac** (user rule). Mac = editing, syncing, LaTeX only.
 - HPC: `ssh -i ~/.ssh/id_ed25519 it_25201809@10.10.11.201` — campus network only; **bookings expire every
@@ -25,6 +32,8 @@ transfer: full FT makes the student forget (63.8 → 46–51%); WiSE-FT α=0.5 r
   `scripts/hpc/pick_mig.py`, waits up to `MAX_WAIT_MIN`); CPU jobs `scripts/hpc/cpu_job.pbs` (`cpuq`).
   Caps per job: 48 h walltime, 8 cores, 32 GB RAM, 1 GPU. Nothing heavy on the login node.
 - GPU code must call `agrivlm.vlm.claim_gpu()` before CPU-heavy work (workq monitor kills CPU-only procs).
+- Mac `.venv` was deleted on 2026-11-01 to free disk; rebuild per `agrivlm/REBUILD_DEPENDENCIES.md`
+  (only needed for local editing tools — never run experiments on the Mac).
 - Sync code: `rsync -az --exclude .venv --exclude outputs agrivlm/ it_25201809@10.10.11.201:agrivlm/`
 - Paper: `cd agrivlm/paper && tectonic -X compile main.tex` (tectonic on the Mac).
 - Tests (on HPC, cpuq): `python -m pytest -q` inside `~/agrivlm`.
@@ -40,7 +49,7 @@ transfer: full FT makes the student forget (63.8 → 46–51%); WiSE-FT α=0.5 r
 - `agrivlm/PLAN.md` — protocol and status; `agrivlm/README.md` — quick start.
 
 ## Key decisions
-- Pre-registered method (RKL + CB) fixed before results; on-policy KD added later and disclosed in the paper.
+- Main method (RKL + CB) fixed in advance; on-policy KD added later and disclosed in the paper.
 - Validation split = 15% of VQA-Bench *train* images (`val_images`, seed 1) for any model selection.
 - 3 seeds + paired bootstrap for every headline comparison; negative results are reported.
 - Agri-LLaVA data is CC-BY-NC: never commit images or model weights; the GitHub repo is private.
@@ -50,8 +59,16 @@ transfer: full FT makes the student forget (63.8 → 46–51%); WiSE-FT α=0.5 r
   8 pages IEEE incl. refs; `submission.tex` sets `\anonymous`). Open: confirm author list/affiliation in
   `agrivlm/paper/main.tex` and pick the target venue; renew HPC booking; sync raw `outputs/f06`, `outputs/f07` from the HPC (only the
   summary tables are on the Mac, see `outputs/f06/PROVENANCE.md`).
-- Later project (user, 2026-10-30 — deferred until the paper is submitted): small model for Indian lawyers,
-  statute/precedent finding, both research paper and usable tool, in its own folder.
+- Later project (user, 2026-10-30 — deferred until the paper is submitted): small model for **Indian
+  lawyers**, main task **statute / precedent finding** (given case facts, find relevant sections and similar
+  judgments), goal **both** a research paper and a usable tool; build it in its own folder, same HPC workflow.
+
+## Next steps checklist
+1. User: confirm authors/affiliation in `agrivlm/paper/main.tex`, choose venue (check page limit), submit
+   `agrivlm/paper/final/paper_anonymous_submission.pdf`.
+2. When on campus with a renewed booking: `rsync` raw `~/agrivlm/outputs/f06` and `f07` to the Mac, push.
+3. At camera-ready: make the code public (or add a public code link) and build `main.tex`.
+4. Then start the Indian-law project.
 
 ## Working rules
 - Commit to `main`, push to `origin` (private GitHub `lovepreet-dev-dev/research_lightllm`) after each step.
