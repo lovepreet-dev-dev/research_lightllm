@@ -23,6 +23,7 @@ transfer: full FT makes the student forget (63.8 → 46–51%); WiSE-FT α=0.5 r
   (official manual: `docs/NITJ_HPC_User_Manual_v2.pdf`).
 - `docs/EXPERIMENT_LOG.md` — every experiment, result, bug fix and protocol decision so far.
 - `agrivlm/paper/final/` — the finished paper (anonymous submission + camera-ready).
+- `docs/NEXT_PAPERS.md` — designs for papers 2–4 (cross-modal context fusion, open-set detection, adaptive compute).
 
 ## How to run (gotchas first)
 - **All compute runs on the NITJ HPC, never on the Mac** (user rule). Mac = editing, syncing, LaTeX only.
