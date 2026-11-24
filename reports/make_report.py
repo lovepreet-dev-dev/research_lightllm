@@ -17,10 +17,10 @@ from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, Tabl
 
 OUT = sys.argv[1]
 
-TITLE = "Progress Report: Experiments on the College H100 GPU"
+TITLE = "Progress Report: What We Did, Why, What We Achieved, and Readiness"
 SUBTITLE = ("M.Tech Thesis: Developing a Lightweight LLM Framework with Cross-Modal Adaptive Monitoring "
             "for Plant Disease Detection\n"
-            "Lovepreet, NIT Jalandhar · November 2026 · Short version (a detailed report will follow)")
+            "Lovepreet, NIT Jalandhar · November 2026 · Summary report (a detailed report will follow)")
 
 # Content: ("h", text) heading, ("p", text) paragraph, ("b", [items]) bullets, ("t", rows) table
 FIG = "reports/figs/"  # PNGs rendered from agrivlm/paper/generated/fig_*.pdf
@@ -61,40 +61,50 @@ C = [
 
 ("h", "3. What we did, step by step"),
 ("p", "<b>Step 1 — Baselines.</b> We first tested existing models without any training (“zero-shot”). They "
-      "were weak on open questions (about 10–11 F1), which showed that training on farm data is necessary."),
+      "were weak on open questions (about 10–11 F1), which showed that training on farm data is necessary. "
+      "<b>Why:</b> to know the starting point and to prove that the later gains come from our training."),
 ("p", "<b>Step 2 — The big “teacher” model.</b> We fine-tuned Qwen2.5-VL-7B (8.3 B parameters) with LoRA on "
-      "the farm data (about 6 hours on the H100). It reached <b>92.2% closed accuracy and 47.9 open F1</b>."),
+      "the farm data (about 6 hours on the H100). It reached <b>92.2% closed accuracy and 47.9 open F1</b>. "
+      "<b>Why:</b> a strong big model is needed both as the “cloud expert” in the final system and as the "
+      "teacher for distillation."),
 ("p", "<b>Step 3 — The small “student” model.</b> We fine-tuned InternVL3-1B (0.9 B parameters) on the same "
       "data. It reached <b>87.7% / 41.8 F1</b>. On free-text (open) answers it is <b>much better</b> than two "
       "published systems (41.8 vs. 28.7 F1 for Farm-LightSeek and 30.8 for Agri-LLaVA-7B), and on yes/no "
       "(closed) questions it is in the same range (87.7% vs. 85.9% and 89.3%), while being much smaller "
-      "than Agri-LLaVA-7B."),
+      "than Agri-LLaVA-7B. <b>Why:</b> the thesis goal is a lightweight model; its language part (Qwen2.5-0.5B) "
+      "is the same as in our base paper, Farm-LightSeek, so the comparison is fair."),
 ("p", "<b>Step 4 — Knowledge distillation (teaching the small model from the big one).</b> We tried 8 "
       "versions of distillation (different loss functions, with and without class balancing), and also "
       "“on-policy” distillation where the teacher corrects the student’s own answers. Result: with the full "
       "training data, <b>distillation did not beat normal training</b>. But in a harder setting with less "
       "supervision (20% of disease categories removed from training), on-policy distillation significantly "
       "helped on the remaining categories (closed 83.3 → 89.1%, open F1 40.7 → 44.3). With only 10% of the "
-      "training images it did not help, because the teacher itself became weak."),
+      "training images it did not help, because the teacher itself became weak. <b>Why:</b> distillation was "
+      "the main compression idea in our base paper and synopsis, so we had to test properly whether it really helps."),
 ("p", "<b>Step 5 — Confidence monitoring and escalation (the “adaptive monitoring” part).</b> We measured how "
       "confident the student is in each answer. Low confidence predicts mistakes very well "
       "(<b>AUROC 0.88</b>). If we send only the <b>30% least-confident questions</b> to the teacher, the "
       "combined system scores 68.4 — statistically the same as the teacher alone (69.5) and well above "
       "sending a random 30% (65.9) — while the big model handles less than one third of the questions. "
-      "(Score = average per-question score over closed and open questions.)"),
+      "(Score = average per-question score over closed and open questions.) <b>Why:</b> a small model will "
+      "always make some mistakes; a safe system must know which answers to trust. This is the “adaptive "
+      "monitoring” part of the thesis title."),
 ("p", "<b>Step 6 — Cost and speed.</b> The student needs 1.9 GB of memory (1.0 GB when compressed to 4-bit) "
       "versus 15.6 GB for the teacher. On 4 CPU cores (no GPU) it needs about 12 seconds per question; looking "
       "at one image tile instead of four brings this to <b>about 5 seconds</b> with only a very small loss "
-      "(−0.5 closed accuracy, −1.3 open F1)."),
+      "(−0.5 closed accuracy, −1.3 open F1). <b>Why:</b> “lightweight” must be shown with real memory and "
+      "speed numbers, which our base paper did not report."),
 ("p", "<b>Step 7 — Testing on new data and fixing “forgetting”.</b> On the AgMMU benchmark, fine-tuning made the "
       "student <b>forget</b> general knowledge (63.8% → 46–51%). We fixed this with <b>WiSE-FT</b>: mixing the "
       "weights of the original and fine-tuned model 50/50 (no extra training). This brings AgMMU back to "
       "<b>62.3%</b> (original model: 63.8%) and keeps closed accuracy (88.3%); open F1 drops from 42.1 to 37.4, "
       "which is still well above the published systems (3 seeds). Training the student with LoRA instead "
-      "forgets less (59.9%) but also learns less (38.1 open F1)."),
+      "forgets less (59.9%) but also learns less (38.1 open F1). <b>Why:</b> results on one dataset are not "
+      "enough; a real farm assistant gets new kinds of questions, so we had to test on unseen data."),
 ("p", "<b>Step 8 — Second opinion with an AI judge.</b> Word-overlap scores (F1) can be unfair to correct "
       "answers written differently, so we also had a separate model (phi-4) grade the answers. We checked that "
-      "the judge is reliable, and it <b>confirmed all our conclusions</b>."),
+      "the judge is reliable, and it <b>confirmed all our conclusions</b>. <b>Why:</b> reviewers often doubt "
+      "word-overlap scores; an independent judge removes that doubt."),
 ("p", "<b>Step 9 — Paper.</b> Everything was written up as an 8-page IEEE-style conference paper "
       "(anonymous submission version and camera-ready version are ready). Every number in the paper is "
       "regenerated automatically from the saved result files."),
@@ -153,7 +163,44 @@ C = [
   "the next paper.",
 ]),
 
-("h", "7. Current status and next steps"),
+("h", "7. Are we ready to submit? (honest assessment)"),
+("p", "<b>Research paper — ready for submission after a supervisor review.</b> The paper is complete "
+      "(8 pages, IEEE conference format, anonymous and named versions). Every main claim is repeated with "
+      "3 seeds, tested statistically, checked on a second benchmark and confirmed by an independent judge, and "
+      "the limitations are written openly. In our judgement it is at the level of a good IEEE conference or a "
+      "focused workshop (for example, agriculture/plant-phenotyping workshops at computer-vision conferences, "
+      "IoT/edge-AI conferences), or a journal such as Computers and Electronics in Agriculture after extension. "
+      "It is <b>not</b> yet at the level of top AI conferences, mainly because of the points below."),
+("t", [
+  ["What a reviewer may criticise", "How serious", "What can be done"],
+  ["Training uses one benchmark family; its test set is small (429 questions)", "Medium",
+   "Already partly addressed (AgMMU transfer, 3 seeds, statistics); stated as a limitation"],
+  ["One design decision (adding on-policy distillation) was made after seeing test results", "Low–medium",
+   "Openly disclosed; all later choices used a validation split"],
+  ["“Edge” speed measured on server CPU cores, not on a real phone / Jetson / Raspberry Pi", "Medium",
+   "Optional: measure on one real low-cost device (1–2 days of work)"],
+  ["No farmer / agronomist checked the answers (only automatic scores and an AI judge)", "Low–medium",
+   "Optional: an expert rates 100 sampled answers (small effort, strong evidence)"],
+  ["The cross-modal part (images + sensor/weather data) is not in this paper", "Not a problem for this paper",
+   "Planned as paper 2 (designed)"],
+]),
+("p", "<b>Thesis — not yet complete.</b> The thesis title has three parts. Two are done with strong evidence; "
+      "the cross-modal part still needs experiments:"),
+("t", [
+  ["Part of the thesis title", "Status", "Evidence"],
+  ["Lightweight LLM framework (small model, distillation, compression)", "Done",
+   "Paper 1: 0.9 B student, 8 distillation variants, 4-bit memory, CPU speed"],
+  ["Adaptive monitoring (knowing when to trust the small model)", "Mostly done",
+   "Confidence AUROC 0.88, 30% escalation ≈ teacher; open gap: detecting new diseases"],
+  ["Cross-modal (image + text + environment/sensor data, adaptive fusion)", "Not yet done",
+   "Designed as paper 2: AgMMU questions + location + weather, adaptive fusion gate"],
+]),
+("p", "<b>Improvements we recommend, in order:</b> (1) supervisor reads the paper; fix author list and choose a "
+      "venue; submit paper 1. (2) Run paper 2 (cross-modal fusion with weather/context) — needed so that the "
+      "thesis matches its title; about 1–2 weeks once the HPC booking is renewed. (3) Optionally add a real "
+      "edge-device timing and a small expert evaluation to strengthen paper 1 for a journal version. "
+      "(4) Then write the thesis chapters from the two papers (the literature review is already done)."),
+("h", "8. Current status and next steps"),
 ("t", [
   ["Item", "Status"],
   ["All planned experiments (main + 7 follow-ups)", "Done"],
@@ -161,9 +208,10 @@ C = [
   ["Choose venue, confirm author list (supervisor, department), submit", "Pending (us)"],
   ["Renew HPC booking (expires every 15 days); copy last raw result files", "Pending"],
   ["Detailed thesis report", "Next"],
-  ["Follow-up papers: image + context fusion, unseen-disease detection, adaptive compute", "Designed, not started"],
+  ["Paper 2: image + context/weather fusion (needed for the thesis title)", "Designed, not started"],
+  ["Paper 3: detecting new/unseen diseases; adaptive compute", "Designed, not started"],
 ]),
-("h", "8. Simple glossary"),
+("h", "9. Simple glossary"),
 ("t", [
   ["Term", "Meaning in simple words"],
   ["Vision-language model (VLM)", "An AI model that looks at an image and answers questions about it in text."],
@@ -289,7 +337,10 @@ def build_pdf(path):
         elif kind == "t":
             ncol = len(val[0])
             W = 16.4 * cm
-            widths = [W * 0.55] + [W * 0.45 / (ncol - 1)] * (ncol - 1) if ncol > 2 else [W * 0.42, W * 0.58]
+            if ncol == 3:
+                widths = [W * 0.40, W * 0.18, W * 0.42]
+            else:
+                widths = [W * 0.55] + [W * 0.45 / (ncol - 1)] * (ncol - 1) if ncol > 2 else [W * 0.42, W * 0.58]
             rows = [[Paragraph(x, cellh if i == 0 else cellst) for x in r] for i, r in enumerate(val)]
             tb = Table(rows, colWidths=widths, repeatRows=1)
             tb.setStyle(TableStyle([
