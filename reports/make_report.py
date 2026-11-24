@@ -18,7 +18,8 @@ from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, Tabl
 OUT = sys.argv[1]
 
 TITLE = "Progress Report: Experiments on the College H100 GPU"
-SUBTITLE = ("M.Tech Thesis — A Lightweight AI Model for Plant Disease Detection and Advice\n"
+SUBTITLE = ("M.Tech Thesis: Developing a Lightweight LLM Framework with Cross-Modal Adaptive Monitoring "
+            "for Plant Disease Detection\n"
             "Lovepreet, NIT Jalandhar · November 2026 · Short version (a detailed report will follow)")
 
 # Content: ("h", text) heading, ("p", text) paragraph, ("b", [items]) bullets, ("t", rows) table
@@ -52,8 +53,10 @@ C = [
   "categories. Test set = 429 questions (206 yes/no or short “closed” questions, 223 free-text “open” questions). "
   "A second benchmark, <b>AgMMU</b> (771 multiple-choice questions), checks how well the model works on new data.",
   "Rules we followed for paper-level honesty: every main result is repeated with <b>3 random seeds</b>, "
-  "differences are checked with a statistical test (paired bootstrap), settings are chosen on a separate "
-  "validation split (never on the test set), and failed ideas are reported too.",
+  "differences are checked with a statistical test (paired bootstrap), and failed ideas are reported too. "
+  "In the follow-up experiments, settings were chosen on a separate validation split, not on the test set; "
+  "the one earlier decision that was informed by test results (adding on-policy distillation) is openly "
+  "stated in the paper.",
 ]),
 
 ("h", "3. What we did, step by step"),
@@ -62,26 +65,33 @@ C = [
 ("p", "<b>Step 2 — The big “teacher” model.</b> We fine-tuned Qwen2.5-VL-7B (8.3 B parameters) with LoRA on "
       "the farm data (about 6 hours on the H100). It reached <b>92.2% closed accuracy and 47.9 open F1</b>."),
 ("p", "<b>Step 3 — The small “student” model.</b> We fine-tuned InternVL3-1B (0.9 B parameters) on the same "
-      "data. It reached <b>87.7% / 41.8 F1</b> — already better than two published systems "
-      "(Farm-LightSeek 85.9 / 28.7, Agri-LLaVA-7B 30.8 F1) while being much smaller."),
+      "data. It reached <b>87.7% / 41.8 F1</b>. On free-text (open) answers it is <b>much better</b> than two "
+      "published systems (41.8 vs. 28.7 F1 for Farm-LightSeek and 30.8 for Agri-LLaVA-7B), and on yes/no "
+      "(closed) questions it is in the same range (87.7% vs. 85.9% and 89.3%), while being much smaller "
+      "than Agri-LLaVA-7B."),
 ("p", "<b>Step 4 — Knowledge distillation (teaching the small model from the big one).</b> We tried 8 "
       "versions of distillation (different loss functions, with and without class balancing), and also "
       "“on-policy” distillation where the teacher corrects the student’s own answers. Result: with the full "
       "training data, <b>distillation did not beat normal training</b>. But in a harder setting with less "
-      "supervision (20% of disease categories removed from training), on-policy distillation clearly helped "
-      "(83.3 → 89.1% closed accuracy on the remaining categories)."),
+      "supervision (20% of disease categories removed from training), on-policy distillation significantly "
+      "helped on the remaining categories (closed 83.3 → 89.1%, open F1 40.7 → 44.3). With only 10% of the "
+      "training images it did not help, because the teacher itself became weak."),
 ("p", "<b>Step 5 — Confidence monitoring and escalation (the “adaptive monitoring” part).</b> We measured how "
       "confident the student is in each answer. Low confidence predicts mistakes very well "
       "(<b>AUROC 0.88</b>). If we send only the <b>30% least-confident questions</b> to the teacher, the "
-      "combined system scores 68.4 — almost equal to the teacher alone (69.5), while the big model is used for "
-      "less than one third of the questions."),
+      "combined system scores 68.4 — statistically the same as the teacher alone (69.5) and well above "
+      "sending a random 30% (65.9) — while the big model handles less than one third of the questions. "
+      "(Score = average per-question score over closed and open questions.)"),
 ("p", "<b>Step 6 — Cost and speed.</b> The student needs 1.9 GB of memory (1.0 GB when compressed to 4-bit) "
-      "versus 15.6 GB for the teacher. On a normal 4-core CPU it answers in about 5 seconds per question "
-      "(fast setting) with no loss in quality."),
+      "versus 15.6 GB for the teacher. On 4 CPU cores (no GPU) it needs about 12 seconds per question; looking "
+      "at one image tile instead of four brings this to <b>about 5 seconds</b> with only a very small loss "
+      "(−0.5 closed accuracy, −1.3 open F1)."),
 ("p", "<b>Step 7 — Testing on new data and fixing “forgetting”.</b> On the AgMMU benchmark, fine-tuning made the "
       "student <b>forget</b> general knowledge (63.8% → 46–51%). We fixed this with <b>WiSE-FT</b>: mixing the "
-      "weights of the original and fine-tuned model 50/50. This brings AgMMU back to <b>62.3%</b> while keeping "
-      "the farm-task quality (88.3% / 37.4 F1)."),
+      "weights of the original and fine-tuned model 50/50 (no extra training). This brings AgMMU back to "
+      "<b>62.3%</b> (original model: 63.8%) and keeps closed accuracy (88.3%); open F1 drops from 42.1 to 37.4, "
+      "which is still well above the published systems (3 seeds). Training the student with LoRA instead "
+      "forgets less (59.9%) but also learns less (38.1 open F1)."),
 ("p", "<b>Step 8 — Second opinion with an AI judge.</b> Word-overlap scores (F1) can be unfair to correct "
       "answers written differently, so we also had a separate model (phi-4) grade the answers. We checked that "
       "the judge is reliable, and it <b>confirmed all our conclusions</b>."),
@@ -93,10 +103,10 @@ C = [
 ("t", [
   ["Model / system", "Size", "Closed acc. (%)", "Open F1"],
   ["Small model, no training (zero-shot)", "0.9 B", "75.2", "10.5"],
-  ["Farm-LightSeek (published)", "—", "85.9", "28.7"],
-  ["Agri-LLaVA-7B (published)", "7 B", "—", "30.8"],
+  ["Farm-LightSeek (published)", "≈1 B", "85.9", "28.7"],
+  ["Agri-LLaVA-7B (published)", "7 B", "89.3", "30.8"],
   ["Our small student (fine-tuned)", "0.9 B", "87.7", "41.8"],
-  ["Our student + WiSE-FT (no forgetting)", "0.9 B", "88.3", "37.4"],
+  ["Our distilled student + WiSE-FT (forgets less)", "0.9 B", "88.3", "37.4"],
   ["Our big teacher", "8.3 B", "92.2", "47.9"],
 ]),
 ("p", "<font size=9>Closed accuracy = % of yes/no and short questions answered correctly. Open F1 = word overlap "
@@ -104,9 +114,9 @@ C = [
 ("t", [
   ["Other key findings", "Value"],
   ["Student confidence detects its own mistakes (AUROC)", "0.88"],
-  ["Student + 30% escalation vs. teacher alone (combined score)", "68.4 vs 69.5"],
+  ["Student + 30% escalation vs. teacher alone (combined score)", "68.4 vs 69.5 (not significantly different)"],
   ["Memory: student vs. teacher", "1.9 GB vs 15.6 GB"],
-  ["CPU speed of student (4 cores)", "≈ 5 s / question"],
+  ["CPU speed of student (4 cores, 1 image tile)", "≈ 5 s / question"],
   ["AgMMU: before → after fine-tuning → with WiSE-FT", "63.8% → 46–51% → 62.3%"],
 ]),
 
@@ -114,18 +124,21 @@ C = [
   "With about 30% of questions escalated (x = 0.3), the combined system (blue/orange) almost reaches the teacher "
   "alone (red line) and is far better than escalating at random (grey dashed).")),
 ("f", (FIG+"fig_wise.png", "Figure 2. WiSE-FT fixes forgetting. α = 0 is the original model, α = 1 the fully fine-tuned one. "
-  "At α = 0.5 the model keeps high farm-task quality (x-axis) and recovers most of its general knowledge on AgMMU (y-axis).")),
+  "At α = 0.5 the model keeps most of its farm-task quality (x-axis) and recovers most of its general knowledge on AgMMU "
+  "(y-axis). Seed 0 shown; the numbers in the text are 3-seed averages.")),
 ("h", "5. Why this matters (significance)"),
 ("b", [
-  "<b>Cheap and local:</b> a model 9× smaller than the teacher gives better answers than published farm AI "
-  "systems and can run on a laptop CPU — useful for rural areas with no GPU and weak internet.",
+  "<b>Cheap and local:</b> a model 9× smaller than the teacher gives much better free-text answers than "
+  "published farm AI systems and can run on 4 CPU cores in about 5 seconds — useful for rural areas with no "
+  "GPU and weak internet.",
   "<b>Knows when it doesn’t know:</b> the confidence check makes the system safe to deploy — easy questions "
   "are answered locally, hard ones go to the big model, giving near-teacher quality at a fraction of the cost. "
   "This is the “adaptive monitoring” contribution of the thesis.",
-  "<b>Does not forget:</b> the WiSE-FT fix keeps the model useful on new kinds of questions, not only on the "
-  "training dataset.",
+  "<b>Forgets much less:</b> the WiSE-FT fix keeps the model useful on new kinds of questions, not only on the "
+  "training dataset, at a small cost in free-text quality.",
   "<b>Honest negative result:</b> we showed that the popular idea “distillation always helps small models” is "
-  "not true here when enough data exists; it helps only when data is limited. This saves other researchers time.",
+  "not true here when enough data exists; it helps when part of the data is missing but the teacher is still "
+  "strong. This saves other researchers time.",
   "<b>Reproducible:</b> 3 seeds, statistical tests, an independent AI judge, and scripts that rebuild every number.",
 ]),
 
@@ -133,7 +146,9 @@ C = [
 ("b", [
   "Bigger image resolution / unfreezing the vision part: better on validation, no gain on test.",
   "A learned router for escalation: no better than the simple confidence rule.",
-  "8-bit CPU compression: 3× faster but loses 5–10 points, so not recommended.",
+  "8-bit CPU compression: about 3× faster but loses 5–10 points, so not recommended.",
+  "Training the student with LoRA: forgets less but learns less than full training + WiSE-FT.",
+  "Distillation with very little data (10% of images): no gain, because the teacher is also weak then.",
   "Confidence does not work for completely unseen disease categories (AUROC ≈ 0.5) — an open problem for "
   "the next paper.",
 ]),
@@ -143,7 +158,7 @@ C = [
   ["Item", "Status"],
   ["All planned experiments (main + 7 follow-ups)", "Done"],
   ["Conference paper (anonymous + camera-ready PDFs)", "Done"],
-  ["Choose venue, confirm author list, submit", "Pending (us)"],
+  ["Choose venue, confirm author list (supervisor, department), submit", "Pending (us)"],
   ["Renew HPC booking (expires every 15 days); copy last raw result files", "Pending"],
   ["Detailed thesis report", "Next"],
   ["Follow-up papers: image + context fusion, unseen-disease detection, adaptive compute", "Designed, not started"],
@@ -274,7 +289,7 @@ def build_pdf(path):
         elif kind == "t":
             ncol = len(val[0])
             W = 16.4 * cm
-            widths = [W * 0.55] + [W * 0.45 / (ncol - 1)] * (ncol - 1) if ncol > 2 else [W * 0.62, W * 0.38]
+            widths = [W * 0.55] + [W * 0.45 / (ncol - 1)] * (ncol - 1) if ncol > 2 else [W * 0.42, W * 0.58]
             rows = [[Paragraph(x, cellh if i == 0 else cellst) for x in r] for i, r in enumerate(val)]
             tb = Table(rows, colWidths=widths, repeatRows=1)
             tb.setStyle(TableStyle([
