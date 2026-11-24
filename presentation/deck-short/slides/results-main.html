@@ -1,0 +1,17 @@
+<section id="results-main">
+<h2 class="title">Teacher and student vs published systems</h2>
+<table class="tbl">
+<tr class="head"><th style="width:52%">Model</th><th style="width:14%">Size</th><th style="width:17%">Yes/no acc. (%)</th><th style="width:17%">Open F1</th></tr>
+<tr><td>TinyLLaVA (reported)</td><td>2.7B</td><td>77.5</td><td>22.1</td></tr>
+<tr><td>Mini-Gemini (reported)</td><td>2B</td><td>81.1</td><td>27.3</td></tr>
+<tr><td>Qwen-VL-Chat (reported)</td><td>7B</td><td>84.5</td><td>30.2</td></tr>
+<tr><td>Farm-LightSeek, base paper (reported)</td><td>~1B</td><td>85.9</td><td>28.7</td></tr>
+<tr><td>Agri-LLaVA (reported)</td><td>7B</td><td>89.3</td><td>30.8</td></tr>
+<tr><td>InternVL3-1B before training (ours)</td><td>0.9B</td><td>75.2</td><td>10.5</td></tr>
+<tr class="ours"><td>Our student, fine-tuned (3 seeds)</td><td>0.9B</td><td>87.7</td><td>41.8</td></tr>
+<tr class="ours"><td>Our teacher, Qwen2.5-VL-7B + LoRA</td><td>8.3B</td><td>92.2</td><td>47.9</td></tr>
+</table>
+<p class="note">Open F1 = word overlap with the expert answer for free-text questions. Reported rows are taken from the Farm-LightSeek paper.</p>
+<div class="foot"><span>Lovepreet · M.Tech thesis progress</span><span class="pg"></span></div>
+<aside>Main point: our 0.9B student is 13.1 F1 above the base paper on free-text answers, about 46% better, and 11 above the 7B Agri-LLaVA. On yes/no questions it is in the same range. The teacher is the best of all on both.</aside>
+</section>

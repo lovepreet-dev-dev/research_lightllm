@@ -1,0 +1,23 @@
+<section id="cost">
+<h2 class="title">Cost, speed and a second benchmark</h2>
+<div class="cols">
+<div>
+<p class="label">MEMORY AND SPEED</p>
+<table class="tbl tbl-s">
+<tr class="head"><th style="width:48%">Setting</th><th style="width:24%">Memory</th><th style="width:28%">Time per question</th></tr>
+<tr><td>Teacher 8.3B, GPU</td><td>15.6 GB</td><td>0.13 s</td></tr>
+<tr class="ours"><td>Student 0.9B, GPU</td><td>1.9 GB</td><td>0.07 s</td></tr>
+<tr class="ours"><td>Student 0.9B, GPU, 4-bit</td><td>1.0 GB</td><td>0.10 s</td></tr>
+<tr class="ours"><td>Student, 4 CPU cores, 1 image tile</td><td>5.9 GB RAM</td><td>5.3 s</td></tr>
+</table>
+<p class="note">The student needs 8–15× less GPU memory than the teacher. On CPU it still scores 88.3% / 42.3 F1. The base paper reported no cost numbers.</p>
+</div>
+<div>
+<p class="label">SECOND BENCHMARK: AGMMU (771 QUESTIONS)</p>
+<div class="stat"><p class="num">63.8% → 46–51%</p><p class="lbl">After farm training, the small model forgot part of its general knowledge. The LoRA teacher did not (79.8% vs 79.6%).</p></div>
+<div class="stat gapline"><p class="num">62.3%</p><p class="lbl">Fix: average the original and trained weights 50/50 (WiSE-FT). Yes/no stays at 88.3%; open F1 drops to 37.4, still above the base paper’s 28.7.</p></div>
+</div>
+</div>
+<div class="foot"><span>Lovepreet · M.Tech thesis progress</span><span class="pg"></span></div>
+<aside>GPU = one H100 slice; CPU = 4 cores of the HPC server with no GPU. 8-bit on CPU is faster (1.8 s) but loses 5 to 10 points, so we do not recommend it. AgMMU has real farmers’ questions to experts; we did not train on it. WiSE-FT needs no extra training. Still to do: timing on a real cheap device such as a Jetson or Raspberry Pi.</aside>
+</section>

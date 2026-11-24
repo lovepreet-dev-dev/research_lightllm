@@ -1,0 +1,98 @@
+:root {
+  --ink: #1B2A41;
+  --body: #3A4556;
+  --muted: #6B7685;
+  --accent: #1F4E79;
+  --line: #D5DCE4;
+  --soft: #F2F5F8;
+  --bg: #FFFFFF;
+}
+
+body { font-family: 'Inter', Arial, sans-serif; color: var(--body); }
+
+section {
+  background: var(--bg);
+  padding: 104px 128px 160px;
+  box-sizing: border-box;
+  counter-increment: page;
+  display: flex;
+  flex-direction: column;
+}
+
+/* slide title with a thin rule under it */
+.title {
+  font-size: 56px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.15;
+  padding-bottom: 22px;
+  border-bottom: 2px solid var(--line);
+  margin-bottom: 44px;
+}
+
+.lead { font-size: 32px; line-height: 1.45; color: var(--ink); margin-bottom: 28px; }
+.body { font-size: 30px; line-height: 1.45; color: var(--body); }
+.small { font-size: 26px; line-height: 1.4; color: var(--body); }
+.note { font-size: 24px; line-height: 1.4; color: var(--muted); margin-top: 24px; }
+
+ul.pts { font-size: 30px; line-height: 1.45; color: var(--body); padding-left: 40px; }
+ul.pts li { margin-bottom: 18px; }
+ul.tight { font-size: 28px; line-height: 1.4; color: var(--body); padding-left: 36px; }
+ul.tight li { margin-bottom: 12px; }
+
+.outl { font-size: 34px; line-height: 1.3; color: var(--ink); padding: 18px 0; border-bottom: 1px solid var(--line); }
+
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+.cols3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 40px; }
+.cols4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 32px; }
+
+.box { background: var(--soft); border-left: 6px solid var(--accent); padding: 26px 32px; }
+.box h3 { font-size: 32px; font-weight: 600; color: var(--ink); margin-bottom: 10px; }
+.box p { font-size: 26px; line-height: 1.4; color: var(--body); }
+
+.stat .num { font-size: 72px; font-weight: 700; color: var(--accent); line-height: 1.1; }
+.stat .lbl { font-size: 26px; line-height: 1.35; color: var(--body); margin-top: 8px; }
+.mini .num { font-size: 52px; }
+.mini .lbl { font-size: 24px; }
+
+table.tbl { font-size: 26px; color: var(--body); width: 100%; }
+table.tbl-s { font-size: 24px; }
+table.tbl tr.head { background: var(--soft); }
+table.tbl th { color: var(--ink); font-weight: 600; }
+table.tbl tr.ours { background: #E8EFF6; }
+
+.label { font-size: 24px; font-weight: 600; color: var(--accent); letter-spacing: 1px; margin-bottom: 14px; }
+.gapline { margin-top: 36px; }
+
+/* footer: one pinned row */
+.foot {
+  position: absolute; left: 128px; bottom: 64px; width: 1664px;
+  display: flex; justify-content: space-between;
+  font-size: 24px; color: var(--muted);
+  border-top: 1px solid var(--line); padding-top: 14px;
+}
+.foot .pg::after { content: counter(page); }
+
+/* cover */
+.cover { justify-content: center; }
+.cover .kicker { font-size: 30px; color: var(--accent); font-weight: 600; margin-bottom: 28px; }
+.cover h1 { font-size: 64px; font-weight: 700; color: var(--ink); line-height: 1.15; width: 1500px; }
+.cover .rule { border-top: 3px solid var(--accent); width: 160px; margin: 48px 0 40px; }
+.cover .who { font-size: 30px; line-height: 1.6; color: var(--body); }
+
+/* flow diagram */
+.flow { display: flex; align-items: center; gap: 18px; }
+.twocol { display: flex; gap: 56px; align-items: center; }
+.statcol { display: flex; flex-direction: column; gap: 36px; width: 800px; }
+.step { background: var(--soft); border: 2px solid var(--line); padding: 24px 26px; width: 330px; box-sizing: border-box; }
+.step h3 { font-size: 28px; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
+.step p { font-size: 24px; line-height: 1.35; color: var(--body); }
+.arrow { width: 60px; height: 28px; background: var(--accent); }
+
+/* references in two columns */
+.refs { display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; }
+.refs p { font-size: 24px; line-height: 1.3; color: var(--body); margin-bottom: 12px; }
+
+.thanks { justify-content: center; align-items: flex-start; }
+.thanks h1 { font-size: 80px; font-weight: 700; color: var(--ink); }
+.thanks p { font-size: 32px; color: var(--body); margin-top: 24px; }

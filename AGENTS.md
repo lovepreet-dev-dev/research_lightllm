@@ -29,6 +29,8 @@ transfer: full FT makes the student forget (63.8 → 46–51%); WiSE-FT α=0.5 r
   are HTML sections, order in `deck.json`). The live deck is a private Claude Slides artifact
   (https://claude.ai/artifact/8QCCvQczCRaiGyDY3e2UeY), downloadable as PPTX/PDF; its two figures are
   `agrivlm/paper/generated/` figures uploaded as artifact assets.
+- `presentation/deck-short/` — 16-slide short version of the same deck (merged slides, one reference slide),
+  live at https://claude.ai/artifact/6TpCxuCndVbJt8oHq9jjMw (private).
 - `docs/NEXT_PAPERS.md` — designs for papers 2–4 (cross-modal context fusion, open-set detection, adaptive compute).
 
 ## How to run (gotchas first)
