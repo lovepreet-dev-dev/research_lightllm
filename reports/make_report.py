@@ -59,57 +59,194 @@ C = [
   "stated in the paper.",
 ]),
 
-("h", "3. What we did, step by step"),
-("p", "<b>Step 1 — Baselines.</b> We first tested existing models without any training (“zero-shot”). They "
-      "were weak on open questions (about 10–11 F1), which showed that training on farm data is necessary. "
-      "<b>Why:</b> to know the starting point and to prove that the later gains come from our training."),
-("p", "<b>Step 2 — The big “teacher” model.</b> We fine-tuned Qwen2.5-VL-7B (8.3 B parameters) with LoRA on "
-      "the farm data (about 6 hours on the H100). It reached <b>92.2% closed accuracy and 47.9 open F1</b>. "
-      "<b>Why:</b> a strong big model is needed both as the “cloud expert” in the final system and as the "
-      "teacher for distillation."),
-("p", "<b>Step 3 — The small “student” model.</b> We fine-tuned InternVL3-1B (0.9 B parameters) on the same "
-      "data. It reached <b>87.7% / 41.8 F1</b>. On free-text (open) answers it is <b>much better</b> than two "
-      "published systems (41.8 vs. 28.7 F1 for Farm-LightSeek and 30.8 for Agri-LLaVA-7B), and on yes/no "
-      "(closed) questions it is in the same range (87.7% vs. 85.9% and 89.3%), while being much smaller "
-      "than Agri-LLaVA-7B. <b>Why:</b> the thesis goal is a lightweight model; its language part (Qwen2.5-0.5B) "
-      "is the same as in our base paper, Farm-LightSeek, so the comparison is fair."),
-("p", "<b>Step 4 — Knowledge distillation (teaching the small model from the big one).</b> We tried 8 "
-      "versions of distillation (different loss functions, with and without class balancing), and also "
-      "“on-policy” distillation where the teacher corrects the student’s own answers. Result: with the full "
-      "training data, <b>distillation did not beat normal training</b>. But in a harder setting with less "
-      "supervision (20% of disease categories removed from training), on-policy distillation significantly "
-      "helped on the remaining categories (closed 83.3 → 89.1%, open F1 40.7 → 44.3). With only 10% of the "
-      "training images it did not help, because the teacher itself became weak. <b>Why:</b> distillation was "
-      "the main compression idea in our base paper and synopsis, so we had to test properly whether it really helps."),
-("p", "<b>Step 5 — Confidence monitoring and escalation (the “adaptive monitoring” part).</b> We measured how "
-      "confident the student is in each answer. Low confidence predicts mistakes very well "
-      "(<b>AUROC 0.88</b>). If we send only the <b>30% least-confident questions</b> to the teacher, the "
-      "combined system scores 68.4 — statistically the same as the teacher alone (69.5) and well above "
-      "sending a random 30% (65.9) — while the big model handles less than one third of the questions. "
-      "(Score = average per-question score over closed and open questions.) <b>Why:</b> a small model will "
-      "always make some mistakes; a safe system must know which answers to trust. This is the “adaptive "
-      "monitoring” part of the thesis title."),
-("p", "<b>Step 6 — Cost and speed.</b> The student needs 1.9 GB of memory (1.0 GB when compressed to 4-bit) "
-      "versus 15.6 GB for the teacher. On 4 CPU cores (no GPU) it needs about 12 seconds per question; looking "
-      "at one image tile instead of four brings this to <b>about 5 seconds</b> with only a very small loss "
-      "(−0.5 closed accuracy, −1.3 open F1). <b>Why:</b> “lightweight” must be shown with real memory and "
-      "speed numbers, which our base paper did not report."),
-("p", "<b>Step 7 — Testing on new data and fixing “forgetting”.</b> On the AgMMU benchmark, fine-tuning made the "
-      "student <b>forget</b> general knowledge (63.8% → 46–51%). We fixed this with <b>WiSE-FT</b>: mixing the "
-      "weights of the original and fine-tuned model 50/50 (no extra training). This brings AgMMU back to "
-      "<b>62.3%</b> (original model: 63.8%) and keeps closed accuracy (88.3%); open F1 drops from 42.1 to 37.4, "
-      "which is still well above the published systems (3 seeds). Training the student with LoRA instead "
-      "forgets less (59.9%) but also learns less (38.1 open F1). <b>Why:</b> results on one dataset are not "
-      "enough; a real farm assistant gets new kinds of questions, so we had to test on unseen data."),
-("p", "<b>Step 8 — Second opinion with an AI judge.</b> Word-overlap scores (F1) can be unfair to correct "
-      "answers written differently, so we also had a separate model (phi-4) grade the answers. We checked that "
-      "the judge is reliable, and it <b>confirmed all our conclusions</b>. <b>Why:</b> reviewers often doubt "
-      "word-overlap scores; an independent judge removes that doubt."),
-("p", "<b>Step 9 — Paper.</b> Everything was written up as an 8-page IEEE-style conference paper "
-      "(anonymous submission version and camera-ready version are ready). Every number in the paper is "
-      "regenerated automatically from the saved result files."),
+("h", "3. What we did, step by step (paper 1)"),
+("p", "This section explains paper 1 from the ground up. For every step we say <b>what we did</b>, <b>why</b>, "
+      "<b>what we achieved</b>, and <b>how it compares</b> with published work or with simple baselines."),
 
-("h", "4. Main results at a glance"),
+("p", "<b>Step 0 — The starting point (our base paper).</b>"),
+("b", [
+  "<b>What:</b> We studied Farm-LightSeek (IEEE Internet of Things Magazine, 2025), the closest published work. "
+  "It shrinks a farm question-answering model to about 1 billion parameters so that it can run on farm devices.",
+  "<b>Why:</b> to know exactly what is already solved and what is not.",
+  "<b>What we found:</b> on the Agri-LLaVA benchmark it scores 85.9% on yes/no questions but only 28.7 F1 on free-text "
+  "answers (worse than the 7-billion-parameter Agri-LLaVA, 30.8). It reports no memory or speed numbers and has no way "
+  "to know when its answer is wrong. These three gaps became our targets.",
+]),
+
+("p", "<b>Step 1 — Data and how answers are scored.</b>"),
+("b", [
+  "<b>What:</b> We used the public Agri-LLaVA data: 1,839 training questions on 385 plant photos (102 pest/disease "
+  "categories) plus 29,273 turns of farmer–expert style conversations, and the official test set of 429 questions on "
+  "97 different photos. Yes/no (“closed”) answers are scored as correct or wrong; free-text (“open”) answers are scored "
+  "by word overlap with the expert answer (F1, 0–100). We used the benchmark’s own scoring code without changes.",
+  "<b>Why:</b> using the same test set and the same scoring code as earlier papers makes our numbers directly comparable.",
+  "<b>Achieved:</b> a fair, repeatable test bed; no test photo appears in training.",
+]),
+
+("p", "<b>Step 2 — Building a reliable pipeline on the college H100.</b>"),
+("b", [
+  "<b>What:</b> We wrote the training and testing code and job scripts for the HPC cluster: they pick a free GPU slice, "
+  "wait when all slices are busy, skip work that is already finished and resume long jobs. We also found and fixed "
+  "several hidden problems (for example, one model silently used very large images and ran out of memory; another "
+  "padded its inputs on the wrong side, which would have trained it on the wrong words).",
+  "<b>Why:</b> without a reliable pipeline, multi-day experiments and repeated runs (seeds) are impossible.",
+  "<b>Achieved:</b> about 68 GPU-hours of training for the main experiments ran without manual restarts, and every "
+  "number in the paper can be regenerated from saved files with one script.",
+]),
+
+("p", "<b>Step 3 — Baselines without training (zero-shot).</b>"),
+("b", [
+  "<b>What:</b> We asked three ready-made models (0.9 B, 3.8 B and 8.3 B parameters) to answer the test questions "
+  "without any farm training.",
+  "<b>Why:</b> to measure the starting point and prove that later gains come from our training, not from the models.",
+  "<b>Achieved:</b> all three are weak on free-text answers (10.5–11.2 F1) even though their yes/no accuracy is 74–79%. "
+  "They know general botany but not the expert names of pests and diseases.",
+]),
+
+("p", "<b>Step 4 — The big “teacher” model.</b>"),
+("b", [
+  "<b>What:</b> We trained the 8.3 B Qwen2.5-VL-7B model on the farm data with LoRA (only a small add-on part is "
+  "trained; about 6 hours on the H100).",
+  "<b>Why:</b> the final system needs a strong “cloud expert” for hard questions, and distillation needs a teacher.",
+  "<b>Achieved:</b> <b>92.2% yes/no accuracy and 47.9 open F1</b>.",
+  "<b>Compared with others:</b> this is higher than every system in the base paper’s comparison table (best there: "
+  "89.3% and 30.8 F1 for Agri-LLaVA-7B), i.e. +17 F1 on free-text answers.",
+]),
+
+("p", "<b>Step 5 — The small “student” model (the main lightweight model).</b>"),
+("b", [
+  "<b>What:</b> We fully trained InternVL3-1B (0.9 B parameters) on the same data. Its language part is the same "
+  "Qwen2.5-0.5B used by Farm-LightSeek, so the comparison is fair. Repeated with 3 random seeds.",
+  "<b>Why:</b> the thesis goal is a model small enough for cheap hardware.",
+  "<b>Achieved:</b> <b>87.7 ± 1.5% yes/no and 41.8 ± 1.0 open F1</b>.",
+  "<b>Compared with others:</b> +13.1 F1 over Farm-LightSeek (41.8 vs 28.7, about 46% better) and +11.0 over the 7 B "
+  "Agri-LLaVA, with similar yes/no accuracy (85.9% and 89.3%). Also better than Qwen-VL-Chat 7B (84.5 / 30.2), "
+  "Mini-Gemini 2B (81.1 / 27.3) and TinyLLaVA 2.7B (77.5 / 22.1) as reported in the base paper.",
+]),
+
+("p", "<b>Step 6 — Knowledge distillation (can the big model teach the small one?).</b>"),
+("b", [
+  "<b>What:</b> Distillation trains the student to copy the teacher’s full answer probabilities, not only the correct "
+  "words. We tested 8 versions (four different loss functions — forward, reverse and two “skew” KL divergences — each "
+  "with and without extra weight on rare diseases), plus “on-policy” distillation, where the student writes its own "
+  "answers and the teacher corrects them. To make this fit in one 40 GB GPU slice, we stored the teacher’s top-64 "
+  "predictions for every training word once (98.3% of its probability mass, 401 MB). We also trained a normal "
+  "student for twice as many steps, so that any gain could not be explained by extra training.",
+  "<b>Why:</b> distillation is the main compression idea in our base paper and in the synopsis; we had to test it fairly.",
+  "<b>Achieved (full data):</b> no version was significantly better than normal training. Our planned version (reverse "
+  "KL + rare-class weights) was even significantly worse on yes/no questions (85.3% vs 87.7%, p = 0.005). On-policy "
+  "distillation gave the best student scores (88.2% / 42.2) but not significantly better.",
+  "<b>Achieved (less data):</b> when 20% of the disease categories were removed from training, on-policy "
+  "distillation clearly helped on the remaining ones: 83.3% → 89.1% yes/no (p < 0.001) and 40.7 → 44.3 F1 (p = 0.013), "
+  "over 3 seeds. Its gains are also larger for rare diseases (correlation −0.28, p = 0.01). With only 10% of the "
+  "training images it did not help, because the teacher itself became weak (30.0 F1).",
+  "<b>Why this is significant:</b> it corrects a common belief (“distillation always helps small models”) with a "
+  "careful, repeated study, and shows when it actually helps: when labelled data is limited but the teacher is strong.",
+]),
+
+("p", "<b>Step 7 — Confidence and escalation (“knowing when to ask”).</b>"),
+("b", [
+  "<b>What:</b> While answering, the student already produces a probability for each word it writes. We turned these "
+  "into a confidence score (for yes/no questions: how sure it is between “yes” and “no”; for free-text: the average "
+  "word probability). Questions with low confidence are sent (“escalated”) to the big teacher. The confidence "
+  "threshold is fixed on one half of the test photos and checked on the other half (repeated 20 times × 3 seeds).",
+  "<b>Why:</b> a small model will always make some mistakes; a safe farm assistant must know which answers to trust. "
+  "This is the adaptive-monitoring part of the thesis.",
+  "<b>Achieved:</b> confidence spots wrong answers with <b>AUROC 0.86–0.89</b> (0.5 = guessing, 1.0 = perfect). "
+  "Escalating 10%, 20% and 30% of questions raises the combined score to 66.0, 67.5 and 68.4, against 64.9, 65.4 "
+  "and 65.9 for escalating random questions; the teacher alone scores 69.5. At 30% the system is <b>statistically "
+  "equal to the teacher</b> and recovers about 84% of the gap between student and teacher (random choice recovers 30%).",
+  "<b>Also tested:</b> a trained “router” using more signals was not better than this free confidence score (68.0 vs "
+  "68.4) — so the simple method is enough. <b>Limitation found:</b> confidence does not detect diseases the model never "
+  "saw in training (AUROC ≈ 0.5); this is reported openly and is a topic for the next paper.",
+]),
+
+("p", "<b>Step 8 — Cost and speed.</b>"),
+("b", [
+  "<b>What:</b> We measured memory and time per question for the student and the teacher, on the GPU slice and on "
+  "4 CPU cores without a GPU, including 4-bit and 8-bit compressed versions and fewer image tiles.",
+  "<b>Why:</b> “lightweight” has to be shown with real numbers; the base paper gave none.",
+  "<b>Achieved:</b> the student needs <b>1.9 GB</b> of GPU memory (<b>1.0 GB</b> in 4-bit) vs <b>15.6 GB</b> for the "
+  "teacher — 8 to 15 times less. On 4 CPU cores it needs 11.8 s per question; using one image tile instead of four "
+  "brings this to <b>5.3 s</b> with almost no loss (88.3% / 42.3). 8-bit compression is faster (1.8 s) but loses 5–10 "
+  "points, so we do not recommend it.",
+]),
+
+("p", "<b>Step 9 — Trying to make the student stronger (checked properly).</b>"),
+("b", [
+  "<b>What:</b> We tested four variants (more image tiles, and letting the image encoder learn too). This time we kept "
+  "15% of the training photos aside as a validation set and chose the best variant there, never on the test set.",
+  "<b>Achieved:</b> the best variant gained +5.3 F1 on validation, but with 3 seeds on the test set the gain disappeared "
+  "(42.6 vs 41.8, p = 0.42). <b>Why it matters:</b> it shows that small single-run improvements are often luck, and that "
+  "our main result is already close to what this model can reach with this data.",
+]),
+
+("p", "<b>Step 10 — Testing on a second benchmark (AgMMU) and discovering “forgetting”.</b>"),
+("b", [
+  "<b>What:</b> We tested all models, without further training, on AgMMU: 771 multiple-choice questions taken from "
+  "real conversations between growers and agricultural extension experts in the USA.",
+  "<b>Why:</b> one benchmark is not enough; a real assistant meets new kinds of questions.",
+  "<b>Achieved:</b> the original small model answers 63.8% correctly, but after our farm training only 46–51% — the "
+  "student <b>forgot</b> part of its general knowledge (p < 0.001). The big teacher, trained with LoRA, did not forget "
+  "(79.8% vs 79.6%). Escalation still works on this new benchmark (59.7% vs 56.3% for random at 30%), but confidence is "
+  "a weaker signal there (AUROC 0.68).",
+]),
+
+("p", "<b>Step 11 — Fixing forgetting and building the final system.</b>"),
+("b", [
+  "<b>What:</b> WiSE-FT mixes the weights of the original model and the trained model (no extra training needed). We "
+  "tested mixing ratios 25/50/75% with 3 seeds, compared it with training the student by LoRA, and tested the complete "
+  "system (mixed student on the device + 30% escalation) on both benchmarks.",
+  "<b>Achieved:</b> with a 50/50 mix the student keeps <b>88.3%</b> yes/no accuracy and <b>37.4</b> open F1 (still far "
+  "above the published 28.7 and 30.8) while AgMMU recovers to <b>62.3%</b> (original: 63.8%). LoRA training of the "
+  "student forgets less than full training (59.9%) but also learns less (38.1 F1), so the mix is the better choice. "
+  "The complete system closes 73% of the student–teacher gap on Agri-LLaVA and 59% on AgMMU with 30% escalation.",
+  "<b>Why it matters:</b> one 0.9 B model that is both specialised and still general — a practical recipe others can reuse.",
+]),
+
+("p", "<b>Step 12 — An independent AI judge for free-text answers.</b>"),
+("b", [
+  "<b>What:</b> Word overlap can mark a correct answer wrong if it uses different words (e.g. a scientific name instead "
+  "of a common name). We let a different, independent model (phi-4, 14.7 B, from another company’s model family) judge "
+  "every free-text answer as correct or not. We first checked the judge: it accepts the expert answer itself 98.2% of "
+  "the time and wrong answers only 2.7% of the time.",
+  "<b>Achieved:</b> every conclusion stays the same. Under the judge, on-policy distillation scores 45.6 vs 42.5 for "
+  "normal training (p = 0.09) and the teacher stays best (51.6).",
+]),
+
+("p", "<b>Step 13 — Writing the paper.</b>"),
+("b", [
+  "<b>What:</b> We wrote an 8-page IEEE conference paper, with an anonymous version for review and a named version. "
+  "All tables and figures are produced automatically from the saved results, so the text and the numbers cannot drift "
+  "apart. Limitations and failed ideas are reported honestly.",
+]),
+
+("h", "4. What the final paper contains"),
+("p", "<b>Title:</b> “Know When to Ask: A Sub-1B Vision–Language Model with Confidence-Routed Cloud Escalation for "
+      "Agricultural Pest and Disease Question Answering”. 8 pages (IEEE conference format), 11 tables, 4 figures, "
+      "29 references; anonymous submission PDF and named camera-ready PDF."),
+("t", [
+  ["Part of the paper", "What it contains"],
+  ["Abstract (205 words)", "Problem, setup, the four main findings, limitations."],
+  ["I. Introduction", "Why small farm AI models matter; the base paper and its gaps; four research questions "
+   "(how good can a 0.9 B model be; does distillation help; can it know when to ask; does it forget); four contributions."],
+  ["II. Related work", "Agricultural vision-language models; distillation of language models; confidence-based "
+   "selective answering and model cascades; robust fine-tuning and AI judges."],
+  ["III. Method (Fig. 1)", "The two models; normal training; the distillation losses, teacher cache and rare-class "
+   "weights; on-policy distillation; confidence scores and escalation rule. Fig. 1 shows the full system."],
+  ["IV. Experimental setup", "Data, scoring, seeds and statistics, training settings, compute used."],
+  ["V-A. Strong small baseline (Table I)", "Main results table: published systems, zero-shot models, teacher, student and all distillation variants with p-values."],
+  ["V-B. Does distillation help? (Table II, Fig. 2)", "Full-data result, held-out-category result, gain vs. rarity of disease."],
+  ["V-C. Knowing when to ask (Tables III–IV, Fig. 3)", "Confidence quality and the escalation results."],
+  ["V-D. Deployment cost (Table V)", "Memory and speed on GPU and CPU."],
+  ["V-E. Second benchmark (Tables VI–IX, Fig. 4)", "AgMMU transfer, forgetting, WiSE-FT, LoRA comparison, final deployed system."],
+  ["V-F. AI judge (Table X)", "Independent re-scoring of free-text answers."],
+  ["V-G. Additional analyses (Table XI)", "Stronger-student attempt, learned router, CPU speed-ups."],
+  ["VI. Discussion and limitations", "Small test set, one decision informed by test results, held-out caveat, data "
+   "licences and reproducibility, forgetting."],
+  ["VII. Conclusion", "Main take-aways and open problems (new-disease detection, faster CPU inference)."],
+]),
+("h", "5. Main results at a glance"),
 ("t", [
   ["Model / system", "Size", "Closed acc. (%)", "Open F1"],
   ["Small model, no training (zero-shot)", "0.9 B", "75.2", "10.5"],
@@ -136,7 +273,7 @@ C = [
 ("f", (FIG+"fig_wise.png", "Figure 2. WiSE-FT fixes forgetting. α = 0 is the original model, α = 1 the fully fine-tuned one. "
   "At α = 0.5 the model keeps most of its farm-task quality (x-axis) and recovers most of its general knowledge on AgMMU "
   "(y-axis). Seed 0 shown; the numbers in the text are 3-seed averages.")),
-("h", "5. Why this matters (significance)"),
+("h", "6. Why this matters (significance)"),
 ("b", [
   "<b>Cheap and local:</b> a model 9× smaller than the teacher gives much better free-text answers than "
   "published farm AI systems and can run on 4 CPU cores in about 5 seconds — useful for rural areas with no "
@@ -152,7 +289,7 @@ C = [
   "<b>Reproducible:</b> 3 seeds, statistical tests, an independent AI judge, and scripts that rebuild every number.",
 ]),
 
-("h", "6. Ideas that did not help (also reported)"),
+("h", "7. Ideas that did not help (also reported)"),
 ("b", [
   "Bigger image resolution / unfreezing the vision part: better on validation, no gain on test.",
   "A learned router for escalation: no better than the simple confidence rule.",
@@ -163,7 +300,7 @@ C = [
   "the next paper.",
 ]),
 
-("h", "7. Are we ready to submit? (honest assessment)"),
+("h", "8. Are we ready to submit? (honest assessment)"),
 ("p", "<b>Research paper — ready for submission after a supervisor review.</b> The paper is complete "
       "(8 pages, IEEE conference format, anonymous and named versions). Every main claim is repeated with "
       "3 seeds, tested statistically, checked on a second benchmark and confirmed by an independent judge, and "
@@ -200,7 +337,7 @@ C = [
       "thesis matches its title; about 1–2 weeks once the HPC booking is renewed. (3) Optionally add a real "
       "edge-device timing and a small expert evaluation to strengthen paper 1 for a journal version. "
       "(4) Then write the thesis chapters from the two papers (the literature review is already done)."),
-("h", "8. Current status and next steps"),
+("h", "9. Current status and next steps"),
 ("t", [
   ["Item", "Status"],
   ["All planned experiments (main + 7 follow-ups)", "Done"],
@@ -211,7 +348,7 @@ C = [
   ["Paper 2: image + context/weather fusion (needed for the thesis title)", "Designed, not started"],
   ["Paper 3: detecting new/unseen diseases; adaptive compute", "Designed, not started"],
 ]),
-("h", "9. Simple glossary"),
+("h", "10. Simple glossary"),
 ("t", [
   ["Term", "Meaning in simple words"],
   ["Vision-language model (VLM)", "An AI model that looks at an image and answers questions about it in text."],
