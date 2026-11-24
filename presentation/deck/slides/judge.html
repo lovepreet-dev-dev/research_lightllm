@@ -1,0 +1,23 @@
+<section id="judge">
+<h2 class="title">Extra checks, and what did not work</h2>
+<div class="cols">
+<div>
+<p class="label">CHECKS WE ADDED</p>
+<ul class="tight">
+<li>An independent AI judge (phi-4, different model family) re-marked all free-text answers. It is reliable: accepts correct answers 98.2% and wrong ones 2.7% of the time. All conclusions stayed the same.</li>
+<li>A separate validation set for choosing settings, so no tuning on the test set.</li>
+</ul>
+</div>
+<div>
+<p class="label">DID NOT HELP (REPORTED ANYWAY)</p>
+<ul class="tight">
+<li>More image tiles or training the image encoder: better on validation, no gain on test.</li>
+<li>A learned router: no better than the simple confidence score.</li>
+<li>LoRA for the student: forgets less but learns less.</li>
+<li>Confidence cannot detect diseases never seen in training.</li>
+</ul>
+</div>
+</div>
+<div class="foot"><span>Lovepreet · M.Tech thesis progress</span><span class="pg"></span></div>
+<aside>Reporting what did not work makes the paper stronger, not weaker. The last point, detecting new diseases, is a topic for the third paper.</aside>
+</section>

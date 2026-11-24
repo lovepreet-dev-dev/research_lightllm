@@ -1,0 +1,10 @@
+<section id="setup">
+<h2 class="title">Experimental setup</h2>
+<div class="cols3">
+<div class="box"><h3>Data</h3><p>Agri-LLaVA benchmark: 1,839 training questions on 385 photos (102 pest and disease categories) plus 29,273 conversation turns. Test set: 429 questions (206 yes/no, 223 free-text). AgMMU (771 questions) used as a second test.</p></div>
+<div class="box"><h3>Hardware</h3><p>College HPC, NVIDIA H100 (one 40 GB slice), jobs through the PBS queue. About 68 GPU-hours for the main training runs.</p></div>
+<div class="box"><h3>How we kept it fair</h3><p>Same test set and scoring code as earlier papers. Main results repeated with 3 seeds and checked with a statistical test. Failed ideas reported too.</p></div>
+</div>
+<div class="foot"><span>Lovepreet · M.Tech thesis progress</span><span class="pg"></span></div>
+<aside>Scoring: yes/no answers are right or wrong; free-text answers are scored by word overlap with the expert answer (F1, 0 to 100).</aside>
+</section>

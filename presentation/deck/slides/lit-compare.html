@@ -1,0 +1,14 @@
+<section id="lit-compare">
+<h2 class="title">Literature review: comparison of existing work</h2>
+<table class="tbl tbl-s">
+<tr class="head"><th style="width:22%">Work</th><th style="width:28%">Method</th><th style="width:18%">Data</th><th style="width:16%">Reported result</th><th style="width:16%">Edge cost</th></tr>
+<tr><td>Farm-LightSeek, 2025 [8]</td><td>LLaVA model distilled to ~1B</td><td>~400k samples</td><td>85.9% yes/no</td><td>Not measured</td></tr>
+<tr><td>ECDR-VLM, 2026 [10]</td><td>ShuffleNet-v2, cross-attention, gated fusion</td><td>PlantVillage, soybean</td><td>99.1% (classifier)</td><td>700 FPS, 125 MB</td></tr>
+<tr><td>LLMI-CDP, 2025 [11]</td><td>VisualGLM-6B, Q-Former, LoRA</td><td>2,498 images</td><td>78.8% / 86.7%</td><td>Too large</td></tr>
+<tr><td>LLaVA-MoD, 2025 [6]</td><td>MoE student, two-stage distillation</td><td>General benchmarks</td><td>Close to teacher</td><td>Not reported</td></tr>
+<tr><td>DINOv2 + LoRA + KD, 2025 [9]</td><td>DINOv2 → LoRA → MobileNetV3</td><td>Disease and weed sets</td><td>96.98% (linear probe)</td><td>Phone-size student</td></tr>
+<tr><td>YOLOv11-PKD, 2026 [12]</td><td>Channel pruning + distillation</td><td>DGPlant48</td><td>87.9% mAP50</td><td>5.0 MB</td></tr>
+</table>
+<div class="foot"><span>Lovepreet · M.Tech thesis progress</span><span class="pg"></span></div>
+<aside>The 99% results are from single-leaf images on plain backgrounds with a fixed label list, so they are not comparable to answering questions in words. For DINOv2, the 96.98% is the backbone with a linear probe, not the distilled student.</aside>
+</section>

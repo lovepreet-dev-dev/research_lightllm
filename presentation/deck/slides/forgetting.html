@@ -1,0 +1,13 @@
+<section id="forgetting">
+<h2 class="title">Second benchmark: forgetting and the fix</h2>
+<div class="twocol">
+<div class="statcol">
+<p class="body">We tested on AgMMU: 771 multiple-choice questions from real farmers’ conversations with experts. No training on it.</p>
+<div class="stat"><p class="num">63.8% → 46–51%</p><p class="lbl">After our farm training the small model forgot part of its general knowledge. The LoRA teacher did not (79.8% vs 79.6%).</p></div>
+<div class="stat"><p class="num">62.3%</p><p class="lbl">Fix: mix the original and trained weights 50/50 (WiSE-FT). Yes/no stays at 88.3%; open F1 drops to 37.4, still above the base paper’s 28.7.</p></div>
+</div>
+<img src="/_blob/984140cbe0607c8c406d93b78d9eb524" alt="AgMMU accuracy against VQA-Bench open F1 for different mixing ratios of original and fine-tuned weights" style="width:800px; height:588px; object-fit:contain">
+</div>
+<div class="foot"><span>Lovepreet · M.Tech thesis progress</span><span class="pg"></span></div>
+<aside>WiSE-FT needs no extra training, just averaging two sets of weights. Training the student with LoRA instead forgets less (59.9%) but also learns less (38.1 F1). Numbers are averages over 3 seeds; the figure shows one seed.</aside>
+</section>

@@ -1,0 +1,15 @@
+<section id="system">
+<h2 class="title">What we built: the overall system</h2>
+<div class="flow">
+<div class="step"><h3>1. Farmer asks</h3><p>Uploads a crop photo and types a question.</p></div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="step"><h3>2. Small model answers</h3><p>0.9B student runs on the device or a CPU.</p></div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="step"><h3>3. Self-check</h3><p>It gives a confidence score for its own answer.</p></div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="step"><h3>4. Decide</h3><p>Sure: answer shown. Unsure: sent to the 8.3B teacher.</p></div>
+</div>
+<p class="lead spaced">Result: the big model is used for only about 30% of questions, and the answers are about as good as always using it.</p>
+<div class="foot"><span>Lovepreet · M.Tech thesis progress</span><span class="pg"></span></div>
+<aside>This is the whole idea in one picture. The rest of the slides show how we got here and the numbers behind each step.</aside>
+</section>

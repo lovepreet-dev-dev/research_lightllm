@@ -23,8 +23,12 @@ transfer: full FT makes the student forget (63.8 → 46–51%); WiSE-FT α=0.5 r
   (official manual: `docs/NITJ_HPC_User_Manual_v2.pdf`).
 - `docs/EXPERIMENT_LOG.md` — every experiment, result, bug fix and protocol decision so far.
 - `agrivlm/paper/final/` — the finished paper (anonymous submission + camera-ready).
-- `reports/` — short plain-language progress report (5 pp, .docx + .pdf, Nov 2026) and its generator
-  `make_report.py`; a longer thesis report is planned next.
+- `reports/` — plain-language progress report (10 pp, .docx + .pdf, Nov 2026; step-by-step walk-through of
+  paper 1 + readiness assessment) and its generator `make_report.py`; a longer thesis report is planned next.
+- `presentation/deck/` — source of the 25-slide progress presentation (plain white academic design; slides
+  are HTML sections, order in `deck.json`). The live deck is a private Claude Slides artifact
+  (https://claude.ai/artifact/8QCCvQczCRaiGyDY3e2UeY), downloadable as PPTX/PDF; its two figures are
+  `agrivlm/paper/generated/` figures uploaded as artifact assets.
 - `docs/NEXT_PAPERS.md` — designs for papers 2–4 (cross-modal context fusion, open-set detection, adaptive compute).
 
 ## How to run (gotchas first)
