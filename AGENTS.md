@@ -23,6 +23,8 @@ transfer: full FT makes the student forget (63.8 → 46–51%); WiSE-FT α=0.5 r
   (official manual: `docs/NITJ_HPC_User_Manual_v2.pdf`).
 - `docs/EXPERIMENT_LOG.md` — every experiment, result, bug fix and protocol decision so far.
 - `agrivlm/paper/final/` — the finished paper (anonymous submission + camera-ready).
+- `reports/` — short plain-language progress report (5 pp, .docx + .pdf, Nov 2026) and its generator
+  `make_report.py`; a longer thesis report is planned next.
 - `docs/NEXT_PAPERS.md` — designs for papers 2–4 (cross-modal context fusion, open-set detection, adaptive compute).
 
 ## How to run (gotchas first)
@@ -69,7 +71,8 @@ transfer: full FT makes the student forget (63.8 → 46–51%); WiSE-FT α=0.5 r
    `agrivlm/paper/final/paper_anonymous_submission.pdf`.
 2. When on campus with a renewed booking: `rsync` raw `~/agrivlm/outputs/f06` and `f07` to the Mac, push.
 3. At camera-ready: make the code public (or add a public code link) and build `main.tex`.
-4. Then start the Indian-law project.
+4. Write the longer (detailed) progress/thesis report, extending `reports/`.
+5. Then start the Indian-law project.
 
 ## Working rules
 - Commit to `main`, push to `origin` (private GitHub `lovepreet-dev-dev/research_lightllm`) after each step.
