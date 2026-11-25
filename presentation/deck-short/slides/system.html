@@ -9,10 +9,10 @@
 <x-shape kind="arrow-right" class="arrow"></x-shape>
 <div class="step"><h3>4. Decide</h3><p>Sure: answer shown. Unsure: sent to the 8.3B teacher.</p></div>
 </div>
-<div class="cols3 gapline">
-<div class="box"><h3>Data</h3><p>Agri-LLaVA benchmark: 385 training photos, 102 pest and disease types. Test: 429 questions. AgMMU (771) as a second test.</p></div>
-<div class="box"><h3>Hardware</h3><p>College HPC, NVIDIA H100 (40 GB slice), PBS queue. About 68 GPU-hours for the main runs.</p></div>
-<div class="box"><h3>Fair comparison</h3><p>Same test set and scoring as earlier papers, 3 seeds, a statistical test, and failed ideas reported too.</p></div>
+<div class="cols3 gapline fill">
+<div class="box vc"><h3>Data</h3><p>Agri-LLaVA benchmark: 385 training photos, 102 pest and disease types. Test: 429 questions. AgMMU (771) as a second test.</p></div>
+<div class="box vc"><h3>Hardware</h3><p>College HPC, NVIDIA H100 (40 GB slice), PBS queue. About 68 GPU-hours for the main runs.</p></div>
+<div class="box vc"><h3>Fair comparison</h3><p>Same test set and scoring as earlier papers, 3 seeds, a statistical test, and failed ideas reported too.</p></div>
 </div>
 <div class="foot"><span>Lovepreet · M.Tech thesis progress</span><span class="pg"></span></div>
 <aside>The whole idea in one picture: the big model is used for only about 30% of questions. Models: student InternVL3-1B (0.9B), teacher Qwen2.5-VL-7B with LoRA (8.3B). Scoring: yes/no answers are right or wrong; free-text answers are scored by word overlap with the expert answer (F1, 0 to 100).</aside>
