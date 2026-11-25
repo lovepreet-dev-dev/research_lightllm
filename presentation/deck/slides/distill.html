@@ -1,9 +1,9 @@
 <section id="distill">
 <h2 class="title">Does distillation help the small model?</h2>
 <p class="lead">We tested 8 versions (4 loss functions, each with and without extra weight on rare diseases), plus on-policy distillation where the teacher corrects the student’s own answers.</p>
-<div class="cols">
-<div class="box"><h3>With all the training data: no</h3><p>No version was significantly better than normal training (best: 88.2% / 42.2 vs 87.7% / 41.8). The planned version was even worse on yes/no questions (85.3%, p = 0.005).</p></div>
-<div class="box"><h3>With less data: yes</h3><p>With 20% of disease categories removed, on-policy distillation improved the rest: 83.3% → 89.1% yes/no (p &lt; 0.001) and 40.7 → 44.3 F1. Bigger gains for rare diseases.</p></div>
+<div class="cols fill">
+<div class="box vc"><h3>With all the training data: no</h3><p>No version was significantly better than normal training (best: 88.2% / 42.2 vs 87.7% / 41.8). The planned version was even worse on yes/no questions (85.3%, p = 0.005).</p></div>
+<div class="box vc"><h3>With less data: yes</h3><p>With 20% of disease categories removed, on-policy distillation improved the rest: 83.3% → 89.1% yes/no (p &lt; 0.001) and 40.7 → 44.3 F1. Bigger gains for rare diseases.</p></div>
 </div>
 <p class="note">With only 10% of the images it did not help, because the teacher itself became weak (30.0 F1).</p>
 <div class="foot"><span>Lovepreet · M.Tech thesis progress</span><span class="pg"></span></div>

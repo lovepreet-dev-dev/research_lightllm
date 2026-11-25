@@ -1,10 +1,10 @@
 <section id="intro2">
 <h2 class="title">Vision-language models and their cost</h2>
-<div class="cols">
-<div class="box"><h3>What they are</h3><p>An image encoder reads the photo, a small projection layer passes its features to a language model, and the language model answers in words (the LLaVA recipe).</p></div>
-<div class="box"><h3>Why they fit this task</h3><p>One model can name the disease, describe what it sees and answer a follow-up question, instead of returning a class number.</p></div>
-<div class="box"><h3>Why we cannot deploy them as they are</h3><p>A 7-billion-parameter model needs about 16 GB of GPU memory and a server GPU. Farm devices have neither.</p></div>
-<div class="box"><h3>Why not just use the cloud</h3><p>Fields often have weak or no internet, and every cloud query costs money and time. Most of the work has to happen on the device.</p></div>
+<div class="cols fill">
+<div class="box vc"><h3>What they are</h3><p>An image encoder reads the photo, a small projection layer passes its features to a language model, and the language model answers in words (the LLaVA recipe).</p></div>
+<div class="box vc"><h3>Why they fit this task</h3><p>One model can name the disease, describe what it sees and answer a follow-up question, instead of returning a class number.</p></div>
+<div class="box vc"><h3>Why we cannot deploy them as they are</h3><p>A 7-billion-parameter model needs about 16 GB of GPU memory and a server GPU. Farm devices have neither.</p></div>
+<div class="box vc"><h3>Why not just use the cloud</h3><p>Fields often have weak or no internet, and every cloud query costs money and time. Most of the work has to happen on the device.</p></div>
 </div>
 <div class="foot"><span>Lovepreet · M.Tech thesis progress</span><span class="pg"></span></div>
 <aside>Mention the 16 GB figure: we measured it ourselves for the 7B model later in the work.</aside>

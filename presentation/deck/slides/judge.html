@@ -1,16 +1,16 @@
 <section id="judge">
 <h2 class="title">Extra checks, and what did not work</h2>
-<div class="cols">
-<div>
+<div class="cols fill">
+<div class="box">
 <p class="label">CHECKS WE ADDED</p>
-<ul class="tight">
+<ul class="big">
 <li>An independent AI judge (phi-4, different model family) re-marked all free-text answers. It is reliable: accepts correct answers 98.2% and wrong ones 2.7% of the time. All conclusions stayed the same.</li>
 <li>A separate validation set for choosing settings, so no tuning on the test set.</li>
 </ul>
 </div>
-<div>
+<div class="box">
 <p class="label">DID NOT HELP (REPORTED ANYWAY)</p>
-<ul class="tight">
+<ul class="big">
 <li>More image tiles or training the image encoder: better on validation, no gain on test.</li>
 <li>A learned router: no better than the simple confidence score.</li>
 <li>LoRA for the student: forgets less but learns less.</li>
