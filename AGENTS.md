@@ -24,7 +24,10 @@ transfer: full FT makes the student forget (63.8 → 46–51%); WiSE-FT α=0.5 r
 - `docs/EXPERIMENT_LOG.md` — every experiment, result, bug fix and protocol decision so far.
 - `agrivlm/paper/final/` — the finished paper (anonymous submission + camera-ready).
 - `reports/` — plain-language progress report (10 pp, .docx + .pdf, Nov 2026; step-by-step walk-through of
-  paper 1 + readiness assessment) and its generator `make_report.py`; a longer thesis report is planned next.
+  paper 1 + readiness assessment) and its generator `make_report.py`; plus `Detailed_Work_Report` (25 pp,
+  .docx + .pdf, generator `make_detailed_report.py`): everything done from the ground up, every experiment with
+  its numbers, bugs, paper and thesis status. Basics are not repeated; it points to sections C1–C26 of the older
+  guide `Lightweight_LLM_Guide_FINAL.docx`. Copies of both reports are in `progress report/`.
 - `presentation/deck/` — source of the 25-slide progress presentation (plain white academic design; slides
   are HTML sections, order in `deck.json`). The live deck is a private Claude Slides artifact
   (https://claude.ai/artifact/8QCCvQczCRaiGyDY3e2UeY), downloadable as PPTX/PDF; its two figures are
@@ -77,7 +80,7 @@ transfer: full FT makes the student forget (63.8 → 46–51%); WiSE-FT α=0.5 r
    `agrivlm/paper/final/paper_anonymous_submission.pdf`.
 2. When on campus with a renewed booking: `rsync` raw `~/agrivlm/outputs/f06` and `f07` to the Mac, push.
 3. At camera-ready: make the code public (or add a public code link) and build `main.tex`.
-4. Write the longer (detailed) progress/thesis report, extending `reports/`.
+4. Detailed work report done (`reports/Detailed_Work_Report`); next document = thesis chapters (after paper 2).
 5. Then start the Indian-law project.
 
 ## Working rules
