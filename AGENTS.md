@@ -73,8 +73,8 @@ transfer: full FT makes the student forget (63.8 → 46–51%); WiSE-FT α=0.5 r
   statement in the Acknowledgment. **Paper code repo:** private GitHub `lovepreet-dev-dev/agrivlm` (copy of
   `agrivlm/` without logs, HPC username/paths scrubbed; fresh history) — make it public after acceptance; the
   named PDF links it, the anonymous PDF says "withheld for review". When `agrivlm/` changes, sync that repo too.
-  Open: supervisor approval, pick the target venue; renew HPC booking; sync raw `outputs/f06`, `outputs/f07` from the HPC (only the
-  summary tables are on the Mac, see `outputs/f06/PROVENANCE.md`).
+  Open: supervisor approval, pick the target venue; HPC access is back (2026-12-02); raw `outputs/f06`, `outputs/f07` copied and
+  verified (tables reproduce byte-identically, see `outputs/f06/PROVENANCE.md`). `/Data1` was 99% full.
 - Later project (user, 2026-10-30 — deferred until the paper is submitted): small model for **Indian
   lawyers**, main task **statute / precedent finding** (given case facts, find relevant sections and similar
   judgments), goal **both** a research paper and a usable tool; build it in its own folder, same HPC workflow.
@@ -82,9 +82,9 @@ transfer: full FT makes the student forget (63.8 → 46–51%); WiSE-FT α=0.5 r
 ## Next steps checklist
 1. User: supervisor approval, choose venue (check page limit, template, AI-disclosure rule), similarity check,
    submit `agrivlm/paper/final/paper_anonymous_submission.pdf`.
-2. When on campus with a renewed booking: `rsync` raw `~/agrivlm/outputs/f06` and `f07` to the Mac, push.
-3. At acceptance/camera-ready: make `lovepreet-dev-dev/agrivlm` public (add a licence first), push raw f06/f07
-   outputs to it, and build `main.tex`.
+2. Done 2026-12-02: raw f06/f07 outputs copied and verified. Still advisable: back up the teacher LoRA
+   adapter and final student weights (HPC `~/agrivlm/ckpt`, 14 GB) to Drive/external disk — not GitHub.
+3. At acceptance/camera-ready: make `lovepreet-dev-dev/agrivlm` public (add a licence first) and build `main.tex`.
 4. Detailed work report done (`reports/Detailed_Work_Report`); next document = thesis chapters (after paper 2).
 5. Then start the Indian-law project.
 

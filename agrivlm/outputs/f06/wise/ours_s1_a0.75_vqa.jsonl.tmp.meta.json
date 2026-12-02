@@ -1,0 +1,10 @@
+{
+ "model": "ckpt/f06/wise_ours_s1_a0.75",
+ "adapter": null,
+ "n": 429,
+ "seconds": 36.53186845779419,
+ "peak_mem_gib": 5.751382827758789,
+ "device": "NVIDIA H100 NVL MIG 3g.47gb",
+ "max_patches": 4,
+ "int8": false
+}

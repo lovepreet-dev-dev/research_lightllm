@@ -1,0 +1,15 @@
+{
+ "model": "OpenGVLab/InternVL3-1B-hf",
+ "adapter": "ckpt/f06/lora_s0/adapter",
+ "n": 771,
+ "accuracy": 0.5901426718547341,
+ "by_qtype": {
+  "insect/pest": 0.5972222222222222,
+  "management instructions": 0.6748466257668712,
+  "species": 0.45517241379310347,
+  "symptom/visual description": 0.7597765363128491,
+  "disease/issue identification": 0.40714285714285714
+ },
+ "seconds": 354.5112783908844,
+ "peak_mem_gib": 2.773937225341797
+}

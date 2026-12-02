@@ -1,0 +1,15 @@
+{
+ "model": "ckpt/f06/wise_sft_s2_a0.25",
+ "adapter": null,
+ "n": 771,
+ "accuracy": 0.6459143968871596,
+ "by_qtype": {
+  "insect/pest": 0.6388888888888888,
+  "management instructions": 0.6932515337423313,
+  "species": 0.4896551724137931,
+  "symptom/visual description": 0.8268156424581006,
+  "disease/issue identification": 0.5285714285714286
+ },
+ "seconds": 333.44948840141296,
+ "peak_mem_gib": 2.773937225341797
+}
