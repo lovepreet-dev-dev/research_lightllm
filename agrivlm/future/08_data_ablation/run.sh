@@ -4,6 +4,6 @@
 set -euo pipefail
 Q=/opt/pbs/bin/qsub; W=scripts/hpc/run_gpu.pbs; D=${1:+-W depend=$1}; P=future/08_data_ablation
 R="-l walltime=47:00:00 -l select=1:ncpus=4:ngpus=1:mem=32gb"
-A=$($Q -N f08_main $R $D -o logs/ -v EXP=$P/rest.sh,MIN_GIB=35,MAX_WAIT_MIN=1440 $W)
-B=$($Q -N f08_resume $R -W depend=afterany:$A -o logs/ -v EXP=$P/rest.sh,MIN_GIB=35,MAX_WAIT_MIN=1440 $W)
+A=$($Q -N f08_main $R $D -o logs/ -v EXP=$P/rest.sh,MIN_GIB=20,MAX_WAIT_MIN=1440 $W)
+B=$($Q -N f08_resume $R -W depend=afterany:$A -o logs/ -v EXP=$P/rest.sh,MIN_GIB=20,MAX_WAIT_MIN=1440 $W)
 echo "submitted: main $A -> resume-if-needed $B"

@@ -20,7 +20,7 @@ images, seed 1, `--exclude-val`) by VQA score, seed 0; the chosen setting is the
 training split with 3 seeds. All test runs use 3 seeds; comparisons use the paired bootstrap of
 `scripts/paper_numbers.py` against the reference students.
 
-**Run** (from `~/agrivlm` on the HPC; one 47 h job + one resume job):
+**Run** (from `~/agrivlm` on the HPC; one 47 h job + one resume job; MIN_GIB=20 because the student peaks at 15–18 GiB, so the idle 1g.24gb slices can be used):
 ```bash
 bash future/08_data_ablation/run.sh
 ```
