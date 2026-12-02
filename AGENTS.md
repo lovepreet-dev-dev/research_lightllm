@@ -82,8 +82,10 @@ transfer: full FT makes the student forget (63.8 → 46–51%); WiSE-FT α=0.5 r
 ## Next steps checklist
 1. User: supervisor approval, choose venue (check page limit, template, AI-disclosure rule), similarity check,
    submit `agrivlm/paper/final/paper_anonymous_submission.pdf`.
-2. Done 2026-12-02: raw f06/f07 outputs copied and verified. Still advisable: back up the teacher LoRA
-   adapter and final student weights (HPC `~/agrivlm/ckpt`, 14 GB) to Drive/external disk — not GitHub.
+2. Done 2026-12-02: raw f06/f07 outputs copied and verified. **Backup:** HPC `~/agrivlm/{ckpt,cache,outputs}`
+   (602 files, 17.0 GB: teacher LoRA adapter, LoRA student adapters, 7 student models, teacher caches, all
+   outputs) is in the user's Google Drive `My Drive/research_lightllm_backup` (README.txt inside; verified by
+   name and size against the HPC; files are online-only on the Mac). Public datasets/base models not backed up.
 3. At acceptance/camera-ready: make `lovepreet-dev-dev/agrivlm` public (add a licence first) and build `main.tex`.
 4. Detailed work report done (`reports/Detailed_Work_Report`); next document = thesis chapters (after paper 2).
 5. Then start the Indian-law project.
