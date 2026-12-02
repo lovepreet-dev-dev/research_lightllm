@@ -23,9 +23,16 @@
 \ifnum\anonymous=1
 \author{\IEEEauthorblockN{Anonymous Authors}\IEEEauthorblockA{Paper under double-blind review}}
 \else
-\author{\IEEEauthorblockN{Lovepreet}
-\IEEEauthorblockA{Dr B R Ambedkar National Institute of Technology Jalandhar, India\\
-lovepreets.da.25@nitj.ac.in}}
+\author{\IEEEauthorblockN{Lovepreet Sharma}
+\IEEEauthorblockA{Department of Information Technology\\
+Dr B R Ambedkar National Institute of Technology\\
+Jalandhar, India\\
+lovepreets.da.25@nitj.ac.in}
+\and
+\IEEEauthorblockN{Jaspal Kaur Saini}
+\IEEEauthorblockA{Department of Information Technology\\
+Dr B R Ambedkar National Institute of Technology\\
+Jalandhar, India}}
 \fi
 
 \maketitle
@@ -65,25 +72,24 @@ Qwen2.5-0.5B language model and reports 85.9\% accuracy on closed (yes/no) quest
 VQA-Bench, but only 28.7 F1 on open-ended questions, behind the 7B Agri-LLaVA (30.8). The authors
 name open-set reasoning and rare categories as the main weaknesses of the compressed model.
 
-This paper asks three questions about that setting.
+This paper studies four questions in that setting.
 \textbf{(Q1)} How strong can a sub-1B VLM become on the benchmark with a modern backbone and plain
 supervised fine-tuning (SFT)?
 \textbf{(Q2)} Does knowledge distillation (KD) from a stronger teacher help such a student, and if so,
 which form and when?
-\textbf{(Q3)} Instead of forcing the edge model to answer everything, can it recognise its own likely
-errors and hand only those queries to a cloud model?
-\textbf{(Q4)} Does the specialised edge model still serve real farmer questions it was not tuned for, and
-what does specialisation cost?
+\textbf{(Q3)} Can the edge model recognise its own likely errors and pass only those queries to a cloud
+model?
+\textbf{(Q4)} How well does the specialised edge model handle real farmer questions it was not trained on?
 
-Our answers, all on the official benchmark split with three training seeds and paired significance
-tests, are:
+All results below use the official benchmark split, three training seeds and paired significance
+tests. Our findings are as follows.
 \begin{itemize}
-\item \textbf{A strong 0.9B baseline.} Supervised fine-tuning of InternVL3-1B~\cite{zhu2025internvl3},
+\item Supervised fine-tuning of InternVL3-1B~\cite{zhu2025internvl3},
 whose language model is the same Qwen2.5-0.5B used by Farm-LightSeek, reaches
 \sftClosed$\pm$\sftClosedSd\% closed accuracy and \sftOpen$\pm$\sftOpenSd{} open F1, i.e.\
 +\gainOverFLS{} F1 over Farm-LightSeek and +11.0 over the 7B Agri-LLaVA (Table~\ref{tab:main}).
 Our LoRA-adapted teacher reaches \teacherClosed\% / \teacherOpen{} F1.
-\item \textbf{A controlled, partly negative KD study.} Across forward, reverse and skew KL divergences,
+\item Across forward, reverse and skew KL divergences,
 offline (teacher-forced) and on-policy distillation, and class-balanced weighting, no variant
 significantly beats SFT when the full training set is available; our configuration fixed in advance
 (reverse KL with class-balanced weights) is significantly \emph{worse} on closed questions
@@ -91,18 +97,18 @@ significantly beats SFT when the full training set is available; our configurati
 distillation significantly improves the categories that remain (Table~\ref{tab:heldout}), and in the
 full setting its per-category gains are larger for rarer categories (Spearman $\rho=\rhoGain$,
 $p=0.01$).
-\item \textbf{Confidence-routed escalation.} Confidence scores computed from the student's own
+\item Confidence scores computed from the student's own
 generation probabilities detect its errors with AUROC \errAuroc. Escalating 30\% of queries
 recovers most of the student--teacher gap: \casThirtySys{} versus \casThirtyTeacher{} for the
 teacher alone (not significantly different) and \casThirtyRand{} for random escalation
 (Table~\ref{tab:cascade}, Fig.~\ref{fig:cascade}).
-\item \textbf{Transfer, forgetting and a fix.} On AgMMU~\cite{gauba2025agmmu}, built from real
+\item On AgMMU~\cite{gauba2025agmmu}, built from real
 grower--expert dialogues, full fine-tuning lowers the student's zero-shot accuracy from \agmZs\% to
 46--51\%, whereas the LoRA teacher keeps its accuracy; weight interpolation (WiSE-FT)~\cite{wortsman2022wiseft}
 restores 62.3\% at 88.3\% / 37.4 on VQA-Bench (three seeds), and escalation still beats random routing.
 An independent LLM judge~\cite{abdin2024phi4} re-scores all open answers and leaves every conclusion unchanged.
 \end{itemize}
-We also report negative results that matter for deployment: the same confidence scores are at chance
+We also report negative results that are relevant for deployment: the same confidence scores are at chance
 level for questions about held-out categories (AUROC \unseenAuroc), distillation lowers open-answer
 F1 on those categories, and full-precision inference on four CPU cores takes \cpuLatOne\,s per query
 even with a single image tile.
@@ -267,10 +273,10 @@ from a paired bootstrap against Student SFT (only for three-seed rows).}
 \input{generated/tab_main.tex}
 \end{table*}
 
-\subsection{A strong sub-1B baseline (Q1)}
+\subsection{Fine-tuned baseline (Q1)}
 Table~\ref{tab:main} shows that zero-shot models, including the 7B teacher, score only 10--11 open F1
 under the short-answer prompt: they know general botany but not the benchmark's vocabulary of pest and
-disease names. Fine-tuning changes this drastically. The 0.9B student reaches \sftClosed\% closed
+disease names. Fine-tuning changes this substantially. The 0.9B student reaches \sftClosed\% closed
 accuracy and \sftOpen{} open F1, above every system reported on the benchmark on open questions,
 including the 7B Agri-LLaVA (30.8) and the 1B Farm-LightSeek (28.7), and on par with them on closed
 questions. The LoRA teacher reaches \teacherClosed\% and \teacherOpen{} F1. We attribute the
@@ -278,8 +284,8 @@ student's gain over Farm-LightSeek, which uses the same language model, mainly t
 already image-aligned InternVL3 backbone with dynamic high-resolution tiling, and to training on both
 the instruction data and the VQA training split; we did not isolate these factors.
 
-\subsection{Does distillation help? (Q2)}
-\textbf{With full supervision, no.} Neither three-seed offline configuration differs significantly from
+\subsection{Effect of distillation (Q2)}
+\textbf{Full supervision.} Neither three-seed offline configuration differs significantly from
 SFT on open F1, and neither is better on average (Table~\ref{tab:main}). Our
 configuration fixed in advance, reverse KL with CB weights, is significantly worse on closed questions
 (\rklcbClosed\% vs.\ \sftClosed\%, $p=\pRklcbClosed$), and CB weighting lowers closed accuracy in three of
@@ -299,7 +305,7 @@ students). Seeds: mean $\pm$ sd.}
 \resizebox{\columnwidth}{!}{\input{generated/tab_heldout.tex}}
 \end{table}
 
-\textbf{With less supervision, on-policy distillation helps.} In the held-out setting
+\textbf{Reduced supervision.} In the held-out setting
 (Table~\ref{tab:heldout}) the students lose training data for 20\% of the categories. On the
 categories that remain, on-policy distillation improves closed accuracy from 83.3\% to 89.1\%
 ($p<0.001$) and open F1 from \hoSftSeenOpen{} to \hoOursSeenOpen{} ($p=0.013$), consistently over
@@ -323,7 +329,7 @@ training turns of the category. Gains are larger for rare categories.}
 \label{fig:gainfreq}
 \end{figure}
 
-\subsection{Knowing when to ask (Q3)}\label{sec:q3}
+\subsection{Confidence and escalation (Q3)}\label{sec:q3}
 \begin{table}[t]
 \centering
 \caption{Confidence scores. AURC of the risk--coverage curve; AUROC for detecting wrong answers
@@ -418,12 +424,12 @@ of the 0.9B student, no further training; mean $\pm$ sd over three seeds, in dom
 gives three-seed means).}
 \label{fig:wise}
 \end{figure}
-\textbf{Undoing the forgetting.} Because the student is fully fine-tuned from InternVL3-1B, the two weight
-sets can simply be interpolated~\cite{wortsman2022wiseft}, with no further training
+\textbf{Weight interpolation.} Because the student is fully fine-tuned from InternVL3-1B, the two weight
+sets can be interpolated~\cite{wortsman2022wiseft}, with no further training
 (Table~\ref{tab:wise}, Fig.~\ref{fig:wise}; three seeds). For the on-policy KD student, $\alpha=0.75$ keeps
 the in-domain scores of the fine-tuned model (88.7\% / 40.4 vs.\ 88.0\% / 42.1) and raises AgMMU from
-46.0\% to 56.6\%; $\alpha=0.5$ gives 88.3\% / 37.4 on VQA-Bench---still well above every published
-system's open F1---while AgMMU stays within 1.5 points of the zero-shot model (62.3\% vs.\ \agmZs\%,
+46.0\% to 56.6\%; $\alpha=0.5$ gives 88.3\% / 37.4 on VQA-Bench, which is still above the open F1 of every
+published system, while AgMMU stays within 1.5 points of the zero-shot model (62.3\% vs.\ \agmZs\%,
 sd 0.4); at $\alpha=0.25$ AgMMU slightly exceeds the zero-shot model (64.9\%). The SFT student behaves the
 same way. $\alpha$ was not tuned, so we report the whole curve.
 
@@ -434,7 +440,7 @@ same way. $\alpha$ was not tuned, so we report the whole curve.
 \label{tab:lora}
 \resizebox{\columnwidth}{!}{\input{generated/tab_lora.tex}}
 \end{table}
-\textbf{Is LoRA the simpler fix?} The LoRA teacher did not forget, so we also adapt the student with LoRA
+\textbf{LoRA adaptation of the student.} The LoRA teacher did not forget, so we also adapt the student with LoRA
 ($r=64$ on the language model, otherwise the SFT recipe; Table~\ref{tab:lora}). LoRA forgets less than full
 fine-tuning (AgMMU 59.9\% vs.\ 51.3\%) but also learns less (open F1 38.1 vs.\ 42.8). Full fine-tuning
 followed by WiSE-FT reaches a better AgMMU score (62.7\%) at slightly lower open F1, and the on-policy KD
@@ -452,8 +458,8 @@ least confident queries to the LoRA teacher; three seeds, $p$ from a paired boot
 on both benchmarks. Escalating 30\% of queries closes 73\% of the edge--cloud gap on VQA-Bench (61.9
 $\to$ 67.2 vs.\ 69.2 for the teacher) and 59\% on AgMMU (62.3 $\to$ 72.7 vs.\ 79.8). Unlike the
 fully fine-tuned student in Section~\ref{sec:q3}, the more robust edge model no longer matches the
-teacher at 30\% escalation (VQA-Bench $p=0.04$); this is the price of keeping general knowledge, and a
-deployment can move along this trade-off by choosing $\alpha$ and the escalation rate.
+teacher at 30\% escalation (VQA-Bench $p=0.04$); this is the cost of preserving general knowledge. A
+deployment can choose its operating point on this trade-off through $\alpha$ and the escalation rate.
 
 \subsection{Semantic evaluation with an independent judge}
 \begin{table}[t]
@@ -465,7 +471,7 @@ family from student and teacher). Mean $\pm$ sd over seeds.}
 \end{table}
 Token F1 penalises correct paraphrases, so we re-score every open answer with phi-4~\cite{abdin2024phi4},
 which sees the question, the reference and the candidate answer and says whether the candidate gives the
-same key information (score $=P(\text{Yes})$ at the first token). The judge is well behaved: it accepts the
+same key information (score $=P(\text{Yes})$ at the first token). The judge behaves as expected: it accepts the
 reference itself 98.2\% of the time, accepts references shuffled across questions only 2.7\% of the time,
 accepts 97.2\% of exact matches, and its scores correlate with token F1 at the item level
 (Spearman 0.72). Under the judge (Table~\ref{tab:judge}) the conclusions are unchanged: offline KD does not
@@ -482,15 +488,15 @@ first, which is selected on a held-out validation split of the training data.}
 \label{tab:extra}
 \resizebox{\columnwidth}{!}{\input{generated/tab_extra.tex}}
 \end{table}
-\textbf{A stronger student?} Selected on a validation split carved from 15\% of the training images,
+\textbf{Student variants.} Selected on a validation split carved from 15\% of the training images,
 unfreezing the vision encoder (learning rate $2\times10^{-6}$) was the best of four variants (4 or 8
 tiles, frozen or trainable encoder), +5.3 open F1 over the default on validation. On the test set,
-with three seeds, the gain disappears (\visOpen{} vs.\ \sftOpen{} F1, $p=\pVisOpen$; Table~\ref{tab:extra}),
-a reminder that single-seed validation differences on a few hundred questions are unreliable.
-\textbf{A learned router?} A logistic router over edge-side features (token probabilities and
+with three seeds, the gain disappears (\visOpen{} vs.\ \sftOpen{} F1, $p=\pVisOpen$; Table~\ref{tab:extra}).
+Single-seed differences on a validation set of a few hundred questions are therefore not reliable.
+\textbf{Learned router.} A logistic router over edge-side features (token probabilities and
 entropies, yes/no margin, answer length, question form), trained with image-grouped cross-fitting,
 does not beat the type-aware confidence score (\routerThirty{} vs.\ \casThirtySys{} at 30\%, $p=\pRouter$):
-the free confidence signal is already sufficient.
+the confidence score that the student produces at no extra cost is sufficient for routing.
 
 %======================================================================
 \section{Discussion and Limitations}
@@ -516,34 +522,38 @@ but only in multiple-choice form, and CDDM~\cite{liu2024cddm} could not be obtai
 \textbf{Data, licences and reproducibility.} Agri-LLaVA data (CC-BY-NC-4.0) and AgMMU are used for
 non-commercial research only and no images are redistributed. We release the training and evaluation
 code, every prediction file and the analysis script that regenerates every number, table and figure in
-this paper from those files\ifnum\anonymous=1{} (link withheld for review)\fi. All randomness is seeded;
+this paper from those files\ifnum\anonymous=1{} (link withheld for review)\else{}
+(\url{https://github.com/lovepreet-dev-dev/agrivlm})\fi. All randomness is seeded;
 runs differ only by the reported seeds and GPU non-determinism.
 
 \textbf{Forgetting.} Full fine-tuning makes the 0.9B student a specialist for the Agri-LLaVA question style
 and costs general agricultural knowledge (Table~\ref{tab:agmmu}); weight interpolation with the zero-shot
-model (Table~\ref{tab:wise}) removes most of this cost at no training expense and should be the default for a
-deployed edge model; the effect holds over three seeds (Table~\ref{tab:wise}).
+model (Table~\ref{tab:wise}) removes most of this cost without further training, and we recommend it for a
+deployed edge model. The effect holds over three seeds (Table~\ref{tab:wise}).
 
 %======================================================================
 \section{Conclusion}
 %======================================================================
-A 0.9B vision--language model, fine-tuned with care, already exceeds published 1B and 7B systems on
+After supervised fine-tuning, a 0.9B vision--language model exceeds published 1B and 7B systems on
 open-ended agricultural pest and disease questions. In a controlled study, token-level distillation from
 a 7B teacher did not add to this when supervision was plentiful, but on-policy distillation helped
 significantly when part of the supervision was removed and helped most on rare categories. The
-student's own token probabilities are a free and reliable signal of its errors: escalating its 30\%
+student's token probabilities indicate its errors reliably and cost no extra computation. Escalating its 30\%
 least confident answers to the cloud brings an edge--cloud system to within the noise of always using
 the 7B model while keeping 70\% of queries on a device that needs about 1--2\,GB of GPU memory; with the more robust WiSE-FT student it closes 73\% of the gap in domain and 59\% on AgMMU.
-Full fine-tuning of the small model costs general agricultural knowledge, which simple weight interpolation
-largely restores. Detecting genuinely novel diseases and faster CPU-only inference (currently \cpuLatOne\,s per query)
+Full fine-tuning of the small model costs general agricultural knowledge, which weight interpolation
+largely restores. Detecting novel diseases and faster CPU-only inference (currently \cpuLatOne\,s per query)
 remain open problems.
 
-\ifnum\anonymous=0
 \section*{Acknowledgment}
+\ifnum\anonymous=0
 The authors gratefully acknowledge the High Performance Computing (HPC) facility provided by Dr.\ B.\ R.\
 Ambedkar National Institute of Technology Jalandhar (NIT Jalandhar) for supporting the computational
 requirements of this research work.
 \fi
+An AI assistant (Claude, Anthropic) was used to help write and debug the experiment code and to edit the
+text. The authors checked the code, the results and the text, and take full responsibility for the content
+of this paper.
 
 \bibliographystyle{IEEEtran}
 \bibliography{refs}

@@ -10,5 +10,10 @@ Both builds use the same source; `\anonymous` (set in `submission.tex`) switches
 HPC/institution mentions and the acknowledgment. Every number comes from `generated/`, produced by
 `scripts/paper_numbers.py` from `outputs/`.
 
-Before submitting: confirm the author list/affiliation in `main.tex`, and check the target venue's page
-limit and template (currently IEEE conference format, 8 pages including references).
+Authors (named version): Lovepreet Sharma (contact, lovepreets.da.25@nitj.ac.in) and Jaspal Kaur Saini,
+Department of Information Technology, NIT Jalandhar. The named version links the code repository
+https://github.com/lovepreet-dev-dev/agrivlm (private until acceptance); the anonymous version says the link is
+withheld for review. Both versions carry an AI-use statement in the Acknowledgment.
+
+Before submitting: supervisor approval, check the target venue's page limit and template (currently IEEE
+conference format, 8 pages including references), similarity check, and the venue's AI-disclosure rule.
