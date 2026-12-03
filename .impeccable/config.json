@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-02T08:01:54.553Z",
+        "reason": "Claude design decision: user asked for a plain 'college professional, white background and normal' academic deck; a neutral sans face is intended, not a distinctive brand face"
+      }
+    ]
+  }
+}

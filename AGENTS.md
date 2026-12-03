@@ -5,7 +5,7 @@ Context for any coding agent or later session. Keep this current; update it at t
 ## What this is
 M.Tech thesis research (NIT Jalandhar) by Lovepreet: *a lightweight LLM framework with cross-modal adaptive
 monitoring for plant disease detection*. The repo holds thesis documents (synopsis, literature reviews,
-review deck — `*.docx`, `*.pdf`, `*.pptx`, `archive/`, `papers/`) and the experiment code `agrivlm/`, which
+review deck — `synopsis/`, `literature/` (incl. `literature/papers/`), `archive/`) and the experiment code `agrivlm/`, which
 produced a conference-paper draft: `agrivlm/paper/main.pdf`.
 
 ## Paper in one paragraph
@@ -27,7 +27,8 @@ transfer: full FT makes the student forget (63.8 → 46–51%); WiSE-FT α=0.5 r
   paper 1 + readiness assessment) and its generator `make_report.py`; plus `Detailed_Work_Report` (25 pp,
   .docx + .pdf, generator `make_detailed_report.py`): everything done from the ground up, every experiment with
   its numbers, bugs, paper and thesis status. Basics are not repeated; it points to sections C1–C26 of the older
-  guide `Lightweight_LLM_Guide_FINAL.docx`. Copies of both reports are in `progress report/`.
+  guide `literature/Lightweight_LLM_Guide_FINAL.docx`. Copies of both reports are in `progress report/`.
+- `presentation/exports/` — PPTX/PDF export of the progress presentation.
 - `presentation/deck/` — source of the 25-slide progress presentation (plain white academic design; slides
   are HTML sections, order in `deck.json`). The live deck is a private Claude Slides artifact
   (https://claude.ai/artifact/8QCCvQczCRaiGyDY3e2UeY), downloadable as PPTX/PDF; its two figures are
@@ -51,6 +52,8 @@ transfer: full FT makes the student forget (63.8 → 46–51%); WiSE-FT α=0.5 r
 - Tests (on HPC, cpuq): `python -m pytest -q` inside `~/agrivlm`.
 
 ## Layout
+- Top level: `synopsis/` (synopsis, review deck + prep, `design/` figure PDFs), `literature/` (basics guide,
+  literature reviews, `papers/`), `reports/` + `progress report/` (reports), `presentation/`, `docs/`, `archive/`.
 - `agrivlm/src/agrivlm/` — `vlm.py` (model loading, prompts, generation, MCQ scoring, int8), `train_core.py`,
   `data/` (Agri-LLaVA + AgMMU readers, splits), `distill/` (KD losses), `routing/` + `eval/` (confidence,
   escalation, AURC, scorer).

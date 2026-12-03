@@ -57,7 +57,7 @@ p("This report explains, step by step and in plain language, all the practical w
   "fixed, and where the thesis stands now. It is written so that someone who knows the basic ideas can follow "
   "every decision without reading the code.")
 p("<b>Basics are not repeated here.</b> The general background was already written up in the earlier guide "
-  "<i>Lightweight_LLM_Guide_FINAL.docx</i> (September–October 2026). When this report uses an idea that is "
+  "<i>literature/Lightweight_LLM_Guide_FINAL.docx</i> (September–October 2026). When this report uses an idea that is "
   "explained there, it points to the section, for example “see Guide C7”. The most useful sections are:")
 t([
     ["Idea", "Where it is explained in the old guide"],
@@ -732,7 +732,7 @@ t([
     ["Designs for papers 2–4", "docs/NEXT_PAPERS.md"],
     ["Short progress report", "reports/Progress_Report_H100_Experiments.docx / .pdf"],
     ["Presentations (25- and 16-slide)", "presentation/deck/, presentation/deck-short/"],
-    ["Background guide (basics)", "Lightweight_LLM_Guide_FINAL.docx"],
+    ["Background guide (basics)", "literature/Lightweight_LLM_Guide_FINAL.docx"],
     ["This report and its generator", "reports/Detailed_Work_Report.docx / .pdf, reports/make_detailed_report.py"],
 ], [0.4, 0.6])
 

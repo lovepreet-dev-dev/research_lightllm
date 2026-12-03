@@ -1,0 +1,1039 @@
+GPU0 dev0 3g.47gb   15606/47488 MiB BUSY
+GPU0 dev1 3g.47gb   36542/47488 MiB BUSY
+GPU1 dev0 3g.47gb   19732/47488 MiB BUSY
+GPU1 dev1 3g.47gb   22137/47488 MiB BUSY
+GPU2 dev0 3g.40gb   13046/40448 MiB BUSY
+GPU2 dev1 3g.40gb   19726/40448 MiB BUSY
+GPU3 dev0 3g.40gb   28910/40448 MiB BUSY
+GPU3 dev1 3g.40gb   13048/40448 MiB BUSY
+GPU4 dev0 1g.24gb      17/22144 MiB idle
+GPU4 dev1 1g.24gb      18/22144 MiB idle
+GPU4 dev2 1g.24gb      18/22144 MiB idle
+GPU4 dev3 1g.24gb      17/22144 MiB idle
+job 46528.master on MIG-004fd09c-9a79-5488-bc35-54fb8de861f1 (Wed Dec  2 18:48:30 IST 2026)
+GPU 0: NVIDIA H100 NVL (UUID: GPU-28bcc0ad-8e90-efc9-645e-b546abe3fefc)
+  MIG 3g.47gb     Device  0: (UUID: MIG-4d38d5cf-c802-5308-80b8-251f3cec7480)
+  MIG 3g.47gb     Device  1: (UUID: MIG-9b919b48-2562-5791-8778-080ddb153351)
+GPU 1: NVIDIA H100 NVL (UUID: GPU-6f505f9b-9b65-a96d-bd8c-8c8671f72cda)
+  MIG 3g.47gb     Device  0: (UUID: MIG-2f219700-5dc6-59eb-81ef-2bb9414d3ec0)
+  MIG 3g.47gb     Device  1: (UUID: MIG-569925cc-5048-5da0-9de5-70d720535aba)
+GPU 2: NVIDIA H100 PCIe (UUID: GPU-63af0eea-3926-506e-5128-9a7f8af88ea6)
+  MIG 3g.40gb     Device  0: (UUID: MIG-c747c071-8b61-5993-a5e0-33f4b566bd6e)
+  MIG 3g.40gb     Device  1: (UUID: MIG-110b5c2d-162d-5ada-814c-2aef6f9812f1)
+GPU 3: NVIDIA H100 PCIe (UUID: GPU-a2ee61d0-205e-2913-d3f8-10c7e81b6304)
+  MIG 3g.40gb     Device  0: (UUID: MIG-5eef67d0-7e58-5016-8973-1bf2618f6d54)
+  MIG 3g.40gb     Device  1: (UUID: MIG-98a11fbb-7fcd-5fc9-b30f-f199445f5ddb)
+GPU 4: NVIDIA H100 NVL (UUID: GPU-f950c0e9-ae75-9970-ac82-b1a4bf5d4299)
+  MIG 1g.24gb     Device  0: (UUID: MIG-004fd09c-9a79-5488-bc35-54fb8de861f1)
+  MIG 1g.24gb     Device  1: (UUID: MIG-32c916d8-1eff-5d16-963e-c216a6b6ba8e)
+  MIG 1g.24gb     Device  2: (UUID: MIG-c7e12075-054a-5bc9-89e9-896eab5f7528)
+  MIG 1g.24gb     Device  3: (UUID: MIG-120f9b9b-0801-5682-9fd3-e1539b9823c6)
+GPU 5: NVIDIA H100 NVL (UUID: GPU-e1df975a-3c1b-ed1f-8803-08f5c22da8ae)
+GPU 6: NVIDIA H100 NVL (UUID: GPU-494e58c5-04f6-cd47-44b4-50803c2dfacb)
+GPU 7: NVIDIA H100 NVL (UUID: GPU-20df829c-b962-445a-1248-1e4e638cbc38)
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:03<00:00,  3.34s/it]Writing model shards: 100%|██████████| 1/1 [00:03<00:00,  3.34s/it]
+saved to ckpt/f08/smoke_vqa
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:03<00:00,  3.30s/it]Writing model shards: 100%|██████████| 1/1 [00:03<00:00,  3.30s/it]
+saved to ckpt/f08/smoke_instruct
+=== val vqa_e2 (Wed Dec  2 18:49:10 IST 2026)
+1562 training turns; class weights: off; KD: off
+Loading weights:   0%|          | 0/733 [00:00<?, ?it/s]Loading weights:  17%|█▋        | 122/733 [00:00<00:00, 1190.67it/s]Loading weights:  35%|███▌      | 257/733 [00:00<00:00, 1201.98it/s]Loading weights:  61%|██████    | 444/733 [00:00<00:00, 1469.84it/s]Loading weights:  87%|████████▋ | 641/733 [00:00<00:00, 1659.74it/s]Loading weights: 100%|██████████| 733/733 [00:00<00:00, 1624.79it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+froze 304M vision parameters
+trainable params: 634.2M
+optimizer steps: 195 (warmup 5), batch 8 x accum 2
+{"loss": 2.047394871711731, "ce": 2.047394871711731, "kd": 0.0, "step": 1, "lr": 7.9994808998855e-06, "elapsed_min": 0.13514708677927653, "mem_gib": 10.77138900756836}
+{"loss": 2.3991020917892456, "ce": 2.3991020917892456, "kd": 0.0, "step": 2, "lr": 1.199688560141169e-05, "elapsed_min": 0.20018032789230347, "mem_gib": 14.84299087524414}
+{"loss": 1.541630744934082, "ce": 1.541630744934082, "kd": 0.0, "step": 3, "lr": 1.5990657814658614e-05, "elapsed_min": 0.253653625647227, "mem_gib": 14.84299087524414}
+{"loss": 1.642850589226274, "ce": 1.642850589226274, "kd": 0.0, "step": 20, "lr": 1.9485364419471454e-05, "elapsed_min": 1.522400180498759, "mem_gib": 15.883265495300293}
+{"loss": 1.3794817537069322, "ce": 1.3794817537069322, "kd": 0.0, "step": 40, "lr": 1.7994427634035016e-05, "elapsed_min": 3.028569503625234, "mem_gib": 16.16240406036377}
+{"loss": 1.399294412881136, "ce": 1.399294412881136, "kd": 0.0, "step": 60, "lr": 1.568064746731156e-05, "elapsed_min": 4.539985648790995, "mem_gib": 16.16240406036377}
+{"loss": 1.1259302027523517, "ce": 1.1259302027523517, "kd": 0.0, "step": 80, "lr": 1.2782174639164528e-05, "elapsed_min": 6.070434399445852, "mem_gib": 16.16240406036377}
+{"loss": 1.0055573984980584, "ce": 1.0055573984980584, "kd": 0.0, "step": 100, "lr": 9.597340598905851e-06, "elapsed_min": 7.670840088526408, "mem_gib": 16.190590858459473}
+{"loss": 0.6024715416133404, "ce": 0.6024715416133404, "kd": 0.0, "step": 120, "lr": 6.453951129574644e-06, "elapsed_min": 9.189520247777303, "mem_gib": 16.345086097717285}
+{"loss": 0.5232439367100596, "ce": 0.5232439367100596, "kd": 0.0, "step": 140, "lr": 3.6755462440462288e-06, "elapsed_min": 10.569527300198873, "mem_gib": 16.345086097717285}
+{"loss": 0.5919357668608427, "ce": 0.5919357668608427, "kd": 0.0, "step": 160, "lr": 1.5480991445620541e-06, "elapsed_min": 12.287448497613271, "mem_gib": 16.354267597198486}
+{"loss": 0.5214223675429821, "ce": 0.5214223675429821, "kd": 0.0, "step": 180, "lr": 2.905818257394799e-07, "elapsed_min": 13.705979832013448, "mem_gib": 16.354267597198486}
+{"loss": 0.4117426221569379, "ce": 0.4117426221569379, "kd": 0.0, "step": 195, "lr": 0.0, "elapsed_min": 14.777872355779012, "mem_gib": 16.354267597198486}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:03<00:00,  3.49s/it]Writing model shards: 100%|██████████| 1/1 [00:03<00:00,  3.49s/it]
+saved to ckpt/f08/val_vqa_e2
+Loading weights:   0%|          | 0/733 [00:00<?, ?it/s]Loading weights:  86%|████████▌ | 631/733 [00:00<00:00, 6306.41it/s]Loading weights: 100%|██████████| 733/733 [00:00<00:00, 6851.04it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+32/277  3s  e.g. 'No.'
+{'model': 'ckpt/f08/val_vqa_e2/model', 'adapter': None, 'n': 277, 'seconds': 37.402255058288574, 'peak_mem_gib': 5.003106117248535, 'device': 'NVIDIA H100 NVL MIG 1g.24gb', 'max_patches': 4, 'int8': False}
+=== val vqa_e5 (Wed Dec  2 19:04:57 IST 2026)
+1562 training turns; class weights: off; KD: off
+Loading weights:   0%|          | 0/733 [00:00<?, ?it/s]Loading weights:  20%|██        | 148/733 [00:00<00:00, 1465.74it/s]Loading weights:  46%|████▌     | 335/733 [00:00<00:00, 1693.95it/s]Loading weights:  80%|████████  | 589/733 [00:00<00:00, 2073.43it/s]Loading weights: 100%|██████████| 733/733 [00:00<00:00, 2043.44it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+froze 304M vision parameters
+trainable params: 634.2M
+optimizer steps: 488 (warmup 14), batch 8 x accum 2
+{"loss": 2.047394871711731, "ce": 2.047394871711731, "kd": 0.0, "step": 1, "lr": 2.8571132544945344e-06, "elapsed_min": 0.13079932530721028, "mem_gib": 10.77138900756836}
+{"loss": 2.459482967853546, "ce": 2.459482967853546, "kd": 0.0, "step": 2, "lr": 4.285536671664616e-06, "elapsed_min": 0.19412054618199667, "mem_gib": 14.84299087524414}
+{"loss": 1.6280802488327026, "ce": 1.6280802488327026, "kd": 0.0, "step": 3, "lr": 5.7137528813379305e-06, "elapsed_min": 0.24854638576507568, "mem_gib": 14.84299087524414}
+{"loss": 1.6373041798086727, "ce": 1.6373041798086727, "kd": 0.0, "step": 20, "lr": 1.9917226741361014e-05, "elapsed_min": 1.5019099354743957, "mem_gib": 15.883265495300293}
+{"loss": 1.3655031584203243, "ce": 1.3655031584203243, "kd": 0.0, "step": 40, "lr": 1.9670277247913205e-05, "elapsed_min": 2.9841663877169293, "mem_gib": 16.16240406036377}
+{"loss": 1.3787131123244762, "ce": 1.3787131123244762, "kd": 0.0, "step": 60, "lr": 1.9263239682514953e-05, "elapsed_min": 4.457366144657135, "mem_gib": 16.16240406036377}
+{"loss": 1.1388071708381176, "ce": 1.1388071708381176, "kd": 0.0, "step": 80, "lr": 1.8702852410301556e-05, "elapsed_min": 5.927618821461995, "mem_gib": 16.16240406036377}
+{"loss": 1.0683514058589936, "ce": 1.0683514058589936, "kd": 0.0, "step": 100, "lr": 1.7998392447397197e-05, "elapsed_min": 7.437564325332642, "mem_gib": 16.190590858459473}
+{"loss": 0.6350390195846558, "ce": 0.6350390195846558, "kd": 0.0, "step": 120, "lr": 1.7161521883143936e-05, "elapsed_min": 8.862980218728383, "mem_gib": 16.345086097717285}
+{"loss": 0.6092042161151767, "ce": 0.6092042161151767, "kd": 0.0, "step": 140, "lr": 1.6206094818274228e-05, "elapsed_min": 10.24243282477061, "mem_gib": 16.345086097717285}
+{"loss": 0.7024454236030578, "ce": 0.7024454236030578, "kd": 0.0, "step": 160, "lr": 1.5147928015098309e-05, "elapsed_min": 11.906624241669972, "mem_gib": 16.354267597198486}
+{"loss": 0.6253937739878893, "ce": 0.6253937739878893, "kd": 0.0, "step": 180, "lr": 1.4004539056512667e-05, "elapsed_min": 13.273913645744324, "mem_gib": 16.354267597198486}
+{"loss": 0.4880010291934013, "ce": 0.4880010291934013, "kd": 0.0, "step": 200, "lr": 1.2794856348516095e-05, "elapsed_min": 14.726896047592163, "mem_gib": 16.354267597198486}
+{"loss": 0.3252905120141804, "ce": 0.3252905120141804, "kd": 0.0, "step": 220, "lr": 1.153890576704062e-05, "elapsed_min": 16.11398165623347, "mem_gib": 16.354267597198486}
+{"loss": 0.3433701105415821, "ce": 0.3433701105415821, "kd": 0.0, "step": 240, "lr": 1.0257479136549889e-05, "elapsed_min": 17.55250005722046, "mem_gib": 16.354267597198486}
+{"loss": 0.3326097135897726, "ce": 0.3326097135897726, "kd": 0.0, "step": 260, "lr": 8.971790028626395e-06, "elapsed_min": 18.98332768281301, "mem_gib": 16.354267597198486}
+{"loss": 0.3854122320190072, "ce": 0.3854122320190072, "kd": 0.0, "step": 280, "lr": 7.703122578682047e-06, "elapsed_min": 20.533182525634764, "mem_gib": 16.354267597198486}
+{"loss": 0.24487859830260278, "ce": 0.24487859830260278, "kd": 0.0, "step": 300, "lr": 6.472479134509052e-06, "elapsed_min": 22.017789777119955, "mem_gib": 16.354267597198486}
+{"loss": 0.10657291915267705, "ce": 0.10657291915267705, "kd": 0.0, "step": 320, "lr": 5.300232569726805e-06, "elapsed_min": 23.490890343983967, "mem_gib": 16.354267597198486}
+{"loss": 0.11012540927622468, "ce": 0.11012540927622468, "kd": 0.0, "step": 340, "lr": 4.205789017954364e-06, "elapsed_min": 24.923200126489004, "mem_gib": 16.354267597198486}
+{"loss": 0.1682143850484863, "ce": 0.1682143850484863, "kd": 0.0, "step": 360, "lr": 3.207266611027069e-06, "elapsed_min": 26.370935372511546, "mem_gib": 16.354267597198486}
+{"loss": 0.15589426937513054, "ce": 0.15589426937513054, "kd": 0.0, "step": 380, "lr": 2.3211955396340003e-06, "elapsed_min": 27.710685249169668, "mem_gib": 16.354267597198486}
+{"loss": 0.0827997027663514, "ce": 0.0827997027663514, "kd": 0.0, "step": 400, "lr": 1.5622444017681438e-06, "elapsed_min": 29.213838315010072, "mem_gib": 16.354267597198486}
+{"loss": 0.03306318010436371, "ce": 0.03306318010436371, "kd": 0.0, "step": 420, "lr": 9.42977369195286e-07, "elapsed_min": 30.5283656279246, "mem_gib": 16.354267597198486}
+{"loss": 0.03259383148688357, "ce": 0.03259383148688357, "kd": 0.0, "step": 440, "lr": 4.73646191966175e-07, "elapsed_min": 32.001081891854604, "mem_gib": 16.354267597198486}
+{"loss": 0.03450766050373204, "ce": 0.03450766050373204, "kd": 0.0, "step": 460, "lr": 1.6202048426483652e-07, "elapsed_min": 33.40159757137299, "mem_gib": 16.354267597198486}
+{"loss": 0.03254146089020651, "ce": 0.03254146089020651, "kd": 0.0, "step": 480, "lr": 1.325910115169471e-08, "elapsed_min": 34.81305797894796, "mem_gib": 16.354267597198486}
+{"loss": 0.03646048408700153, "ce": 0.03646048408700153, "kd": 0.0, "step": 488, "lr": 0.0, "elapsed_min": 35.42090308666229, "mem_gib": 16.354267597198486}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.82s/it]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.82s/it]
+saved to ckpt/f08/val_vqa_e5
+Loading weights:   0%|          | 0/733 [00:00<?, ?it/s]Loading weights: 100%|██████████| 733/733 [00:00<00:00, 7571.04it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+32/277  3s  e.g. 'No.'
+{'model': 'ckpt/f08/val_vqa_e5/model', 'adapter': None, 'n': 277, 'seconds': 35.78816890716553, 'peak_mem_gib': 5.003106117248535, 'device': 'NVIDIA H100 NVL MIG 1g.24gb', 'max_patches': 4, 'int8': False}
+=== val vqa_e10 (Wed Dec  2 19:41:19 IST 2026)
+1562 training turns; class weights: off; KD: off
+Loading weights:   0%|          | 0/733 [00:00<?, ?it/s]Loading weights:  25%|██▌       | 186/733 [00:00<00:00, 1825.52it/s]Loading weights:  64%|██████▎   | 467/733 [00:00<00:00, 2393.73it/s]Loading weights: 100%|██████████| 733/733 [00:00<00:00, 2748.32it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+froze 304M vision parameters
+trainable params: 634.2M
+optimizer steps: 975 (warmup 29), batch 8 x accum 2
+{"loss": 2.047394871711731, "ce": 2.047394871711731, "kd": 0.0, "step": 1, "lr": 1.3793067647524588e-06, "elapsed_min": 0.11879766384760539, "mem_gib": 10.77138900756836}
+{"loss": 2.46749347448349, "ce": 2.46749347448349, "kd": 0.0, "step": 2, "lr": 2.068944036846369e-06, "elapsed_min": 0.18312073945999147, "mem_gib": 14.84299087524414}
+{"loss": 1.6519137024879456, "ce": 1.6519137024879456, "kd": 0.0, "step": 3, "lr": 2.7585562487489087e-06, "elapsed_min": 0.2355568806330363, "mem_gib": 14.84299087524414}
+{"loss": 1.6956371919197195, "ce": 1.6956371919197195, "kd": 0.0, "step": 20, "lr": 1.446772749511103e-05, "elapsed_min": 1.4148157874743144, "mem_gib": 15.883265495300293}
+{"loss": 1.3598819233477115, "ce": 1.3598819233477115, "kd": 0.0, "step": 40, "lr": 1.9917057098215624e-05, "elapsed_min": 2.8487213889757794, "mem_gib": 16.16240406036377}
+{"loss": 1.4198519721627236, "ce": 1.4198519721627236, "kd": 0.0, "step": 60, "lr": 1.9813701261394136e-05, "elapsed_min": 4.275434096654256, "mem_gib": 16.16240406036377}
+{"loss": 1.1793723657727242, "ce": 1.1793723657727242, "kd": 0.0, "step": 80, "lr": 1.9669604297853766e-05, "elapsed_min": 5.677518184979757, "mem_gib": 16.16240406036377}
+{"loss": 1.0590545780956746, "ce": 1.0590545780956746, "kd": 0.0, "step": 100, "lr": 1.9485364419471454e-05, "elapsed_min": 7.138617940743765, "mem_gib": 16.190590858459473}
+{"loss": 0.6819756459444761, "ce": 0.6819756459444761, "kd": 0.0, "step": 120, "lr": 1.9261746489577767e-05, "elapsed_min": 8.603620632489521, "mem_gib": 16.345086097717285}
+{"loss": 0.6719590704888105, "ce": 0.6719590704888105, "kd": 0.0, "step": 140, "lr": 1.8999678847662124e-05, "elapsed_min": 9.923993635177613, "mem_gib": 16.345086097717285}
+{"loss": 0.7435347862541676, "ce": 0.7435347862541676, "kd": 0.0, "step": 160, "lr": 1.8700249455414394e-05, "elapsed_min": 11.451528004805247, "mem_gib": 16.354267597198486}
+{"loss": 0.7138266496360302, "ce": 0.7138266496360302, "kd": 0.0, "step": 180, "lr": 1.8364701380102267e-05, "elapsed_min": 12.80880457162857, "mem_gib": 16.354267597198486}
+{"loss": 0.5384416509419679, "ce": 0.5384416509419679, "kd": 0.0, "step": 200, "lr": 1.7994427634035016e-05, "elapsed_min": 14.191592355569204, "mem_gib": 16.354267597198486}
+{"loss": 0.41380873336456714, "ce": 0.41380873336456714, "kd": 0.0, "step": 220, "lr": 1.7590965391537316e-05, "elapsed_min": 15.497328674793243, "mem_gib": 16.354267597198486}
+{"loss": 0.4004871711134911, "ce": 0.4004871711134911, "kd": 0.0, "step": 240, "lr": 1.715598960744121e-05, "elapsed_min": 16.886476759115855, "mem_gib": 16.354267597198486}
+{"loss": 0.42402228293940425, "ce": 0.42402228293940425, "kd": 0.0, "step": 260, "lr": 1.6691306063588583e-05, "elapsed_min": 18.24198603630066, "mem_gib": 16.354267597198486}
+{"loss": 0.4830655519850552, "ce": 0.4830655519850552, "kd": 0.0, "step": 280, "lr": 1.6198843872211404e-05, "elapsed_min": 19.760663330554962, "mem_gib": 16.354267597198486}
+{"loss": 0.3161665960215032, "ce": 0.3161665960215032, "kd": 0.0, "step": 300, "lr": 1.568064746731156e-05, "elapsed_min": 21.202124945322673, "mem_gib": 16.354267597198486}
+{"loss": 0.21020532022230326, "ce": 0.21020532022230326, "kd": 0.0, "step": 320, "lr": 1.5138868117287689e-05, "elapsed_min": 22.585016695658364, "mem_gib": 16.354267597198486}
+{"loss": 0.24425421010237186, "ce": 0.24425421010237186, "kd": 0.0, "step": 340, "lr": 1.4575754994043956e-05, "elapsed_min": 23.970345866680145, "mem_gib": 16.354267597198486}
+{"loss": 0.29871594784781336, "ce": 0.29871594784781336, "kd": 0.0, "step": 360, "lr": 1.3993645835656955e-05, "elapsed_min": 25.3818359096845, "mem_gib": 16.354267597198486}
+{"loss": 0.26717556258663533, "ce": 0.26717556258663533, "kd": 0.0, "step": 380, "lr": 1.3394957241364273e-05, "elapsed_min": 26.70282018582026, "mem_gib": 16.354267597198486}
+{"loss": 0.2102974320645444, "ce": 0.2102974320645444, "kd": 0.0, "step": 400, "lr": 1.2782174639164528e-05, "elapsed_min": 28.191728230317434, "mem_gib": 16.354267597198486}
+{"loss": 0.09134799608727917, "ce": 0.09134799608727917, "kd": 0.0, "step": 420, "lr": 1.2157841967678064e-05, "elapsed_min": 29.477783950169883, "mem_gib": 16.354267597198486}
+{"loss": 0.11910802200436592, "ce": 0.11910802200436592, "kd": 0.0, "step": 440, "lr": 1.1524551115103455e-05, "elapsed_min": 30.90867420832316, "mem_gib": 16.354267597198486}
+{"loss": 0.17432548112119547, "ce": 0.17432548112119547, "kd": 0.0, "step": 460, "lr": 1.0884931159113585e-05, "elapsed_min": 32.281526641050974, "mem_gib": 16.354267597198486}
+{"loss": 0.14765553270699455, "ce": 0.14765553270699455, "kd": 0.0, "step": 480, "lr": 1.0241637452361323e-05, "elapsed_min": 33.622455736001335, "mem_gib": 16.354267597198486}
+{"loss": 0.10764940819353797, "ce": 0.10764940819353797, "kd": 0.0, "step": 500, "lr": 9.597340598905851e-06, "elapsed_min": 35.020751388867694, "mem_gib": 16.354267597198486}
+{"loss": 0.11112260684603825, "ce": 0.11112260684603825, "kd": 0.0, "step": 520, "lr": 8.954715367323468e-06, "elapsed_min": 36.35920933485031, "mem_gib": 16.370893955230713}
+{"loss": 0.054776513986871576, "ce": 0.054776513986871576, "kd": 0.0, "step": 540, "lr": 8.316429586529616e-06, "elapsed_min": 37.76434024969737, "mem_gib": 16.370893955230713}
+{"loss": 0.10658028079778888, "ce": 0.10658028079778888, "kd": 0.0, "step": 560, "lr": 7.685133070410571e-06, "elapsed_min": 39.09480187495549, "mem_gib": 16.370893955230713}
+{"loss": 0.06929476692312164, "ce": 0.06929476692312164, "kd": 0.0, "step": 580, "lr": 7.063446617243695e-06, "elapsed_min": 40.41043805281321, "mem_gib": 16.370893955230713}
+{"loss": 0.05991488159634173, "ce": 0.05991488159634173, "kd": 0.0, "step": 600, "lr": 6.453951129574644e-06, "elapsed_min": 41.76135682264964, "mem_gib": 16.370893955230713}
+{"loss": 0.03212207467004191, "ce": 0.03212207467004191, "kd": 0.0, "step": 620, "lr": 5.859176899719883e-06, "elapsed_min": 43.10244572957357, "mem_gib": 16.370893955230713}
+{"loss": 0.030432143587313477, "ce": 0.030432143587313477, "kd": 0.0, "step": 640, "lr": 5.28159310537518e-06, "elapsed_min": 44.48552953799565, "mem_gib": 16.370893955230713}
+{"loss": 0.027178272463424948, "ce": 0.027178272463424948, "kd": 0.0, "step": 660, "lr": 4.7235975589386715e-06, "elapsed_min": 45.8242956717809, "mem_gib": 16.370893955230713}
+{"loss": 0.01573316948124557, "ce": 0.01573316948124557, "kd": 0.0, "step": 680, "lr": 4.187506753103637e-06, "elapsed_min": 47.17450780073802, "mem_gib": 16.370893955230713}
+{"loss": 0.014572674804549024, "ce": 0.014572674804549024, "kd": 0.0, "step": 700, "lr": 3.6755462440462288e-06, "elapsed_min": 48.425410175323485, "mem_gib": 16.370893955230713}
+{"loss": 0.011808672962797574, "ce": 0.011808672962797574, "kd": 0.0, "step": 720, "lr": 3.1898414121320277e-06, "elapsed_min": 49.80620030164719, "mem_gib": 16.370893955230713}
+{"loss": 0.002207520707816002, "ce": 0.002207520707816002, "kd": 0.0, "step": 740, "lr": 2.73240863849777e-06, "elapsed_min": 51.14981689055761, "mem_gib": 16.370893955230713}
+{"loss": 0.008573301510205055, "ce": 0.008573301510205055, "kd": 0.0, "step": 760, "lr": 2.3051469341383403e-06, "elapsed_min": 52.540884323914845, "mem_gib": 16.370893955230713}
+{"loss": 0.00492796997896221, "ce": 0.00492796997896221, "kd": 0.0, "step": 780, "lr": 1.9098300562505266e-06, "elapsed_min": 53.873960836728415, "mem_gib": 16.370893955230713}
+{"loss": 0.0014486657146335347, "ce": 0.0014486657146335347, "kd": 0.0, "step": 800, "lr": 1.5480991445620541e-06, "elapsed_min": 55.282623593012495, "mem_gib": 16.370893955230713}
+{"loss": 0.00038847791479383885, "ce": 0.00038847791479383885, "kd": 0.0, "step": 820, "lr": 1.2214559082159538e-06, "elapsed_min": 56.67484936316808, "mem_gib": 16.370893955230713}
+{"loss": 0.0058144728963270605, "ce": 0.0058144728963270605, "kd": 0.0, "step": 840, "lr": 9.312563914945461e-07, "elapsed_min": 57.98131252924601, "mem_gib": 16.370893955230713}
+{"loss": 0.00037373786099124116, "ce": 0.00037373786099124116, "kd": 0.0, "step": 860, "lr": 6.787053442643233e-07, "elapsed_min": 59.26509559949239, "mem_gib": 16.370893955230713}
+{"loss": 0.0004299064225961047, "ce": 0.0004299064225961047, "kd": 0.0, "step": 880, "lr": 4.6485122051263764e-07, "elapsed_min": 60.635257466634116, "mem_gib": 16.370893955230713}
+{"loss": 0.0018450978828695951, "ce": 0.0018450978828695951, "kd": 0.0, "step": 900, "lr": 2.905818257394799e-07, "elapsed_min": 61.8847026626269, "mem_gib": 16.370893955230713}
+{"loss": 0.000209964518671768, "ce": 0.000209964518671768, "kd": 0.0, "step": 920, "lr": 1.5662063127402262e-07, "elapsed_min": 63.26123466094335, "mem_gib": 16.370893955230713}
+{"loss": 0.0013499569855412118, "ce": 0.0013499569855412118, "kd": 0.0, "step": 940, "lr": 6.352377081687011e-08, "elapsed_min": 64.64926574627559, "mem_gib": 16.370893955230713}
+{"loss": 0.0001901685472603276, "ce": 0.0001901685472603276, "kd": 0.0, "step": 960, "lr": 1.1677731676733584e-08, "elapsed_min": 65.98236502408982, "mem_gib": 16.370893955230713}
+{"loss": 0.00021516017004614697, "ce": 0.00021516017004614697, "kd": 0.0, "step": 975, "lr": 0.0, "elapsed_min": 66.98900969425837, "mem_gib": 16.370893955230713}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.34s/it]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.34s/it]
+saved to ckpt/f08/val_vqa_e10
+Loading weights:   0%|          | 0/733 [00:00<?, ?it/s]Loading weights: 100%|██████████| 733/733 [00:00<00:00, 9651.46it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+32/277  3s  e.g. 'No.'
+{'model': 'ckpt/f08/val_vqa_e10/model', 'adapter': None, 'n': 277, 'seconds': 31.828181743621826, 'peak_mem_gib': 5.003106117248535, 'device': 'NVIDIA H100 NVL MIG 1g.24gb', 'max_patches': 4, 'int8': False}
+vqa_e10  VQA 61.23  closed 83.46  open F1 40.69  (n=277)
+vqa_e2   VQA 59.43  closed 88.72  open F1 32.37  (n=277)
+vqa_e5   VQA 62.12  closed 87.97  open F1 38.25  (n=277)  <- best
+VQA-only epochs chosen on validation: 5
+=== f08/vqa_e2_s0: --seed 0 --sources vqa (Wed Dec  2 20:49:07 IST 2026)
+1839 training turns; class weights: off; KD: off
+Loading weights:   0%|          | 0/733 [00:00<?, ?it/s]Loading weights:  43%|████▎     | 317/733 [00:00<00:00, 3141.53it/s]Loading weights: 100%|██████████| 733/733 [00:00<00:00, 3810.02it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+froze 304M vision parameters
+trainable params: 634.2M
+optimizer steps: 229 (warmup 6), batch 8 x accum 2
+{"loss": 1.6497467756271362, "ce": 1.6497467756271362, "kd": 0.0, "step": 1, "lr": 6.666352998302521e-06, "elapsed_min": 0.09994618097941081, "mem_gib": 10.788209438323975}
+{"loss": 2.910411238670349, "ce": 2.910411238670349, "kd": 0.0, "step": 2, "lr": 9.998118078364186e-06, "elapsed_min": 0.15985790093739827, "mem_gib": 14.830459594726562}
+{"loss": 3.19945228099823, "ce": 3.19945228099823, "kd": 0.0, "step": 3, "lr": 1.3327688011148958e-05, "elapsed_min": 0.20703384081522624, "mem_gib": 15.011019229888916}
+{"loss": 1.5854338495170368, "ce": 1.5854338495170368, "kd": 0.0, "step": 20, "lr": 1.9625947524238564e-05, "elapsed_min": 1.3984291195869445, "mem_gib": 15.900556564331055}
+{"loss": 1.2785488381981849, "ce": 1.2785488381981849, "kd": 0.0, "step": 40, "lr": 1.8531773147878895e-05, "elapsed_min": 2.79285827477773, "mem_gib": 16.329620361328125}
+{"loss": 1.1973227724432944, "ce": 1.1973227724432944, "kd": 0.0, "step": 60, "lr": 1.6799332597799413e-05, "elapsed_min": 4.194780270258586, "mem_gib": 16.329620361328125}
+{"loss": 1.1459113270044328, "ce": 1.1459113270044328, "kd": 0.0, "step": 80, "lr": 1.4558230609373469e-05, "elapsed_min": 5.47576363881429, "mem_gib": 16.329620361328125}
+{"loss": 1.0411966368556023, "ce": 1.0411966368556023, "kd": 0.0, "step": 100, "lr": 1.1976125132041974e-05, "elapsed_min": 6.766348954041799, "mem_gib": 16.329620361328125}
+{"loss": 1.0267681613564492, "ce": 1.0267681613564492, "kd": 0.0, "step": 120, "lr": 9.246184755099545e-06, "elapsed_min": 8.168235301971436, "mem_gib": 16.382689476013184}
+{"loss": 0.5247322715818882, "ce": 0.5247322715818882, "kd": 0.0, "step": 140, "lr": 6.572637669881459e-06, "elapsed_min": 9.433161628246307, "mem_gib": 16.382689476013184}
+{"loss": 0.5041074108332395, "ce": 0.5041074108332395, "kd": 0.0, "step": 160, "lr": 4.155493257645842e-06, "elapsed_min": 10.773194050788879, "mem_gib": 16.609928131103516}
+{"loss": 0.4686917681246996, "ce": 0.4686917681246996, "kd": 0.0, "step": 180, "lr": 2.1755792887266236e-06, "elapsed_min": 12.113467025756837, "mem_gib": 16.609928131103516}
+{"loss": 0.4121665319427848, "ce": 0.4121665319427848, "kd": 0.0, "step": 200, "lr": 7.810141074975819e-07, "elapsed_min": 13.411693994204203, "mem_gib": 16.609928131103516}
+{"loss": 0.45173527430742977, "ce": 0.45173527430742977, "kd": 0.0, "step": 220, "lr": 7.61258256886055e-08, "elapsed_min": 14.864727973937988, "mem_gib": 16.609928131103516}
+{"loss": 0.49625543504953384, "ce": 0.49625543504953384, "kd": 0.0, "step": 229, "lr": 0.0, "elapsed_min": 15.508841868241628, "mem_gib": 16.609928131103516}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.41s/it]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.41s/it]
+saved to ckpt/f08/vqa_e2_s0
+Loading weights:   0%|          | 0/733 [00:00<?, ?it/s]Loading weights:  87%|████████▋ | 640/733 [00:00<00:00, 6373.25it/s]Loading weights: 100%|██████████| 733/733 [00:00<00:00, 6474.30it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+32/429  2s  e.g. 'Yes'
+{'model': 'ckpt/f08/vqa_e2_s0/model', 'adapter': None, 'n': 429, 'seconds': 49.40199518203735, 'peak_mem_gib': 5.751382827758789, 'device': 'NVIDIA H100 NVL MIG 1g.24gb', 'max_patches': 4, 'int8': False}
+Loading weights:   0%|          | 0/733 [00:00<?, ?it/s]Loading weights:  90%|█████████ | 662/733 [00:00<00:00, 6582.45it/s]Loading weights: 100%|██████████| 733/733 [00:00<00:00, 6702.23it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+16/429  1s  e.g. 'Apple Mosaic'
+336/429  38s  e.g. 'Tomato yellow leaf curl virus disease'
+{'model': 'ckpt/f08/vqa_e2_s0/model', 'adapter': None, 'n': 429, 'seconds': 48.09261202812195, 'peak_mem_gib': 4.081668853759766, 'device': 'NVIDIA H100 NVL MIG 1g.24gb', 'max_patches': 4, 'int8': False}
+=== f08/vqa_e5_s0: --seed 0 --sources vqa (Wed Dec  2 21:06:40 IST 2026)
+1839 training turns; class weights: off; KD: off
+Loading weights:   0%|          | 0/733 [00:00<?, ?it/s]Loading weights:  43%|████▎     | 314/733 [00:00<00:00, 3087.53it/s]Loading weights:  92%|█████████▏| 675/733 [00:00<00:00, 3384.90it/s]Loading weights: 100%|██████████| 733/733 [00:00<00:00, 3394.18it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+froze 304M vision parameters
+trainable params: 634.2M
+optimizer steps: 573 (warmup 17), batch 8 x accum 2
+{"loss": 1.6497467756271362, "ce": 1.6497467756271362, "kd": 0.0, "step": 1, "lr": 2.3529234940998426e-06, "elapsed_min": 0.10282551050186158, "mem_gib": 10.788209438323975}
+{"loss": 2.9332802295684814, "ce": 2.9332802295684814, "kd": 0.0, "step": 2, "lr": 3.5293056712787083e-06, "elapsed_min": 0.16124647855758667, "mem_gib": 14.830459594726562}
+{"loss": 3.4347704648971558, "ce": 3.4347704648971558, "kd": 0.0, "step": 3, "lr": 4.705564076646117e-06, "elapsed_min": 0.20778663555781046, "mem_gib": 15.011019229888916}
+{"loss": 1.6390091180801392, "ce": 1.6390091180801392, "kd": 0.0, "step": 20, "lr": 1.9939940005387436e-05, "elapsed_min": 1.3885497371355693, "mem_gib": 15.900556564331055}
+{"loss": 1.2880342863500118, "ce": 1.2880342863500118, "kd": 0.0, "step": 40, "lr": 1.9760481462140305e-05, "elapsed_min": 2.7306277910868326, "mem_gib": 16.329620361328125}
+{"loss": 1.2449906855821609, "ce": 1.2449906855821609, "kd": 0.0, "step": 60, "lr": 1.9463780026086735e-05, "elapsed_min": 4.104729076226552, "mem_gib": 16.329620361328125}
+{"loss": 1.1854709707200528, "ce": 1.1854709707200528, "kd": 0.0, "step": 80, "lr": 1.905339967455691e-05, "elapsed_min": 5.391110010941824, "mem_gib": 16.329620361328125}
+{"loss": 1.0674965240061283, "ce": 1.0674965240061283, "kd": 0.0, "step": 100, "lr": 1.8534269895891222e-05, "elapsed_min": 6.664052176475525, "mem_gib": 16.329620361328125}
+{"loss": 1.118461236357689, "ce": 1.118461236357689, "kd": 0.0, "step": 120, "lr": 1.7912626476431648e-05, "elapsed_min": 8.084654657046, "mem_gib": 16.382689476013184}
+{"loss": 0.6088550798594952, "ce": 0.6088550798594952, "kd": 0.0, "step": 140, "lr": 1.719593659626293e-05, "elapsed_min": 9.358221316337586, "mem_gib": 16.382689476013184}
+{"loss": 0.6494272481650114, "ce": 0.6494272481650114, "kd": 0.0, "step": 160, "lr": 1.6392809133453423e-05, "elapsed_min": 10.710544788837433, "mem_gib": 16.609928131103516}
+{"loss": 0.6493434652686119, "ce": 0.6493434652686119, "kd": 0.0, "step": 180, "lr": 1.5512891254221046e-05, "elapsed_min": 12.045441083113353, "mem_gib": 16.609928131103516}
+{"loss": 0.5747214075177908, "ce": 0.5747214075177908, "kd": 0.0, "step": 200, "lr": 1.4566752531183028e-05, "elapsed_min": 13.352275200684865, "mem_gib": 16.609928131103516}
+{"loss": 0.6032669574022294, "ce": 0.6032669574022294, "kd": 0.0, "step": 220, "lr": 1.3565757981661054e-05, "elapsed_min": 14.788514335950216, "mem_gib": 16.609928131103516}
+{"loss": 0.4929445467889309, "ce": 0.4929445467889309, "kd": 0.0, "step": 240, "lr": 1.2521931551105427e-05, "elapsed_min": 16.178172834714253, "mem_gib": 16.609928131103516}
+{"loss": 0.3113881107419729, "ce": 0.3113881107419729, "kd": 0.0, "step": 260, "lr": 1.1447811681475264e-05, "elapsed_min": 17.57081895271937, "mem_gib": 16.609928131103516}
+{"loss": 0.3640674021095037, "ce": 0.3640674021095037, "kd": 0.0, "step": 280, "lr": 1.0356300699487222e-05, "elapsed_min": 18.9982599457105, "mem_gib": 16.609928131103516}
+{"loss": 0.33515558335930107, "ce": 0.33515558335930107, "kd": 0.0, "step": 300, "lr": 9.260509833880848e-06, "elapsed_min": 20.36410713593165, "mem_gib": 16.610267162322998}
+{"loss": 0.35596848130226133, "ce": 0.35596848130226133, "kd": 0.0, "step": 320, "lr": 8.173601723353105e-06, "elapsed_min": 21.69101953903834, "mem_gib": 16.610267162322998}
+{"loss": 0.2665999078191817, "ce": 0.2665999078191817, "kd": 0.0, "step": 340, "lr": 7.108632306956526e-06, "elapsed_min": 23.02294787565867, "mem_gib": 16.610267162322998}
+{"loss": 0.1635076709324494, "ce": 0.1635076709324494, "kd": 0.0, "step": 360, "lr": 6.078393996173375e-06, "elapsed_min": 24.44458995660146, "mem_gib": 16.610267162322998}
+{"loss": 0.12534714015200735, "ce": 0.12534714015200735, "kd": 0.0, "step": 380, "lr": 5.095262012482709e-06, "elapsed_min": 25.809001115957894, "mem_gib": 16.610267162322998}
+{"loss": 0.13421517469687388, "ce": 0.13421517469687388, "kd": 0.0, "step": 400, "lr": 4.171045736213317e-06, "elapsed_min": 27.254586843649545, "mem_gib": 16.610267162322998}
+{"loss": 0.13841613178374246, "ce": 0.13841613178374246, "kd": 0.0, "step": 420, "lr": 3.316846852279907e-06, "elapsed_min": 28.613176747163138, "mem_gib": 16.610267162322998}
+{"loss": 0.10504732817644254, "ce": 0.10504732817644254, "kd": 0.0, "step": 440, "lr": 2.542925996755903e-06, "elapsed_min": 30.03272627592087, "mem_gib": 16.610267162322998}
+{"loss": 0.11629534694366157, "ce": 0.11629534694366157, "kd": 0.0, "step": 460, "lr": 1.8585795061239686e-06, "elapsed_min": 31.393891934553782, "mem_gib": 16.610267162322998}
+{"loss": 0.03461990428040736, "ce": 0.03461990428040736, "kd": 0.0, "step": 480, "lr": 1.272027749692203e-06, "elapsed_min": 32.735423282782236, "mem_gib": 16.610267162322998}
+{"loss": 0.026731388992629945, "ce": 0.026731388992629945, "kd": 0.0, "step": 500, "lr": 7.903163865268603e-07, "elapsed_min": 34.102836902936296, "mem_gib": 16.610267162322998}
+{"loss": 0.0614312142599374, "ce": 0.0614312142599374, "kd": 0.0, "step": 520, "lr": 4.1923173300324696e-07, "elapsed_min": 35.48486580848694, "mem_gib": 16.610267162322998}
+{"loss": 0.028734421450644733, "ce": 0.028734421450644733, "kd": 0.0, "step": 540, "lr": 1.6323125757964799e-07, "elapsed_min": 36.81075902779897, "mem_gib": 16.610267162322998}
+{"loss": 0.03817949439107906, "ce": 0.03817949439107906, "kd": 0.0, "step": 560, "lr": 2.5390037691016555e-08, "elapsed_min": 38.210957467556, "mem_gib": 16.610267162322998}
+{"loss": 0.03437192301498726, "ce": 0.03437192301498726, "kd": 0.0, "step": 573, "lr": 0.0, "elapsed_min": 39.1658456047376, "mem_gib": 16.610267162322998}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.57s/it]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.57s/it]
+saved to ckpt/f08/vqa_e5_s0
+Loading weights:   0%|          | 0/733 [00:00<?, ?it/s]Loading weights:  63%|██████▎   | 461/733 [00:00<00:00, 4592.80it/s]Loading weights: 100%|██████████| 733/733 [00:00<00:00, 4917.26it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+32/429  3s  e.g. 'Yes'
+{'model': 'ckpt/f08/vqa_e5_s0/model', 'adapter': None, 'n': 429, 'seconds': 56.40247631072998, 'peak_mem_gib': 5.751382827758789, 'device': 'NVIDIA H100 NVL MIG 1g.24gb', 'max_patches': 4, 'int8': False}
+Loading weights:   0%|          | 0/733 [00:00<?, ?it/s]Loading weights: 100%|██████████| 733/733 [00:00<00:00, 7934.70it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+16/429  1s  e.g. 'Apple Alternaria Leaf Spot'
+336/429  42s  e.g. 'Tomato canker'
+{'model': 'ckpt/f08/vqa_e5_s0/model', 'adapter': None, 'n': 429, 'seconds': 54.545379877090454, 'peak_mem_gib': 4.081668853759766, 'device': 'NVIDIA H100 NVL MIG 1g.24gb', 'max_patches': 4, 'int8': False}
+=== f08/inst_e2_s0: --seed 0 --sources instruct (Wed Dec  2 21:48:07 IST 2026)
+29273 training turns; class weights: off; KD: off
+Loading weights:   0%|          | 0/733 [00:00<?, ?it/s]Loading weights:  30%|███       | 222/733 [00:00<00:00, 2150.03it/s]Loading weights:  80%|████████  | 589/733 [00:00<00:00, 3020.45it/s]Loading weights: 100%|██████████| 733/733 [00:00<00:00, 3047.81it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+froze 304M vision parameters
+trainable params: 634.2M
+optimizer steps: 3659 (warmup 109), batch 8 x accum 2
+{"loss": 2.8666850328445435, "ce": 2.8666850328445435, "kd": 0.0, "step": 1, "lr": 3.669724094328165e-07, "elapsed_min": 0.07352029085159302, "mem_gib": 10.890806198120117}
+{"loss": 2.9664417505264282, "ce": 2.9664417505264282, "kd": 0.0, "step": 2, "lr": 5.504583098079825e-07, "elapsed_min": 0.11334490776062012, "mem_gib": 13.687961101531982}
+{"loss": 3.0114437341690063, "ce": 3.0114437341690063, "kd": 0.0, "step": 3, "lr": 7.339437367637708e-07, "elapsed_min": 0.16046278476715087, "mem_gib": 14.048540115356445}
+{"loss": 2.5857064583722282, "ce": 2.5857064583722282, "kd": 0.0, "step": 20, "lr": 3.852926964240909e-06, "elapsed_min": 0.8165288011233012, "mem_gib": 14.356513977050781}
+{"loss": 2.225093644857407, "ce": 2.225093644857407, "kd": 0.0, "step": 40, "lr": 7.520717687667999e-06, "elapsed_min": 1.6269107937812806, "mem_gib": 14.508528709411621}
+{"loss": 2.113292342424393, "ce": 2.113292342424393, "kd": 0.0, "step": 60, "lr": 1.1185236264002708e-05, "elapsed_min": 2.465601436297099, "mem_gib": 14.5560884475708}
+{"loss": 2.017659005522728, "ce": 2.017659005522728, "kd": 0.0, "step": 80, "lr": 1.484486215127131e-05, "elapsed_min": 3.2872119426727293, "mem_gib": 14.5560884475708}
+{"loss": 2.087672632932663, "ce": 2.087672632932663, "kd": 0.0, "step": 100, "lr": 1.84979772069406e-05, "elapsed_min": 4.0988725304603575, "mem_gib": 14.5560884475708}
+{"loss": 2.0587753385305403, "ce": 2.0587753385305403, "kd": 0.0, "step": 120, "lr": 1.9946969807479127e-05, "elapsed_min": 4.940195286273957, "mem_gib": 14.5560884475708}
+{"loss": 2.0403844356536864, "ce": 2.0403844356536864, "kd": 0.0, "step": 140, "lr": 1.9927843074453356e-05, "elapsed_min": 5.766218396027883, "mem_gib": 14.5560884475708}
+{"loss": 2.0410261154174805, "ce": 2.0410261154174805, "kd": 0.0, "step": 160, "lr": 1.9905788961101714e-05, "elapsed_min": 6.597670479615529, "mem_gib": 14.61013126373291}
+{"loss": 2.035604736208916, "ce": 2.035604736208916, "kd": 0.0, "step": 180, "lr": 1.988081397042561e-05, "elapsed_min": 7.445634178320566, "mem_gib": 14.61013126373291}
+{"loss": 1.9614900588989257, "ce": 1.9614900588989257, "kd": 0.0, "step": 200, "lr": 1.9852925466692975e-05, "elapsed_min": 8.276829401652018, "mem_gib": 14.61013126373291}
+{"loss": 2.00386703312397, "ce": 2.00386703312397, "kd": 0.0, "step": 220, "lr": 1.9822131673266777e-05, "elapsed_min": 9.10386092265447, "mem_gib": 14.636245250701904}
+{"loss": 2.019721192121506, "ce": 2.019721192121506, "kd": 0.0, "step": 240, "lr": 1.9788441670180254e-05, "elapsed_min": 9.919594657421111, "mem_gib": 14.636245250701904}
+{"loss": 1.9794610887765884, "ce": 1.9794610887765884, "kd": 0.0, "step": 260, "lr": 1.9751865391459503e-05, "elapsed_min": 10.746106541156768, "mem_gib": 14.721489429473877}
+{"loss": 1.9244883239269257, "ce": 1.9244883239269257, "kd": 0.0, "step": 280, "lr": 1.9712413622194286e-05, "elapsed_min": 11.58007321357727, "mem_gib": 14.721489429473877}
+{"loss": 1.9583934396505356, "ce": 1.9583934396505356, "kd": 0.0, "step": 300, "lr": 1.967009799535788e-05, "elapsed_min": 12.413045843442282, "mem_gib": 14.721489429473877}
+{"loss": 1.9543058753013611, "ce": 1.9543058753013611, "kd": 0.0, "step": 320, "lr": 1.962493098837691e-05, "elapsed_min": 13.254911327362061, "mem_gib": 14.721489429473877}
+{"loss": 1.8820734292268753, "ce": 1.8820734292268753, "kd": 0.0, "step": 340, "lr": 1.957692591945217e-05, "elapsed_min": 14.064032634099325, "mem_gib": 14.749314785003662}
+{"loss": 1.8732732206583023, "ce": 1.8732732206583023, "kd": 0.0, "step": 360, "lr": 1.9526096943631578e-05, "elapsed_min": 14.90350597302119, "mem_gib": 14.749314785003662}
+{"loss": 1.9500335872173309, "ce": 1.9500335872173309, "kd": 0.0, "step": 380, "lr": 1.9472459048636298e-05, "elapsed_min": 15.709312009811402, "mem_gib": 14.749314785003662}
+{"loss": 1.9296646624803544, "ce": 1.9296646624803544, "kd": 0.0, "step": 400, "lr": 1.941602805044139e-05, "elapsed_min": 16.576615997155507, "mem_gib": 14.749314785003662}
+{"loss": 1.8688198029994965, "ce": 1.8688198029994965, "kd": 0.0, "step": 420, "lr": 1.9356820588612237e-05, "elapsed_min": 17.435829416910806, "mem_gib": 14.749314785003662}
+{"loss": 1.9463212102651597, "ce": 1.9463212102651597, "kd": 0.0, "step": 440, "lr": 1.9294854121398085e-05, "elapsed_min": 18.245626743634542, "mem_gib": 14.749314785003662}
+{"loss": 1.857539463043213, "ce": 1.857539463043213, "kd": 0.0, "step": 460, "lr": 1.923014692058422e-05, "elapsed_min": 19.06695155700048, "mem_gib": 14.749314785003662}
+{"loss": 1.9007227718830109, "ce": 1.9007227718830109, "kd": 0.0, "step": 480, "lr": 1.9162718066104238e-05, "elapsed_min": 19.91189562479655, "mem_gib": 14.749314785003662}
+{"loss": 1.8925545811653137, "ce": 1.8925545811653137, "kd": 0.0, "step": 500, "lr": 1.9092587440414027e-05, "elapsed_min": 20.754102591673533, "mem_gib": 14.749314785003662}
+{"loss": 1.8739117503166198, "ce": 1.8739117503166198, "kd": 0.0, "step": 520, "lr": 1.9019775722629115e-05, "elapsed_min": 21.565676593780516, "mem_gib": 14.749314785003662}
+{"loss": 1.846316334605217, "ce": 1.846316334605217, "kd": 0.0, "step": 540, "lr": 1.894430438242711e-05, "elapsed_min": 22.378858494758607, "mem_gib": 14.749314785003662}
+{"loss": 1.867888057231903, "ce": 1.867888057231903, "kd": 0.0, "step": 560, "lr": 1.886619567371702e-05, "elapsed_min": 23.203373595078787, "mem_gib": 14.749314785003662}
+{"loss": 1.8891378045082092, "ce": 1.8891378045082092, "kd": 0.0, "step": 580, "lr": 1.8785472628077358e-05, "elapsed_min": 24.03459830681483, "mem_gib": 14.749314785003662}
+{"loss": 1.8626358062028885, "ce": 1.8626358062028885, "kd": 0.0, "step": 600, "lr": 1.8702159047964894e-05, "elapsed_min": 24.85472787618637, "mem_gib": 14.749314785003662}
+{"loss": 1.8310948312282562, "ce": 1.8310948312282562, "kd": 0.0, "step": 620, "lr": 1.8616279499696146e-05, "elapsed_min": 25.73167913357417, "mem_gib": 14.749314785003662}
+{"loss": 1.8495337128639222, "ce": 1.8495337128639222, "kd": 0.0, "step": 640, "lr": 1.8527859306203607e-05, "elapsed_min": 26.59549330075582, "mem_gib": 14.749314785003662}
+{"loss": 1.8448345512151718, "ce": 1.8448345512151718, "kd": 0.0, "step": 660, "lr": 1.8436924539568893e-05, "elapsed_min": 27.462737969557445, "mem_gib": 14.749314785003662}
+{"loss": 1.8207637637853622, "ce": 1.8207637637853622, "kd": 0.0, "step": 680, "lr": 1.834350201333496e-05, "elapsed_min": 28.2711225827535, "mem_gib": 14.749314785003662}
+{"loss": 1.8929185450077057, "ce": 1.8929185450077057, "kd": 0.0, "step": 700, "lr": 1.8247619274599726e-05, "elapsed_min": 29.09658420085907, "mem_gib": 14.749314785003662}
+{"loss": 1.8396570712327958, "ce": 1.8396570712327958, "kd": 0.0, "step": 720, "lr": 1.8149304595893374e-05, "elapsed_min": 29.94393543402354, "mem_gib": 14.749314785003662}
+{"loss": 1.7881440550088883, "ce": 1.7881440550088883, "kd": 0.0, "step": 740, "lr": 1.8048586966841753e-05, "elapsed_min": 30.776181729634605, "mem_gib": 14.749314785003662}
+{"loss": 1.8052221179008483, "ce": 1.8052221179008483, "kd": 0.0, "step": 760, "lr": 1.7945496085618323e-05, "elapsed_min": 31.623116266727447, "mem_gib": 14.749314785003662}
+{"loss": 1.800248622894287, "ce": 1.800248622894287, "kd": 0.0, "step": 780, "lr": 1.784006235018719e-05, "elapsed_min": 32.44291100502014, "mem_gib": 14.749314785003662}
+{"loss": 1.7826571345329285, "ce": 1.7826571345329285, "kd": 0.0, "step": 800, "lr": 1.7732316849339808e-05, "elapsed_min": 33.31381767988205, "mem_gib": 14.749314785003662}
+{"loss": 1.8226496487855912, "ce": 1.8226496487855912, "kd": 0.0, "step": 820, "lr": 1.7622291353527914e-05, "elapsed_min": 34.13332751194636, "mem_gib": 14.749314785003662}
+{"loss": 1.8101532250642776, "ce": 1.8101532250642776, "kd": 0.0, "step": 840, "lr": 1.751001830549556e-05, "elapsed_min": 34.951139243443805, "mem_gib": 14.749314785003662}
+{"loss": 1.8236741840839386, "ce": 1.8236741840839386, "kd": 0.0, "step": 860, "lr": 1.739553081071283e-05, "elapsed_min": 35.80103588501613, "mem_gib": 14.749314785003662}
+{"loss": 1.7955928146839142, "ce": 1.7955928146839142, "kd": 0.0, "step": 880, "lr": 1.727886262761419e-05, "elapsed_min": 36.607657527923585, "mem_gib": 14.749314785003662}
+{"loss": 1.7849702745676042, "ce": 1.7849702745676042, "kd": 0.0, "step": 900, "lr": 1.716004815764427e-05, "elapsed_min": 37.45136912663778, "mem_gib": 14.749314785003662}
+{"loss": 1.8260576844215393, "ce": 1.8260576844215393, "kd": 0.0, "step": 920, "lr": 1.703912243511407e-05, "elapsed_min": 38.32046662171682, "mem_gib": 14.749314785003662}
+{"loss": 1.8133699387311935, "ce": 1.8133699387311935, "kd": 0.0, "step": 940, "lr": 1.691612111687054e-05, "elapsed_min": 39.15783160130183, "mem_gib": 14.749314785003662}
+{"loss": 1.7675362914800643, "ce": 1.7675362914800643, "kd": 0.0, "step": 960, "lr": 1.6791080471782594e-05, "elapsed_min": 39.98451617161433, "mem_gib": 14.749314785003662}
+{"loss": 1.7535884201526641, "ce": 1.7535884201526641, "kd": 0.0, "step": 980, "lr": 1.666403737004667e-05, "elapsed_min": 40.82689483563105, "mem_gib": 14.749314785003662}
+{"loss": 1.8030814796686172, "ce": 1.8030814796686172, "kd": 0.0, "step": 1000, "lr": 1.6535029272314976e-05, "elapsed_min": 41.6561288913091, "mem_gib": 14.749314785003662}
+{"loss": 1.7543973654508591, "ce": 1.7543973654508591, "kd": 0.0, "step": 1020, "lr": 1.6404094218649617e-05, "elapsed_min": 42.48417262633642, "mem_gib": 14.749314785003662}
+{"loss": 1.7937087148427964, "ce": 1.7937087148427964, "kd": 0.0, "step": 1040, "lr": 1.627127081730591e-05, "elapsed_min": 43.344300186634065, "mem_gib": 14.749314785003662}
+{"loss": 1.76431203186512, "ce": 1.76431203186512, "kd": 0.0, "step": 1060, "lr": 1.61365982333481e-05, "elapsed_min": 44.15230803092321, "mem_gib": 14.749314785003662}
+{"loss": 1.752343910932541, "ce": 1.752343910932541, "kd": 0.0, "step": 1080, "lr": 1.6000116177100952e-05, "elapsed_min": 44.99840280214946, "mem_gib": 14.749314785003662}
+{"loss": 1.7694772005081176, "ce": 1.7694772005081176, "kd": 0.0, "step": 1100, "lr": 1.5861864892440537e-05, "elapsed_min": 45.86139736175537, "mem_gib": 14.749314785003662}
+{"loss": 1.7904829621315002, "ce": 1.7904829621315002, "kd": 0.0, "step": 1120, "lr": 1.5721885144927678e-05, "elapsed_min": 46.69377134641012, "mem_gib": 14.749314785003662}
+{"loss": 1.7709850907325744, "ce": 1.7709850907325744, "kd": 0.0, "step": 1140, "lr": 1.5580218209787607e-05, "elapsed_min": 47.53740539550781, "mem_gib": 14.749314785003662}
+{"loss": 1.7306271135807036, "ce": 1.7306271135807036, "kd": 0.0, "step": 1160, "lr": 1.543690585973929e-05, "elapsed_min": 48.376474889119464, "mem_gib": 14.825541973114014}
+{"loss": 1.7436078816652298, "ce": 1.7436078816652298, "kd": 0.0, "step": 1180, "lr": 1.529199035267811e-05, "elapsed_min": 49.2003876209259, "mem_gib": 14.825541973114014}
+{"loss": 1.7806947916746139, "ce": 1.7806947916746139, "kd": 0.0, "step": 1200, "lr": 1.5145514419215448e-05, "elapsed_min": 50.05188651482264, "mem_gib": 14.825541973114014}
+{"loss": 1.7819352209568025, "ce": 1.7819352209568025, "kd": 0.0, "step": 1220, "lr": 1.4997521250078904e-05, "elapsed_min": 50.81240847110748, "mem_gib": 14.825541973114014}
+{"loss": 1.7451215982437134, "ce": 1.7451215982437134, "kd": 0.0, "step": 1240, "lr": 1.484805448337681e-05, "elapsed_min": 51.628063241640724, "mem_gib": 14.825541973114014}
+{"loss": 1.770042496919632, "ce": 1.770042496919632, "kd": 0.0, "step": 1260, "lr": 1.4697158191730887e-05, "elapsed_min": 52.477285961310066, "mem_gib": 14.825541973114014}
+{"loss": 1.7404820621013641, "ce": 1.7404820621013641, "kd": 0.0, "step": 1280, "lr": 1.45448768692807e-05, "elapsed_min": 53.2869591832161, "mem_gib": 14.825541973114014}
+{"loss": 1.7258985877037047, "ce": 1.7258985877037047, "kd": 0.0, "step": 1300, "lr": 1.4391255418563895e-05, "elapsed_min": 54.10721822182337, "mem_gib": 14.825541973114014}
+{"loss": 1.708516889810562, "ce": 1.708516889810562, "kd": 0.0, "step": 1320, "lr": 1.4236339137275958e-05, "elapsed_min": 54.98032395839691, "mem_gib": 14.844586849212646}
+{"loss": 1.6849162220954894, "ce": 1.6849162220954894, "kd": 0.0, "step": 1340, "lr": 1.4080173704913496e-05, "elapsed_min": 55.85562629302343, "mem_gib": 14.844586849212646}
+{"loss": 1.7457191795110703, "ce": 1.7457191795110703, "kd": 0.0, "step": 1360, "lr": 1.3922805169304905e-05, "elapsed_min": 56.66284407377243, "mem_gib": 14.844586849212646}
+{"loss": 1.686011415719986, "ce": 1.686011415719986, "kd": 0.0, "step": 1380, "lr": 1.3764279933032462e-05, "elapsed_min": 57.5080557068189, "mem_gib": 14.844586849212646}
+{"loss": 1.6888330101966857, "ce": 1.6888330101966857, "kd": 0.0, "step": 1400, "lr": 1.3604644739749784e-05, "elapsed_min": 58.359601791699724, "mem_gib": 14.844586849212646}
+{"loss": 1.7298034459352494, "ce": 1.7298034459352494, "kd": 0.0, "step": 1420, "lr": 1.3443946660398722e-05, "elapsed_min": 59.22657693624497, "mem_gib": 14.844586849212646}
+{"loss": 1.696851897239685, "ce": 1.696851897239685, "kd": 0.0, "step": 1440, "lr": 1.3282233079329774e-05, "elapsed_min": 60.081095441182455, "mem_gib": 14.844586849212646}
+{"loss": 1.6509042382240295, "ce": 1.6509042382240295, "kd": 0.0, "step": 1460, "lr": 1.3119551680330053e-05, "elapsed_min": 60.91947791179021, "mem_gib": 14.844586849212646}
+{"loss": 1.7273635596036911, "ce": 1.7273635596036911, "kd": 0.0, "step": 1480, "lr": 1.2955950432562976e-05, "elapsed_min": 61.75245435237885, "mem_gib": 14.844586849212646}
+{"loss": 1.7048958033323287, "ce": 1.7048958033323287, "kd": 0.0, "step": 1500, "lr": 1.2791477576423805e-05, "elapsed_min": 62.609646085898085, "mem_gib": 14.844586849212646}
+{"loss": 1.6970307767391204, "ce": 1.6970307767391204, "kd": 0.0, "step": 1520, "lr": 1.2626181609315206e-05, "elapsed_min": 63.41665277481079, "mem_gib": 14.844586849212646}
+{"loss": 1.7346873432397842, "ce": 1.7346873432397842, "kd": 0.0, "step": 1540, "lr": 1.2460111271347033e-05, "elapsed_min": 64.25605147679647, "mem_gib": 14.844586849212646}
+{"loss": 1.7167834728956222, "ce": 1.7167834728956222, "kd": 0.0, "step": 1560, "lr": 1.229331553096454e-05, "elapsed_min": 65.08904790083567, "mem_gib": 14.844586849212646}
+{"loss": 1.7142439544200898, "ce": 1.7142439544200898, "kd": 0.0, "step": 1580, "lr": 1.2125843570509266e-05, "elapsed_min": 65.9610861937205, "mem_gib": 14.844586849212646}
+{"loss": 1.6926474809646606, "ce": 1.6926474809646606, "kd": 0.0, "step": 1600, "lr": 1.1957744771716852e-05, "elapsed_min": 66.86603692770004, "mem_gib": 14.844586849212646}
+{"loss": 1.6580605030059814, "ce": 1.6580605030059814, "kd": 0.0, "step": 1620, "lr": 1.1789068701156055e-05, "elapsed_min": 67.74201032718022, "mem_gib": 14.844586849212646}
+{"loss": 1.6772173762321472, "ce": 1.6772173762321472, "kd": 0.0, "step": 1640, "lr": 1.1619865095613273e-05, "elapsed_min": 68.59349294106165, "mem_gib": 14.844586849212646}
+{"loss": 1.6748567938804626, "ce": 1.6748567938804626, "kd": 0.0, "step": 1660, "lr": 1.1450183847426881e-05, "elapsed_min": 69.4890949010849, "mem_gib": 14.844586849212646}
+{"loss": 1.684827095270157, "ce": 1.684827095270157, "kd": 0.0, "step": 1680, "lr": 1.1280074989775673e-05, "elapsed_min": 70.3624594449997, "mem_gib": 14.844586849212646}
+{"loss": 1.6546325981616974, "ce": 1.6546325981616974, "kd": 0.0, "step": 1700, "lr": 1.1109588681925806e-05, "elapsed_min": 71.19894104798635, "mem_gib": 14.844586849212646}
+{"loss": 1.7000318616628647, "ce": 1.7000318616628647, "kd": 0.0, "step": 1720, "lr": 1.0938775194440548e-05, "elapsed_min": 72.04953947464625, "mem_gib": 14.844586849212646}
+{"loss": 1.64166821539402, "ce": 1.64166821539402, "kd": 0.0, "step": 1740, "lr": 1.0767684894357227e-05, "elapsed_min": 72.87188393274943, "mem_gib": 14.844586849212646}
+{"loss": 1.7203069150447845, "ce": 1.7203069150447845, "kd": 0.0, "step": 1760, "lr": 1.0596368230335699e-05, "elapsed_min": 73.70940378506978, "mem_gib": 14.844586849212646}
+{"loss": 1.6659611642360688, "ce": 1.6659611642360688, "kd": 0.0, "step": 1780, "lr": 1.042487571778279e-05, "elapsed_min": 74.53381443023682, "mem_gib": 14.844586849212646}
+{"loss": 1.6734527498483658, "ce": 1.6734527498483658, "kd": 0.0, "step": 1800, "lr": 1.0253257923957015e-05, "elapsed_min": 75.440709455808, "mem_gib": 14.844586849212646}
+{"loss": 1.643942266702652, "ce": 1.643942266702652, "kd": 0.0, "step": 1820, "lr": 1.008156545305804e-05, "elapsed_min": 76.33343764940898, "mem_gib": 14.844586849212646}
+{"loss": 1.4844548016786576, "ce": 1.4844548016786576, "kd": 0.0, "step": 1840, "lr": 9.909848931305242e-06, "elapsed_min": 77.20764554341635, "mem_gib": 14.844586849212646}
+{"loss": 1.3245444744825363, "ce": 1.3245444744825363, "kd": 0.0, "step": 1860, "lr": 9.738158992009771e-06, "elapsed_min": 78.10923128128051, "mem_gib": 14.844586849212646}
+{"loss": 1.3532881677150725, "ce": 1.3532881677150725, "kd": 0.0, "step": 1880, "lr": 9.566546260644516e-06, "elapsed_min": 78.95734974543254, "mem_gib": 14.844586849212646}
+{"loss": 1.3467251926660537, "ce": 1.3467251926660537, "kd": 0.0, "step": 1900, "lr": 9.395061339916405e-06, "elapsed_min": 79.82519953250885, "mem_gib": 14.844586849212646}
+{"loss": 1.3280614733695983, "ce": 1.3280614733695983, "kd": 0.0, "step": 1920, "lr": 9.223754794845376e-06, "elapsed_min": 80.69380560715993, "mem_gib": 14.844586849212646}
+{"loss": 1.2975788325071336, "ce": 1.2975788325071336, "kd": 0.0, "step": 1940, "lr": 9.05267713785453e-06, "elapsed_min": 81.5357254187266, "mem_gib": 14.844586849212646}
+{"loss": 1.3456877201795578, "ce": 1.3456877201795578, "kd": 0.0, "step": 1960, "lr": 8.881878813875709e-06, "elapsed_min": 82.42414169708887, "mem_gib": 14.844586849212646}
+{"loss": 1.310398603975773, "ce": 1.310398603975773, "kd": 0.0, "step": 1980, "lr": 8.711410185475037e-06, "elapsed_min": 83.29044951995213, "mem_gib": 14.844586849212646}
+{"loss": 1.2950128585100174, "ce": 1.2950128585100174, "kd": 0.0, "step": 2000, "lr": 8.54132151800272e-06, "elapsed_min": 84.13181931972504, "mem_gib": 14.844586849212646}
+{"loss": 1.2855296075344085, "ce": 1.2855296075344085, "kd": 0.0, "step": 2020, "lr": 8.371662964771529e-06, "elapsed_min": 84.9728765964508, "mem_gib": 14.844586849212646}
+{"loss": 1.32666836977005, "ce": 1.32666836977005, "kd": 0.0, "step": 2040, "lr": 8.202484552268293e-06, "elapsed_min": 85.78736940622329, "mem_gib": 14.844586849212646}
+{"loss": 1.3332690834999084, "ce": 1.3332690834999084, "kd": 0.0, "step": 2060, "lr": 8.033836165402823e-06, "elapsed_min": 86.61913962364197, "mem_gib": 14.844586849212646}
+{"loss": 1.2890717804431915, "ce": 1.2890717804431915, "kd": 0.0, "step": 2080, "lr": 7.865767532798543e-06, "elapsed_min": 87.46941659847896, "mem_gib": 14.844586849212646}
+{"loss": 1.3254483193159103, "ce": 1.3254483193159103, "kd": 0.0, "step": 2100, "lr": 7.69832821212924e-06, "elapsed_min": 88.31382080316544, "mem_gib": 14.844586849212646}
+{"loss": 1.292051327228546, "ce": 1.292051327228546, "kd": 0.0, "step": 2120, "lr": 7.531567575506194e-06, "elapsed_min": 89.21971484025319, "mem_gib": 14.844586849212646}
+{"loss": 1.3449914023280143, "ce": 1.3449914023280143, "kd": 0.0, "step": 2140, "lr": 7.365534794920061e-06, "elapsed_min": 90.06814168294271, "mem_gib": 14.844586849212646}
+{"loss": 1.303181654214859, "ce": 1.303181654214859, "kd": 0.0, "step": 2160, "lr": 7.200278827741703e-06, "elapsed_min": 90.91224313577017, "mem_gib": 14.844586849212646}
+{"loss": 1.2893623471260072, "ce": 1.2893623471260072, "kd": 0.0, "step": 2180, "lr": 7.035848402286368e-06, "elapsed_min": 91.72164596716563, "mem_gib": 14.844586849212646}
+{"loss": 1.3104465842247008, "ce": 1.3104465842247008, "kd": 0.0, "step": 2200, "lr": 6.872292003445375e-06, "elapsed_min": 92.54818346103032, "mem_gib": 14.844586849212646}
+{"loss": 1.329773697257042, "ce": 1.329773697257042, "kd": 0.0, "step": 2220, "lr": 6.709657858389569e-06, "elapsed_min": 93.39118309020996, "mem_gib": 14.844586849212646}
+{"loss": 1.3172794103622436, "ce": 1.3172794103622436, "kd": 0.0, "step": 2240, "lr": 6.547993922348808e-06, "elapsed_min": 94.24376569986343, "mem_gib": 14.844586849212646}
+{"loss": 1.3128768444061278, "ce": 1.3128768444061278, "kd": 0.0, "step": 2260, "lr": 6.38734786447158e-06, "elapsed_min": 95.07858738104503, "mem_gib": 14.844586849212646}
+{"loss": 1.2781227484345437, "ce": 1.2781227484345437, "kd": 0.0, "step": 2280, "lr": 6.227767053769038e-06, "elapsed_min": 95.91185728311538, "mem_gib": 14.844586849212646}
+{"loss": 1.3211459457874297, "ce": 1.3211459457874297, "kd": 0.0, "step": 2300, "lr": 6.069298545147479e-06, "elapsed_min": 96.71815412044525, "mem_gib": 14.844586849212646}
+{"loss": 1.284798154234886, "ce": 1.284798154234886, "kd": 0.0, "step": 2320, "lr": 5.911989065533484e-06, "elapsed_min": 97.58968061208725, "mem_gib": 14.844586849212646}
+{"loss": 1.2965712815523147, "ce": 1.2965712815523147, "kd": 0.0, "step": 2340, "lr": 5.755885000095736e-06, "elapsed_min": 98.4580841978391, "mem_gib": 14.844586849212646}
+{"loss": 1.2701860159635543, "ce": 1.2701860159635543, "kd": 0.0, "step": 2360, "lr": 5.601032378567635e-06, "elapsed_min": 99.35670249064763, "mem_gib": 14.844586849212646}
+{"loss": 1.330806601047516, "ce": 1.330806601047516, "kd": 0.0, "step": 2380, "lr": 5.447476861674706e-06, "elapsed_min": 100.1984138806661, "mem_gib": 14.844586849212646}
+{"loss": 1.2786524295806885, "ce": 1.2786524295806885, "kd": 0.0, "step": 2400, "lr": 5.295263727670816e-06, "elapsed_min": 101.0496239900589, "mem_gib": 14.844586849212646}
+{"loss": 1.2800472736358643, "ce": 1.2800472736358643, "kd": 0.0, "step": 2420, "lr": 5.144437858987172e-06, "elapsed_min": 101.84783599376678, "mem_gib": 14.844586849212646}
+{"loss": 1.3135473370552062, "ce": 1.3135473370552062, "kd": 0.0, "step": 2440, "lr": 4.995043728998037e-06, "elapsed_min": 102.67923460404079, "mem_gib": 14.844586849212646}
+{"loss": 1.2810126513242721, "ce": 1.2810126513242721, "kd": 0.0, "step": 2460, "lr": 4.8471253889070324e-06, "elapsed_min": 103.52657837470373, "mem_gib": 14.844586849212646}
+{"loss": 1.3131410911679269, "ce": 1.3131410911679269, "kd": 0.0, "step": 2480, "lr": 4.700726454757998e-06, "elapsed_min": 104.30689860184988, "mem_gib": 14.844586849212646}
+{"loss": 1.3434133738279344, "ce": 1.3434133738279344, "kd": 0.0, "step": 2500, "lr": 4.555890094574061e-06, "elapsed_min": 105.1673722743988, "mem_gib": 14.844586849212646}
+{"loss": 1.283894157409668, "ce": 1.283894157409668, "kd": 0.0, "step": 2520, "lr": 4.412659015628912e-06, "elapsed_min": 106.02291416327158, "mem_gib": 14.844586849212646}
+{"loss": 1.3046646490693092, "ce": 1.3046646490693092, "kd": 0.0, "step": 2540, "lr": 4.271075451853868e-06, "elapsed_min": 106.83033613363902, "mem_gib": 14.844586849212646}
+{"loss": 1.290642759203911, "ce": 1.290642759203911, "kd": 0.0, "step": 2560, "lr": 4.131181151384543e-06, "elapsed_min": 107.67501676082611, "mem_gib": 14.844586849212646}
+{"loss": 1.2839201763272285, "ce": 1.2839201763272285, "kd": 0.0, "step": 2580, "lr": 3.9930173642507705e-06, "elapsed_min": 108.4611905614535, "mem_gib": 14.844586849212646}
+{"loss": 1.3013975918293, "ce": 1.3013975918293, "kd": 0.0, "step": 2600, "lr": 3.856624830213352e-06, "elapsed_min": 109.24776267210642, "mem_gib": 14.844586849212646}
+{"loss": 1.2989657878875733, "ce": 1.2989657878875733, "kd": 0.0, "step": 2620, "lr": 3.722043766751323e-06, "elapsed_min": 110.10982252756754, "mem_gib": 14.844586849212646}
+{"loss": 1.255894300341606, "ce": 1.255894300341606, "kd": 0.0, "step": 2640, "lr": 3.5893138572032005e-06, "elapsed_min": 110.9188644250234, "mem_gib": 14.844586849212646}
+{"loss": 1.2796320825815202, "ce": 1.2796320825815202, "kd": 0.0, "step": 2660, "lr": 3.458474239065711e-06, "elapsed_min": 111.72427347103755, "mem_gib": 14.844586849212646}
+{"loss": 1.2696650311350823, "ce": 1.2696650311350823, "kd": 0.0, "step": 2680, "lr": 3.3295634924535014e-06, "elapsed_min": 112.53664993842443, "mem_gib": 14.844586849212646}
+{"loss": 1.3021526426076888, "ce": 1.3021526426076888, "kd": 0.0, "step": 2700, "lr": 3.202619628723179e-06, "elapsed_min": 113.38427387078603, "mem_gib": 14.844586849212646}
+{"loss": 1.2737957760691643, "ce": 1.2737957760691643, "kd": 0.0, "step": 2720, "lr": 3.077680079265056e-06, "elapsed_min": 114.24310793876649, "mem_gib": 14.844586849212646}
+{"loss": 1.2680272310972214, "ce": 1.2680272310972214, "kd": 0.0, "step": 2740, "lr": 2.9547816844659517e-06, "elapsed_min": 115.07042020956675, "mem_gib": 14.844586849212646}
+{"loss": 1.2473703294992446, "ce": 1.2473703294992446, "kd": 0.0, "step": 2760, "lr": 2.833960682846175e-06, "elapsed_min": 115.88215974966685, "mem_gib": 14.864524364471436}
+{"loss": 1.29098641872406, "ce": 1.29098641872406, "kd": 0.0, "step": 2780, "lr": 2.7152527003740824e-06, "elapsed_min": 116.66064813137055, "mem_gib": 14.864524364471436}
+{"loss": 1.3117662698030472, "ce": 1.3117662698030472, "kd": 0.0, "step": 2800, "lr": 2.598692739961155e-06, "elapsed_min": 117.48913720448812, "mem_gib": 14.864524364471436}
+{"loss": 1.242634430527687, "ce": 1.242634430527687, "kd": 0.0, "step": 2820, "lr": 2.484315171140872e-06, "elapsed_min": 118.3192967414856, "mem_gib": 14.864524364471436}
+{"loss": 1.2824059277772903, "ce": 1.2824059277772903, "kd": 0.0, "step": 2840, "lr": 2.3721537199343005e-06, "elapsed_min": 119.14691670735677, "mem_gib": 14.864524364471436}
+{"loss": 1.2614429086446761, "ce": 1.2614429086446761, "kd": 0.0, "step": 2860, "lr": 2.262241458905452e-06, "elapsed_min": 119.95976166327794, "mem_gib": 14.864524364471436}
+{"loss": 1.3041498512029648, "ce": 1.3041498512029648, "kd": 0.0, "step": 2880, "lr": 2.1546107974093212e-06, "elapsed_min": 120.78285346825918, "mem_gib": 14.864524364471436}
+{"loss": 1.3059705913066864, "ce": 1.3059705913066864, "kd": 0.0, "step": 2900, "lr": 2.0492934720354717e-06, "elapsed_min": 121.63145454327265, "mem_gib": 14.864524364471436}
+{"loss": 1.2755199044942855, "ce": 1.2755199044942855, "kd": 0.0, "step": 2920, "lr": 1.9463205372500104e-06, "elapsed_min": 122.45807245969772, "mem_gib": 14.864524364471436}
+{"loss": 1.2327680915594101, "ce": 1.2327680915594101, "kd": 0.0, "step": 2940, "lr": 1.8457223562386917e-06, "elapsed_min": 123.27853136062622, "mem_gib": 14.864524364471436}
+{"loss": 1.272001151740551, "ce": 1.272001151740551, "kd": 0.0, "step": 2960, "lr": 1.7475285919538487e-06, "elapsed_min": 124.11999306281407, "mem_gib": 14.889219284057617}
+{"loss": 1.2626316085457803, "ce": 1.2626316085457803, "kd": 0.0, "step": 2980, "lr": 1.6517681983678135e-06, "elapsed_min": 124.9115683555603, "mem_gib": 14.889219284057617}
+{"loss": 1.262021741271019, "ce": 1.262021741271019, "kd": 0.0, "step": 3000, "lr": 1.558469411935385e-06, "elapsed_min": 125.70842336416244, "mem_gib": 14.889219284057617}
+{"loss": 1.2556355878710748, "ce": 1.2556355878710748, "kd": 0.0, "step": 3020, "lr": 1.4676597432678497e-06, "elapsed_min": 126.50651036103567, "mem_gib": 14.889219284057617}
+{"loss": 1.3172878324985504, "ce": 1.3172878324985504, "kd": 0.0, "step": 3040, "lr": 1.3793659690210814e-06, "elapsed_min": 127.33625559012096, "mem_gib": 14.889219284057617}
+{"loss": 1.2895742118358613, "ce": 1.2895742118358613, "kd": 0.0, "step": 3060, "lr": 1.2936141239999822e-06, "elapsed_min": 128.1338502963384, "mem_gib": 14.889219284057617}
+{"loss": 1.267600205540657, "ce": 1.267600205540657, "kd": 0.0, "step": 3080, "lr": 1.2104294934817428e-06, "elapsed_min": 128.97991834084192, "mem_gib": 14.889219284057617}
+{"loss": 1.2646170526742935, "ce": 1.2646170526742935, "kd": 0.0, "step": 3100, "lr": 1.1298366057600696e-06, "elapsed_min": 129.83738243977228, "mem_gib": 14.889219284057617}
+{"loss": 1.2434272289276123, "ce": 1.2434272289276123, "kd": 0.0, "step": 3120, "lr": 1.0518592249126337e-06, "elapsed_min": 130.6929589788119, "mem_gib": 14.889219284057617}
+{"loss": 1.27242830991745, "ce": 1.27242830991745, "kd": 0.0, "step": 3140, "lr": 9.765203437938576e-07, "elapsed_min": 131.54055707852046, "mem_gib": 14.889219284057617}
+{"loss": 1.2974718153476714, "ce": 1.2974718153476714, "kd": 0.0, "step": 3160, "lr": 9.038421772551165e-07, "elapsed_min": 132.3580745736758, "mem_gib": 14.889219284057617}
+{"loss": 1.2847170501947403, "ce": 1.2847170501947403, "kd": 0.0, "step": 3180, "lr": 8.338461555943344e-07, "elapsed_min": 133.20323543151218, "mem_gib": 14.889219284057617}
+{"loss": 1.2489160150289536, "ce": 1.2489160150289536, "kd": 0.0, "step": 3200, "lr": 7.665529182369335e-07, "elapsed_min": 134.0444062590599, "mem_gib": 14.889219284057617}
+{"loss": 1.2714444696903229, "ce": 1.2714444696903229, "kd": 0.0, "step": 3220, "lr": 7.019823076499599e-07, "elapsed_min": 134.88904207547506, "mem_gib": 14.889219284057617}
+{"loss": 1.2474645122885704, "ce": 1.2474645122885704, "kd": 0.0, "step": 3240, "lr": 6.401533634912427e-07, "elapsed_min": 135.69022418260573, "mem_gib": 14.889219284057617}
+{"loss": 1.245349396765232, "ce": 1.245349396765232, "kd": 0.0, "step": 3260, "lr": 5.810843169952307e-07, "elapsed_min": 136.50381413300832, "mem_gib": 14.889219284057617}
+{"loss": 1.2469236925244331, "ce": 1.2469236925244331, "kd": 0.0, "step": 3280, "lr": 5.247925855972402e-07, "elapsed_min": 137.3342278043429, "mem_gib": 14.889219284057617}
+{"loss": 1.2298770636320113, "ce": 1.2298770636320113, "kd": 0.0, "step": 3300, "lr": 4.7129476779765094e-07, "elapsed_min": 138.1648205081622, "mem_gib": 14.889219284057617}
+{"loss": 1.2590721130371094, "ce": 1.2590721130371094, "kd": 0.0, "step": 3320, "lr": 4.206066382675655e-07, "elapsed_min": 139.01423718531927, "mem_gib": 14.889219284057617}
+{"loss": 1.2575319036841393, "ce": 1.2575319036841393, "kd": 0.0, "step": 3340, "lr": 3.7274314319741824e-07, "elapsed_min": 139.8825276573499, "mem_gib": 14.889219284057617}
+{"loss": 1.2595946311950683, "ce": 1.2595946311950683, "kd": 0.0, "step": 3360, "lr": 3.277183958898378e-07, "elapsed_min": 140.7568467537562, "mem_gib": 14.889219284057617}
+{"loss": 1.2788881659507751, "ce": 1.2788881659507751, "kd": 0.0, "step": 3380, "lr": 2.855456725981309e-07, "elapsed_min": 141.61573261419932, "mem_gib": 14.889219284057617}
+{"loss": 1.24145999699831, "ce": 1.24145999699831, "kd": 0.0, "step": 3400, "lr": 2.462374086115682e-07, "elapsed_min": 142.45923979282378, "mem_gib": 14.889219284057617}
+{"loss": 1.2753546461462975, "ce": 1.2753546461462975, "kd": 0.0, "step": 3420, "lr": 2.0980519458864145e-07, "elapsed_min": 143.28540549675623, "mem_gib": 14.889219284057617}
+{"loss": 1.30692018866539, "ce": 1.30692018866539, "kd": 0.0, "step": 3440, "lr": 1.762597731393778e-07, "elapsed_min": 144.11752368609112, "mem_gib": 14.889219284057617}
+{"loss": 1.2830005526542663, "ce": 1.2830005526542663, "kd": 0.0, "step": 3460, "lr": 1.4561103565771228e-07, "elapsed_min": 144.96314605474473, "mem_gib": 14.889219284057617}
+{"loss": 1.2341639816761016, "ce": 1.2341639816761016, "kd": 0.0, "step": 3480, "lr": 1.1786801940485314e-07, "elapsed_min": 145.7740430434545, "mem_gib": 14.889219284057617}
+{"loss": 1.2733210518956184, "ce": 1.2733210518956184, "kd": 0.0, "step": 3500, "lr": 9.303890484451016e-08, "elapsed_min": 146.5833361029625, "mem_gib": 14.889219284057617}
+{"loss": 1.251874715089798, "ce": 1.251874715089798, "kd": 0.0, "step": 3520, "lr": 7.113101323074633e-08, "elapsed_min": 147.41972436507544, "mem_gib": 14.889219284057617}
+{"loss": 1.2767786353826522, "ce": 1.2767786353826522, "kd": 0.0, "step": 3540, "lr": 5.215080444920251e-08, "elapsed_min": 148.2757170120875, "mem_gib": 14.889219284057617}
+{"loss": 1.2844662457704543, "ce": 1.2844662457704543, "kd": 0.0, "step": 3560, "lr": 3.610387511228774e-08, "elapsed_min": 149.184740904967, "mem_gib": 14.889219284057617}
+{"loss": 1.2112113639712334, "ce": 1.2112113639712334, "kd": 0.0, "step": 3580, "lr": 2.299495690893938e-08, "elapsed_min": 150.08138290246328, "mem_gib": 14.889219284057617}
+{"loss": 1.276566742360592, "ce": 1.276566742360592, "kd": 0.0, "step": 3600, "lr": 1.2827915209403518e-08, "elapsed_min": 151.046606139342, "mem_gib": 14.889444351196289}
+{"loss": 1.2661289691925048, "ce": 1.2661289691925048, "kd": 0.0, "step": 3620, "lr": 5.605747925474525e-09, "elapsed_min": 151.9560212890307, "mem_gib": 14.889444351196289}
+{"loss": 1.2354496106505395, "ce": 1.2354496106505395, "kd": 0.0, "step": 3640, "lr": 1.3305846265121436e-09, "elapsed_min": 152.8533617655436, "mem_gib": 14.889444351196289}
+{"loss": 1.2745403176859806, "ce": 1.2745403176859806, "kd": 0.0, "step": 3659, "lr": 0.0, "elapsed_min": 153.68909163475035, "mem_gib": 14.889444351196289}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:03<00:00,  4.00s/it]Writing model shards: 100%|██████████| 1/1 [00:04<00:00,  4.00s/it]
+saved to ckpt/f08/inst_e2_s0
+Loading weights:   0%|          | 0/733 [00:00<?, ?it/s]Loading weights: 100%|██████████| 733/733 [00:00<00:00, 22633.52it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+32/429  4s  e.g. 'Yes, this disease mainly affects the leaves and is not related to other agricultural or chemical factors.'
+{'model': 'ckpt/f08/inst_e2_s0/model', 'adapter': None, 'n': 429, 'seconds': 84.31853675842285, 'peak_mem_gib': 6.870298862457275, 'device': 'NVIDIA H100 NVL MIG 1g.24gb', 'max_patches': 4, 'int8': False}
+Loading weights:   0%|          | 0/733 [00:00<?, ?it/s]Loading weights: 100%|██████████| 733/733 [00:00<00:00, 27952.87it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+16/429  2s  e.g. 'This is caused by a fungus that forms circular or nearly circular lesions on the leaves.'
+336/429  67s  e.g. 'The leaves in the picture have irregularly shaped lesions, with a light brown center and dark brown edges.'
+{'model': 'ckpt/f08/inst_e2_s0/model', 'adapter': None, 'n': 429, 'seconds': 89.71918058395386, 'peak_mem_gib': 4.749671936035156, 'device': 'NVIDIA H100 NVL MIG 1g.24gb', 'max_patches': 4, 'int8': False}
+=== f08/vqa_e2_s1: --seed 1 --sources vqa (Thu Dec  3 00:25:15 IST 2026)
+1839 training turns; class weights: off; KD: off
+Loading weights:   0%|          | 0/733 [00:00<?, ?it/s]Loading weights:  16%|█▋        | 120/733 [00:00<00:00, 1151.39it/s]Loading weights:  32%|███▏      | 236/733 [00:00<00:00, 853.99it/s] Loading weights:  46%|████▋     | 340/733 [00:00<00:00, 916.01it/s]Loading weights:  71%|███████▏  | 523/733 [00:00<00:00, 1231.34it/s]Loading weights: 100%|██████████| 733/733 [00:00<00:00, 1294.73it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+froze 304M vision parameters
+trainable params: 634.2M
+optimizer steps: 229 (warmup 6), batch 8 x accum 2
+{"loss": 3.5565489530563354, "ce": 3.5565489530563354, "kd": 0.0, "step": 1, "lr": 6.666352998302521e-06, "elapsed_min": 0.2147828777631124, "mem_gib": 10.826235294342041}
+{"loss": 2.219180464744568, "ce": 2.219180464744568, "kd": 0.0, "step": 2, "lr": 9.998118078364186e-06, "elapsed_min": 0.2886898159980774, "mem_gib": 14.942695140838623}
+{"loss": 2.2013121247291565, "ce": 2.2013121247291565, "kd": 0.0, "step": 3, "lr": 1.3327688011148958e-05, "elapsed_min": 0.36249831517537434, "mem_gib": 14.942695140838623}
+{"loss": 1.7834397010943468, "ce": 1.7834397010943468, "kd": 0.0, "step": 20, "lr": 1.9625947524238564e-05, "elapsed_min": 1.6890801151593526, "mem_gib": 16.02951669692993}
+{"loss": 1.5153111509978772, "ce": 1.5153111509978772, "kd": 0.0, "step": 40, "lr": 1.8531773147878895e-05, "elapsed_min": 3.2301685055096945, "mem_gib": 16.02951669692993}
+{"loss": 1.2614039544016122, "ce": 1.2614039544016122, "kd": 0.0, "step": 60, "lr": 1.6799332597799413e-05, "elapsed_min": 4.870698674519857, "mem_gib": 16.360087871551514}
+{"loss": 1.081017506122589, "ce": 1.081017506122589, "kd": 0.0, "step": 80, "lr": 1.4558230609373469e-05, "elapsed_min": 6.4890577832857765, "mem_gib": 16.360087871551514}
+{"loss": 0.8461184281855821, "ce": 0.8461184281855821, "kd": 0.0, "step": 100, "lr": 1.1976125132041974e-05, "elapsed_min": 8.05668435494105, "mem_gib": 16.360087871551514}
+{"loss": 0.8813213728368282, "ce": 0.8813213728368282, "kd": 0.0, "step": 120, "lr": 9.246184755099545e-06, "elapsed_min": 9.515610428651174, "mem_gib": 16.360087871551514}
+{"loss": 0.5850963378325105, "ce": 0.5850963378325105, "kd": 0.0, "step": 140, "lr": 6.572637669881459e-06, "elapsed_min": 11.102199749151866, "mem_gib": 16.360087871551514}
+{"loss": 0.5129348184913397, "ce": 0.5129348184913397, "kd": 0.0, "step": 160, "lr": 4.155493257645842e-06, "elapsed_min": 12.55598506530126, "mem_gib": 16.360087871551514}
+{"loss": 0.46242348328232763, "ce": 0.46242348328232763, "kd": 0.0, "step": 180, "lr": 2.1755792887266236e-06, "elapsed_min": 14.0496382077535, "mem_gib": 16.360087871551514}
+{"loss": 0.49994314955547453, "ce": 0.49994314955547453, "kd": 0.0, "step": 200, "lr": 7.810141074975819e-07, "elapsed_min": 15.511012601852418, "mem_gib": 16.360087871551514}
+{"loss": 0.4476473830640316, "ce": 0.4476473830640316, "kd": 0.0, "step": 220, "lr": 7.61258256886055e-08, "elapsed_min": 16.95402664343516, "mem_gib": 16.360087871551514}
+{"loss": 0.5032361770669619, "ce": 0.5032361770669619, "kd": 0.0, "step": 229, "lr": 0.0, "elapsed_min": 17.65600328842799, "mem_gib": 16.360087871551514}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.68s/it]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.68s/it]
+saved to ckpt/f08/vqa_e2_s1
+Loading weights:   0%|          | 0/733 [00:00<?, ?it/s]Loading weights:  92%|█████████▏| 677/733 [00:00<00:00, 6768.67it/s]Loading weights: 100%|██████████| 733/733 [00:00<00:00, 7128.26it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+32/429  3s  e.g. 'Yes'
+{'model': 'ckpt/f08/vqa_e2_s1/model', 'adapter': None, 'n': 429, 'seconds': 67.92681789398193, 'peak_mem_gib': 5.751382827758789, 'device': 'NVIDIA H100 NVL MIG 1g.24gb', 'max_patches': 4, 'int8': False}
+Loading weights:   0%|          | 0/733 [00:00<?, ?it/s]Loading weights: 100%|██████████| 733/733 [00:00<00:00, 16908.80it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+16/429  1s  e.g. 'Apple Alternaria Leaf Spot'
+336/429  53s  e.g. 'Tomato canker'
+{'model': 'ckpt/f08/vqa_e2_s1/model', 'adapter': None, 'n': 429, 'seconds': 69.18284463882446, 'peak_mem_gib': 4.081668853759766, 'device': 'NVIDIA H100 NVL MIG 1g.24gb', 'max_patches': 4, 'int8': False}
+=== f08/vqa_e5_s1: --seed 1 --sources vqa (Thu Dec  3 00:45:45 IST 2026)
+1839 training turns; class weights: off; KD: off
+Loading weights:   0%|          | 0/733 [00:00<?, ?it/s]Loading weights:  11%|█         | 82/733 [00:00<00:00, 739.09it/s]Loading weights:  26%|██▌       | 190/733 [00:00<00:00, 921.37it/s]Loading weights:  42%|████▏     | 305/733 [00:00<00:00, 1004.06it/s]Loading weights:  68%|██████▊   | 499/733 [00:00<00:00, 1353.57it/s]Loading weights:  94%|█████████▎| 687/733 [00:00<00:00, 1527.34it/s]Loading weights: 100%|██████████| 733/733 [00:00<00:00, 1354.76it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+froze 304M vision parameters
+trainable params: 634.2M
+optimizer steps: 573 (warmup 17), batch 8 x accum 2
+{"loss": 3.5565489530563354, "ce": 3.5565489530563354, "kd": 0.0, "step": 1, "lr": 2.3529234940998426e-06, "elapsed_min": 0.2134079972902934, "mem_gib": 10.826235294342041}
+{"loss": 2.2417253255844116, "ce": 2.2417253255844116, "kd": 0.0, "step": 2, "lr": 3.5293056712787083e-06, "elapsed_min": 0.2869049509366353, "mem_gib": 14.942695140838623}
+{"loss": 2.5009000301361084, "ce": 2.5009000301361084, "kd": 0.0, "step": 3, "lr": 4.705564076646117e-06, "elapsed_min": 0.362662665049235, "mem_gib": 14.942695140838623}
+{"loss": 1.8506047602962046, "ce": 1.8506047602962046, "kd": 0.0, "step": 20, "lr": 1.9939940005387436e-05, "elapsed_min": 1.5729191382726033, "mem_gib": 16.02951669692993}
+{"loss": 1.47122573684901, "ce": 1.47122573684901, "kd": 0.0, "step": 40, "lr": 1.9760481462140305e-05, "elapsed_min": 2.992457338174184, "mem_gib": 16.02951669692993}
+{"loss": 1.2525661334395408, "ce": 1.2525661334395408, "kd": 0.0, "step": 60, "lr": 1.9463780026086735e-05, "elapsed_min": 4.51026463508606, "mem_gib": 16.360087871551514}
+{"loss": 1.115482347458601, "ce": 1.115482347458601, "kd": 0.0, "step": 80, "lr": 1.905339967455691e-05, "elapsed_min": 5.997222463289897, "mem_gib": 16.360087871551514}
+{"loss": 0.8746861755847931, "ce": 0.8746861755847931, "kd": 0.0, "step": 100, "lr": 1.8534269895891222e-05, "elapsed_min": 7.408468488852183, "mem_gib": 16.360087871551514}
+{"loss": 0.9465259071439505, "ce": 0.9465259071439505, "kd": 0.0, "step": 120, "lr": 1.7912626476431648e-05, "elapsed_min": 8.743784566720327, "mem_gib": 16.360087871551514}
+{"loss": 0.6454186607152224, "ce": 0.6454186607152224, "kd": 0.0, "step": 140, "lr": 1.719593659626293e-05, "elapsed_min": 10.212220442295074, "mem_gib": 16.360087871551514}
+{"loss": 0.6167236285284161, "ce": 0.6167236285284161, "kd": 0.0, "step": 160, "lr": 1.6392809133453423e-05, "elapsed_min": 11.595255601406098, "mem_gib": 16.360087871551514}
+{"loss": 0.5863165382295847, "ce": 0.5863165382295847, "kd": 0.0, "step": 180, "lr": 1.5512891254221046e-05, "elapsed_min": 12.989469440778096, "mem_gib": 16.360087871551514}
+{"loss": 0.6762123715132475, "ce": 0.6762123715132475, "kd": 0.0, "step": 200, "lr": 1.4566752531183028e-05, "elapsed_min": 14.38399317264557, "mem_gib": 16.360087871551514}
+{"loss": 0.5747915780171752, "ce": 0.5747915780171752, "kd": 0.0, "step": 220, "lr": 1.3565757981661054e-05, "elapsed_min": 15.723719811439514, "mem_gib": 16.360087871551514}
+{"loss": 0.48133625732734797, "ce": 0.48133625732734797, "kd": 0.0, "step": 240, "lr": 1.2521931551105427e-05, "elapsed_min": 17.141231759389242, "mem_gib": 16.360087871551514}
+{"loss": 0.31331575540825723, "ce": 0.31331575540825723, "kd": 0.0, "step": 260, "lr": 1.1447811681475264e-05, "elapsed_min": 18.53300525744756, "mem_gib": 16.360087871551514}
+{"loss": 0.36152410274371505, "ce": 0.36152410274371505, "kd": 0.0, "step": 280, "lr": 1.0356300699487222e-05, "elapsed_min": 19.958568207422893, "mem_gib": 16.360087871551514}
+{"loss": 0.2873917339369655, "ce": 0.2873917339369655, "kd": 0.0, "step": 300, "lr": 9.260509833880848e-06, "elapsed_min": 21.344967738787332, "mem_gib": 16.360087871551514}
+{"loss": 0.3372879721689969, "ce": 0.3372879721689969, "kd": 0.0, "step": 320, "lr": 8.173601723353105e-06, "elapsed_min": 22.807508103052776, "mem_gib": 16.360087871551514}
+{"loss": 0.277673111949116, "ce": 0.277673111949116, "kd": 0.0, "step": 340, "lr": 7.108632306956526e-06, "elapsed_min": 24.177222808202107, "mem_gib": 16.360087871551514}
+{"loss": 0.16013497808016836, "ce": 0.16013497808016836, "kd": 0.0, "step": 360, "lr": 6.078393996173375e-06, "elapsed_min": 25.575668656826018, "mem_gib": 16.360087871551514}
+{"loss": 0.14915986139094456, "ce": 0.14915986139094456, "kd": 0.0, "step": 380, "lr": 5.095262012482709e-06, "elapsed_min": 26.86322614749273, "mem_gib": 16.360087871551514}
+{"loss": 0.11440246608108282, "ce": 0.11440246608108282, "kd": 0.0, "step": 400, "lr": 4.171045736213317e-06, "elapsed_min": 28.28306713104248, "mem_gib": 16.360087871551514}
+{"loss": 0.13493632236495615, "ce": 0.13493632236495615, "kd": 0.0, "step": 420, "lr": 3.316846852279907e-06, "elapsed_min": 29.622968888282777, "mem_gib": 16.360087871551514}
+{"loss": 0.10250211959937587, "ce": 0.10250211959937587, "kd": 0.0, "step": 440, "lr": 2.542925996755903e-06, "elapsed_min": 31.053708044687905, "mem_gib": 16.360087871551514}
+{"loss": 0.10914905777899549, "ce": 0.10914905777899549, "kd": 0.0, "step": 460, "lr": 1.8585795061239686e-06, "elapsed_min": 32.41234900156657, "mem_gib": 16.360087871551514}
+{"loss": 0.02744005983986426, "ce": 0.02744005983986426, "kd": 0.0, "step": 480, "lr": 1.272027749692203e-06, "elapsed_min": 33.72412897348404, "mem_gib": 16.360087871551514}
+{"loss": 0.03969158177205827, "ce": 0.03969158177205827, "kd": 0.0, "step": 500, "lr": 7.903163865268603e-07, "elapsed_min": 35.100271276632945, "mem_gib": 16.360087871551514}
+{"loss": 0.03571200496517122, "ce": 0.03571200496517122, "kd": 0.0, "step": 520, "lr": 4.1923173300324696e-07, "elapsed_min": 36.5222607533137, "mem_gib": 16.360087871551514}
+{"loss": 0.021092830094858073, "ce": 0.021092830094858073, "kd": 0.0, "step": 540, "lr": 1.6323125757964799e-07, "elapsed_min": 37.870820526281996, "mem_gib": 16.360087871551514}
+{"loss": 0.023974540836934465, "ce": 0.023974540836934465, "kd": 0.0, "step": 560, "lr": 2.5390037691016555e-08, "elapsed_min": 39.303801421324415, "mem_gib": 16.360087871551514}
+{"loss": 0.03672650928358333, "ce": 0.03672650928358333, "kd": 0.0, "step": 573, "lr": 0.0, "elapsed_min": 40.211197372277574, "mem_gib": 16.360087871551514}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.20s/it]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.20s/it]
+saved to ckpt/f08/vqa_e5_s1
+Loading weights:   0%|          | 0/733 [00:00<?, ?it/s]Loading weights: 100%|██████████| 733/733 [00:00<00:00, 9744.06it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+32/429  3s  e.g. 'No'
+{'model': 'ckpt/f08/vqa_e5_s1/model', 'adapter': None, 'n': 429, 'seconds': 56.613396644592285, 'peak_mem_gib': 5.751382827758789, 'device': 'NVIDIA H100 NVL MIG 1g.24gb', 'max_patches': 4, 'int8': False}
+Loading weights:   0%|          | 0/733 [00:00<?, ?it/s]Loading weights: 100%|██████████| 733/733 [00:00<00:00, 8978.44it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+16/429  1s  e.g. 'Apple Alternaria Leaf Spot'
+336/429  44s  e.g. 'Tomato verticillium belt'
+{'model': 'ckpt/f08/vqa_e5_s1/model', 'adapter': None, 'n': 429, 'seconds': 56.24574089050293, 'peak_mem_gib': 4.081668853759766, 'device': 'NVIDIA H100 NVL MIG 1g.24gb', 'max_patches': 4, 'int8': False}
+=== f08/inst_e2_s1: --seed 1 --sources instruct (Thu Dec  3 01:28:20 IST 2026)
+29273 training turns; class weights: off; KD: off
+Loading weights:   0%|          | 0/733 [00:00<?, ?it/s]Loading weights:  40%|████      | 296/733 [00:00<00:00, 2956.76it/s]Loading weights:  90%|█████████ | 663/733 [00:00<00:00, 3367.72it/s]Loading weights: 100%|██████████| 733/733 [00:00<00:00, 3412.82it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+froze 304M vision parameters
+trainable params: 634.2M
+optimizer steps: 3659 (warmup 109), batch 8 x accum 2
+{"loss": 2.6883026361465454, "ce": 2.6883026361465454, "kd": 0.0, "step": 1, "lr": 3.669724094328165e-07, "elapsed_min": 0.06472068627675374, "mem_gib": 10.833988189697266}
+{"loss": 3.024343490600586, "ce": 3.024343490600586, "kd": 0.0, "step": 2, "lr": 5.504583098079825e-07, "elapsed_min": 0.10643530289332072, "mem_gib": 13.721363544464111}
+{"loss": 3.059419274330139, "ce": 3.059419274330139, "kd": 0.0, "step": 3, "lr": 7.339437367637708e-07, "elapsed_min": 0.14153642654418946, "mem_gib": 14.055257320404053}
+{"loss": 2.577764525133021, "ce": 2.577764525133021, "kd": 0.0, "step": 20, "lr": 3.852926964240909e-06, "elapsed_min": 0.8421527703603109, "mem_gib": 14.56972599029541}
+{"loss": 2.213865500688553, "ce": 2.213865500688553, "kd": 0.0, "step": 40, "lr": 7.520717687667999e-06, "elapsed_min": 1.6525201201438904, "mem_gib": 14.56972599029541}
+{"loss": 2.091619127988815, "ce": 2.091619127988815, "kd": 0.0, "step": 60, "lr": 1.1185236264002708e-05, "elapsed_min": 2.4415473182996115, "mem_gib": 14.56972599029541}
+{"loss": 2.1030952662229536, "ce": 2.1030952662229536, "kd": 0.0, "step": 80, "lr": 1.484486215127131e-05, "elapsed_min": 3.274268873532613, "mem_gib": 14.621670722961426}
+{"loss": 2.0153845816850664, "ce": 2.0153845816850664, "kd": 0.0, "step": 100, "lr": 1.84979772069406e-05, "elapsed_min": 4.082078095277151, "mem_gib": 14.621670722961426}
+{"loss": 2.056120517849922, "ce": 2.056120517849922, "kd": 0.0, "step": 120, "lr": 1.9946969807479127e-05, "elapsed_min": 4.92467485666275, "mem_gib": 14.788495540618896}
+{"loss": 2.015768876671791, "ce": 2.015768876671791, "kd": 0.0, "step": 140, "lr": 1.9927843074453356e-05, "elapsed_min": 5.706503303845723, "mem_gib": 14.788495540618896}
+{"loss": 2.0360012114048005, "ce": 2.0360012114048005, "kd": 0.0, "step": 160, "lr": 1.9905788961101714e-05, "elapsed_min": 6.598755252361298, "mem_gib": 14.788495540618896}
+{"loss": 1.9686231046915055, "ce": 1.9686231046915055, "kd": 0.0, "step": 180, "lr": 1.988081397042561e-05, "elapsed_min": 7.43405552705129, "mem_gib": 14.788495540618896}
+{"loss": 1.9856902450323104, "ce": 1.9856902450323104, "kd": 0.0, "step": 200, "lr": 1.9852925466692975e-05, "elapsed_min": 8.223691113789876, "mem_gib": 14.788495540618896}
+{"loss": 2.03394630253315, "ce": 2.03394630253315, "kd": 0.0, "step": 220, "lr": 1.9822131673266777e-05, "elapsed_min": 9.028513785203298, "mem_gib": 14.788495540618896}
+{"loss": 1.9572001844644547, "ce": 1.9572001844644547, "kd": 0.0, "step": 240, "lr": 1.9788441670180254e-05, "elapsed_min": 9.872435534000397, "mem_gib": 14.788495540618896}
+{"loss": 1.9429991334676742, "ce": 1.9429991334676742, "kd": 0.0, "step": 260, "lr": 1.9751865391459503e-05, "elapsed_min": 10.62596720457077, "mem_gib": 14.788495540618896}
+{"loss": 1.9735663533210754, "ce": 1.9735663533210754, "kd": 0.0, "step": 280, "lr": 1.9712413622194286e-05, "elapsed_min": 11.439723221460978, "mem_gib": 14.788495540618896}
+{"loss": 1.9545022875070572, "ce": 1.9545022875070572, "kd": 0.0, "step": 300, "lr": 1.967009799535788e-05, "elapsed_min": 12.279084352652232, "mem_gib": 14.788495540618896}
+{"loss": 1.9066691637039184, "ce": 1.9066691637039184, "kd": 0.0, "step": 320, "lr": 1.962493098837691e-05, "elapsed_min": 13.085151557127634, "mem_gib": 14.788495540618896}
+{"loss": 1.9263786792755127, "ce": 1.9263786792755127, "kd": 0.0, "step": 340, "lr": 1.957692591945217e-05, "elapsed_min": 13.923435680071513, "mem_gib": 14.788495540618896}
+{"loss": 1.93775155544281, "ce": 1.93775155544281, "kd": 0.0, "step": 360, "lr": 1.9526096943631578e-05, "elapsed_min": 14.740108323097228, "mem_gib": 14.788495540618896}
+{"loss": 1.9342756301164628, "ce": 1.9342756301164628, "kd": 0.0, "step": 380, "lr": 1.9472459048636298e-05, "elapsed_min": 15.548984571297963, "mem_gib": 14.788495540618896}
+{"loss": 1.9203423053026198, "ce": 1.9203423053026198, "kd": 0.0, "step": 400, "lr": 1.941602805044139e-05, "elapsed_min": 16.36448986530304, "mem_gib": 14.788495540618896}
+{"loss": 1.9381051331758499, "ce": 1.9381051331758499, "kd": 0.0, "step": 420, "lr": 1.9356820588612237e-05, "elapsed_min": 17.16112629969915, "mem_gib": 14.788495540618896}
+{"loss": 1.8658763378858567, "ce": 1.8658763378858567, "kd": 0.0, "step": 440, "lr": 1.9294854121398085e-05, "elapsed_min": 17.935852162043254, "mem_gib": 14.788495540618896}
+{"loss": 1.9182216972112656, "ce": 1.9182216972112656, "kd": 0.0, "step": 460, "lr": 1.923014692058422e-05, "elapsed_min": 18.7546675046285, "mem_gib": 14.788495540618896}
+{"loss": 1.915372058749199, "ce": 1.915372058749199, "kd": 0.0, "step": 480, "lr": 1.9162718066104238e-05, "elapsed_min": 19.585935127735137, "mem_gib": 14.788495540618896}
+{"loss": 1.9144543200731277, "ce": 1.9144543200731277, "kd": 0.0, "step": 500, "lr": 1.9092587440414027e-05, "elapsed_min": 20.40537951787313, "mem_gib": 14.788495540618896}
+{"loss": 1.855434176325798, "ce": 1.855434176325798, "kd": 0.0, "step": 520, "lr": 1.9019775722629115e-05, "elapsed_min": 21.249884859720865, "mem_gib": 14.788495540618896}
+{"loss": 1.8097592264413833, "ce": 1.8097592264413833, "kd": 0.0, "step": 540, "lr": 1.894430438242711e-05, "elapsed_min": 22.042457290490468, "mem_gib": 14.788495540618896}
+{"loss": 1.8569346338510513, "ce": 1.8569346338510513, "kd": 0.0, "step": 560, "lr": 1.886619567371702e-05, "elapsed_min": 22.841265201568604, "mem_gib": 14.788495540618896}
+{"loss": 1.8264266669750213, "ce": 1.8264266669750213, "kd": 0.0, "step": 580, "lr": 1.8785472628077358e-05, "elapsed_min": 23.629196484883625, "mem_gib": 14.788495540618896}
+{"loss": 1.8401396721601486, "ce": 1.8401396721601486, "kd": 0.0, "step": 600, "lr": 1.8702159047964894e-05, "elapsed_min": 24.466858490308127, "mem_gib": 14.788495540618896}
+{"loss": 1.819090762734413, "ce": 1.819090762734413, "kd": 0.0, "step": 620, "lr": 1.8616279499696146e-05, "elapsed_min": 25.253547624746957, "mem_gib": 14.788495540618896}
+{"loss": 1.8242195665836334, "ce": 1.8242195665836334, "kd": 0.0, "step": 640, "lr": 1.8527859306203607e-05, "elapsed_min": 26.081196467081707, "mem_gib": 14.788495540618896}
+{"loss": 1.8276751458644866, "ce": 1.8276751458644866, "kd": 0.0, "step": 660, "lr": 1.8436924539568893e-05, "elapsed_min": 26.900375974178313, "mem_gib": 14.788495540618896}
+{"loss": 1.850455579161644, "ce": 1.850455579161644, "kd": 0.0, "step": 680, "lr": 1.834350201333496e-05, "elapsed_min": 27.73715693950653, "mem_gib": 14.788495540618896}
+{"loss": 1.8219089746475219, "ce": 1.8219089746475219, "kd": 0.0, "step": 700, "lr": 1.8247619274599726e-05, "elapsed_min": 28.57410116593043, "mem_gib": 14.788495540618896}
+{"loss": 1.8552197843790055, "ce": 1.8552197843790055, "kd": 0.0, "step": 720, "lr": 1.8149304595893374e-05, "elapsed_min": 29.39330735206604, "mem_gib": 14.788495540618896}
+{"loss": 1.8519008547067641, "ce": 1.8519008547067641, "kd": 0.0, "step": 740, "lr": 1.8048586966841753e-05, "elapsed_min": 30.220001836617786, "mem_gib": 14.788495540618896}
+{"loss": 1.8280357897281647, "ce": 1.8280357897281647, "kd": 0.0, "step": 760, "lr": 1.7945496085618323e-05, "elapsed_min": 31.075187599658967, "mem_gib": 14.788495540618896}
+{"loss": 1.8682564049959183, "ce": 1.8682564049959183, "kd": 0.0, "step": 780, "lr": 1.784006235018719e-05, "elapsed_min": 31.935078354676566, "mem_gib": 14.788495540618896}
+{"loss": 1.814009004831314, "ce": 1.814009004831314, "kd": 0.0, "step": 800, "lr": 1.7732316849339808e-05, "elapsed_min": 32.72821398178736, "mem_gib": 14.788495540618896}
+{"loss": 1.8282218992710113, "ce": 1.8282218992710113, "kd": 0.0, "step": 820, "lr": 1.7622291353527914e-05, "elapsed_min": 33.545786392688754, "mem_gib": 14.788495540618896}
+{"loss": 1.7928971350193024, "ce": 1.7928971350193024, "kd": 0.0, "step": 840, "lr": 1.751001830549556e-05, "elapsed_min": 34.38373577594757, "mem_gib": 14.788495540618896}
+{"loss": 1.7689852297306061, "ce": 1.7689852297306061, "kd": 0.0, "step": 860, "lr": 1.739553081071283e-05, "elapsed_min": 35.192825480302176, "mem_gib": 14.788495540618896}
+{"loss": 1.814002850651741, "ce": 1.814002850651741, "kd": 0.0, "step": 880, "lr": 1.727886262761419e-05, "elapsed_min": 35.965467965602876, "mem_gib": 14.788495540618896}
+{"loss": 1.8114206165075302, "ce": 1.8114206165075302, "kd": 0.0, "step": 900, "lr": 1.716004815764427e-05, "elapsed_min": 36.79666351477305, "mem_gib": 14.788495540618896}
+{"loss": 1.774854350090027, "ce": 1.774854350090027, "kd": 0.0, "step": 920, "lr": 1.703912243511407e-05, "elapsed_min": 37.60859804550807, "mem_gib": 14.788495540618896}
+{"loss": 1.8433591336011887, "ce": 1.8433591336011887, "kd": 0.0, "step": 940, "lr": 1.691612111687054e-05, "elapsed_min": 38.435840181509654, "mem_gib": 14.788495540618896}
+{"loss": 1.810637852549553, "ce": 1.810637852549553, "kd": 0.0, "step": 960, "lr": 1.6791080471782594e-05, "elapsed_min": 39.27439024845759, "mem_gib": 14.788495540618896}
+{"loss": 1.80465270280838, "ce": 1.80465270280838, "kd": 0.0, "step": 980, "lr": 1.666403737004667e-05, "elapsed_min": 40.104403126239774, "mem_gib": 14.788495540618896}
+{"loss": 1.7986908435821534, "ce": 1.7986908435821534, "kd": 0.0, "step": 1000, "lr": 1.6535029272314976e-05, "elapsed_min": 40.92867474555969, "mem_gib": 14.788495540618896}
+{"loss": 1.784783375263214, "ce": 1.784783375263214, "kd": 0.0, "step": 1020, "lr": 1.6404094218649617e-05, "elapsed_min": 41.75631960630417, "mem_gib": 14.788495540618896}
+{"loss": 1.7526204854249954, "ce": 1.7526204854249954, "kd": 0.0, "step": 1040, "lr": 1.627127081730591e-05, "elapsed_min": 42.590772501627605, "mem_gib": 14.788495540618896}
+{"loss": 1.7772132486104966, "ce": 1.7772132486104966, "kd": 0.0, "step": 1060, "lr": 1.61365982333481e-05, "elapsed_min": 43.41698313156764, "mem_gib": 14.788495540618896}
+{"loss": 1.7451977878808975, "ce": 1.7451977878808975, "kd": 0.0, "step": 1080, "lr": 1.6000116177100952e-05, "elapsed_min": 44.245325446128845, "mem_gib": 14.788495540618896}
+{"loss": 1.8211678594350815, "ce": 1.8211678594350815, "kd": 0.0, "step": 1100, "lr": 1.5861864892440537e-05, "elapsed_min": 45.07695178190867, "mem_gib": 14.788495540618896}
+{"loss": 1.7643042027950286, "ce": 1.7643042027950286, "kd": 0.0, "step": 1120, "lr": 1.5721885144927678e-05, "elapsed_min": 45.90848501523336, "mem_gib": 14.788495540618896}
+{"loss": 1.7490716010332108, "ce": 1.7490716010332108, "kd": 0.0, "step": 1140, "lr": 1.5580218209787607e-05, "elapsed_min": 46.77489293813706, "mem_gib": 14.788495540618896}
+{"loss": 1.7693359673023223, "ce": 1.7693359673023223, "kd": 0.0, "step": 1160, "lr": 1.543690585973929e-05, "elapsed_min": 47.59160713354746, "mem_gib": 14.788495540618896}
+{"loss": 1.7757359862327575, "ce": 1.7757359862327575, "kd": 0.0, "step": 1180, "lr": 1.529199035267811e-05, "elapsed_min": 48.38980029424032, "mem_gib": 14.788495540618896}
+{"loss": 1.7665296882390975, "ce": 1.7665296882390975, "kd": 0.0, "step": 1200, "lr": 1.5145514419215448e-05, "elapsed_min": 49.235992852846785, "mem_gib": 14.788495540618896}
+{"loss": 1.7016979783773423, "ce": 1.7016979783773423, "kd": 0.0, "step": 1220, "lr": 1.4997521250078904e-05, "elapsed_min": 50.05709231694539, "mem_gib": 14.788495540618896}
+{"loss": 1.7080649435520172, "ce": 1.7080649435520172, "kd": 0.0, "step": 1240, "lr": 1.484805448337681e-05, "elapsed_min": 50.87857892513275, "mem_gib": 14.788495540618896}
+{"loss": 1.7674265563488007, "ce": 1.7674265563488007, "kd": 0.0, "step": 1260, "lr": 1.4697158191730887e-05, "elapsed_min": 51.71733603477478, "mem_gib": 14.788495540618896}
+{"loss": 1.7344370126724242, "ce": 1.7344370126724242, "kd": 0.0, "step": 1280, "lr": 1.45448768692807e-05, "elapsed_min": 52.51640696922938, "mem_gib": 14.788495540618896}
+{"loss": 1.644255703687668, "ce": 1.644255703687668, "kd": 0.0, "step": 1300, "lr": 1.4391255418563895e-05, "elapsed_min": 53.298648885885875, "mem_gib": 14.788495540618896}
+{"loss": 1.7685299843549729, "ce": 1.7685299843549729, "kd": 0.0, "step": 1320, "lr": 1.4236339137275958e-05, "elapsed_min": 54.18778644800186, "mem_gib": 14.788495540618896}
+{"loss": 1.7208922177553176, "ce": 1.7208922177553176, "kd": 0.0, "step": 1340, "lr": 1.4080173704913496e-05, "elapsed_min": 55.050777924060824, "mem_gib": 14.788495540618896}
+{"loss": 1.7354290515184403, "ce": 1.7354290515184403, "kd": 0.0, "step": 1360, "lr": 1.3922805169304905e-05, "elapsed_min": 55.8789786696434, "mem_gib": 14.788495540618896}
+{"loss": 1.7244142979383468, "ce": 1.7244142979383468, "kd": 0.0, "step": 1380, "lr": 1.3764279933032462e-05, "elapsed_min": 56.692122149467465, "mem_gib": 14.788495540618896}
+{"loss": 1.7273986905813217, "ce": 1.7273986905813217, "kd": 0.0, "step": 1400, "lr": 1.3604644739749784e-05, "elapsed_min": 57.4844657142957, "mem_gib": 14.788495540618896}
+{"loss": 1.7616586208343505, "ce": 1.7616586208343505, "kd": 0.0, "step": 1420, "lr": 1.3443946660398722e-05, "elapsed_min": 58.35056419769923, "mem_gib": 14.788495540618896}
+{"loss": 1.7071087568998338, "ce": 1.7071087568998338, "kd": 0.0, "step": 1440, "lr": 1.3282233079329774e-05, "elapsed_min": 59.20028423865636, "mem_gib": 14.788495540618896}
+{"loss": 1.7522081643342973, "ce": 1.7522081643342973, "kd": 0.0, "step": 1460, "lr": 1.3119551680330053e-05, "elapsed_min": 60.04491831858953, "mem_gib": 14.788495540618896}
+{"loss": 1.6767422676086425, "ce": 1.6767422676086425, "kd": 0.0, "step": 1480, "lr": 1.2955950432562976e-05, "elapsed_min": 60.85429863532384, "mem_gib": 14.788495540618896}
+{"loss": 1.6755746483802796, "ce": 1.6755746483802796, "kd": 0.0, "step": 1500, "lr": 1.2791477576423805e-05, "elapsed_min": 61.69001251061757, "mem_gib": 14.788495540618896}
+{"loss": 1.7509418725967407, "ce": 1.7509418725967407, "kd": 0.0, "step": 1520, "lr": 1.2626181609315206e-05, "elapsed_min": 62.50441770950953, "mem_gib": 14.788495540618896}
+{"loss": 1.702524271607399, "ce": 1.702524271607399, "kd": 0.0, "step": 1540, "lr": 1.2460111271347033e-05, "elapsed_min": 63.33176744778951, "mem_gib": 14.788495540618896}
+{"loss": 1.7422867447137833, "ce": 1.7422867447137833, "kd": 0.0, "step": 1560, "lr": 1.229331553096454e-05, "elapsed_min": 64.16396847168605, "mem_gib": 14.788495540618896}
+{"loss": 1.6812487870454789, "ce": 1.6812487870454789, "kd": 0.0, "step": 1580, "lr": 1.2125843570509266e-05, "elapsed_min": 64.98303047418594, "mem_gib": 14.788495540618896}
+{"loss": 1.6477229654788972, "ce": 1.6477229654788972, "kd": 0.0, "step": 1600, "lr": 1.1957744771716852e-05, "elapsed_min": 65.82256318330765, "mem_gib": 14.875805377960205}
+{"loss": 1.6671434462070465, "ce": 1.6671434462070465, "kd": 0.0, "step": 1620, "lr": 1.1789068701156055e-05, "elapsed_min": 66.65383892854055, "mem_gib": 14.875805377960205}
+{"loss": 1.6820756405591966, "ce": 1.6820756405591966, "kd": 0.0, "step": 1640, "lr": 1.1619865095613273e-05, "elapsed_min": 67.50661145846048, "mem_gib": 14.875805377960205}
+{"loss": 1.6843091189861297, "ce": 1.6843091189861297, "kd": 0.0, "step": 1660, "lr": 1.1450183847426881e-05, "elapsed_min": 68.34925640424093, "mem_gib": 14.875805377960205}
+{"loss": 1.7071039766073226, "ce": 1.7071039766073226, "kd": 0.0, "step": 1680, "lr": 1.1280074989775673e-05, "elapsed_min": 69.18582921425501, "mem_gib": 14.875805377960205}
+{"loss": 1.6509656697511672, "ce": 1.6509656697511672, "kd": 0.0, "step": 1700, "lr": 1.1109588681925806e-05, "elapsed_min": 70.02528814872106, "mem_gib": 14.875805377960205}
+{"loss": 1.6679775029420854, "ce": 1.6679775029420854, "kd": 0.0, "step": 1720, "lr": 1.0938775194440548e-05, "elapsed_min": 70.88099693457285, "mem_gib": 14.875805377960205}
+{"loss": 1.6649068266153335, "ce": 1.6649068266153335, "kd": 0.0, "step": 1740, "lr": 1.0767684894357227e-05, "elapsed_min": 71.6545582373937, "mem_gib": 14.875805377960205}
+{"loss": 1.6651057869195938, "ce": 1.6651057869195938, "kd": 0.0, "step": 1760, "lr": 1.0596368230335699e-05, "elapsed_min": 72.43275445699692, "mem_gib": 14.875805377960205}
+{"loss": 1.6396023422479629, "ce": 1.6396023422479629, "kd": 0.0, "step": 1780, "lr": 1.042487571778279e-05, "elapsed_min": 73.29182258844375, "mem_gib": 14.875805377960205}
+{"loss": 1.639917004108429, "ce": 1.639917004108429, "kd": 0.0, "step": 1800, "lr": 1.0253257923957015e-05, "elapsed_min": 74.06627542177836, "mem_gib": 14.875805377960205}
+{"loss": 1.6780473470687867, "ce": 1.6780473470687867, "kd": 0.0, "step": 1820, "lr": 1.008156545305804e-05, "elapsed_min": 74.89895297288895, "mem_gib": 14.875805377960205}
+{"loss": 1.4703244686126709, "ce": 1.4703244686126709, "kd": 0.0, "step": 1840, "lr": 9.909848931305242e-06, "elapsed_min": 75.72097647190094, "mem_gib": 14.875805377960205}
+{"loss": 1.323988749086857, "ce": 1.323988749086857, "kd": 0.0, "step": 1860, "lr": 9.738158992009771e-06, "elapsed_min": 76.55166469415029, "mem_gib": 14.875805377960205}
+{"loss": 1.3036755919456482, "ce": 1.3036755919456482, "kd": 0.0, "step": 1880, "lr": 9.566546260644516e-06, "elapsed_min": 77.38849889437357, "mem_gib": 14.875805377960205}
+{"loss": 1.362597757577896, "ce": 1.362597757577896, "kd": 0.0, "step": 1900, "lr": 9.395061339916405e-06, "elapsed_min": 78.20479623476665, "mem_gib": 14.875805377960205}
+{"loss": 1.3200326412916183, "ce": 1.3200326412916183, "kd": 0.0, "step": 1920, "lr": 9.223754794845376e-06, "elapsed_min": 79.01568878889084, "mem_gib": 14.875805377960205}
+{"loss": 1.329664048552513, "ce": 1.329664048552513, "kd": 0.0, "step": 1940, "lr": 9.05267713785453e-06, "elapsed_min": 79.8356615781784, "mem_gib": 14.875805377960205}
+{"loss": 1.3303463816642762, "ce": 1.3303463816642762, "kd": 0.0, "step": 1960, "lr": 8.881878813875709e-06, "elapsed_min": 80.6411162495613, "mem_gib": 14.875805377960205}
+{"loss": 1.3307371735572815, "ce": 1.3307371735572815, "kd": 0.0, "step": 1980, "lr": 8.711410185475037e-06, "elapsed_min": 81.50912626981736, "mem_gib": 14.875805377960205}
+{"loss": 1.3019594162702561, "ce": 1.3019594162702561, "kd": 0.0, "step": 2000, "lr": 8.54132151800272e-06, "elapsed_min": 82.38952611287435, "mem_gib": 14.875805377960205}
+{"loss": 1.3198804765939713, "ce": 1.3198804765939713, "kd": 0.0, "step": 2020, "lr": 8.371662964771529e-06, "elapsed_min": 83.18752413988113, "mem_gib": 14.875805377960205}
+{"loss": 1.3238223284482955, "ce": 1.3238223284482955, "kd": 0.0, "step": 2040, "lr": 8.202484552268293e-06, "elapsed_min": 83.99805249770482, "mem_gib": 14.875805377960205}
+{"loss": 1.304329988360405, "ce": 1.304329988360405, "kd": 0.0, "step": 2060, "lr": 8.033836165402823e-06, "elapsed_min": 84.85974107980728, "mem_gib": 14.875805377960205}
+{"loss": 1.3283170700073241, "ce": 1.3283170700073241, "kd": 0.0, "step": 2080, "lr": 7.865767532798543e-06, "elapsed_min": 85.68412788709004, "mem_gib": 14.875805377960205}
+{"loss": 1.3434739619493485, "ce": 1.3434739619493485, "kd": 0.0, "step": 2100, "lr": 7.69832821212924e-06, "elapsed_min": 86.52743326028188, "mem_gib": 14.875805377960205}
+{"loss": 1.3568090945482254, "ce": 1.3568090945482254, "kd": 0.0, "step": 2120, "lr": 7.531567575506194e-06, "elapsed_min": 87.39375831286112, "mem_gib": 14.875805377960205}
+{"loss": 1.2976165950298308, "ce": 1.2976165950298308, "kd": 0.0, "step": 2140, "lr": 7.365534794920061e-06, "elapsed_min": 88.21413260300955, "mem_gib": 14.875805377960205}
+{"loss": 1.34666708111763, "ce": 1.34666708111763, "kd": 0.0, "step": 2160, "lr": 7.200278827741703e-06, "elapsed_min": 89.02705983320872, "mem_gib": 14.875805377960205}
+{"loss": 1.2848461523652077, "ce": 1.2848461523652077, "kd": 0.0, "step": 2180, "lr": 7.035848402286368e-06, "elapsed_min": 89.88726288874945, "mem_gib": 14.875805377960205}
+{"loss": 1.3235162809491157, "ce": 1.3235162809491157, "kd": 0.0, "step": 2200, "lr": 6.872292003445375e-06, "elapsed_min": 90.74649428129196, "mem_gib": 14.875805377960205}
+{"loss": 1.293545839190483, "ce": 1.293545839190483, "kd": 0.0, "step": 2220, "lr": 6.709657858389569e-06, "elapsed_min": 91.54000905354818, "mem_gib": 14.875805377960205}
+{"loss": 1.3139631122350692, "ce": 1.3139631122350692, "kd": 0.0, "step": 2240, "lr": 6.547993922348808e-06, "elapsed_min": 92.34244974851609, "mem_gib": 14.875805377960205}
+{"loss": 1.2887374937534333, "ce": 1.2887374937534333, "kd": 0.0, "step": 2260, "lr": 6.38734786447158e-06, "elapsed_min": 93.21048744122187, "mem_gib": 14.875805377960205}
+{"loss": 1.2541240960359574, "ce": 1.2541240960359574, "kd": 0.0, "step": 2280, "lr": 6.227767053769038e-06, "elapsed_min": 94.06076974471411, "mem_gib": 14.875805377960205}
+{"loss": 1.3105793207883836, "ce": 1.3105793207883836, "kd": 0.0, "step": 2300, "lr": 6.069298545147479e-06, "elapsed_min": 94.92055668830872, "mem_gib": 14.875805377960205}
+{"loss": 1.2979296684265136, "ce": 1.2979296684265136, "kd": 0.0, "step": 2320, "lr": 5.911989065533484e-06, "elapsed_min": 95.72519246339797, "mem_gib": 14.875805377960205}
+{"loss": 1.3143126681447028, "ce": 1.3143126681447028, "kd": 0.0, "step": 2340, "lr": 5.755885000095736e-06, "elapsed_min": 96.54651308059692, "mem_gib": 14.875805377960205}
+{"loss": 1.3408293694257736, "ce": 1.3408293694257736, "kd": 0.0, "step": 2360, "lr": 5.601032378567635e-06, "elapsed_min": 97.33045250574747, "mem_gib": 14.875805377960205}
+{"loss": 1.3280150413513183, "ce": 1.3280150413513183, "kd": 0.0, "step": 2380, "lr": 5.447476861674706e-06, "elapsed_min": 98.17374962568283, "mem_gib": 14.881099224090576}
+{"loss": 1.3003153413534165, "ce": 1.3003153413534165, "kd": 0.0, "step": 2400, "lr": 5.295263727670816e-06, "elapsed_min": 98.97769420544306, "mem_gib": 14.881099224090576}
+{"loss": 1.3228269308805465, "ce": 1.3228269308805465, "kd": 0.0, "step": 2420, "lr": 5.144437858987172e-06, "elapsed_min": 99.79628691673278, "mem_gib": 14.881099224090576}
+{"loss": 1.2842565596103668, "ce": 1.2842565596103668, "kd": 0.0, "step": 2440, "lr": 4.995043728998037e-06, "elapsed_min": 100.62735733191172, "mem_gib": 14.881099224090576}
+{"loss": 1.3074626177549362, "ce": 1.3074626177549362, "kd": 0.0, "step": 2460, "lr": 4.8471253889070324e-06, "elapsed_min": 101.4403260032336, "mem_gib": 14.881099224090576}
+{"loss": 1.3024434715509414, "ce": 1.3024434715509414, "kd": 0.0, "step": 2480, "lr": 4.700726454757998e-06, "elapsed_min": 102.22376492818196, "mem_gib": 14.881099224090576}
+{"loss": 1.3349353089928626, "ce": 1.3349353089928626, "kd": 0.0, "step": 2500, "lr": 4.555890094574061e-06, "elapsed_min": 103.06901280879974, "mem_gib": 14.881099224090576}
+{"loss": 1.279446817934513, "ce": 1.279446817934513, "kd": 0.0, "step": 2520, "lr": 4.412659015628912e-06, "elapsed_min": 103.90268163283666, "mem_gib": 14.881099224090576}
+{"loss": 1.2285146504640578, "ce": 1.2285146504640578, "kd": 0.0, "step": 2540, "lr": 4.271075451853868e-06, "elapsed_min": 104.72142259677251, "mem_gib": 14.881099224090576}
+{"loss": 1.2764298975467683, "ce": 1.2764298975467683, "kd": 0.0, "step": 2560, "lr": 4.131181151384543e-06, "elapsed_min": 105.50891016324361, "mem_gib": 14.881099224090576}
+{"loss": 1.2694546282291412, "ce": 1.2694546282291412, "kd": 0.0, "step": 2580, "lr": 3.9930173642507705e-06, "elapsed_min": 106.31871418555578, "mem_gib": 14.881099224090576}
+{"loss": 1.280176644027233, "ce": 1.280176644027233, "kd": 0.0, "step": 2600, "lr": 3.856624830213352e-06, "elapsed_min": 107.18143868843714, "mem_gib": 14.881099224090576}
+{"loss": 1.307030689716339, "ce": 1.307030689716339, "kd": 0.0, "step": 2620, "lr": 3.722043766751323e-06, "elapsed_min": 108.01040371656418, "mem_gib": 14.881099224090576}
+{"loss": 1.2578585997223855, "ce": 1.2578585997223855, "kd": 0.0, "step": 2640, "lr": 3.5893138572032005e-06, "elapsed_min": 108.86122101942698, "mem_gib": 14.881099224090576}
+{"loss": 1.2772871553897858, "ce": 1.2772871553897858, "kd": 0.0, "step": 2660, "lr": 3.458474239065711e-06, "elapsed_min": 109.61364652315775, "mem_gib": 14.881099224090576}
+{"loss": 1.2788584113121033, "ce": 1.2788584113121033, "kd": 0.0, "step": 2680, "lr": 3.3295634924535014e-06, "elapsed_min": 110.43219830989838, "mem_gib": 14.881099224090576}
+{"loss": 1.2773254632949829, "ce": 1.2773254632949829, "kd": 0.0, "step": 2700, "lr": 3.202619628723179e-06, "elapsed_min": 111.24231870571772, "mem_gib": 14.881099224090576}
+{"loss": 1.282267229259014, "ce": 1.282267229259014, "kd": 0.0, "step": 2720, "lr": 3.077680079265056e-06, "elapsed_min": 112.02138622999192, "mem_gib": 14.881099224090576}
+{"loss": 1.276591631770134, "ce": 1.276591631770134, "kd": 0.0, "step": 2740, "lr": 2.9547816844659517e-06, "elapsed_min": 112.81038631995519, "mem_gib": 14.881099224090576}
+{"loss": 1.3237596720457077, "ce": 1.3237596720457077, "kd": 0.0, "step": 2760, "lr": 2.833960682846175e-06, "elapsed_min": 113.64064987897873, "mem_gib": 14.881099224090576}
+{"loss": 1.262566438317299, "ce": 1.262566438317299, "kd": 0.0, "step": 2780, "lr": 2.7152527003740824e-06, "elapsed_min": 114.43097098271052, "mem_gib": 14.881099224090576}
+{"loss": 1.2734414666891098, "ce": 1.2734414666891098, "kd": 0.0, "step": 2800, "lr": 2.598692739961155e-06, "elapsed_min": 115.26196378469467, "mem_gib": 14.881099224090576}
+{"loss": 1.2734545916318893, "ce": 1.2734545916318893, "kd": 0.0, "step": 2820, "lr": 2.484315171140872e-06, "elapsed_min": 116.08011531035105, "mem_gib": 14.881099224090576}
+{"loss": 1.2903099983930588, "ce": 1.2903099983930588, "kd": 0.0, "step": 2840, "lr": 2.3721537199343005e-06, "elapsed_min": 116.92259360551834, "mem_gib": 14.881099224090576}
+{"loss": 1.3079236894845963, "ce": 1.3079236894845963, "kd": 0.0, "step": 2860, "lr": 2.262241458905452e-06, "elapsed_min": 117.75686940352122, "mem_gib": 14.881099224090576}
+{"loss": 1.2790213376283646, "ce": 1.2790213376283646, "kd": 0.0, "step": 2880, "lr": 2.1546107974093212e-06, "elapsed_min": 118.58433605035147, "mem_gib": 14.881099224090576}
+{"loss": 1.2800931870937347, "ce": 1.2800931870937347, "kd": 0.0, "step": 2900, "lr": 2.0492934720354717e-06, "elapsed_min": 119.41198666890462, "mem_gib": 14.881099224090576}
+{"loss": 1.2694623351097107, "ce": 1.2694623351097107, "kd": 0.0, "step": 2920, "lr": 1.9463205372500104e-06, "elapsed_min": 120.24163317680359, "mem_gib": 14.881099224090576}
+{"loss": 1.251042976975441, "ce": 1.251042976975441, "kd": 0.0, "step": 2940, "lr": 1.8457223562386917e-06, "elapsed_min": 121.06897828976314, "mem_gib": 14.881099224090576}
+{"loss": 1.243750824034214, "ce": 1.243750824034214, "kd": 0.0, "step": 2960, "lr": 1.7475285919538487e-06, "elapsed_min": 121.89913649956385, "mem_gib": 14.881099224090576}
+{"loss": 1.2421011865139007, "ce": 1.2421011865139007, "kd": 0.0, "step": 2980, "lr": 1.6517681983678135e-06, "elapsed_min": 122.71152178843816, "mem_gib": 14.881099224090576}
+{"loss": 1.2804261118173599, "ce": 1.2804261118173599, "kd": 0.0, "step": 3000, "lr": 1.558469411935385e-06, "elapsed_min": 123.55596587260564, "mem_gib": 14.881099224090576}
+{"loss": 1.2818846344947814, "ce": 1.2818846344947814, "kd": 0.0, "step": 3020, "lr": 1.4676597432678497e-06, "elapsed_min": 124.39154619375864, "mem_gib": 14.881099224090576}
+{"loss": 1.25654955804348, "ce": 1.25654955804348, "kd": 0.0, "step": 3040, "lr": 1.3793659690210814e-06, "elapsed_min": 125.18326560258865, "mem_gib": 14.881099224090576}
+{"loss": 1.3021762013435363, "ce": 1.3021762013435363, "kd": 0.0, "step": 3060, "lr": 1.2936141239999822e-06, "elapsed_min": 126.00059776703516, "mem_gib": 14.881099224090576}
+{"loss": 1.2740366369485856, "ce": 1.2740366369485856, "kd": 0.0, "step": 3080, "lr": 1.2104294934817428e-06, "elapsed_min": 126.84186358849207, "mem_gib": 14.881099224090576}
+{"loss": 1.2887446150183677, "ce": 1.2887446150183677, "kd": 0.0, "step": 3100, "lr": 1.1298366057600696e-06, "elapsed_min": 127.6638523697853, "mem_gib": 14.881099224090576}
+{"loss": 1.2612950265407563, "ce": 1.2612950265407563, "kd": 0.0, "step": 3120, "lr": 1.0518592249126337e-06, "elapsed_min": 128.4753683288892, "mem_gib": 14.881099224090576}
+{"loss": 1.2475196912884712, "ce": 1.2475196912884712, "kd": 0.0, "step": 3140, "lr": 9.765203437938576e-07, "elapsed_min": 129.28811217149098, "mem_gib": 14.881099224090576}
+{"loss": 1.3113976761698722, "ce": 1.3113976761698722, "kd": 0.0, "step": 3160, "lr": 9.038421772551165e-07, "elapsed_min": 130.1135716875394, "mem_gib": 14.881099224090576}
+{"loss": 1.2732617646455764, "ce": 1.2732617646455764, "kd": 0.0, "step": 3180, "lr": 8.338461555943344e-07, "elapsed_min": 130.90042517979938, "mem_gib": 14.881099224090576}
+{"loss": 1.2813609153032304, "ce": 1.2813609153032304, "kd": 0.0, "step": 3200, "lr": 7.665529182369335e-07, "elapsed_min": 131.66505825519562, "mem_gib": 14.881099224090576}
+{"loss": 1.2569468140602111, "ce": 1.2569468140602111, "kd": 0.0, "step": 3220, "lr": 7.019823076499599e-07, "elapsed_min": 132.5227443019549, "mem_gib": 15.011101245880127}
+{"loss": 1.2740125566720963, "ce": 1.2740125566720963, "kd": 0.0, "step": 3240, "lr": 6.401533634912427e-07, "elapsed_min": 133.3297845562299, "mem_gib": 15.011101245880127}
+{"loss": 1.235506084561348, "ce": 1.235506084561348, "kd": 0.0, "step": 3260, "lr": 5.810843169952307e-07, "elapsed_min": 134.13185755809147, "mem_gib": 15.011101245880127}
+{"loss": 1.267959678173065, "ce": 1.267959678173065, "kd": 0.0, "step": 3280, "lr": 5.247925855972402e-07, "elapsed_min": 134.96336508194605, "mem_gib": 15.011101245880127}
+{"loss": 1.2546245336532593, "ce": 1.2546245336532593, "kd": 0.0, "step": 3300, "lr": 4.7129476779765094e-07, "elapsed_min": 135.76475355625152, "mem_gib": 15.011101245880127}
+{"loss": 1.262308070063591, "ce": 1.262308070063591, "kd": 0.0, "step": 3320, "lr": 4.206066382675655e-07, "elapsed_min": 136.5813246568044, "mem_gib": 15.011101245880127}
+{"loss": 1.2618758738040925, "ce": 1.2618758738040925, "kd": 0.0, "step": 3340, "lr": 3.7274314319741824e-07, "elapsed_min": 137.3960072596868, "mem_gib": 15.011101245880127}
+{"loss": 1.2502876803278924, "ce": 1.2502876803278924, "kd": 0.0, "step": 3360, "lr": 3.277183958898378e-07, "elapsed_min": 138.24895298083624, "mem_gib": 15.011101245880127}
+{"loss": 1.2774544298648833, "ce": 1.2774544298648833, "kd": 0.0, "step": 3380, "lr": 2.855456725981309e-07, "elapsed_min": 139.07758489847183, "mem_gib": 15.011101245880127}
+{"loss": 1.2331247434020043, "ce": 1.2331247434020043, "kd": 0.0, "step": 3400, "lr": 2.462374086115682e-07, "elapsed_min": 139.88017299175263, "mem_gib": 15.011101245880127}
+{"loss": 1.2465738609433175, "ce": 1.2465738609433175, "kd": 0.0, "step": 3420, "lr": 2.0980519458864145e-07, "elapsed_min": 140.72044056256613, "mem_gib": 15.011101245880127}
+{"loss": 1.2282048150897027, "ce": 1.2282048150897027, "kd": 0.0, "step": 3440, "lr": 1.762597731393778e-07, "elapsed_min": 141.56425840854644, "mem_gib": 15.011101245880127}
+{"loss": 1.2052009746432304, "ce": 1.2052009746432304, "kd": 0.0, "step": 3460, "lr": 1.4561103565771228e-07, "elapsed_min": 142.38300072749456, "mem_gib": 15.011101245880127}
+{"loss": 1.2642627134919167, "ce": 1.2642627134919167, "kd": 0.0, "step": 3480, "lr": 1.1786801940485314e-07, "elapsed_min": 143.183665005366, "mem_gib": 15.011101245880127}
+{"loss": 1.271784071624279, "ce": 1.271784071624279, "kd": 0.0, "step": 3500, "lr": 9.303890484451016e-08, "elapsed_min": 144.01723737716674, "mem_gib": 15.011101245880127}
+{"loss": 1.2507155507802963, "ce": 1.2507155507802963, "kd": 0.0, "step": 3520, "lr": 7.113101323074633e-08, "elapsed_min": 144.82316596508025, "mem_gib": 15.011101245880127}
+{"loss": 1.2512304127216338, "ce": 1.2512304127216338, "kd": 0.0, "step": 3540, "lr": 5.215080444920251e-08, "elapsed_min": 145.622671798865, "mem_gib": 15.011101245880127}
+{"loss": 1.2649160593748092, "ce": 1.2649160593748092, "kd": 0.0, "step": 3560, "lr": 3.610387511228774e-08, "elapsed_min": 146.4636153658231, "mem_gib": 15.011101245880127}
+{"loss": 1.2435479074716569, "ce": 1.2435479074716569, "kd": 0.0, "step": 3580, "lr": 2.299495690893938e-08, "elapsed_min": 147.29684922297795, "mem_gib": 15.011101245880127}
+{"loss": 1.2327463269233703, "ce": 1.2327463269233703, "kd": 0.0, "step": 3600, "lr": 1.2827915209403518e-08, "elapsed_min": 148.1210774898529, "mem_gib": 15.011101245880127}
+{"loss": 1.2085390761494637, "ce": 1.2085390761494637, "kd": 0.0, "step": 3620, "lr": 5.605747925474525e-09, "elapsed_min": 148.93469160795212, "mem_gib": 15.011101245880127}
+{"loss": 1.2516721174120904, "ce": 1.2516721174120904, "kd": 0.0, "step": 3640, "lr": 1.3305846265121436e-09, "elapsed_min": 149.78053263028463, "mem_gib": 15.011101245880127}
+{"loss": 1.3090937200345492, "ce": 1.3090937200345492, "kd": 0.0, "step": 3659, "lr": 0.0, "elapsed_min": 150.55305143992106, "mem_gib": 15.011101245880127}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:03<00:00,  3.18s/it]Writing model shards: 100%|██████████| 1/1 [00:03<00:00,  3.18s/it]
+saved to ckpt/f08/inst_e2_s1
+Loading weights:   0%|          | 0/733 [00:00<?, ?it/s]Loading weights: 100%|██████████| 733/733 [00:00<00:00, 7660.25it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+32/429  4s  e.g. 'Yes, the main focus of the image is on agricultural and chemical control measures.'
+{'model': 'ckpt/f08/inst_e2_s1/model', 'adapter': None, 'n': 429, 'seconds': 78.42444634437561, 'peak_mem_gib': 8.281085968017578, 'device': 'NVIDIA H100 NVL MIG 1g.24gb', 'max_patches': 4, 'int8': False}
+Loading weights:   0%|          | 0/733 [00:00<?, ?it/s]Loading weights: 100%|██████████| 733/733 [00:00<00:00, 8397.02it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+16/429  2s  e.g. 'This is caused by a fungus that forms circular or irregularly shaped lesions on the leaves.'
+336/429  63s  e.g. 'The leaves in the picture have irregularly shaped lesions, ranging from gray brown to black brown, with a diameter of approximately 2 to 10 millimeters.'
+{'model': 'ckpt/f08/inst_e2_s1/model', 'adapter': None, 'n': 429, 'seconds': 78.88655233383179, 'peak_mem_gib': 6.174583435058594, 'device': 'NVIDIA H100 NVL MIG 1g.24gb', 'max_patches': 4, 'int8': False}
+=== f08/vqa_e2_s2: --seed 2 --sources vqa (Thu Dec  3 04:02:00 IST 2026)
+1839 training turns; class weights: off; KD: off
+Loading weights:   0%|          | 0/733 [00:00<?, ?it/s]Loading weights:  27%|██▋       | 197/733 [00:00<00:00, 1859.94it/s]Loading weights:  53%|█████▎    | 386/733 [00:00<00:00, 1846.50it/s]Loading weights:  90%|█████████ | 661/733 [00:00<00:00, 2149.71it/s]Loading weights: 100%|██████████| 733/733 [00:00<00:00, 2102.70it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+froze 304M vision parameters
+trainable params: 634.2M
+optimizer steps: 229 (warmup 6), batch 8 x accum 2
+{"loss": 2.857266068458557, "ce": 2.857266068458557, "kd": 0.0, "step": 1, "lr": 6.666352998302521e-06, "elapsed_min": 0.13633975982666016, "mem_gib": 10.780863761901855}
+{"loss": 1.9547992944717407, "ce": 1.9547992944717407, "kd": 0.0, "step": 2, "lr": 9.998118078364186e-06, "elapsed_min": 0.19448359807332358, "mem_gib": 14.1731595993042}
+{"loss": 2.192688763141632, "ce": 2.192688763141632, "kd": 0.0, "step": 3, "lr": 1.3327688011148958e-05, "elapsed_min": 0.26246691942214967, "mem_gib": 15.255547046661377}
+{"loss": 1.8765775771702038, "ce": 1.8765775771702038, "kd": 0.0, "step": 20, "lr": 1.9625947524238564e-05, "elapsed_min": 1.5386836330095928, "mem_gib": 15.68685245513916}
+{"loss": 1.5438515707850455, "ce": 1.5438515707850455, "kd": 0.0, "step": 40, "lr": 1.8531773147878895e-05, "elapsed_min": 3.1186787684758506, "mem_gib": 16.353601455688477}
+{"loss": 1.253462514281273, "ce": 1.253462514281273, "kd": 0.0, "step": 60, "lr": 1.6799332597799413e-05, "elapsed_min": 4.611289664109548, "mem_gib": 16.353601455688477}
+{"loss": 0.9826527126133442, "ce": 0.9826527126133442, "kd": 0.0, "step": 80, "lr": 1.4558230609373469e-05, "elapsed_min": 6.027670156955719, "mem_gib": 16.353601455688477}
+{"loss": 0.9519058905541897, "ce": 0.9519058905541897, "kd": 0.0, "step": 100, "lr": 1.1976125132041974e-05, "elapsed_min": 7.502454316616058, "mem_gib": 16.353601455688477}
+{"loss": 0.8945876095443964, "ce": 0.8945876095443964, "kd": 0.0, "step": 120, "lr": 9.246184755099545e-06, "elapsed_min": 8.964580873648325, "mem_gib": 16.353601455688477}
+{"loss": 0.5541800623759627, "ce": 0.5541800623759627, "kd": 0.0, "step": 140, "lr": 6.572637669881459e-06, "elapsed_min": 10.355479017893474, "mem_gib": 16.353601455688477}
+{"loss": 0.5025080681778491, "ce": 0.5025080681778491, "kd": 0.0, "step": 160, "lr": 4.155493257645842e-06, "elapsed_min": 11.85978324810664, "mem_gib": 16.55614471435547}
+{"loss": 0.4905461333692074, "ce": 0.4905461333692074, "kd": 0.0, "step": 180, "lr": 2.1755792887266236e-06, "elapsed_min": 13.308965190251667, "mem_gib": 16.55614471435547}
+{"loss": 0.48729500425979494, "ce": 0.48729500425979494, "kd": 0.0, "step": 200, "lr": 7.810141074975819e-07, "elapsed_min": 14.715525805950165, "mem_gib": 16.55614471435547}
+{"loss": 0.47699578003957865, "ce": 0.47699578003957865, "kd": 0.0, "step": 220, "lr": 7.61258256886055e-08, "elapsed_min": 16.14109846750895, "mem_gib": 16.55614471435547}
+{"loss": 0.4603383458322949, "ce": 0.4603383458322949, "kd": 0.0, "step": 229, "lr": 0.0, "elapsed_min": 16.831740788618724, "mem_gib": 16.55614471435547}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:03<00:00,  3.13s/it]Writing model shards: 100%|██████████| 1/1 [00:03<00:00,  3.13s/it]
+saved to ckpt/f08/vqa_e2_s2
+Loading weights:   0%|          | 0/733 [00:00<?, ?it/s]Loading weights:  85%|████████▌ | 624/733 [00:00<00:00, 6188.21it/s]Loading weights: 100%|██████████| 733/733 [00:00<00:00, 6487.73it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+32/429  2s  e.g. 'Yes'
+{'model': 'ckpt/f08/vqa_e2_s2/model', 'adapter': None, 'n': 429, 'seconds': 59.197529792785645, 'peak_mem_gib': 5.751382827758789, 'device': 'NVIDIA H100 NVL MIG 1g.24gb', 'max_patches': 4, 'int8': False}
+Loading weights:   0%|          | 0/733 [00:00<?, ?it/s]Loading weights: 100%|██████████| 733/733 [00:00<00:00, 9159.29it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+16/429  1s  e.g. 'Apple Grey Spot'
+336/429  44s  e.g. 'Tomato Mosaic virus disease'
+{'model': 'ckpt/f08/vqa_e2_s2/model', 'adapter': None, 'n': 429, 'seconds': 54.78973841667175, 'peak_mem_gib': 4.081668853759766, 'device': 'NVIDIA H100 NVL MIG 1g.24gb', 'max_patches': 4, 'int8': False}
+=== f08/vqa_e5_s2: --seed 2 --sources vqa (Thu Dec  3 04:21:13 IST 2026)
+1839 training turns; class weights: off; KD: off
+Loading weights:   0%|          | 0/733 [00:00<?, ?it/s]Loading weights:  26%|██▌       | 189/733 [00:00<00:00, 1856.54it/s]Loading weights:  63%|██████▎   | 463/733 [00:00<00:00, 2306.62it/s]Loading weights:  98%|█████████▊| 717/733 [00:00<00:00, 2389.47it/s]Loading weights: 100%|██████████| 733/733 [00:00<00:00, 2355.82it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+froze 304M vision parameters
+trainable params: 634.2M
+optimizer steps: 573 (warmup 17), batch 8 x accum 2
+{"loss": 2.857266068458557, "ce": 2.857266068458557, "kd": 0.0, "step": 1, "lr": 2.3529234940998426e-06, "elapsed_min": 0.1318482756614685, "mem_gib": 10.780863761901855}
+{"loss": 1.9700932502746582, "ce": 1.9700932502746582, "kd": 0.0, "step": 2, "lr": 3.5293056712787083e-06, "elapsed_min": 0.18837336699167886, "mem_gib": 14.1731595993042}
+{"loss": 2.3632532358169556, "ce": 2.3632532358169556, "kd": 0.0, "step": 3, "lr": 4.705564076646117e-06, "elapsed_min": 0.25248801708221436, "mem_gib": 15.255547046661377}
+{"loss": 1.920984166509965, "ce": 1.920984166509965, "kd": 0.0, "step": 20, "lr": 1.9939940005387436e-05, "elapsed_min": 1.4514878114064536, "mem_gib": 15.68685245513916}
+{"loss": 1.5607368126511574, "ce": 1.5607368126511574, "kd": 0.0, "step": 40, "lr": 1.9760481462140305e-05, "elapsed_min": 2.940030574798584, "mem_gib": 16.353601455688477}
+{"loss": 1.2902358189225196, "ce": 1.2902358189225196, "kd": 0.0, "step": 60, "lr": 1.9463780026086735e-05, "elapsed_min": 4.338077127933502, "mem_gib": 16.353601455688477}
+{"loss": 0.9953960180282593, "ce": 0.9953960180282593, "kd": 0.0, "step": 80, "lr": 1.905339967455691e-05, "elapsed_min": 5.6674047668774925, "mem_gib": 16.353601455688477}
+{"loss": 0.9975114643573761, "ce": 0.9975114643573761, "kd": 0.0, "step": 100, "lr": 1.8534269895891222e-05, "elapsed_min": 7.066199243068695, "mem_gib": 16.353601455688477}
+{"loss": 0.9424055635929107, "ce": 0.9424055635929107, "kd": 0.0, "step": 120, "lr": 1.7912626476431648e-05, "elapsed_min": 8.466507176558176, "mem_gib": 16.353601455688477}
+{"loss": 0.6360410880297422, "ce": 0.6360410880297422, "kd": 0.0, "step": 140, "lr": 1.719593659626293e-05, "elapsed_min": 9.819106419881185, "mem_gib": 16.353601455688477}
+{"loss": 0.6107265457510949, "ce": 0.6107265457510949, "kd": 0.0, "step": 160, "lr": 1.6392809133453423e-05, "elapsed_min": 11.275354917844137, "mem_gib": 16.55614471435547}
+{"loss": 0.591636529378593, "ce": 0.591636529378593, "kd": 0.0, "step": 180, "lr": 1.5512891254221046e-05, "elapsed_min": 12.7249289393425, "mem_gib": 16.55614471435547}
+{"loss": 0.6206371745094657, "ce": 0.6206371745094657, "kd": 0.0, "step": 200, "lr": 1.4566752531183028e-05, "elapsed_min": 14.08466735680898, "mem_gib": 16.55614471435547}
+{"loss": 0.667763607762754, "ce": 0.667763607762754, "kd": 0.0, "step": 220, "lr": 1.3565757981661054e-05, "elapsed_min": 15.5052170475324, "mem_gib": 16.55614471435547}
+{"loss": 0.46501058973371984, "ce": 0.46501058973371984, "kd": 0.0, "step": 240, "lr": 1.2521931551105427e-05, "elapsed_min": 17.071270314852395, "mem_gib": 16.55614471435547}
+{"loss": 0.2609836060553789, "ce": 0.2609836060553789, "kd": 0.0, "step": 260, "lr": 1.1447811681475264e-05, "elapsed_min": 18.53221911986669, "mem_gib": 16.55614471435547}
+{"loss": 0.3450242289341986, "ce": 0.3450242289341986, "kd": 0.0, "step": 280, "lr": 1.0356300699487222e-05, "elapsed_min": 19.923902201652528, "mem_gib": 16.55614471435547}
+{"loss": 0.37079595411196353, "ce": 0.37079595411196353, "kd": 0.0, "step": 300, "lr": 9.260509833880848e-06, "elapsed_min": 21.30194689830144, "mem_gib": 16.55614471435547}
+{"loss": 0.2946810002438724, "ce": 0.2946810002438724, "kd": 0.0, "step": 320, "lr": 8.173601723353105e-06, "elapsed_min": 22.673074197769164, "mem_gib": 16.55614471435547}
+{"loss": 0.32365688793361186, "ce": 0.32365688793361186, "kd": 0.0, "step": 340, "lr": 7.108632306956526e-06, "elapsed_min": 24.038663403193155, "mem_gib": 16.55614471435547}
+{"loss": 0.14981384912971407, "ce": 0.14981384912971407, "kd": 0.0, "step": 360, "lr": 6.078393996173375e-06, "elapsed_min": 25.458429976304373, "mem_gib": 16.55614471435547}
+{"loss": 0.13505620057694614, "ce": 0.13505620057694614, "kd": 0.0, "step": 380, "lr": 5.095262012482709e-06, "elapsed_min": 26.864758288860322, "mem_gib": 16.55614471435547}
+{"loss": 0.09674889062298461, "ce": 0.09674889062298461, "kd": 0.0, "step": 400, "lr": 4.171045736213317e-06, "elapsed_min": 28.272052796681724, "mem_gib": 16.55614471435547}
+{"loss": 0.08404832403757609, "ce": 0.08404832403757609, "kd": 0.0, "step": 420, "lr": 3.316846852279907e-06, "elapsed_min": 29.665091327826183, "mem_gib": 16.55614471435547}
+{"loss": 0.11750305567402393, "ce": 0.11750305567402393, "kd": 0.0, "step": 440, "lr": 2.542925996755903e-06, "elapsed_min": 31.02106409072876, "mem_gib": 16.55614471435547}
+{"loss": 0.10701643978245556, "ce": 0.10701643978245556, "kd": 0.0, "step": 460, "lr": 1.8585795061239686e-06, "elapsed_min": 32.43668312629064, "mem_gib": 16.55614471435547}
+{"loss": 0.029645423288457096, "ce": 0.029645423288457096, "kd": 0.0, "step": 480, "lr": 1.272027749692203e-06, "elapsed_min": 33.89941319624583, "mem_gib": 16.55614471435547}
+{"loss": 0.028608932346105575, "ce": 0.028608932346105575, "kd": 0.0, "step": 500, "lr": 7.903163865268603e-07, "elapsed_min": 35.27825379769008, "mem_gib": 16.55614471435547}
+{"loss": 0.03398777390102623, "ce": 0.03398777390102623, "kd": 0.0, "step": 520, "lr": 4.1923173300324696e-07, "elapsed_min": 36.67442607482274, "mem_gib": 16.55614471435547}
+{"loss": 0.028709880128735675, "ce": 0.028709880128735675, "kd": 0.0, "step": 540, "lr": 1.6323125757964799e-07, "elapsed_min": 38.07461190223694, "mem_gib": 16.55614471435547}
+{"loss": 0.022357975202612578, "ce": 0.022357975202612578, "kd": 0.0, "step": 560, "lr": 2.5390037691016555e-08, "elapsed_min": 39.525160145759585, "mem_gib": 16.55614471435547}
+{"loss": 0.021976096582455702, "ce": 0.021976096582455702, "kd": 0.0, "step": 573, "lr": 0.0, "elapsed_min": 40.35462214152018, "mem_gib": 16.55614471435547}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:03<00:00,  3.04s/it]Writing model shards: 100%|██████████| 1/1 [00:03<00:00,  3.04s/it]
+saved to ckpt/f08/vqa_e5_s2
+Loading weights:   0%|          | 0/733 [00:00<?, ?it/s]Loading weights: 100%|██████████| 733/733 [00:00<00:00, 7744.86it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+32/429  3s  e.g. 'Yes'
+{'model': 'ckpt/f08/vqa_e5_s2/model', 'adapter': None, 'n': 429, 'seconds': 61.421825647354126, 'peak_mem_gib': 5.751382827758789, 'device': 'NVIDIA H100 NVL MIG 1g.24gb', 'max_patches': 4, 'int8': False}
+Loading weights:   0%|          | 0/733 [00:00<?, ?it/s]Loading weights: 100%|██████████| 733/733 [00:00<00:00, 9489.90it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+16/429  1s  e.g. 'Apple Alternaria Leaf Spot'
+336/429  44s  e.g. 'Tomato verticillium belt'
+{'model': 'ckpt/f08/vqa_e5_s2/model', 'adapter': None, 'n': 429, 'seconds': 56.75421762466431, 'peak_mem_gib': 4.081668853759766, 'device': 'NVIDIA H100 NVL MIG 1g.24gb', 'max_patches': 4, 'int8': False}
+=== f08/inst_e2_s2: --seed 2 --sources instruct (Thu Dec  3 05:04:01 IST 2026)
+29273 training turns; class weights: off; KD: off
+Loading weights:   0%|          | 0/733 [00:00<?, ?it/s]Loading weights:  30%|███       | 220/733 [00:00<00:00, 2171.43it/s]Loading weights:  68%|██████▊   | 497/733 [00:00<00:00, 2513.05it/s]Loading weights: 100%|██████████| 733/733 [00:00<00:00, 2739.88it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+froze 304M vision parameters
+trainable params: 634.2M
+optimizer steps: 3659 (warmup 109), batch 8 x accum 2
+{"loss": 2.889918804168701, "ce": 2.889918804168701, "kd": 0.0, "step": 1, "lr": 3.669724094328165e-07, "elapsed_min": 0.07327845891316732, "mem_gib": 10.861000537872314}
+{"loss": 3.029240846633911, "ce": 3.029240846633911, "kd": 0.0, "step": 2, "lr": 5.504583098079825e-07, "elapsed_min": 0.11845277945200602, "mem_gib": 14.101253032684326}
+{"loss": 2.819617509841919, "ce": 2.819617509841919, "kd": 0.0, "step": 3, "lr": 7.339437367637708e-07, "elapsed_min": 0.151516858736674, "mem_gib": 14.101253032684326}
+{"loss": 2.5729701238520004, "ce": 2.5729701238520004, "kd": 0.0, "step": 20, "lr": 3.852926964240909e-06, "elapsed_min": 0.8334166049957276, "mem_gib": 14.427991390228271}
+{"loss": 2.2334463864564897, "ce": 2.2334463864564897, "kd": 0.0, "step": 40, "lr": 7.520717687667999e-06, "elapsed_min": 1.612436326344808, "mem_gib": 14.427991390228271}
+{"loss": 2.0874510198831557, "ce": 2.0874510198831557, "kd": 0.0, "step": 60, "lr": 1.1185236264002708e-05, "elapsed_min": 2.399229073524475, "mem_gib": 14.671684741973877}
+{"loss": 2.092909240722656, "ce": 2.092909240722656, "kd": 0.0, "step": 80, "lr": 1.484486215127131e-05, "elapsed_min": 3.224624578158061, "mem_gib": 14.971126079559326}
+{"loss": 2.0391588032245638, "ce": 2.0391588032245638, "kd": 0.0, "step": 100, "lr": 1.84979772069406e-05, "elapsed_min": 4.032702553272247, "mem_gib": 14.971126079559326}
+{"loss": 2.0718755811452865, "ce": 2.0718755811452865, "kd": 0.0, "step": 120, "lr": 1.9946969807479127e-05, "elapsed_min": 4.864283323287964, "mem_gib": 14.971126079559326}
+{"loss": 2.1021947801113128, "ce": 2.1021947801113128, "kd": 0.0, "step": 140, "lr": 1.9927843074453356e-05, "elapsed_min": 5.644434996445974, "mem_gib": 14.971126079559326}
+{"loss": 2.0191841959953307, "ce": 2.0191841959953307, "kd": 0.0, "step": 160, "lr": 1.9905788961101714e-05, "elapsed_min": 6.455834170182546, "mem_gib": 14.971126079559326}
+{"loss": 2.0400817662477495, "ce": 2.0400817662477495, "kd": 0.0, "step": 180, "lr": 1.988081397042561e-05, "elapsed_min": 7.247090077400207, "mem_gib": 14.971126079559326}
+{"loss": 2.0052581638097764, "ce": 2.0052581638097764, "kd": 0.0, "step": 200, "lr": 1.9852925466692975e-05, "elapsed_min": 8.076648871103922, "mem_gib": 14.971126079559326}
+{"loss": 2.0080889791250227, "ce": 2.0080889791250227, "kd": 0.0, "step": 220, "lr": 1.9822131673266777e-05, "elapsed_min": 8.901084085305532, "mem_gib": 14.971126079559326}
+{"loss": 1.990262195467949, "ce": 1.990262195467949, "kd": 0.0, "step": 240, "lr": 1.9788441670180254e-05, "elapsed_min": 9.694198950131733, "mem_gib": 14.971126079559326}
+{"loss": 1.9607588529586792, "ce": 1.9607588529586792, "kd": 0.0, "step": 260, "lr": 1.9751865391459503e-05, "elapsed_min": 10.491820089022319, "mem_gib": 14.971126079559326}
+{"loss": 1.9213579624891282, "ce": 1.9213579624891282, "kd": 0.0, "step": 280, "lr": 1.9712413622194286e-05, "elapsed_min": 11.284769721825917, "mem_gib": 14.971126079559326}
+{"loss": 1.9894168019294738, "ce": 1.9894168019294738, "kd": 0.0, "step": 300, "lr": 1.967009799535788e-05, "elapsed_min": 12.087069058418274, "mem_gib": 14.971126079559326}
+{"loss": 1.9547043055295945, "ce": 1.9547043055295945, "kd": 0.0, "step": 320, "lr": 1.962493098837691e-05, "elapsed_min": 12.899325549602509, "mem_gib": 15.141779899597168}
+{"loss": 1.9382829904556274, "ce": 1.9382829904556274, "kd": 0.0, "step": 340, "lr": 1.957692591945217e-05, "elapsed_min": 13.695206538836162, "mem_gib": 15.141779899597168}
+{"loss": 1.8896272629499435, "ce": 1.8896272629499435, "kd": 0.0, "step": 360, "lr": 1.9526096943631578e-05, "elapsed_min": 14.49007131656011, "mem_gib": 15.141779899597168}
+{"loss": 1.9609040379524232, "ce": 1.9609040379524232, "kd": 0.0, "step": 380, "lr": 1.9472459048636298e-05, "elapsed_min": 15.323374938964843, "mem_gib": 15.141779899597168}
+{"loss": 1.857759839296341, "ce": 1.857759839296341, "kd": 0.0, "step": 400, "lr": 1.941602805044139e-05, "elapsed_min": 16.068959502379098, "mem_gib": 15.141779899597168}
+{"loss": 1.847641545534134, "ce": 1.847641545534134, "kd": 0.0, "step": 420, "lr": 1.9356820588612237e-05, "elapsed_min": 16.858264124393465, "mem_gib": 15.141779899597168}
+{"loss": 1.9254894822835922, "ce": 1.9254894822835922, "kd": 0.0, "step": 440, "lr": 1.9294854121398085e-05, "elapsed_min": 17.61679659287135, "mem_gib": 15.141779899597168}
+{"loss": 1.8771349161863327, "ce": 1.8771349161863327, "kd": 0.0, "step": 460, "lr": 1.923014692058422e-05, "elapsed_min": 18.438111372788747, "mem_gib": 15.141779899597168}
+{"loss": 1.897871160507202, "ce": 1.897871160507202, "kd": 0.0, "step": 480, "lr": 1.9162718066104238e-05, "elapsed_min": 19.23319239616394, "mem_gib": 15.141779899597168}
+{"loss": 1.9015490859746933, "ce": 1.9015490859746933, "kd": 0.0, "step": 500, "lr": 1.9092587440414027e-05, "elapsed_min": 20.016039637724557, "mem_gib": 15.141779899597168}
+{"loss": 1.8846171110868455, "ce": 1.8846171110868455, "kd": 0.0, "step": 520, "lr": 1.9019775722629115e-05, "elapsed_min": 20.80002326965332, "mem_gib": 15.141779899597168}
+{"loss": 1.8185625702142716, "ce": 1.8185625702142716, "kd": 0.0, "step": 540, "lr": 1.894430438242711e-05, "elapsed_min": 21.5732258160909, "mem_gib": 15.141779899597168}
+{"loss": 1.8433083683252334, "ce": 1.8433083683252334, "kd": 0.0, "step": 560, "lr": 1.886619567371702e-05, "elapsed_min": 22.311665602525075, "mem_gib": 15.141779899597168}
+{"loss": 1.8587848156690598, "ce": 1.8587848156690598, "kd": 0.0, "step": 580, "lr": 1.8785472628077358e-05, "elapsed_min": 23.093664014339446, "mem_gib": 15.141779899597168}
+{"loss": 1.9095849364995956, "ce": 1.9095849364995956, "kd": 0.0, "step": 600, "lr": 1.8702159047964894e-05, "elapsed_min": 23.872054843107858, "mem_gib": 15.141779899597168}
+{"loss": 1.8676403611898422, "ce": 1.8676403611898422, "kd": 0.0, "step": 620, "lr": 1.8616279499696146e-05, "elapsed_min": 24.6621542652448, "mem_gib": 15.141779899597168}
+{"loss": 1.8534624129533768, "ce": 1.8534624129533768, "kd": 0.0, "step": 640, "lr": 1.8527859306203607e-05, "elapsed_min": 25.4670859058698, "mem_gib": 15.141779899597168}
+{"loss": 1.7620603024959565, "ce": 1.7620603024959565, "kd": 0.0, "step": 660, "lr": 1.8436924539568893e-05, "elapsed_min": 26.279356288909913, "mem_gib": 15.141779899597168}
+{"loss": 1.8491156280040741, "ce": 1.8491156280040741, "kd": 0.0, "step": 680, "lr": 1.834350201333496e-05, "elapsed_min": 27.076915045579273, "mem_gib": 15.141779899597168}
+{"loss": 1.8018444895744323, "ce": 1.8018444895744323, "kd": 0.0, "step": 700, "lr": 1.8247619274599726e-05, "elapsed_min": 27.88015135526657, "mem_gib": 15.141779899597168}
+{"loss": 1.8300797522068024, "ce": 1.8300797522068024, "kd": 0.0, "step": 720, "lr": 1.8149304595893374e-05, "elapsed_min": 28.678414976596834, "mem_gib": 15.141779899597168}
+{"loss": 1.8257557570934295, "ce": 1.8257557570934295, "kd": 0.0, "step": 740, "lr": 1.8048586966841753e-05, "elapsed_min": 29.451716383298237, "mem_gib": 15.141779899597168}
+{"loss": 1.8577407985925674, "ce": 1.8577407985925674, "kd": 0.0, "step": 760, "lr": 1.7945496085618323e-05, "elapsed_min": 30.25248855749766, "mem_gib": 15.141779899597168}
+{"loss": 1.8343286335468292, "ce": 1.8343286335468292, "kd": 0.0, "step": 780, "lr": 1.784006235018719e-05, "elapsed_min": 31.074167835712434, "mem_gib": 15.141779899597168}
+{"loss": 1.8042127817869187, "ce": 1.8042127817869187, "kd": 0.0, "step": 800, "lr": 1.7732316849339808e-05, "elapsed_min": 31.858713217576344, "mem_gib": 15.141779899597168}
+{"loss": 1.7878823339939118, "ce": 1.7878823339939118, "kd": 0.0, "step": 820, "lr": 1.7622291353527914e-05, "elapsed_min": 32.650503214200334, "mem_gib": 15.141779899597168}
+{"loss": 1.7599158257246017, "ce": 1.7599158257246017, "kd": 0.0, "step": 840, "lr": 1.751001830549556e-05, "elapsed_min": 33.40957162380219, "mem_gib": 15.141779899597168}
+{"loss": 1.8239290773868562, "ce": 1.8239290773868562, "kd": 0.0, "step": 860, "lr": 1.739553081071283e-05, "elapsed_min": 34.230539321899414, "mem_gib": 15.141779899597168}
+{"loss": 1.7964224547147751, "ce": 1.7964224547147751, "kd": 0.0, "step": 880, "lr": 1.727886262761419e-05, "elapsed_min": 35.01202933788299, "mem_gib": 15.141779899597168}
+{"loss": 1.7598470211029054, "ce": 1.7598470211029054, "kd": 0.0, "step": 900, "lr": 1.716004815764427e-05, "elapsed_min": 35.80276867945989, "mem_gib": 15.141779899597168}
+{"loss": 1.843970739841461, "ce": 1.843970739841461, "kd": 0.0, "step": 920, "lr": 1.703912243511407e-05, "elapsed_min": 36.585968101024626, "mem_gib": 15.141779899597168}
+{"loss": 1.7789936721324922, "ce": 1.7789936721324922, "kd": 0.0, "step": 940, "lr": 1.691612111687054e-05, "elapsed_min": 37.413919285933176, "mem_gib": 15.141779899597168}
+{"loss": 1.7499190747737885, "ce": 1.7499190747737885, "kd": 0.0, "step": 960, "lr": 1.6791080471782594e-05, "elapsed_min": 38.186901064713794, "mem_gib": 15.141779899597168}
+{"loss": 1.8296871781349182, "ce": 1.8296871781349182, "kd": 0.0, "step": 980, "lr": 1.666403737004667e-05, "elapsed_min": 38.994104357560474, "mem_gib": 15.141779899597168}
+{"loss": 1.7612052619457246, "ce": 1.7612052619457246, "kd": 0.0, "step": 1000, "lr": 1.6535029272314976e-05, "elapsed_min": 39.797256143887836, "mem_gib": 15.141779899597168}
+{"loss": 1.7635105043649673, "ce": 1.7635105043649673, "kd": 0.0, "step": 1020, "lr": 1.6404094218649617e-05, "elapsed_min": 40.6390359044075, "mem_gib": 15.141779899597168}
+{"loss": 1.7476112961769104, "ce": 1.7476112961769104, "kd": 0.0, "step": 1040, "lr": 1.627127081730591e-05, "elapsed_min": 41.465383783976236, "mem_gib": 15.141779899597168}
+{"loss": 1.7789166271686554, "ce": 1.7789166271686554, "kd": 0.0, "step": 1060, "lr": 1.61365982333481e-05, "elapsed_min": 42.25352903604507, "mem_gib": 15.141779899597168}
+{"loss": 1.791026321053505, "ce": 1.791026321053505, "kd": 0.0, "step": 1080, "lr": 1.6000116177100952e-05, "elapsed_min": 43.040645531813304, "mem_gib": 15.141779899597168}
+{"loss": 1.7343324631452561, "ce": 1.7343324631452561, "kd": 0.0, "step": 1100, "lr": 1.5861864892440537e-05, "elapsed_min": 43.77245405117671, "mem_gib": 15.141779899597168}
+{"loss": 1.7312592625617982, "ce": 1.7312592625617982, "kd": 0.0, "step": 1120, "lr": 1.5721885144927678e-05, "elapsed_min": 44.58669534126918, "mem_gib": 15.141779899597168}
+{"loss": 1.779310092329979, "ce": 1.779310092329979, "kd": 0.0, "step": 1140, "lr": 1.5580218209787607e-05, "elapsed_min": 45.390209607283275, "mem_gib": 15.141779899597168}
+{"loss": 1.771263340115547, "ce": 1.771263340115547, "kd": 0.0, "step": 1160, "lr": 1.543690585973929e-05, "elapsed_min": 46.203651718298595, "mem_gib": 15.141779899597168}
+{"loss": 1.736967608332634, "ce": 1.736967608332634, "kd": 0.0, "step": 1180, "lr": 1.529199035267811e-05, "elapsed_min": 47.001273099581404, "mem_gib": 15.141779899597168}
+{"loss": 1.7806201517581939, "ce": 1.7806201517581939, "kd": 0.0, "step": 1200, "lr": 1.5145514419215448e-05, "elapsed_min": 47.78598041534424, "mem_gib": 15.141779899597168}
+{"loss": 1.7384365141391753, "ce": 1.7384365141391753, "kd": 0.0, "step": 1220, "lr": 1.4997521250078904e-05, "elapsed_min": 48.56604874531428, "mem_gib": 15.141779899597168}
+{"loss": 1.7012011498212813, "ce": 1.7012011498212813, "kd": 0.0, "step": 1240, "lr": 1.484805448337681e-05, "elapsed_min": 49.36353211402893, "mem_gib": 15.141779899597168}
+{"loss": 1.7494832962751388, "ce": 1.7494832962751388, "kd": 0.0, "step": 1260, "lr": 1.4697158191730887e-05, "elapsed_min": 50.13219074805578, "mem_gib": 15.141779899597168}
+{"loss": 1.7262004911899567, "ce": 1.7262004911899567, "kd": 0.0, "step": 1280, "lr": 1.45448768692807e-05, "elapsed_min": 50.93027528921763, "mem_gib": 15.141779899597168}
+{"loss": 1.735136929154396, "ce": 1.735136929154396, "kd": 0.0, "step": 1300, "lr": 1.4391255418563895e-05, "elapsed_min": 51.71584465901057, "mem_gib": 15.141779899597168}
+{"loss": 1.7782810479402542, "ce": 1.7782810479402542, "kd": 0.0, "step": 1320, "lr": 1.4236339137275958e-05, "elapsed_min": 52.53688212633133, "mem_gib": 15.141779899597168}
+{"loss": 1.7074395298957825, "ce": 1.7074395298957825, "kd": 0.0, "step": 1340, "lr": 1.4080173704913496e-05, "elapsed_min": 53.295124467213945, "mem_gib": 15.141779899597168}
+{"loss": 1.7219260811805726, "ce": 1.7219260811805726, "kd": 0.0, "step": 1360, "lr": 1.3922805169304905e-05, "elapsed_min": 54.09038867155711, "mem_gib": 15.141779899597168}
+{"loss": 1.7204191654920578, "ce": 1.7204191654920578, "kd": 0.0, "step": 1380, "lr": 1.3764279933032462e-05, "elapsed_min": 54.88850457668305, "mem_gib": 15.141779899597168}
+{"loss": 1.677209335565567, "ce": 1.677209335565567, "kd": 0.0, "step": 1400, "lr": 1.3604644739749784e-05, "elapsed_min": 55.68555964628855, "mem_gib": 15.141779899597168}
+{"loss": 1.7076919794082641, "ce": 1.7076919794082641, "kd": 0.0, "step": 1420, "lr": 1.3443946660398722e-05, "elapsed_min": 56.46353394985199, "mem_gib": 15.174160480499268}
+{"loss": 1.7437664896249772, "ce": 1.7437664896249772, "kd": 0.0, "step": 1440, "lr": 1.3282233079329774e-05, "elapsed_min": 57.2528950492541, "mem_gib": 15.174160480499268}
+{"loss": 1.6760709524154662, "ce": 1.6760709524154662, "kd": 0.0, "step": 1460, "lr": 1.3119551680330053e-05, "elapsed_min": 58.05643539428711, "mem_gib": 15.174160480499268}
+{"loss": 1.71738643348217, "ce": 1.71738643348217, "kd": 0.0, "step": 1480, "lr": 1.2955950432562976e-05, "elapsed_min": 58.821903975804645, "mem_gib": 15.174160480499268}
+{"loss": 1.7167218267917632, "ce": 1.7167218267917632, "kd": 0.0, "step": 1500, "lr": 1.2791477576423805e-05, "elapsed_min": 59.59531962474187, "mem_gib": 15.174160480499268}
+{"loss": 1.6793714135885238, "ce": 1.6793714135885238, "kd": 0.0, "step": 1520, "lr": 1.2626181609315206e-05, "elapsed_min": 60.38501354455948, "mem_gib": 15.174160480499268}
+{"loss": 1.6617147147655487, "ce": 1.6617147147655487, "kd": 0.0, "step": 1540, "lr": 1.2460111271347033e-05, "elapsed_min": 61.16755120754242, "mem_gib": 15.174160480499268}
+{"loss": 1.7048689991235733, "ce": 1.7048689991235733, "kd": 0.0, "step": 1560, "lr": 1.229331553096454e-05, "elapsed_min": 61.93762673934301, "mem_gib": 15.174160480499268}
+{"loss": 1.6675174444913865, "ce": 1.6675174444913865, "kd": 0.0, "step": 1580, "lr": 1.2125843570509266e-05, "elapsed_min": 62.71553888320923, "mem_gib": 15.174160480499268}
+{"loss": 1.7076931953430177, "ce": 1.7076931953430177, "kd": 0.0, "step": 1600, "lr": 1.1957744771716852e-05, "elapsed_min": 63.52018701235453, "mem_gib": 15.174160480499268}
+{"loss": 1.6847907304763794, "ce": 1.6847907304763794, "kd": 0.0, "step": 1620, "lr": 1.1789068701156055e-05, "elapsed_min": 64.3118403951327, "mem_gib": 15.174160480499268}
+{"loss": 1.7055549174547195, "ce": 1.7055549174547195, "kd": 0.0, "step": 1640, "lr": 1.1619865095613273e-05, "elapsed_min": 65.08696236610413, "mem_gib": 15.174160480499268}
+{"loss": 1.6732710897922516, "ce": 1.6732710897922516, "kd": 0.0, "step": 1660, "lr": 1.1450183847426881e-05, "elapsed_min": 65.90504740476608, "mem_gib": 15.174160480499268}
+{"loss": 1.7082266330718994, "ce": 1.7082266330718994, "kd": 0.0, "step": 1680, "lr": 1.1280074989775673e-05, "elapsed_min": 66.69594734112421, "mem_gib": 15.174160480499268}
+{"loss": 1.6838578701019287, "ce": 1.6838578701019287, "kd": 0.0, "step": 1700, "lr": 1.1109588681925806e-05, "elapsed_min": 67.4818597873052, "mem_gib": 15.174160480499268}
+{"loss": 1.6801894426345825, "ce": 1.6801894426345825, "kd": 0.0, "step": 1720, "lr": 1.0938775194440548e-05, "elapsed_min": 68.2504711230596, "mem_gib": 15.174160480499268}
+{"loss": 1.6293684273958207, "ce": 1.6293684273958207, "kd": 0.0, "step": 1740, "lr": 1.0767684894357227e-05, "elapsed_min": 69.02200784683228, "mem_gib": 15.174160480499268}
+{"loss": 1.67577024102211, "ce": 1.67577024102211, "kd": 0.0, "step": 1760, "lr": 1.0596368230335699e-05, "elapsed_min": 69.79455200036367, "mem_gib": 15.174160480499268}
+{"loss": 1.6287056893110274, "ce": 1.6287056893110274, "kd": 0.0, "step": 1780, "lr": 1.042487571778279e-05, "elapsed_min": 70.5899957060814, "mem_gib": 15.174160480499268}
+{"loss": 1.6766539812088013, "ce": 1.6766539812088013, "kd": 0.0, "step": 1800, "lr": 1.0253257923957015e-05, "elapsed_min": 71.4084674080213, "mem_gib": 15.174160480499268}
+{"loss": 1.6603675574064254, "ce": 1.6603675574064254, "kd": 0.0, "step": 1820, "lr": 1.008156545305804e-05, "elapsed_min": 72.1989966670672, "mem_gib": 15.174160480499268}
+{"loss": 1.5706669807434082, "ce": 1.5706669807434082, "kd": 0.0, "step": 1840, "lr": 9.909848931305242e-06, "elapsed_min": 73.0186620593071, "mem_gib": 15.174160480499268}
+{"loss": 1.3328046262264253, "ce": 1.3328046262264253, "kd": 0.0, "step": 1860, "lr": 9.738158992009771e-06, "elapsed_min": 73.8193163951238, "mem_gib": 15.174160480499268}
+{"loss": 1.2880865901708602, "ce": 1.2880865901708602, "kd": 0.0, "step": 1880, "lr": 9.566546260644516e-06, "elapsed_min": 74.60755950609843, "mem_gib": 15.174160480499268}
+{"loss": 1.3266529798507691, "ce": 1.3266529798507691, "kd": 0.0, "step": 1900, "lr": 9.395061339916405e-06, "elapsed_min": 75.41318408250808, "mem_gib": 15.174160480499268}
+{"loss": 1.3286666840314865, "ce": 1.3286666840314865, "kd": 0.0, "step": 1920, "lr": 9.223754794845376e-06, "elapsed_min": 76.2040432492892, "mem_gib": 15.174160480499268}
+{"loss": 1.3211961895227433, "ce": 1.3211961895227433, "kd": 0.0, "step": 1940, "lr": 9.05267713785453e-06, "elapsed_min": 77.01897782882055, "mem_gib": 15.174160480499268}
+{"loss": 1.30448210388422, "ce": 1.30448210388422, "kd": 0.0, "step": 1960, "lr": 8.881878813875709e-06, "elapsed_min": 77.80771197477976, "mem_gib": 15.174160480499268}
+{"loss": 1.3346816807985307, "ce": 1.3346816807985307, "kd": 0.0, "step": 1980, "lr": 8.711410185475037e-06, "elapsed_min": 78.63213427464167, "mem_gib": 15.174160480499268}
+{"loss": 1.3255186051130294, "ce": 1.3255186051130294, "kd": 0.0, "step": 2000, "lr": 8.54132151800272e-06, "elapsed_min": 79.42157411972681, "mem_gib": 15.174160480499268}
+{"loss": 1.3245291113853455, "ce": 1.3245291113853455, "kd": 0.0, "step": 2020, "lr": 8.371662964771529e-06, "elapsed_min": 80.23946707248687, "mem_gib": 15.174160480499268}
+{"loss": 1.299326491355896, "ce": 1.299326491355896, "kd": 0.0, "step": 2040, "lr": 8.202484552268293e-06, "elapsed_min": 81.01793688138326, "mem_gib": 15.174160480499268}
+{"loss": 1.3462287962436676, "ce": 1.3462287962436676, "kd": 0.0, "step": 2060, "lr": 8.033836165402823e-06, "elapsed_min": 81.7895940343539, "mem_gib": 15.174160480499268}
+{"loss": 1.321463131904602, "ce": 1.321463131904602, "kd": 0.0, "step": 2080, "lr": 7.865767532798543e-06, "elapsed_min": 82.5701073884964, "mem_gib": 15.174160480499268}
+{"loss": 1.3042975842952729, "ce": 1.3042975842952729, "kd": 0.0, "step": 2100, "lr": 7.69832821212924e-06, "elapsed_min": 83.34554362694422, "mem_gib": 15.174160480499268}
+{"loss": 1.3166859224438667, "ce": 1.3166859224438667, "kd": 0.0, "step": 2120, "lr": 7.531567575506194e-06, "elapsed_min": 84.12363255818686, "mem_gib": 15.174160480499268}
+{"loss": 1.3167809143662452, "ce": 1.3167809143662452, "kd": 0.0, "step": 2140, "lr": 7.365534794920061e-06, "elapsed_min": 84.89152753750483, "mem_gib": 15.174160480499268}
+{"loss": 1.2861740991473198, "ce": 1.2861740991473198, "kd": 0.0, "step": 2160, "lr": 7.200278827741703e-06, "elapsed_min": 85.6746817946434, "mem_gib": 15.174160480499268}
+{"loss": 1.363933378458023, "ce": 1.363933378458023, "kd": 0.0, "step": 2180, "lr": 7.035848402286368e-06, "elapsed_min": 86.4807170510292, "mem_gib": 15.174160480499268}
+{"loss": 1.3217493742704391, "ce": 1.3217493742704391, "kd": 0.0, "step": 2200, "lr": 6.872292003445375e-06, "elapsed_min": 87.24462387561798, "mem_gib": 15.174160480499268}
+{"loss": 1.2853682160377502, "ce": 1.2853682160377502, "kd": 0.0, "step": 2220, "lr": 6.709657858389569e-06, "elapsed_min": 88.05821717977524, "mem_gib": 15.174160480499268}
+{"loss": 1.3237140983343125, "ce": 1.3237140983343125, "kd": 0.0, "step": 2240, "lr": 6.547993922348808e-06, "elapsed_min": 88.84710392554601, "mem_gib": 15.174160480499268}
+{"loss": 1.3284789502620697, "ce": 1.3284789502620697, "kd": 0.0, "step": 2260, "lr": 6.38734786447158e-06, "elapsed_min": 89.60478100776672, "mem_gib": 15.174160480499268}
+{"loss": 1.3254442751407622, "ce": 1.3254442751407622, "kd": 0.0, "step": 2280, "lr": 6.227767053769038e-06, "elapsed_min": 90.41503983736038, "mem_gib": 15.174160480499268}
+{"loss": 1.2920403122901916, "ce": 1.2920403122901916, "kd": 0.0, "step": 2300, "lr": 6.069298545147479e-06, "elapsed_min": 91.23213802973429, "mem_gib": 15.174160480499268}
+{"loss": 1.3097493693232536, "ce": 1.3097493693232536, "kd": 0.0, "step": 2320, "lr": 5.911989065533484e-06, "elapsed_min": 92.0689216097196, "mem_gib": 15.174160480499268}
+{"loss": 1.3204052150249481, "ce": 1.3204052150249481, "kd": 0.0, "step": 2340, "lr": 5.755885000095736e-06, "elapsed_min": 92.87128712336222, "mem_gib": 15.174160480499268}
+{"loss": 1.2910970374941826, "ce": 1.2910970374941826, "kd": 0.0, "step": 2360, "lr": 5.601032378567635e-06, "elapsed_min": 93.67731889883677, "mem_gib": 15.174160480499268}
+{"loss": 1.3122746825218201, "ce": 1.3122746825218201, "kd": 0.0, "step": 2380, "lr": 5.447476861674706e-06, "elapsed_min": 94.47648407618205, "mem_gib": 15.174160480499268}
+{"loss": 1.2769227415323257, "ce": 1.2769227415323257, "kd": 0.0, "step": 2400, "lr": 5.295263727670816e-06, "elapsed_min": 95.2582866470019, "mem_gib": 15.174160480499268}
+{"loss": 1.2985758632421494, "ce": 1.2985758632421494, "kd": 0.0, "step": 2420, "lr": 5.144437858987172e-06, "elapsed_min": 96.07800362507503, "mem_gib": 15.174160480499268}
+{"loss": 1.2743729546666145, "ce": 1.2743729546666145, "kd": 0.0, "step": 2440, "lr": 4.995043728998037e-06, "elapsed_min": 96.87596336603164, "mem_gib": 15.174160480499268}
+{"loss": 1.2592559725046157, "ce": 1.2592559725046157, "kd": 0.0, "step": 2460, "lr": 4.8471253889070324e-06, "elapsed_min": 97.68843431075415, "mem_gib": 15.174160480499268}
+{"loss": 1.283094698190689, "ce": 1.283094698190689, "kd": 0.0, "step": 2480, "lr": 4.700726454757998e-06, "elapsed_min": 98.49833099047343, "mem_gib": 15.174160480499268}
+{"loss": 1.2680866241455078, "ce": 1.2680866241455078, "kd": 0.0, "step": 2500, "lr": 4.555890094574061e-06, "elapsed_min": 99.32124789555867, "mem_gib": 15.174160480499268}
+{"loss": 1.2853817403316499, "ce": 1.2853817403316499, "kd": 0.0, "step": 2520, "lr": 4.412659015628912e-06, "elapsed_min": 100.10755470991134, "mem_gib": 15.174160480499268}
+{"loss": 1.2852849677205085, "ce": 1.2852849677205085, "kd": 0.0, "step": 2540, "lr": 4.271075451853868e-06, "elapsed_min": 100.88140616019567, "mem_gib": 15.174160480499268}
+{"loss": 1.2920035600662232, "ce": 1.2920035600662232, "kd": 0.0, "step": 2560, "lr": 4.131181151384543e-06, "elapsed_min": 101.6686904112498, "mem_gib": 15.174160480499268}
+{"loss": 1.3059050291776657, "ce": 1.3059050291776657, "kd": 0.0, "step": 2580, "lr": 3.9930173642507705e-06, "elapsed_min": 102.47191612720489, "mem_gib": 15.174160480499268}
+{"loss": 1.272872766852379, "ce": 1.272872766852379, "kd": 0.0, "step": 2600, "lr": 3.856624830213352e-06, "elapsed_min": 103.2809890349706, "mem_gib": 15.174160480499268}
+{"loss": 1.3019848108291625, "ce": 1.3019848108291625, "kd": 0.0, "step": 2620, "lr": 3.722043766751323e-06, "elapsed_min": 104.0759194334348, "mem_gib": 15.174160480499268}
+{"loss": 1.2998675167560578, "ce": 1.2998675167560578, "kd": 0.0, "step": 2640, "lr": 3.5893138572032005e-06, "elapsed_min": 104.89159680207571, "mem_gib": 15.174160480499268}
+{"loss": 1.266617938876152, "ce": 1.266617938876152, "kd": 0.0, "step": 2660, "lr": 3.458474239065711e-06, "elapsed_min": 105.71020145813624, "mem_gib": 15.174160480499268}
+{"loss": 1.2976832151412965, "ce": 1.2976832151412965, "kd": 0.0, "step": 2680, "lr": 3.3295634924535014e-06, "elapsed_min": 106.53637491861979, "mem_gib": 15.174160480499268}
+{"loss": 1.292346602678299, "ce": 1.292346602678299, "kd": 0.0, "step": 2700, "lr": 3.202619628723179e-06, "elapsed_min": 107.29874238173167, "mem_gib": 15.174160480499268}
+{"loss": 1.2596597656607629, "ce": 1.2596597656607629, "kd": 0.0, "step": 2720, "lr": 3.077680079265056e-06, "elapsed_min": 108.0851627667745, "mem_gib": 15.174160480499268}
+{"loss": 1.2977364182472229, "ce": 1.2977364182472229, "kd": 0.0, "step": 2740, "lr": 2.9547816844659517e-06, "elapsed_min": 108.91790845791499, "mem_gib": 15.174160480499268}
+{"loss": 1.2663311257958412, "ce": 1.2663311257958412, "kd": 0.0, "step": 2760, "lr": 2.833960682846175e-06, "elapsed_min": 109.73602894147237, "mem_gib": 15.174160480499268}
+{"loss": 1.3052323698997497, "ce": 1.3052323698997497, "kd": 0.0, "step": 2780, "lr": 2.7152527003740824e-06, "elapsed_min": 110.58983838558197, "mem_gib": 15.174160480499268}
+{"loss": 1.2595449045300484, "ce": 1.2595449045300484, "kd": 0.0, "step": 2800, "lr": 2.598692739961155e-06, "elapsed_min": 111.3635731101036, "mem_gib": 15.174160480499268}
+{"loss": 1.2564838588237763, "ce": 1.2564838588237763, "kd": 0.0, "step": 2820, "lr": 2.484315171140872e-06, "elapsed_min": 112.16712683836619, "mem_gib": 15.174160480499268}
+{"loss": 1.2736008420586586, "ce": 1.2736008420586586, "kd": 0.0, "step": 2840, "lr": 2.3721537199343005e-06, "elapsed_min": 112.98479916254679, "mem_gib": 15.174160480499268}
+{"loss": 1.2683189779520034, "ce": 1.2683189779520034, "kd": 0.0, "step": 2860, "lr": 2.262241458905452e-06, "elapsed_min": 113.792538078626, "mem_gib": 15.174160480499268}
+{"loss": 1.2500985190272331, "ce": 1.2500985190272331, "kd": 0.0, "step": 2880, "lr": 2.1546107974093212e-06, "elapsed_min": 114.59560839732488, "mem_gib": 15.174160480499268}
+{"loss": 1.289002886414528, "ce": 1.289002886414528, "kd": 0.0, "step": 2900, "lr": 2.0492934720354717e-06, "elapsed_min": 115.37626955509185, "mem_gib": 15.174160480499268}
+{"loss": 1.2734457433223725, "ce": 1.2734457433223725, "kd": 0.0, "step": 2920, "lr": 1.9463205372500104e-06, "elapsed_min": 116.17658211390177, "mem_gib": 15.174160480499268}
+{"loss": 1.3090016111731528, "ce": 1.3090016111731528, "kd": 0.0, "step": 2940, "lr": 1.8457223562386917e-06, "elapsed_min": 116.99056598742803, "mem_gib": 15.174160480499268}
+{"loss": 1.2686315536499024, "ce": 1.2686315536499024, "kd": 0.0, "step": 2960, "lr": 1.7475285919538487e-06, "elapsed_min": 117.77022459109624, "mem_gib": 15.174160480499268}
+{"loss": 1.2746202677488327, "ce": 1.2746202677488327, "kd": 0.0, "step": 2980, "lr": 1.6517681983678135e-06, "elapsed_min": 118.54028292099635, "mem_gib": 15.174160480499268}
+{"loss": 1.2846417129039764, "ce": 1.2846417129039764, "kd": 0.0, "step": 3000, "lr": 1.558469411935385e-06, "elapsed_min": 119.32672335704167, "mem_gib": 15.174160480499268}
+{"loss": 1.269299727678299, "ce": 1.269299727678299, "kd": 0.0, "step": 3020, "lr": 1.4676597432678497e-06, "elapsed_min": 120.10455673933029, "mem_gib": 15.174160480499268}
+{"loss": 1.309686216711998, "ce": 1.309686216711998, "kd": 0.0, "step": 3040, "lr": 1.3793659690210814e-06, "elapsed_min": 120.85874384641647, "mem_gib": 15.174160480499268}
+{"loss": 1.277649074792862, "ce": 1.277649074792862, "kd": 0.0, "step": 3060, "lr": 1.2936141239999822e-06, "elapsed_min": 121.62764607270559, "mem_gib": 15.174160480499268}
+{"loss": 1.2281277298927307, "ce": 1.2281277298927307, "kd": 0.0, "step": 3080, "lr": 1.2104294934817428e-06, "elapsed_min": 122.41954779227575, "mem_gib": 15.174160480499268}
+{"loss": 1.2674474000930787, "ce": 1.2674474000930787, "kd": 0.0, "step": 3100, "lr": 1.1298366057600696e-06, "elapsed_min": 123.18357748190562, "mem_gib": 15.174160480499268}
+{"loss": 1.2821313619613648, "ce": 1.2821313619613648, "kd": 0.0, "step": 3120, "lr": 1.0518592249126337e-06, "elapsed_min": 124.0115013718605, "mem_gib": 15.174160480499268}
+{"loss": 1.2329799473285674, "ce": 1.2329799473285674, "kd": 0.0, "step": 3140, "lr": 9.765203437938576e-07, "elapsed_min": 124.77542786995569, "mem_gib": 15.174160480499268}
+{"loss": 1.2136346146464347, "ce": 1.2136346146464347, "kd": 0.0, "step": 3160, "lr": 9.038421772551165e-07, "elapsed_min": 125.58316812515258, "mem_gib": 15.174160480499268}
+{"loss": 1.259590819478035, "ce": 1.259590819478035, "kd": 0.0, "step": 3180, "lr": 8.338461555943344e-07, "elapsed_min": 126.38346514701843, "mem_gib": 15.174160480499268}
+{"loss": 1.3025728613138199, "ce": 1.3025728613138199, "kd": 0.0, "step": 3200, "lr": 7.665529182369335e-07, "elapsed_min": 127.17376550038655, "mem_gib": 15.174160480499268}
+{"loss": 1.2428292214870453, "ce": 1.2428292214870453, "kd": 0.0, "step": 3220, "lr": 7.019823076499599e-07, "elapsed_min": 127.99172489245733, "mem_gib": 15.174160480499268}
+{"loss": 1.3018566489219665, "ce": 1.3018566489219665, "kd": 0.0, "step": 3240, "lr": 6.401533634912427e-07, "elapsed_min": 128.76081297397613, "mem_gib": 15.174160480499268}
+{"loss": 1.2842466413974762, "ce": 1.2842466413974762, "kd": 0.0, "step": 3260, "lr": 5.810843169952307e-07, "elapsed_min": 129.5114889581998, "mem_gib": 15.174160480499268}
+{"loss": 1.2044370085000993, "ce": 1.2044370085000993, "kd": 0.0, "step": 3280, "lr": 5.247925855972402e-07, "elapsed_min": 130.31437253554662, "mem_gib": 15.174160480499268}
+{"loss": 1.2343815580010413, "ce": 1.2343815580010413, "kd": 0.0, "step": 3300, "lr": 4.7129476779765094e-07, "elapsed_min": 131.11645243167877, "mem_gib": 15.174160480499268}
+{"loss": 1.2511603817343713, "ce": 1.2511603817343713, "kd": 0.0, "step": 3320, "lr": 4.206066382675655e-07, "elapsed_min": 131.90731970469156, "mem_gib": 15.174160480499268}
+{"loss": 1.2519499331712722, "ce": 1.2519499331712722, "kd": 0.0, "step": 3340, "lr": 3.7274314319741824e-07, "elapsed_min": 132.71066040992736, "mem_gib": 15.174160480499268}
+{"loss": 1.2699830919504165, "ce": 1.2699830919504165, "kd": 0.0, "step": 3360, "lr": 3.277183958898378e-07, "elapsed_min": 133.5116353114446, "mem_gib": 15.174160480499268}
+{"loss": 1.259633880853653, "ce": 1.259633880853653, "kd": 0.0, "step": 3380, "lr": 2.855456725981309e-07, "elapsed_min": 134.30515811443328, "mem_gib": 15.174160480499268}
+{"loss": 1.2475225269794463, "ce": 1.2475225269794463, "kd": 0.0, "step": 3400, "lr": 2.462374086115682e-07, "elapsed_min": 135.09134117762247, "mem_gib": 15.174160480499268}
+{"loss": 1.2524238854646683, "ce": 1.2524238854646683, "kd": 0.0, "step": 3420, "lr": 2.0980519458864145e-07, "elapsed_min": 135.87712657848994, "mem_gib": 15.174160480499268}
+{"loss": 1.2513014554977417, "ce": 1.2513014554977417, "kd": 0.0, "step": 3440, "lr": 1.762597731393778e-07, "elapsed_min": 136.61807097991309, "mem_gib": 15.174160480499268}
+{"loss": 1.2726319640874864, "ce": 1.2726319640874864, "kd": 0.0, "step": 3460, "lr": 1.4561103565771228e-07, "elapsed_min": 137.39961188634237, "mem_gib": 15.174160480499268}
+{"loss": 1.2751641869544983, "ce": 1.2751641869544983, "kd": 0.0, "step": 3480, "lr": 1.1786801940485314e-07, "elapsed_min": 138.18035517136255, "mem_gib": 15.174160480499268}
+{"loss": 1.2436614885926247, "ce": 1.2436614885926247, "kd": 0.0, "step": 3500, "lr": 9.303890484451016e-08, "elapsed_min": 138.98138014872868, "mem_gib": 15.174160480499268}
+{"loss": 1.2632740944623948, "ce": 1.2632740944623948, "kd": 0.0, "step": 3520, "lr": 7.113101323074633e-08, "elapsed_min": 139.7758893052737, "mem_gib": 15.174160480499268}
+{"loss": 1.3180795401334762, "ce": 1.3180795401334762, "kd": 0.0, "step": 3540, "lr": 5.215080444920251e-08, "elapsed_min": 140.55085123380024, "mem_gib": 15.174160480499268}
+{"loss": 1.290902355313301, "ce": 1.290902355313301, "kd": 0.0, "step": 3560, "lr": 3.610387511228774e-08, "elapsed_min": 141.3421609242757, "mem_gib": 15.174160480499268}
+{"loss": 1.2695024251937865, "ce": 1.2695024251937865, "kd": 0.0, "step": 3580, "lr": 2.299495690893938e-08, "elapsed_min": 142.1455110112826, "mem_gib": 15.174160480499268}
+{"loss": 1.2477485552430152, "ce": 1.2477485552430152, "kd": 0.0, "step": 3600, "lr": 1.2827915209403518e-08, "elapsed_min": 142.917276207606, "mem_gib": 15.174160480499268}
+{"loss": 1.2436169505119323, "ce": 1.2436169505119323, "kd": 0.0, "step": 3620, "lr": 5.605747925474525e-09, "elapsed_min": 143.73948476711908, "mem_gib": 15.174160480499268}
+{"loss": 1.2258150696754455, "ce": 1.2258150696754455, "kd": 0.0, "step": 3640, "lr": 1.3305846265121436e-09, "elapsed_min": 144.5591560403506, "mem_gib": 15.174160480499268}
+{"loss": 1.258881804190184, "ce": 1.258881804190184, "kd": 0.0, "step": 3659, "lr": 0.0, "elapsed_min": 145.3064832965533, "mem_gib": 15.174160480499268}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.75s/it]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.75s/it]
+saved to ckpt/f08/inst_e2_s2
+Loading weights:   0%|          | 0/733 [00:00<?, ?it/s]Loading weights: 100%|██████████| 733/733 [00:00<00:00, 8449.70it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+32/429  4s  e.g. 'Yes, the main focus of the image is on agricultural and chemical control measures.'
+{'model': 'ckpt/f08/inst_e2_s2/model', 'adapter': None, 'n': 429, 'seconds': 77.36524224281311, 'peak_mem_gib': 8.25160026550293, 'device': 'NVIDIA H100 NVL MIG 1g.24gb', 'max_patches': 4, 'int8': False}
+Loading weights:   0%|          | 0/733 [00:00<?, ?it/s]Loading weights: 100%|██████████| 733/733 [00:00<00:00, 8941.13it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+16/429  2s  e.g. 'This is caused by a fungus that forms circular or elliptical lesions on the leaves.'
+336/429  60s  e.g. 'The leaves in the picture have irregularly shaped lesions, with a light brown center and dark brown edges.'
+{'model': 'ckpt/f08/inst_e2_s2/model', 'adapter': None, 'n': 429, 'seconds': 76.75796222686768, 'peak_mem_gib': 5.077080726623535, 'device': 'NVIDIA H100 NVL MIG 1g.24gb', 'max_patches': 4, 'int8': False}
+VQA train only, 2 epochs                         closed 87.7 $\pm$ 2.0  open 34.5 $\pm$ 1.4  p vs full 1.000 / <0.001
+VQA train only, 5 epochs (chosen on validation)  closed 88.3 $\pm$ 0.8  open 43.1 $\pm$ 1.2  p vs full 0.553 / 0.464
+Instruction data only, 2 epochs                  closed 69.6 $\pm$ 1.6  open 5.4 $\pm$ 0.6  p vs full <0.001 / <0.001
+Full (VQA + instruction), reference              closed 87.7 $\pm$ 1.5  open 41.8 $\pm$ 1.0
+done Thu Dec  3 07:32:25 IST 2026
