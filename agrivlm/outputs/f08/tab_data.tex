@@ -1,0 +1,13 @@
+\begin{tabular}{lccccc}
+\toprule
+Training data (InternVL3-1B, SFT) & Seeds & Closed & Open F1 & $p$ vs.\ full (closed / open) \\
+\midrule
+Farm-LightSeek (reported) & -- & 85.9 & 28.7 & \\
+Agri-LLaVA-7B (reported) & -- & 89.3 & 30.8 & \\
+\midrule
+VQA train + instruction (full, paper) & 3 & 87.7 $\pm$ 1.5 & 41.8 $\pm$ 1.0 & \\
+VQA train only, 2 epochs & 3 & 87.7 $\pm$ 2.0 & 34.5 $\pm$ 1.4 & 1.000 / <0.001 \\
+VQA train only, 5 epochs (chosen on validation) & 3 & 88.3 $\pm$ 0.8 & 43.1 $\pm$ 1.2 & 0.553 / 0.464 \\
+Instruction data only, 2 epochs & 3 & 69.6 $\pm$ 1.6 & 5.4 $\pm$ 0.6 & <0.001 / <0.001 \\
+\bottomrule
+\end{tabular}

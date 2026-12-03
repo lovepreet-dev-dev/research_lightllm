@@ -73,6 +73,10 @@ transfer: full FT makes the student forget (63.8 → 46–51%); WiSE-FT α=0.5 r
   statement in the Acknowledgment. **Paper code repo:** private GitHub `lovepreet-dev-dev/agrivlm` (copy of
   `agrivlm/` without logs, HPC username/paths scrubbed; fresh history) — make it public after acceptance; the
   named PDF links it, the anonymous PDF says "withheld for review". When `agrivlm/` changes, sync that repo too.
+  Plan 08 data ablation done 2026-12-03 (`outputs/f08/ablation.json`, `tab_data.tex`): VQA train split alone
+  (5 epochs, val-chosen) = full data (88.3/43.1 vs 87.7/41.8, n.s.) → the 29k instruction turns add nothing
+  on VQA-Bench; the gain over Farm-LightSeek comes from the backbone + 1.8k in-domain VQA turns. Instruction-only
+  students answer in long sentences (format mismatch, 69.6/5.4) — not a knowledge measure. Paper not yet edited.
   Open: supervisor approval, pick the target venue; HPC access is back (2026-12-02); raw `outputs/f06`, `outputs/f07` copied and
   verified (tables reproduce byte-identically, see `outputs/f06/PROVENANCE.md`). `/Data1` was 99% full.
 - Later project (user, 2026-10-30 — deferred until the paper is submitted): small model for **Indian

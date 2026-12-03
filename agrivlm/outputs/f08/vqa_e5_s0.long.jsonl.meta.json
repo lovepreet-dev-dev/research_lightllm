@@ -1,0 +1,10 @@
+{
+ "model": "ckpt/f08/vqa_e5_s0/model",
+ "adapter": null,
+ "n": 429,
+ "seconds": 54.545379877090454,
+ "peak_mem_gib": 4.081668853759766,
+ "device": "NVIDIA H100 NVL MIG 1g.24gb",
+ "max_patches": 4,
+ "int8": false
+}

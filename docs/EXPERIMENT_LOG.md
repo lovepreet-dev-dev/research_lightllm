@@ -34,6 +34,7 @@ All raw predictions are in `agrivlm/outputs/` (except raw f06/f07 files, still o
 | 05 WiSE-FT (seed 0) | α=0.5 keeps VQA, restores AgMMU |
 | 06 LoRA student + 3-seed WiSE-FT + deployed system | LoRA 86.9/38.1, AgMMU 59.9; WiSE ours α=0.5 88.3/37.4, AgMMU 62.3; system +30% escalation closes 73% (VQA) / 59% (AgMMU) of the gap |
 | 07 phi-4 LLM judge | valid (98.2% self, 2.7% shuffled, ρ=0.72 with F1); conclusions unchanged; on-policy KD 45.6 vs SFT 42.5 (p=0.09) |
+| 08 training-data ablation (Dec 2026, job 46528, 1g.24gb slice) | VQA-only, epochs chosen on val (5): 88.3/43.1 vs full 87.7/41.8 (n.s., p=0.55/0.46); VQA-only 2 ep 87.7/34.5 (open p<0.001); instruction-only 69.6/5.4 — answers in sentences (median 14 words) despite the short-answer prompt, so this measures format, not knowledge |
 
 ## Bugs hit and fixed (useful if re-running)
 - Qwen image budget silently uncapped → OOM; fixed in `load_processor`, verified with `check_image_tokens.py`.
