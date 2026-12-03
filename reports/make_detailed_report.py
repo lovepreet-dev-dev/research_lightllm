@@ -23,13 +23,18 @@ from reportlab.platypus import (CondPageBreak, Image, KeepTogether, ListFlowable
                                 Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle)
 
 OUT = sys.argv[1]
+COMBINED = len(sys.argv) > 2 and sys.argv[2] == "combined"
+sys.path.insert(0, "reports")
+from report_extra import GUIDE_TO_PART1, add_concepts, add_f08, add_finetuning  # noqa: E402
 FIG = "reports/figs/"
 
-TITLE = "Detailed Work Report"
+TITLE = "Complete Report: Concepts and Work" if COMBINED else "Detailed Work Report"
 SUBTITLE = [
-    "A lightweight vision-language model for plant pest and disease questions: everything we did, from the ground up",
+    ("Every concept we used, explained from the ground up, and everything we did, with all results"
+     if COMBINED else
+     "A lightweight vision-language model for plant pest and disease questions: everything we did, from the ground up"),
     "M.Tech thesis: Developing a Lightweight LLM Framework with Cross-Modal Adaptive Monitoring for Plant Disease Detection",
-    "Lovepreet Sharma · Supervisor: Dr. Jaspal Kaur Saini · Dr B R Ambedkar National Institute of Technology Jalandhar · November 2026",
+    "Lovepreet Sharma · Supervisor: Dr. Jaspal Kaur Saini · Dr B R Ambedkar National Institute of Technology Jalandhar · December 2026",
 ]
 
 # Content list. Kinds:
@@ -51,34 +56,46 @@ def f(png, cap, w=11.5): C.append(("f", FIG + png, cap, w))
 def box(text): C.append(("box", text))
 
 # ---------------------------------------------------------------------------------------------
-part("How to read this report")
-p("This report explains, step by step and in plain language, all the practical work done for the first part "
-  "of the thesis: what we built, how we ran it, every experiment, what came out, what went wrong and how it was "
-  "fixed, and where the thesis stands now. It is written so that someone who knows the basic ideas can follow "
-  "every decision without reading the code.")
-p("<b>Basics are not repeated here.</b> The general background was already written up in the earlier guide "
-  "<i>literature/Lightweight_LLM_Guide_FINAL.docx</i> (September–October 2026). When this report uses an idea that is "
-  "explained there, it points to the section, for example “see Guide C7”. The most useful sections are:")
-t([
-    ["Idea", "Where it is explained in the old guide"],
-    ["Why big models do not fit on small devices (memory = parameters × bytes)", "Guide C1, C20"],
-    ["Knowledge distillation, teacher and student, soft targets", "Guide C3, C4"],
-    ["Forward vs reverse KL for language models", "Guide C7 (and paper F4 MiniLLM, F5 DistiLLM)"],
-    ["On-policy vs off-policy distillation", "Guide C8"],
-    ["Quantization (4-bit, 8-bit)", "Guide C12"],
-    ["LoRA and parameter-efficient fine-tuning", "Guide C14 (and paper F2)"],
-    ["How a language model is made to see (encoder, connector, LLM)", "Guide C15, C16 (and paper F3 LLaVA)"],
-    ["Datasets and metrics (accuracy, F1)", "Guide C21, C22"],
-    ["Cross-modal fusion and adaptive monitoring", "Guide C24, C25"],
-], [0.62, 0.38])
-p("A few ideas used in our work are <b>not</b> in the old guide (class-balanced weighting, confidence-based "
-  "escalation, AUROC/AURC, WiSE-FT, LLM-as-judge, paired bootstrap, MIG GPU slices). They are explained in "
-  "Part A, Section 3. A short glossary is at the end.")
-p("The shorter plain-language summary is <i>Progress_Report_H100_Experiments</i> (10 pages). This report is "
-  "the detailed version of the same work. All numbers here are copied from the paper’s generated tables "
-  "(<i>agrivlm/paper/generated/</i>) and the experiment log (<i>docs/EXPERIMENT_LOG.md</i>).")
+if not COMBINED:
+    part("How to read this report")
+    p("This report explains, step by step and in plain language, all the practical work done for the first part "
+      "of the thesis: what we built, how we ran it, every experiment, what came out, what went wrong and how it was "
+      "fixed, and where the thesis stands now. It is written so that someone who knows the basic ideas can follow "
+      "every decision without reading the code.")
+    p("<b>Basics are not repeated here.</b> The general background was already written up in the earlier guide "
+      "<i>literature/Lightweight_LLM_Guide_FINAL.docx</i> (September–October 2026). When this report uses an idea that is "
+      "explained there, it points to the section, for example “see Guide C7”. The most useful sections are:")
+    t([
+        ["Idea", "Where it is explained in the old guide"],
+        ["Why big models do not fit on small devices (memory = parameters × bytes)", "Guide C1, C20"],
+        ["Knowledge distillation, teacher and student, soft targets", "Guide C3, C4"],
+        ["Forward vs reverse KL for language models", "Guide C7 (and paper F4 MiniLLM, F5 DistiLLM)"],
+        ["On-policy vs off-policy distillation", "Guide C8"],
+        ["Quantization (4-bit, 8-bit)", "Guide C12"],
+        ["LoRA and parameter-efficient fine-tuning", "Guide C14 (and paper F2)"],
+        ["How a language model is made to see (encoder, connector, LLM)", "Guide C15, C16 (and paper F3 LLaVA)"],
+        ["Datasets and metrics (accuracy, F1)", "Guide C21, C22"],
+        ["Cross-modal fusion and adaptive monitoring", "Guide C24, C25"],
+    ], [0.62, 0.38])
+    p("A few ideas used in our work are <b>not</b> in the old guide (class-balanced weighting, confidence-based "
+      "escalation, AUROC/AURC, WiSE-FT, LLM-as-judge, paired bootstrap, MIG GPU slices). They are explained in "
+      "Part A, Section 3. A short glossary is at the end.")
+    p("The shorter plain-language summary is <i>Progress_Report_H100_Experiments</i> (10 pages). This report is "
+      "the detailed version of the same work. All numbers here are copied from the paper’s generated tables "
+      "(<i>agrivlm/paper/generated/</i>) and the experiment log (<i>docs/EXPERIMENT_LOG.md</i>).")
+else:
+    part("How to read this report")
+    p("This single file brings together everything needed to understand the first part of the thesis: <b>Part I</b> "
+      "explains every concept the work uses, from the ground up (adapted from the earlier basics guide and limited to "
+      "what we actually used); <b>Parts A–E</b> then describe what we built, how it was run, every experiment with its "
+      "results, the problems we met, the paper, and where the thesis stands. Read Part I first if a term is unfamiliar; "
+      "each concept section ends with a note on how it was used in our work.")
+    p("All numbers are copied from the paper’s generated tables (<i>agrivlm/paper/generated/</i>), the follow-up "
+      "outputs (<i>agrivlm/outputs/</i>) and the experiment log (<i>docs/EXPERIMENT_LOG.md</i>). A glossary is at the end.")
 h("Contents")
 C.append(("toc", None))
+if COMBINED:
+    add_concepts(part, h, h3, p, b, t, box)
 
 # ---------------------------------------------------------------------------------------------
 part("Part A — The starting point")
@@ -127,56 +144,62 @@ t([
      "A model that only works on one benchmark is not useful in the field."],
 ], [0.06, 0.52, 0.42])
 
-h("3. Ideas we used that are not in the old guide")
-h3("3.1 Supervised fine-tuning (SFT)")
-p("Training the model directly on the correct answers: for each training question the model sees the photo and "
-  "question and is trained to produce the expert answer word by word (cross-entropy loss). This is the plain "
-  "baseline that every other method has to beat.")
-h3("3.2 Class-balanced (CB) weighting")
-p("The benchmark has 102 pest and disease categories, but some appear many times and some only a few times. "
-  "Class-balanced weighting (Cui et al., 2019) gives training examples from rare categories a larger weight. The "
-  "weight of a category with n examples is (1 − β)/(1 − βⁿ) with β = 0.999, normalised so the average weight is 1. "
-  "The aim was to help the model on rare diseases.")
-h3("3.3 Top-k teacher cache (offline distillation)")
-p("Distillation needs the teacher’s probability for every possible next word at every answer position. The teacher "
-  "(16 GB) and the student being trained do not fit together on our 40 GB GPU slice. So we ran the teacher once over "
-  "all training answers and saved only its 64 most likely next tokens and their log-probabilities at each position "
-  "(the rest of the probability is spread evenly over the other tokens). This “cache” is 401 MB and on average "
-  "holds 98.3% of the teacher’s probability mass, so almost nothing is lost. The student is then trained alone, "
-  "reading the cache.")
-h3("3.4 Confidence, escalation and how we measure them")
-p("While the student writes its answer it already computes the probability of each word it writes, so a "
-  "confidence score costs nothing extra. We tried four scores: the average (geometric mean) word probability, the "
-  "lowest word probability, one minus the average uncertainty (entropy), and a <b>type-aware</b> score: for yes/no "
-  "questions it uses how strongly the model prefers “yes” over “no” (or the reverse) at the first word; for open "
-  "questions it uses the average word probability.")
-p("<b>Escalation</b> (also called a cascade): if the confidence is below a threshold, the question is sent to the "
-  "big teacher model (“the cloud”) and the teacher’s answer is used. The threshold is chosen so that a target "
-  "share of questions (for example 30%) is escalated. We measure:")
-b("<b>Error AUROC</b>: if we pick one wrong and one correct answer at random, how often does the wrong one have "
-  "lower confidence? 0.5 = no better than guessing, 1.0 = perfect.",
-  "<b>AURC</b> (area under the risk–coverage curve): keep only the most confident answers and look at the error "
-  "rate as more and more answers are kept. Lower is better.",
-  "<b>Cascade curve</b>: overall quality of the student + teacher system against the share of questions escalated, "
-  "compared with escalating random questions and with always using the teacher.")
-h3("3.5 WiSE-FT (weight interpolation)")
-p("Fine-tuning a model on a narrow task can make it forget general knowledge. WiSE-FT (Wortsman et al., CVPR 2022) "
-  "fixes this without any extra training: take the original weights and the fine-tuned weights and average them, "
-  "new = (1 − α) × original + α × fine-tuned. α = 1 is the fine-tuned model, α = 0 the original, α = 0.5 halfway.")
-h3("3.6 LLM-as-judge")
-p("Word-overlap F1 punishes correct answers that use different words (“leaf blight” vs “blight of leaves”). An "
-  "independent large language model can read the question, the expert answer and the model’s answer and judge "
-  "whether they mean the same. We used <b>phi-4</b> (14.7B, Microsoft, MIT licence), a different model family from "
-  "our student and teacher, so it has no reason to favour them.")
-h3("3.7 Seeds and the paired bootstrap test")
-p("Training has randomness (data order, initialisation of new parts). Running the same recipe with a different "
-  "random <b>seed</b> gives a slightly different model. With only 429 test questions, differences of 1–2 points can "
-  "be pure luck. So headline results were run with <b>3 seeds</b>, and two methods were compared with a "
-  "<b>paired bootstrap</b>: resample the 429 test questions with replacement 10,000 times, recompute the difference "
-  "each time, and see how often it flips sign. This gives a p-value; p &lt; 0.05 is taken as a real difference.")
-h3("3.8 MIG slices")
-p("An NVIDIA H100 GPU can be split into isolated parts called MIG (Multi-Instance GPU) slices. On the college HPC "
-  "we get one slice, usually the “3g.40gb” type with about 40 GB of memory. Every design choice had to fit this.")
+if not COMBINED:
+    h("3. Ideas we used that are not in the old guide")
+    h3("3.1 Supervised fine-tuning (SFT)")
+    p("Training the model directly on the correct answers: for each training question the model sees the photo and "
+      "question and is trained to produce the expert answer word by word (cross-entropy loss). This is the plain "
+      "baseline that every other method has to beat.")
+    h3("3.2 Class-balanced (CB) weighting")
+    p("The benchmark has 102 pest and disease categories, but some appear many times and some only a few times. "
+      "Class-balanced weighting (Cui et al., 2019) gives training examples from rare categories a larger weight. The "
+      "weight of a category with n examples is (1 − β)/(1 − βⁿ) with β = 0.999, normalised so the average weight is 1. "
+      "The aim was to help the model on rare diseases.")
+    h3("3.3 Top-k teacher cache (offline distillation)")
+    p("Distillation needs the teacher’s probability for every possible next word at every answer position. The teacher "
+      "(16 GB) and the student being trained do not fit together on our 40 GB GPU slice. So we ran the teacher once over "
+      "all training answers and saved only its 64 most likely next tokens and their log-probabilities at each position "
+      "(the rest of the probability is spread evenly over the other tokens). This “cache” is 401 MB and on average "
+      "holds 98.3% of the teacher’s probability mass, so almost nothing is lost. The student is then trained alone, "
+      "reading the cache.")
+    h3("3.4 Confidence, escalation and how we measure them")
+    p("While the student writes its answer it already computes the probability of each word it writes, so a "
+      "confidence score costs nothing extra. We tried four scores: the average (geometric mean) word probability, the "
+      "lowest word probability, one minus the average uncertainty (entropy), and a <b>type-aware</b> score: for yes/no "
+      "questions it uses how strongly the model prefers “yes” over “no” (or the reverse) at the first word; for open "
+      "questions it uses the average word probability.")
+    p("<b>Escalation</b> (also called a cascade): if the confidence is below a threshold, the question is sent to the "
+      "big teacher model (“the cloud”) and the teacher’s answer is used. The threshold is chosen so that a target "
+      "share of questions (for example 30%) is escalated. We measure:")
+    b("<b>Error AUROC</b>: if we pick one wrong and one correct answer at random, how often does the wrong one have "
+      "lower confidence? 0.5 = no better than guessing, 1.0 = perfect.",
+      "<b>AURC</b> (area under the risk–coverage curve): keep only the most confident answers and look at the error "
+      "rate as more and more answers are kept. Lower is better.",
+      "<b>Cascade curve</b>: overall quality of the student + teacher system against the share of questions escalated, "
+      "compared with escalating random questions and with always using the teacher.")
+    h3("3.5 WiSE-FT (weight interpolation)")
+    p("Fine-tuning a model on a narrow task can make it forget general knowledge. WiSE-FT (Wortsman et al., CVPR 2022) "
+      "fixes this without any extra training: take the original weights and the fine-tuned weights and average them, "
+      "new = (1 − α) × original + α × fine-tuned. α = 1 is the fine-tuned model, α = 0 the original, α = 0.5 halfway.")
+    h3("3.6 LLM-as-judge")
+    p("Word-overlap F1 punishes correct answers that use different words (“leaf blight” vs “blight of leaves”). An "
+      "independent large language model can read the question, the expert answer and the model’s answer and judge "
+      "whether they mean the same. We used <b>phi-4</b> (14.7B, Microsoft, MIT licence), a different model family from "
+      "our student and teacher, so it has no reason to favour them.")
+    h3("3.7 Seeds and the paired bootstrap test")
+    p("Training has randomness (data order, initialisation of new parts). Running the same recipe with a different "
+      "random <b>seed</b> gives a slightly different model. With only 429 test questions, differences of 1–2 points can "
+      "be pure luck. So headline results were run with <b>3 seeds</b>, and two methods were compared with a "
+      "<b>paired bootstrap</b>: resample the 429 test questions with replacement 10,000 times, recompute the difference "
+      "each time, and see how often it flips sign. This gives a p-value; p &lt; 0.05 is taken as a real difference.")
+    h3("3.8 MIG slices")
+    p("An NVIDIA H100 GPU can be split into isolated parts called MIG (Multi-Instance GPU) slices. On the college HPC "
+      "we get one slice, usually the “3g.40gb” type with about 40 GB of memory. Every design choice had to fit this.")
+else:
+    h("3. The concepts behind the work")
+    p("All concepts used in the work (fine-tuning, LoRA, distillation and its variants, class-balanced weighting, "
+      "quantization, confidence and escalation, the metrics, WiSE-FT, the LLM judge, seeds and the bootstrap test, "
+      "and the HPC set-up) are explained in Part I.")
 
 # ---------------------------------------------------------------------------------------------
 part("Part B — Setup: hardware, data, models and rules")
@@ -271,19 +294,7 @@ b("Every model gets the question followed by “Answer the question using a sing
   "configuration was fixed before its own results were seen. Both facts are stated openly in the paper.",
   "No hyper-parameter was tuned on the test set. Negative results are reported, not hidden.")
 
-h("8. Training recipes")
-t([
-    ["", "Student (full fine-tuning)", "Teacher (LoRA)"],
-    ["What is trained", "Projector + language model (634M parameters); vision encoder frozen",
-     "LoRA rank 64, α = 128 on all linear layers of the language model"],
-    ["Optimiser", "AdamW, learning rate 2×10⁻⁵, cosine schedule, 3% warm-up", "Learning rate 1×10⁻⁴"],
-    ["Batch / epochs", "Effective batch 16, 2 epochs", "Effective batch 16, 2 epochs"],
-    ["Precision", "FP32 master weights with BF16 autocast", "BF16"],
-    ["Images", "Up to 4 tiles of 448² + thumbnail", "At most 512·28² pixels"],
-    ["Training data", "VQA-Bench training split + instruction-tuning set", "Same"],
-    ["Time on one slice", "1.3–3.6 hours per run", "6.1 hours"],
-], [0.2, 0.44, 0.36])
-p("In total the training runs took about 68 GPU-slice hours.")
+add_finetuning(h, h3, p, b, t, box)
 
 h("9. The code (agrivlm)")
 t([
@@ -305,7 +316,7 @@ p("<b>Every number in the paper is regenerated from the saved prediction files</
 # ---------------------------------------------------------------------------------------------
 part("Part C — The experiments, one by one")
 p("The main experiments (E0–E7) ran from 16 to 22 October 2026. Follow-up experiments (F01–F07, folder "
-  "<i>agrivlm/future/</i>) ran from 23 to 28 October. For each one: what we wanted to learn, what we did, what came "
+  "<i>agrivlm/future/</i>) ran from 23 to 28 October, and F08 on 2–3 December. For each one: what we wanted to learn, what we did, what came "
   "out, and what it means.")
 
 h("E0. Checking the machine and the tokenizers")
@@ -598,6 +609,8 @@ p("<b>Result:</b> every conclusion holds. Offline distillation does not beat SFT
   "not significant (p = 0.09). Zero-shot models look better under the judge (22–30% vs 10–11 F1) because their long "
   "answers often contain the right fact, but they stay far below every fine-tuned model.")
 
+add_f08(h, h3, p, b, t, box)
+
 # ---------------------------------------------------------------------------------------------
 part("Part D — Problems we hit and how we fixed them")
 p("These are recorded because anyone re-running the code will meet the same issues.")
@@ -683,8 +696,9 @@ p("Recommended order: paper 2 first (it completes the thesis title and needs onl
 
 h("13. Next steps")
 b("Supervisor review of paper 1; fix authors and venue; submit.",
-  "Renew the HPC booking (campus network) and copy the remaining raw outputs of F06/F07 from the HPC to the Mac "
-  "(only their summary tables are on the Mac now).",
+  "After approval, add the F08 result (backbone + small in-domain data explain the gain) to the paper in 2–3 sentences.",
+  "Keep the HPC booking renewed (15 days at a time); the raw outputs of F06/F07 and a backup of all models are already "
+  "on the Mac and Google Drive.",
   "Start paper 2 (AgMMU-Ctx and cross-modal fusion).",
   "Time the student on a real low-cost device (e.g. Jetson or Raspberry Pi).",
   "Write the thesis chapters from the papers.")
@@ -703,9 +717,10 @@ t([
     ["CPU time per question (1 tile, 4 cores)", "5.3 s"],
     ["AgMMU: before training → after → after WiSE-FT", "63.8% → 46–51% → 62.3%"],
     ["Deployed system, gap closed with 30% escalation", "73% (VQA-Bench), 59% (AgMMU)"],
-    ["Training compute", "About 68 GPU-slice hours"],
+    ["Training data ablation (F08)", "VQA train only (5 epochs) = full data: 88.3% / 43.1 vs 87.7% / 41.8 (not significant)"],
+    ["Training compute", "About 68 GPU-slice hours (paper) + about 13 slice-hours (F08)"],
 ], [0.5, 0.5])
-h("B. Glossary (terms not in the old guide)")
+h("B. Glossary" if COMBINED else "B. Glossary (terms not in the old guide)")
 t([
     ["Term", "Meaning"],
     ["Closed / open question", "Yes/no (or short fixed) question vs free-text question"],
@@ -733,8 +748,20 @@ t([
     ["Short progress report", "reports/Progress_Report_H100_Experiments.docx / .pdf"],
     ["Presentations (25- and 16-slide)", "presentation/deck/, presentation/deck-short/"],
     ["Background guide (basics)", "literature/Lightweight_LLM_Guide_FINAL.docx"],
-    ["This report and its generator", "reports/Detailed_Work_Report.docx / .pdf, reports/make_detailed_report.py"],
+    ["Detailed report and combined report", "reports/Detailed_Work_Report.*, reports/Complete_Report_Concepts_and_Work.*"],
+    ["Their generator", "reports/make_detailed_report.py (+ reports/report_extra.py); add \"combined\" for the combined file"],
 ], [0.4, 0.6])
+
+if COMBINED:
+    def _g(m):
+        return "Part I, " + " and ".join(dict.fromkeys(GUIDE_TO_PART1.get(c, c) for c in re.findall(r"C\d+", m.group(0))))
+    SEC3 = {"3.1": "I.5", "3.2": "I.10", "3.3": "I.7", "3.4": "I.12", "3.5": "I.14", "3.6": "I.15", "3.7": "I.16", "3.8": "I.17"}
+    def _fix(x):
+        if not isinstance(x, str):
+            return x
+        x = re.sub(r"Section (3\.[1-8])", lambda m: "Part I, " + SEC3[m.group(1)], x)
+        return re.sub(r"Guide C\d+(?:, C\d+)*", _g, x)
+    C = [tuple(_fix(v) if not isinstance(v, list) else [[_fix(c) for c in r] if isinstance(r, list) else _fix(r) for r in v] for v in item) for item in C]
 
 # =============================================================================================
 # Rendering
@@ -870,7 +897,7 @@ def build_pdf(path):
         elif kind == "h":
             story += [CondPageBreak(7 * cm), Paragraph(item[1], hst)]
         elif kind == "h3":
-            story.append(Paragraph(item[1], h3st))
+            story += [CondPageBreak(4 * cm), Paragraph(item[1], h3st)]
         elif kind == "p":
             story.append(Paragraph(item[1], body))
         elif kind == "b":
@@ -914,7 +941,7 @@ def build_pdf(path):
         if dd.page == 1:
             return
         c.setFont("Body", 8.5); c.setFillColor(colors.grey)
-        c.drawCentredString(A4[0] / 2, 1.2 * cm, f"Detailed work report · page {dd.page}")
+        c.drawCentredString(A4[0] / 2, 1.2 * cm, f"{'Complete report' if COMBINED else 'Detailed work report'} · page {dd.page}")
     doc.build(story, onFirstPage=footer, onLaterPages=footer)
 
 

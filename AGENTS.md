@@ -26,8 +26,11 @@ transfer: full FT makes the student forget (63.8 → 46–51%); WiSE-FT α=0.5 r
 - `reports/` — plain-language progress report (10 pp, .docx + .pdf, Nov 2026; step-by-step walk-through of
   paper 1 + readiness assessment) and its generator `make_report.py`; plus `Detailed_Work_Report` (25 pp,
   .docx + .pdf, generator `make_detailed_report.py`): everything done from the ground up, every experiment with
-  its numbers, bugs, paper and thesis status. Basics are not repeated; it points to sections C1–C26 of the older
-  guide `literature/Lightweight_LLM_Guide_FINAL.docx`. Copies of both reports are in `progress report/`.
+  its numbers (incl. F08), a step-by-step fine-tuning section, bugs, paper and thesis status; and
+  **`Complete_Report_Concepts_and_Work`** (35 pp, same generator with `combined`; extra text in `report_extra.py`):
+  Part I explains every concept we used (adapted from the guide `literature/Lightweight_LLM_Guide_FINAL.docx`,
+  only concepts actually used, each with "In our work"), then the full work report — the one file to read.
+  Copies of all reports are in `progress report/`.
 - `presentation/exports/` — PPTX/PDF export of the progress presentation.
 - `presentation/deck/` — source of the 25-slide progress presentation (plain white academic design; slides
   are HTML sections, order in `deck.json`). The live deck is a private Claude Slides artifact
