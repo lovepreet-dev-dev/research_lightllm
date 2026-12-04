@@ -42,6 +42,10 @@ All raw predictions are in `agrivlm/outputs/` (except raw f06/f07 files, still o
 - AgMMU-Ctx build (cpuq job 47005): background parsed (all 772 rows have location + time; 511 grower text,
   447 species; location = "County,State", "None,State" or "None,Outside United States"); Census 2023
   Gazetteer county points + Open-Meteo ERA5 hourly weather, 14 days before the question date.
+  Done: 718 county-level, 38 state-level, 16 outside US/unknown → 754 of 772 with weather; 509 with grower
+  text, 445 with species; years 2013–2024. Copy: `agrivlm/outputs/p2/agmmu_ctx*.json`.
+- CPU smoke (1B, 4 questions, all 8 conditions incl. text-only) passed; prompts checked by eye.
+- 2B student download: tokenizer identical to the 1B one and to the teacher on ids 0–151,664 (KD valid).
 - C1 modality ablation (8 models × 8 inputs) queued as jobs 47007 → 47008, after plan 10. CPU smoke job 47006.
 - `vlm.mcq_letter_probs` now accepts text-only prompts (all image lists empty); image paths unchanged.
 
