@@ -62,7 +62,8 @@ transfer: full FT makes the student forget (63.8 → 46–51%); WiSE-FT α=0.5 r
   escalation, AURC, scorer).
 - `agrivlm/scripts/` — `train.py`, `infer_vqa.py`, `cache_teacher.py`, `gen_student.py`, `eval_agmmu.py`,
   `escalation.py`, `paper_numbers.py`; `scripts/exp/*.sh` experiment drivers; `scripts/hpc/` PBS wrappers.
-- `agrivlm/future/NN_<plan>/` — follow-up experiments, each with README + `run.sh` (01–07 done).
+- `agrivlm/future/NN_<plan>/` — follow-up experiments, each with README + `run.sh` (01–08 done; 09–10 running
+  for paper 1; 11 = paper 2, AgMMU-Ctx).
 - `agrivlm/outputs/` predictions + reports; `agrivlm/paper/` LaTeX (+ `generated/` tables/figures).
 - `agrivlm/PLAN.md` — protocol and status; `agrivlm/README.md` — quick start.
 
@@ -85,11 +86,22 @@ transfer: full FT makes the student forget (63.8 → 46–51%); WiSE-FT α=0.5 r
   students answer in long sentences (format mismatch, 69.6/5.4) — not a knowledge measure. Paper not yet edited.
   Open: supervisor approval, pick the target venue; HPC access is back (2026-12-02); raw `outputs/f06`, `outputs/f07` copied and
   verified (tables reproduce byte-identically, see `outputs/f06/PROVENANCE.md`). `/Data1` was 99% full.
+- **Running since 2026-12-04 (one serial GPU chain; check with `/opt/pbs/bin/qstat -u it_25201809`):**
+  plan 09 held-out replication (jobs 46999 split 1 → 47000 split 2 → 47001 resume → 47002 cpuq analysis;
+  ≈ 23 GPU-h per split) → plan 10 2B student (47003 → 47004 resume; ≈ 35–40 GPU-h, needs a 3g.47gb slice)
+  → paper-2 C1 modality ablation (47007 → 47008; ≈ 8–9 GPU-h). Expected to finish ≈ 2026-12-09 if slices are
+  free. The HPC booking (renewed ≈ 2026-12-02) expires after 15 days — renew before ≈ 2026-12-16.
+  When results land: copy `outputs/f09`, `outputs/f10`, `outputs/p2` to the Mac, run the analyses, then
+  decide with the user what goes into paper 1 (plans 08–10 not yet in the paper).
+- Paper 2 started (`agrivlm/future/11_agmmu_ctx/`): AgMMU-Ctx = AgMMU MCQ + parsed context + Census county
+  point + 14-day Open-Meteo weather (`~/data/agmmu/agmmu_ctx.json` on the HPC). Next after C1: C2 adaptive
+  fusion gate, C3 corrupted context, C4 compute-aware fusion, C5 open questions (design in `docs/NEXT_PAPERS.md`).
 - Later project (user, 2026-10-30 — deferred until the paper is submitted): small model for **Indian
   lawyers**, main task **statute / precedent finding** (given case facts, find relevant sections and similar
   judgments), goal **both** a research paper and a usable tool; build it in its own folder, same HPC workflow.
 
 ## Next steps checklist
+0. Collect plans 09/10 and paper-2 C1 results (jobs above), update paper 1 tables/text with 08–10.
 1. User: supervisor approval, choose venue (check page limit, template, AI-disclosure rule), similarity check,
    submit `agrivlm/paper/final/paper_anonymous_submission.pdf`.
 2. Done 2026-12-02: raw f06/f07 outputs copied and verified. **Backup:** HPC `~/agrivlm/{ckpt,cache,outputs}`

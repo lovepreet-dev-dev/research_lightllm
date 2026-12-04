@@ -189,7 +189,15 @@ def mcq_letter_probs(vlm: VLM, prompts: Sequence[str], images: Sequence[Sequence
     for p, ims in zip(prompts, images):
         msgs = [{"role": "user", "content": [{"type": "image"} for _ in ims] + [{"type": "text", "text": p}]}]
         texts.append(vlm.processor.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True))
-    enc = _encode(vlm, texts, [list(ims) for ims in images], padding_side="left").to(vlm.device)
+    if any(len(ims) for ims in images):
+        enc = _encode(vlm, texts, [list(ims) for ims in images], padding_side="left").to(vlm.device)
+    else:   # text-only prompts (paper 2 modality ablation): no image tokens at all
+        old = tok.padding_side
+        tok.padding_side = "left"
+        try:
+            enc = tok(texts, padding=True, return_tensors="pt", add_special_tokens=False).to(vlm.device)
+        finally:
+            tok.padding_side = old
     logits = vlm.model(**enc, use_cache=False, logits_to_keep=1).logits[:, -1].float()
     ids = []
     for L in letters:
