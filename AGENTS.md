@@ -30,7 +30,10 @@ transfer: full FT makes the student forget (63.8 → 46–51%); WiSE-FT α=0.5 r
   **`Complete_Report_Concepts_and_Work`** (35 pp, same generator with `combined`; extra text in `report_extra.py`):
   Part I explains every concept we used (adapted from the guide `literature/Lightweight_LLM_Guide_FINAL.docx`,
   only concepts actually used, each with "In our work"), then the full work report — the one file to read.
-  Copies of all reports are in `progress report/`.
+  Copies of all reports are in `progress report/`. **`Novelty_vs_Base_Paper.pdf`** (3 pp, Dec 2026, for the
+  supervisor): plain-language novelty of paper 1 vs the base paper Farm-LightSeek
+  (`literature/papers/01_Farm-LightSeek_IEEE-IoT-Mag_2025_BASE.pdf`); source is a private Claude Doc
+  (https://claude.ai/artifact/CvssD8YgCP7GADwJACTQRJ), exported to PDF.
 - `presentation/exports/` — PPTX/PDF export of the progress presentation.
 - `presentation/deck/` — source of the 25-slide progress presentation (plain white academic design; slides
   are HTML sections, order in `deck.json`). The live deck is a private Claude Slides artifact
