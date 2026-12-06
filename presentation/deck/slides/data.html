@@ -1,0 +1,13 @@
+<section id="data">
+<h2 class="title">Where the gain comes from: training data (new, December)</h2>
+<table class="tbl tbl-l">
+<tr class="head"><th style="width:58%">Student trained on</th><th style="width:21%">Yes/no acc. (%)</th><th style="width:21%">Open F1</th></tr>
+<tr class="ours"><td>All data: 1.8k VQA questions + 29k instruction turns (main result)</td><td>87.7</td><td>41.8</td></tr>
+<tr><td>VQA questions only, 2 epochs</td><td>87.7</td><td>34.5</td></tr>
+<tr><td>VQA questions only, 5 epochs (chosen on validation)</td><td>88.3</td><td>43.1</td></tr>
+<tr><td>Instruction turns only</td><td>69.6</td><td>5.4</td></tr>
+</table>
+<div class="box gapline fill vc"><p>The 1.8k in-domain VQA questions alone match the full data (difference not significant, 3 seeds). So the gain over the base paper comes from the stronger 0.9B backbone plus a small amount of in-domain data, not from the large instruction set.</p></div>
+<div class="foot"><span>Lovepreet · M.Tech thesis progress</span><span class="pg"></span></div>
+<aside>Instruction-only students answer in long sentences, so their low scores show a format mismatch, not missing knowledge. Paired bootstrap p-values vs full data: 0.55 (yes/no) and 0.46 (open). Practical meaning: a new crop or region needs only a couple of thousand good question-answer pairs.</aside>
+</section>

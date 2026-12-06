@@ -34,9 +34,11 @@ transfer: full FT makes the student forget (63.8 → 46–51%); WiSE-FT α=0.5 r
   supervisor): plain-language novelty of paper 1 vs the base paper Farm-LightSeek
   (`literature/papers/01_Farm-LightSeek_IEEE-IoT-Mag_2025_BASE.pdf`); source is a private Claude Doc
   (https://claude.ai/artifact/CvssD8YgCP7GADwJACTQRJ), exported to PDF.
-- `presentation/exports/` — PPTX/PDF export of the progress presentation.
-- `presentation/deck/` — source of the 25-slide progress presentation (plain white academic design; slides
-  are HTML sections, order in `deck.json`). The live deck is a private Claude Slides artifact
+- `presentation/exports/` — PDF of both decks (rebuilt 2026-12-06 from the deck sources with headless Chrome, for the Tuesday 2026-12-08 college presentation); the `.pptx` there is still the old 24 Nov export (old cover) — download a fresh PPTX from the live deck (Share › Export) when needed.
+- `presentation/deck/` — source of the 26-slide progress presentation (plain white academic design; slides
+  are HTML sections, order in `deck.json`). Cover (both decks, class `college`) copies the NITJ front page of the
+  Phase I synopsis review (`~/Documents/presentation/Synopsis Review final.pptx`: logo, corner circles, presenter/
+  supervisor blocks); slide `data` = plan 08 data ablation (added Dec 2026). The live deck is a private Claude Slides artifact
   (https://claude.ai/artifact/8QCCvQczCRaiGyDY3e2UeY), downloadable as PPTX/PDF; its two figures are
   `agrivlm/paper/generated/` figures uploaded as artifact assets.
 - `presentation/deck-short/` — 16-slide short version of the same deck (merged slides, one reference slide),
