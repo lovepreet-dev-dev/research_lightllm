@@ -35,7 +35,7 @@ declare -A M=(
   [zs7b]="--model $T" [teacher]="--model $T --adapter ckpt/e2/teacher/adapter"
 )
 for k in zs1b sft_s0 sft_s1 sft_s2 ours_s0 ours_s1 ours_s2; do inf $O/${k}_rag.jsonl $O/rag/test_$B.jsonl 32 ${M[$k]}; done
-for k in zs7b teacher; do inf $O/${k}_rag.jsonl $O/rag/test_$B.jsonl 8 ${M[$k]}; done
+for k in zs7b teacher; do inf $O/${k}_rag.jsonl $O/rag/test_$B.jsonl 4 ${M[$k]}; done   # bs 4: fits a 1g.24gb slice
 for s in 0 1 2; do   # WiSE-FT alpha=0.5 of the on-policy students (paper's deployed model)
   n=wise_s$s; [ -s $O/${n}_rag.jsonl ] && continue
   ft=${M[ours_s$s]#--model }; w=ckpt/f12/$n

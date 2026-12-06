@@ -90,8 +90,8 @@ transfer: full FT makes the student forget (63.8 → 46–51%); WiSE-FT α=0.5 r
   Open: supervisor approval, pick the target venue; HPC access is back (2026-12-02); raw `outputs/f06`, `outputs/f07` copied and
   verified (tables reproduce byte-identically, see `outputs/f06/PROVENANCE.md`). `/Data1` was 99% full.
 - **GPU chain submitted 2026-12-06 (strictly serial; check with `/opt/pbs/bin/qstat -u it_25201809`):**
-  plan 12 RAG + RAFT (47459, ≈ 15–20 GPU-h) → plan 09 split 2 (47460) → resume (47461) + cpuq analysis (47462)
-  → paper-2 C1 (47463 → 47464). Plan 09 split 1 finished 2026-12-05 (`outputs/f09/split1`, copied to the Mac;
+  plan 12 RAG + RAFT (47466, MIN_GIB=20 so it runs on a 1g.24gb slice when no 3g slice is free; 47 h) → plan 09
+  split 2 (47467) → resume (47468) + cpuq analysis (47469) → paper-2 C1 (47470 → 47471). Plan 09 split 1 finished 2026-12-05 (`outputs/f09/split1`, copied to the Mac;
   on-policy 89.2/42.2 vs SFT 87.6/41.7 on seen categories, weaker than split 0). **Plan 10 (2B) deferred.**
   Agreed order after that: paper 3 (open-set detection; split-2 seed-0 models are kept for it) → paper-2 C2–C4
   → framework end-to-end evaluation → plan 10 only if time remains. HPC booking expires ≈ 2026-12-16 — renew.

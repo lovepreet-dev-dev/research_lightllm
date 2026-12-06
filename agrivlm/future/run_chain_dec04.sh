@@ -6,7 +6,7 @@
 set -euo pipefail
 Q=/opt/pbs/bin/qsub; W=scripts/hpc/run_gpu.pbs
 R="-l select=1:ncpus=4:ngpus=1:mem=32gb"
-A=$($Q -N f12_rag $R -l walltime=24:00:00 -o logs/ -v EXP=future/12_rag/job.sh,MIN_GIB=35,MAX_WAIT_MIN=1440 $W)
+A=$($Q -N f12_rag $R -l walltime=47:00:00 -o logs/ -v EXP=future/12_rag/job.sh,MIN_GIB=20,MAX_WAIT_MIN=1440 $W)   # fits 1g.24gb (largest free slice still wins)
 P=future/09_heldout_replication
 C=$($Q -N f09_split2 $R -l walltime=47:00:00 -W depend=afterany:$A -o logs/ -v EXP=$P/split.sh,SPLIT=2,MIN_GIB=35,MAX_WAIT_MIN=1440 $W)
 D=$($Q -N f09_resume $R -l walltime=47:00:00 -W depend=afterany:$C -o logs/ -v EXP=$P/resume.sh,MIN_GIB=35,MAX_WAIT_MIN=1440 $W)
