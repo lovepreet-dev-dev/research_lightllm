@@ -8,6 +8,12 @@
         "value": "inter",
         "createdAt": "2026-12-02T08:01:54.553Z",
         "reason": "Claude design decision: user asked for a plain 'college professional, white background and normal' academic deck; a neutral sans face is intended, not a distinctive brand face"
+      },
+      {
+        "rule": "overused-font",
+        "value": "arial",
+        "createdAt": "2026-12-06T15:40:59.340Z",
+        "reason": "Claude: the college cover copies the Phase I synopsis front page, which is set in Arial (checked in its slide XML); the user asked for an exact copy of that page"
       }
     ]
   }
