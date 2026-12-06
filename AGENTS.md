@@ -89,13 +89,15 @@ transfer: full FT makes the student forget (63.8 → 46–51%); WiSE-FT α=0.5 r
   students answer in long sentences (format mismatch, 69.6/5.4) — not a knowledge measure. Paper not yet edited.
   Open: supervisor approval, pick the target venue; HPC access is back (2026-12-02); raw `outputs/f06`, `outputs/f07` copied and
   verified (tables reproduce byte-identically, see `outputs/f06/PROVENANCE.md`). `/Data1` was 99% full.
-- **Running since 2026-12-04 (one serial GPU chain; check with `/opt/pbs/bin/qstat -u it_25201809`):**
-  plan 09 held-out replication (jobs 46999 split 1 → 47000 split 2 → 47001 resume → 47002 cpuq analysis;
-  ≈ 23 GPU-h per split) → plan 10 2B student (47003 → 47004 resume; ≈ 35–40 GPU-h, needs a 3g.47gb slice)
-  → paper-2 C1 modality ablation (47007 → 47008; ≈ 8–9 GPU-h). Expected to finish ≈ 2026-12-09 if slices are
-  free. The HPC booking (renewed ≈ 2026-12-02) expires after 15 days — renew before ≈ 2026-12-16.
-  When results land: copy `outputs/f09`, `outputs/f10`, `outputs/p2` to the Mac, run the analyses, then
-  decide with the user what goes into paper 1 (plans 08–10 not yet in the paper).
+- **GPU chain submitted 2026-12-06 (strictly serial; check with `/opt/pbs/bin/qstat -u it_25201809`):**
+  plan 12 RAG + RAFT (47459, ≈ 15–20 GPU-h) → plan 09 split 2 (47460) → resume (47461) + cpuq analysis (47462)
+  → paper-2 C1 (47463 → 47464). Plan 09 split 1 finished 2026-12-05 (`outputs/f09/split1`, copied to the Mac;
+  on-policy 89.2/42.2 vs SFT 87.6/41.7 on seen categories, weaker than split 0). **Plan 10 (2B) deferred.**
+  Agreed order after that: paper 3 (open-set detection; split-2 seed-0 models are kept for it) → paper-2 C2–C4
+  → framework end-to-end evaluation → plan 10 only if time remains. HPC booking expires ≈ 2026-12-16 — renew.
+  When results land: copy `outputs/f12`, `outputs/f12_val`, `outputs/f09`, `outputs/p2` to the Mac and run the analyses.
+- **Paper v2** (`agrivlm/paper_v2/`): separate version of paper 1 for RAG/RAFT and plans 08–09 results. Paper 1
+  (`agrivlm/paper/`, `paper/final/`) stays frozen; never submit both versions (dual submission).
 - Paper 2 started (`agrivlm/future/11_agmmu_ctx/`): AgMMU-Ctx = AgMMU MCQ + parsed context + Census county
   point + 14-day Open-Meteo weather (`~/data/agmmu/agmmu_ctx.json` on the HPC). Next after C1: C2 adaptive
   fusion gate, C3 corrupted context, C4 compute-aware fusion, C5 open questions (design in `docs/NEXT_PAPERS.md`).

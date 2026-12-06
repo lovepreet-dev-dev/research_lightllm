@@ -35,8 +35,9 @@ All raw predictions are in `agrivlm/outputs/` (except raw f06/f07 files, still o
 | 06 LoRA student + 3-seed WiSE-FT + deployed system | LoRA 86.9/38.1, AgMMU 59.9; WiSE ours α=0.5 88.3/37.4, AgMMU 62.3; system +30% escalation closes 73% (VQA) / 59% (AgMMU) of the gap |
 | 07 phi-4 LLM judge | valid (98.2% self, 2.7% shuffled, ρ=0.72 with F1); conclusions unchanged; on-policy KD 45.6 vs SFT 42.5 (p=0.09) |
 | 08 training-data ablation (Dec 2026, job 46528, 1g.24gb slice) | VQA-only, epochs chosen on val (5): 88.3/43.1 vs full 87.7/41.8 (n.s., p=0.55/0.46); VQA-only 2 ep 87.7/34.5 (open p<0.001); instruction-only 69.6/5.4 — answers in sentences (median 14 words) despite the short-answer prompt, so this measures format, not knowledge |
-| 09 held-out replication (submitted 2026-12-04, jobs 46999 split 1 → 47000 split 2 → 47001 resume → 47002 analysis) | E4b repeated unchanged on two new random 20% category splits (seed 1: 6 categories shared with split 0, 87 unseen test Q; seed 2: 3 shared, 78 unseen Q). Analysis code checked: reproduces the paper's split-0 table exactly. Running |
-| 10 2B student (submitted 2026-12-04, jobs 47003 main → 47004 resume; after plan 09) | InternVL3-2B-hf with the 1B recipe unchanged: SFT, offline RKL+CB, on-policy RKL+CB × 3 seeds, AgMMU for each, WiSE-FT α=0.5 for on-policy. Queued |
+| 09 held-out replication (jobs 46999 split 1 → split 2 resubmitted 2026-12-06 after RAG) | E4b repeated unchanged on two new random 20% category splits (seed 1: 6 categories shared with split 0, 87 unseen test Q; seed 2: 3 shared, 78 unseen Q). Analysis code checked: reproduces the paper's split-0 table exactly. **Split 1 done 2026-12-05** (`outputs/f09/split1`, official metric, mean of 3 seeds, seen categories): SFT 87.6/41.7, on-policy 89.2/42.2 (closed better in all 3 seeds, open mixed), teacher 90.2/48.4; unseen: SFT 90.5/27.3, on-policy 92.1/27.5. Weaker than split 0 (+5.8/+3.6); p-values after split 2. Split-1 seed-0 models were deleted by the old script; split 2 keeps them (paper 3) |
+| 10 2B student | Written and tested (download, tokenizer check) but **deferred** (user decision 2026-12-04): run only if GPU time remains after papers 2–3 |
+| 12 RAG + RAFT (paper v2 only, `agrivlm/future/12_rag/`) | Retrieval database = the fine-tuning data; CLIP ViT-L/14 image retrieval (SigLIP needs `sentencepiece`, not installed), per image the most similar question; context block before the question. Source (VQA / VQA+instructions) and k∈{1,3,5} chosen on the validation split with the zero-shot 1B. Test: zero-shot 1B, SFT, on-policy, WiSE-FT, zero-shot 7B and teacher, each with vs without RAG; near-duplicate check (database images with similarity ≥ 0.95 removed); RAFT = SFT with retrieved context on every training turn (own image excluded), 3 seeds, tested with/without retrieval + AgMMU. First CPU smoke (47020) found a bug (contexts looked up before `--limit`) → fixed; re-smoke job 47454 |
 
 ## Paper 2 (started 2026-12-04, `agrivlm/future/11_agmmu_ctx/`)
 - AgMMU-Ctx build (cpuq job 47005): background parsed (all 772 rows have location + time; 511 grower text,
@@ -46,7 +47,8 @@ All raw predictions are in `agrivlm/outputs/` (except raw f06/f07 files, still o
   text, 445 with species; years 2013–2024. Copy: `agrivlm/outputs/p2/agmmu_ctx*.json`.
 - CPU smoke (1B, 4 questions, all 8 conditions incl. text-only) passed; prompts checked by eye.
 - 2B student download: tokenizer identical to the 1B one and to the teacher on ids 0–151,664 (KD valid).
-- C1 modality ablation (8 models × 8 inputs) queued as jobs 47007 → 47008, after plan 10. CPU smoke job 47006.
+- C1 modality ablation (8 models × 8 inputs): queued after plan 09 (chain of 2026-12-06). CPU smoke job 47006 passed.
+- Qwen2.5-VL-3B (C1 reference model) re-downloaded (job 47019).
 - `vlm.mcq_letter_probs` now accepts text-only prompts (all image lists empty); image paths unchanged.
 
 ## Bugs hit and fixed (useful if re-running)
@@ -56,6 +58,8 @@ All raw predictions are in `agrivlm/outputs/` (except raw f06/f07 files, still o
 - AgMMU archive stores `copied_images/…`; a few PNGs truncated → loader accepts both paths, skips unreadable images.
 - Shell `a || b && c` precedence bug in drivers → braces.
 - Idempotence check `-s file` skipped a partial file → write `*.tmp` then `mv`.
+- `infer_vqa --rag` looked contexts up before `--limit`, so smoke files (first N questions) failed → limit first, then a clear error for any missing context.
+- Deleting a PBS job deletes every job that depends on it (`afterany`) — resubmit the chain.
 
 ## Protocol decisions (disclosed in the paper)
 - RKL+CB fixed in advance as the main method; on-policy KD added after E4 seed-0 results, fixed before its own.

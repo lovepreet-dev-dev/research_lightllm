@@ -1,0 +1,37 @@
+\begin{tabular}{llcccc}
+\toprule
+Model & Params & Seeds & Closed Acc. & Open F1 & $p$ vs.\ SFT (closed / open) \\
+\midrule
+\multicolumn{6}{l}{\emph{Reported in prior work (same VQA-Bench test split)}} \\
+Qwen-VL-Chat~\cite{bai2023qwenvl} & 7B & -- & 84.5 & 30.2 & \\
+Mini-Gemini~\cite{li2024minigemini} & 2B & -- & 81.1 & 27.3 & \\
+TinyLLaVA~\cite{zhou2024tinyllava} & 2.7B & -- & 77.5 & 22.1 & \\
+Agri-LLaVA~\cite{wang2024agrillava} & 7B & -- & 89.3 & 30.8 & \\
+Farm-LightSeek~\cite{jiang2025farmlightseek} & 1B & -- & 85.9 & 28.7 & \\
+\midrule
+\multicolumn{6}{l}{\emph{Zero-shot (ours, same prompt and scorer)}} \\
+InternVL3-1B & 0.9B & 1 & 75.2 & 10.5 &  \\
+Qwen2.5-VL-3B & 3.8B & 1 & 78.6 & 10.9 &  \\
+Qwen2.5-VL-7B & 8.3B & 1 & 73.8 & 11.2 &  \\
+\midrule
+\multicolumn{6}{l}{\emph{Fine-tuned (ours)}} \\
+Teacher: Qwen2.5-VL-7B + LoRA & 8.3B & 1 & 92.2 & 47.9 &  \\
+Student SFT (CE) & 0.9B & 3 & 87.7 $\pm$ 1.5 & 41.8 $\pm$ 1.0 &  \\
+\quad + class-balanced (CB) & 0.9B & 1 & 85.9 & 41.2 &  \\
+\quad 2$\times$ steps (compute control) & 0.9B & 1 & 87.4 & 43.2 &  \\
+\midrule
+\multicolumn{6}{l}{\emph{Student + offline token-level KD (CE + divergence on teacher-forced GT)}} \\
+FKL & 0.9B & 1 & 86.4 & 43.6 &  \\
+FKL + CB & 0.9B & 1 & 87.9 & 40.0 &  \\
+RKL & 0.9B & 3 & 87.2 $\pm$ 1.5 & 40.5 $\pm$ 1.6 & 0.644 / 0.284 \\
+RKL + CB (fixed in advance) & 0.9B & 3 & 85.3 $\pm$ 2.0 & 39.4 $\pm$ 0.8 & 0.005 / 0.103 \\
+SKL & 0.9B & 1 & 88.3 & 42.7 &  \\
+SKL + CB & 0.9B & 1 & 86.9 & 41.9 &  \\
+SRKL & 0.9B & 1 & 86.9 & 43.2 &  \\
+SRKL + CB & 0.9B & 1 & 87.9 & 41.5 &  \\
+\midrule
+\multicolumn{6}{l}{\emph{Student + on-policy KD (GT + student samples scored by teacher)}} \\
+On-policy RKL & 0.9B & 1 & 86.4 & 41.0 &  \\
+On-policy RKL + CB & 0.9B & 3 & 88.2 $\pm$ 0.7 & 42.2 $\pm$ 1.0 & 0.694 / 0.728 \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,10 @@
+\begin{tabular}{lccc}
+\toprule
+Variant & Closed & Open F1 & Note \\
+\midrule
+Student SFT, unfrozen vision encoder (val.-selected, 3 seeds) & 87.1 & 42.6 & $p$ = 0.29 / 0.42 vs.\ SFT \\
+Learned router (logistic), 30\% escalated & \multicolumn{2}{c}{VQA 68.0 vs.\ 68.4 heuristic} & $p$ = 0.46 \\
+CPU FP32, 1 tile (p50 5.3\,s/query) & 88.3 & 42.3 & \\
+CPU int8, 1 tile (p50 1.8\,s/query) & 83.0 & 33.8 & \\
+\bottomrule
+\end{tabular}

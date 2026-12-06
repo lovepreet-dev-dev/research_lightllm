@@ -1,0 +1,10 @@
+\begin{tabular}{llcccc}
+\toprule
+Model & Hardware / precision & Peak mem.\ (GiB) & p50 (s) & p95 (s) & tokens/s \\
+\midrule
+Student 0.9B & H100 MIG 3g, BF16 & 1.92 & 0.074 & 0.428 & 23.2 \\
+Student 0.9B & H100 MIG 3g, NF4 4-bit & 1.03 & 0.104 & 0.204 & 21.6 \\
+Student 0.9B & 4 CPU cores, FP32 & 5.89 & 13.034 & 26.836 & 0.2 \\
+Teacher 8.3B & H100 MIG 3g, BF16 & 15.60 & 0.134 & 0.252 & 18.3 \\
+\bottomrule
+\end{tabular}

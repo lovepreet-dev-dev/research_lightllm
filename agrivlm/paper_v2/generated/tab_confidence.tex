@@ -1,0 +1,15 @@
+\begin{tabular}{llccc}
+\toprule
+Student & Confidence score & AURC $\downarrow$ & Error AUROC $\uparrow$ & Held-out-cat.\ AUROC $\uparrow$ \\
+\midrule
+SFT & mean token prob. & 0.141 & 0.860 & 0.498 \\
+ & min token prob. & 0.138 & 0.871 & 0.500 \\
+ & 1 $-$ norm.\ entropy & 0.140 & 0.865 & 0.504 \\
+ & type-aware (ours) & 0.138 & 0.862 & 0.504 \\
+\midrule
+On-policy RKL + CB & mean token prob. & 0.131 & 0.876 & 0.527 \\
+ & min token prob. & 0.129 & 0.880 & 0.530 \\
+ & 1 $-$ norm.\ entropy & 0.128 & 0.886 & 0.525 \\
+ & type-aware (ours) & 0.131 & 0.878 & 0.533 \\
+\bottomrule
+\end{tabular}

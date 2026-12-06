@@ -51,6 +51,7 @@ def parse() -> argparse.Namespace:
     ap.add_argument("--max-patches", type=int, default=4, help="InternVL image tiles (+ thumbnail)")
     ap.add_argument("--vision-lr", type=float, default=0.0, help=">0 unfreezes the vision encoder at this LR")
     ap.add_argument("--exclude-val", action="store_true", help="hold out the fixed validation images")
+    ap.add_argument("--rag-train", help="plan 12 RAFT: retrieval file keyed by uid; its context is put before each turn's question")
     return ap.parse_args()
 
 
@@ -95,6 +96,16 @@ def main() -> None:
     if a.student_samples:
         pairs = pairs + student_sample_pairs(pairs, a.student_samples)
     pairs = pairs[: a.limit] if a.limit else pairs
+    if a.rag_train:   # retrieval-augmented fine-tuning: same prompt format as infer_vqa.py --rag
+        ctx = {}
+        with open(a.rag_train, encoding="utf-8") as f:
+            for line in f:
+                if line.strip():
+                    x = json.loads(line); ctx[x["uid"]] = x["context"]
+        miss = [p["uid"] for p in pairs if p["uid"] not in ctx]
+        if miss:
+            raise SystemExit(f"{len(miss)} training turns have no retrieval context, e.g. {miss[:3]}")
+        pairs = [{**p, "question": f"{ctx[p['uid']]}\n{p['question']}"} for p in pairs]
     weights = {}
     if a.class_balanced > 0:
         counts = category_counts(p for p in pairs if p["category"] != "instruct")

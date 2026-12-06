@@ -1,5 +1,6 @@
 # Plan 09, one replication split (SPLIT=1 or 2): exactly the E4b pipeline (scripts/exp/e4b_heldout.sh) with
 # a different random 20% of categories held out. Idempotent: a resume job skips finished steps.
+# SFT and on-policy seed-0 models are KEPT (paper 3 open-set detectors, RAG new-disease test).
 source scripts/exp/lib.sh
 : "${SPLIT:?set SPLIT=1|2}"
 P=f09/split$SPLIT
@@ -25,10 +26,9 @@ SAMPLES=cache/$P/student_samples.jsonl
 [ -s $SAMPLES ] || python scripts/gen_student.py --model ckpt/$P/sft_s0/model --out $SAMPLES --seed 0 $X
 [ -f cache/$P/teacher_on_student/stats.json ] || python scripts/cache_teacher.py --model $TEACHER \
   --adapter ckpt/$P/teacher/adapter --student-samples $SAMPLES --out cache/$P/teacher_on_student --top-k 64 --batch-size 8 $X
-rm -rf ckpt/$P/sft_s0/model
 K="--student-samples $SAMPLES --kd-cache cache/$P/teacher,cache/$P/teacher_on_student --kd-kind rkl --class-balanced 0.999"
 for s in 0 1 2; do
   [ $s = 0 ] || student_run $P sft_s$s 0 --seed $s $X
-  student_run $P gkd_rkl_cb_s$s 0 --seed $s $X $K
+  student_run $P gkd_rkl_cb_s$s $([ $s = 0 ] && echo 1 || echo 0) --seed $s $X $K   # seed 0 kept: paper 3 + RAG
 done
 python scripts/eval_report.py outputs/$P/*_s[0-9].jsonl outputs/$P/teacher.jsonl --heldout $HELD --json-out outputs/$P/report.json

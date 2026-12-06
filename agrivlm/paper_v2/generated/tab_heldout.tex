@@ -1,0 +1,13 @@
+\begin{tabular}{lccccc}
+\toprule
+ & & \multicolumn{2}{c}{Seen categories} & \multicolumn{2}{c}{Held-out categories} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Model & Seeds & Closed & Open F1 & Closed & Open F1 \\
+\midrule
+Teacher (LoRA, held-out) & 1 & 92.1 & 44.4 & 89.3 & 30.8 \\
+Student SFT & 3 & 83.3 $\pm$ 0.3 & 40.7 $\pm$ 0.9 & 84.5 $\pm$ 2.1 & 32.9 $\pm$ 0.7 \\
+Student on-policy RKL + CB & 3 & 89.1 $\pm$ 0.6 & 44.3 $\pm$ 2.2 & 78.6 $\pm$ 0.0 & 28.8 $\pm$ 0.8 \\
+\midrule
+$p$ (ours vs.\ SFT) & & <0.001 & 0.013 & 0.077 & 0.220 \\
+\bottomrule
+\end{tabular}

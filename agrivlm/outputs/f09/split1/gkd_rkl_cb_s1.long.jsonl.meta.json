@@ -1,0 +1,11 @@
+{
+ "model": "ckpt/f09/split1/gkd_rkl_cb_s1/model",
+ "adapter": null,
+ "n": 429,
+ "seconds": 84.07914519309998,
+ "peak_mem_gib": 4.904141902923584,
+ "device": "NVIDIA H100 NVL MIG 3g.47gb",
+ "max_patches": 4,
+ "int8": false,
+ "rag": null
+}
