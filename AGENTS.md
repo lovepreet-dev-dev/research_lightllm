@@ -54,7 +54,10 @@ transfer: full FT makes the student forget (63.8 → 46–51%); WiSE-FT α=0.5 r
   (source; updated copy of `synopsis/Synopsis_Review_Prep.docx`) → `.docx` via `python3 make_docx.py` (stdlib only;
   macOS textutil drops tables in .docx) and `.pdf` via headless Chrome print. Parts: checks before presenting, script
   per slide (20, with short-deck numbers), terms, every number, the 17 references, 25 likely Q&As, one-page crib.
-  Copies in `progress report/`.
+  Copies in `progress report/`. **`Slide_by_Slide_Explainer`** (.html source → .pdf via headless Chrome, 36 pp, Dec 2026):
+  teaching document for the short deck — how the 30% escalated questions are chosen, basic ideas, then per slide the
+  concepts behind every term with worked examples (methodology slides 7–8 in most depth), script, likely questions,
+  glossary; figures in `prep/img/` (PNG of the paper's own cascade and WiSE-FT plots).
 - `presentation/deck-short/` — **the deck the user presents from; since 2026-12-07 evening only this deck is edited
   (user: "from now work on small ppt only"); the long deck is frozen.** 17 slides: same CSS and most slide files, no
   limitations, setup, extra-checks or publication slide; methodology in two slides (`method1`, `method2`: small flow
