@@ -1,7 +1,7 @@
 <section id="limits">
 <h2 class="title">Base paper limitations and how we addressed them</h2>
 <table class="tbl">
-<tr class="head"><th style="width:44%">Limitation of the base paper</th><th style="width:56%">What we did in paper 1</th></tr>
+<tr class="head"><th style="width:44%">Limitation of the base paper</th><th style="width:56%">What we did</th></tr>
 <tr><td>Answers to open questions are weak: 28.7 F1, below the 7B Agri-LLaVA [10] (30.8).</td><td>Trained a stronger 0.9B student that uses the same language model. It reaches 41.8 F1.</td></tr>
 <tr><td>Distillation is not compared with plain fine-tuning, so its real benefit is unknown.</td><td>Compared several distillation methods with plain fine-tuning under the same compute budget.</td></tr>
 <tr><td>Each result comes from a single run, with no significance test.</td><td>Ran every main result with 3 seeds, used paired bootstrap tests, and had open answers re-marked by an independent AI judge.</td></tr>

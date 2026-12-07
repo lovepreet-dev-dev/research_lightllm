@@ -13,7 +13,7 @@
 <div><p class="sub">Student model</p><p class="txt">InternVL3-1B [12] with 0.9 billion parameters. Its language part is Qwen2.5-0.5B, the same as in the base paper. It needs about 1 to 2 GB of GPU memory.</p></div>
 <div><p class="sub">Teacher model</p><p class="txt">Qwen2.5-VL-7B [13] adapted with LoRA [14], 8.3 billion parameters. It is more accurate but needs about 16 GB of GPU memory, so it runs on a server in the cloud.</p></div>
 </div>
-<p class="note">Next step (paper 2): the student will also use the farmer's location and recent weather, with a learned gate that decides how much to trust each input. This is the cross-modal part of the framework.</p>
+<p class="note">Next step: the student will also use the farmer's location and recent weather, with a learned gate that decides how much to trust each input. This is the cross-modal part of the framework.</p>
 <div class="foot"><span>Lovepreet Sharma, M.Tech (Data Analytics), NIT Jalandhar</span><span class="pg"></span></div>
 <aside>With this design the teacher is used for only about 30% of the questions. The result slides show that the answers are then about as good as always using the teacher.</aside>
 </section>

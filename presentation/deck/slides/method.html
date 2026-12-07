@@ -1,0 +1,14 @@
+<section id="method">
+<h2 class="title">Methodology: how the results were obtained</h2>
+<table class="tbl mtab">
+<tr class="head"><th style="width:20%">Step</th><th style="width:80%">Method used</th></tr>
+<tr><td>1. Teacher model</td><td>Qwen2.5-VL-7B [13] fine-tuned with LoRA [14] (rank 64, all layers of its language model) on the training data for 2 epochs.</td></tr>
+<tr><td>2. Student model</td><td>InternVL3-1B [12] fully fine-tuned on the same data: the connector and the language model are trained (634 million parameters), the image encoder is kept frozen. 2 epochs, learning rate 2×10⁻⁵.</td></tr>
+<tr><td>3. Knowledge distillation [15]</td><td>Offline: the teacher is run once and its top 64 word probabilities are stored; the student learns to match them using forward, reverse [2], skew or skew-reverse KL [3], with and without extra weight for rare diseases. On-policy [16]: the student writes its own answers, the teacher scores them, and the student is trained on both.</td></tr>
+<tr><td>4. Confidence and escalation</td><td>The confidence score is computed from the probabilities of the words the student generates (four scores compared). A threshold is fixed on a separate calibration set; questions below it are sent to the teacher.</td></tr>
+<tr><td>5. Memory and speed</td><td>Measured for the teacher and the student on the GPU (16-bit and 4-bit weights) and for the student on 4 CPU cores (1 or 4 image tiles, 8-bit weights).</td></tr>
+<tr><td>6. Fixing forgetting</td><td>WiSE-FT [17]: the weights of the original and the fine-tuned student are averaged half and half. No extra training is needed.</td></tr>
+</table>
+<div class="foot"><span>Lovepreet Sharma, M.Tech (Data Analytics), NIT Jalandhar</span><span class="pg"></span></div>
+<aside>Teacher and student do not fit together on one 40 GB GPU slice, so the teacher's answers are stored once (401 MB) and reused. Extra weight for rare diseases uses class-balanced weights. The on-policy student uses reverse KL with these weights. The four confidence scores are the mean word probability, the lowest word probability, one minus the mean entropy, and a score that uses the yes/no probability for closed questions.</aside>
+</section>

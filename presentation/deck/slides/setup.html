@@ -1,30 +1,13 @@
 <section id="setup">
-<h2 class="title">Work done and experimental setup</h2>
-<div class="cols">
-<div>
-<p class="sub">Work done since the synopsis review</p>
-<ol class="xxs">
-<li>Trained the teacher (8.3B) and the student (0.9B) on the college HPC.</li>
-<li>Tested whether knowledge distillation [15] from the teacher improves the student.</li>
-<li>Built the confidence check and the escalation to the teacher.</li>
-<li>Measured GPU memory and speed on a GPU and on a 4-core CPU.</li>
-<li>Tested on real farmer questions (AgMMU) and fixed the forgetting found there.</li>
-<li>Extra checks: an independent AI judge and a study of the training data.</li>
-<li>Wrote paper 1 (8 pages, IEEE conference format).</li>
-</ol>
-</div>
-<div>
-<p class="sub">Setup</p>
-<ul class="xxs">
-<li>Data: Agri-LLaVA VQA benchmark [10], 102 pest and disease categories. Training: 1,839 questions on 385 photos, plus 29,273 instruction turns.</li>
-<li>Test: the official 429 questions (206 yes/no, 223 open), the same as the base paper.</li>
-<li>Scores: accuracy for yes/no questions; word-overlap F1 (0 to 100) for open questions.</li>
-<li>Second test: AgMMU [11], 771 real farmer questions, not used for training.</li>
-<li>Hardware: NVIDIA H100 (one 40 GB slice), about 68 GPU-hours of training.</li>
-<li>3 seeds for each main result, paired bootstrap tests; settings chosen on a validation split, never on the test set.</li>
+<h2 class="title">Experimental setup</h2>
+<ul class="sm">
+<li>Dataset: Agri-LLaVA VQA benchmark [10], 102 pest and disease categories. Training data: 1,839 questions on 385 photos, plus 29,273 instruction turns.</li>
+<li>Test set: the official 429 questions (206 yes/no and 223 open), the same test set used by the base paper.</li>
+<li>Scoring: accuracy for yes/no questions and word-overlap F1 (0 to 100) for open questions, using the benchmark's own scoring code. Open answers were also re-marked by an independent AI judge (phi-4).</li>
+<li>Second test: AgMMU [11], 771 multiple-choice questions from real conversations between farmers and experts. It was not used for training.</li>
+<li>Hardware: the college HPC, one 40 GB slice of an NVIDIA H100 GPU. All training took about 68 GPU-hours.</li>
+<li>Each main result is the average of 3 training runs (seeds), with a paired bootstrap test for significance. Settings were chosen on a validation split, never on the test set.</li>
 </ul>
-</div>
-</div>
 <div class="foot"><span>Lovepreet Sharma, M.Tech (Data Analytics), NIT Jalandhar</span><span class="pg"></span></div>
-<aside>Each item of work has a results slide. The validation split is 15% of the training images, fixed with seed 1. The training-data study was done in December.</aside>
+<aside>The validation split is 15% of the training images, fixed with seed 1. The teacher took 6.1 hours to train and a student run 1.3 to 3.6 hours.</aside>
 </section>

@@ -1,14 +1,14 @@
 <section id="next">
 <h2 class="title">Future work and publication</h2>
-<table class="tbl s">
-<tr class="head"><th style="width:64%">Task</th><th style="width:36%">Status</th></tr>
-<tr class="ours"><td>Paper 1: “Know When to Ask: A Sub-1B Vision–Language Model with Confidence-Routed Cloud Escalation for Agricultural Pest and Disease Question Answering” (8 pages, IEEE conference format)</td><td>Written; ready for submission after supervisor review and choice of venue</td></tr>
-<tr><td>Further checks for paper 1: tests on unseen disease categories with two more data splits, and retrieval baselines (RAG and RAFT)</td><td>Running on the HPC; first split done</td></tr>
-<tr><td>Paper 2: combine the photo, the farmer's text, location and weather, with a learned gate that decides which input to trust. This completes the cross-modal part of the thesis title.</td><td>Started: dataset built, first experiment queued</td></tr>
-<tr><td>Paper 3: detect new diseases that were not in the training data and flag them for an expert</td><td>Planned</td></tr>
-<tr><td>Speed test on a real low-cost device, for example a Jetson board</td><td>To do</td></tr>
-<tr><td>Thesis chapters written from the papers</td><td>After paper 2</td></tr>
-</table>
+<p class="sub">Future work</p>
+<ul class="sm">
+<li>Test the method on more data splits with unseen disease categories, and compare it with retrieval-based methods (RAG and RAFT).</li>
+<li>Add the farmer's location and recent weather to the photo and the question, with a learned gate that decides how much to trust each input.</li>
+<li>Detect diseases that were not in the training data and flag them for an expert.</li>
+<li>Run the student on a real low-cost device, such as a Jetson board; evaluate the complete framework end to end and write the thesis.</li>
+</ul>
+<p class="sub mt">Publication</p>
+<p class="txt">Lovepreet Sharma, Jaspal Kaur Saini, “Know When to Ask: A Sub-1B Vision–Language Model with Confidence-Routed Cloud Escalation for Agricultural Pest and Disease Question Answering” (IEEE conference format, 8 pages). Written; to be submitted after supervisor review and choice of venue.</p>
 <div class="foot"><span>Lovepreet Sharma, M.Tech (Data Analytics), NIT Jalandhar</span><span class="pg"></span></div>
-<aside>Paper 1 authors: Lovepreet Sharma and Dr. Jaspal Kaur Saini. The paper 2 dataset (AgMMU-Ctx) joins AgMMU questions with the county location and 14 days of historical weather; 754 of 772 questions have weather data.</aside>
+<aside>Status, if asked: the extra data splits and the RAG/RAFT runs are on the HPC. For the weather and location work, a dataset (AgMMU-Ctx) is built: AgMMU questions joined with the county location and 14 days of historical weather; 754 of 772 questions have weather data.</aside>
 </section>

@@ -22,16 +22,16 @@ li { margin-bottom: 3pt; }
 <body>
 
 <h1>Progress Presentation (M.Tech Dissertation, Phase I): Speaker Preparation</h1>
-<p class="small">For the presentation on Tuesday, 8 December 2026. Long deck: 19 slides (<a href="https://claude.ai/artifact/8QCCvQczCRaiGyDY3e2UeY">link</a>, PDF in presentation/exports). Short deck: 15 slides (<a href="https://claude.ai/artifact/6TpCxuCndVbJt8oHq9jjMw">link</a>).</p>
+<p class="small">For the presentation on Tuesday, 8 December 2026. Long deck: 20 slides (<a href="https://claude.ai/artifact/8QCCvQczCRaiGyDY3e2UeY">link</a>, PDF in presentation/exports). Short deck: 16 slides (<a href="https://claude.ai/artifact/6TpCxuCndVbJt8oHq9jjMw">link</a>).</p>
 <p>This file is an updated copy of <b>synopsis/Synopsis_Review_Prep.docx</b>, the preparation file for the synopsis review. It keeps the same structure. The explanations that still apply (Farm-LightSeek, knowledge distillation, LoRA, MiniLLM and DistiLLM) are kept in shorter form. Everything else is new, because the slides now cover the work done since the synopsis review. The term explanations are adapted from Part I of reports/Complete_Report_Concepts_and_Work. Every number was checked against the paper's generated tables (agrivlm/paper/generated) and the saved results.</p>
-<p>On 7 December the decks were rearranged to the structure asked for in the review: introduction, literature review table (year, objective, technique, dataset, limitation), research gaps A to D linked to the objectives, proposed framework, results, references and publication. Several slides were merged, so the long deck went from 21 to 19 slides; the short deck stays at 15.</p>
+<p>On 7 December the decks were rearranged to the structure asked for in the review: introduction, literature review table (year, objective, technique, dataset, limitation), research gaps A to D and the objectives with their status, proposed framework, methodology (the methods used to get each result), results, future work as plain points, references and publication. The slides now use a white background and black text, with light blue only in table header rows. The long deck has 20 slides and the short deck 16.</p>
 <p>Contents: Part A, checks before you present. Part B, what to say on each slide. Part C, the terms used in the slides. Part D, every number in the slides. Part E, the 17 references. Part F, likely questions and answers. Part G, a one-page crib.</p>
 
 <h2>Part A: Checks before you present</h2>
 <h3>A1. Already fixed in the slides</h3>
 <p>The AgMMU slide had the teacher's numbers in the wrong order. The correct order is 79.6% before LoRA training and 79.8% after (paper, Table AgMMU). Both decks and this file now use the correct order.</p>
 <h3>A2. Objectives</h3>
-<p>Slide 5 lists the four objectives word for word as in the approved synopsis; only the gap letters and the status column are new. If you are asked to rewrite the objectives, say that the approved ones are kept and that the gaps show what each one addresses.</p>
+<p>Slide 5 lists the four objectives as approved in the synopsis (written as "To ..."), each with its status. It does not show which gap each objective addresses; say it aloud: objective 2 addresses gaps A, B and D, objective 3 addresses gap C, and objective 4 addresses A and C. If you are asked to rewrite the objectives, say that the approved ones are kept.</p>
 <h3>A3. Numbers that look different in different places: know why</h3>
 <table>
 <tr><th>What you may notice</th><th>Why</th></tr>
@@ -51,11 +51,11 @@ li { margin-bottom: 3pt; }
 <h3>A5. Things to have ready</h3>
 <ul>
 <li>The PPTX in presentation/exports is the old 24 November file. If you present from PowerPoint, export a new one from the deck (Share, Export, PPTX), or present from the PDF.</li>
-<li>Timing: about 20 minutes for the long deck (roughly 1 minute per slide, more on slides 4, 5, 9, 11 and 15). The short deck takes about 12 minutes.</li>
+<li>Timing: about 20 minutes for the long deck (roughly 1 minute per slide, more on slides 4, 5, 8, 10, 12 and 16). The short deck takes about 12 minutes.</li>
 </ul>
 
 <h2>Part B: What to say on each slide</h2>
-<p class="small">Slide numbers are for the long deck (19 slides); [short n] gives the slide number in the short deck (15 slides), and [long only] marks slides that are not in the short deck. The shaded text is a suggested script in plain words. You do not need to read it word for word. The speaker notes inside the deck repeat the key points.</p>
+<p class="small">Slide numbers are for the long deck (20 slides); [short n] gives the slide number in the short deck (16 slides), and [long only] marks slides that are not in the short deck. The shaded text is a suggested script in plain words. You do not need to read it word for word. The speaker notes inside the deck repeat the key points.</p>
 
 <h3>Slide 1. Cover [short 1]</h3>
 <p class="say">Good morning. I am Lovepreet Sharma, M.Tech Data Analytics, working under Dr. Jaspal Kaur Saini. My dissertation is on developing a lightweight LLM framework with cross-modal adaptive monitoring for plant disease detection. In the synopsis review I presented the problem and the plan. Today I will show the work done since then, which has become a conference paper.</p>
@@ -70,49 +70,52 @@ li { margin-bottom: 3pt; }
 <p class="say">This table summarises the ten papers of my literature review, with the year, the objective, the technique, the dataset and the main limitation of each. The first row is our base paper, Farm-LightSeek, from 2025: a small model of about one billion parameters on the farm and a large model in the cloud. It reports 85.9% on yes/no questions but only 28.7 F1 on open questions, it does not measure memory or speed, and its small model never asks the cloud for help. MiniLLM and DistiLLM give better distillation methods, but only for text. LLaVA-MoD distils a vision-language model, but not on farm data. The farm papers either stay too large, like the 6-billion-parameter LLMI-CDP, or give only a label without explanation, like ECDR-VLM, the pest detector and the anomaly detector.</p>
 
 <h3>Slide 5. Research gaps and objectives [short 5]</h3>
-<p class="say">From this review I found four gaps. A: small farm models give weak answers to open questions, and the better distillation methods have not been tried on them. B: no farm model can tell when it is unsure and ask a larger model for help. C: memory and speed on the farm device are rarely measured. D: no farm language model adapts how much it trusts each input, such as the photo, the text or the weather. The table shows my four objectives from the synopsis, which gaps each one addresses, and where it stands. Objective 1 is done and it is where the gaps came from. Objective 2 covers gaps A, B and D: A and B are done in paper 1, and D, the cross-modal part, is paper 2. Objective 3 covers gap C: tested on two benchmarks with memory and speed measured, but a real device is still to do. Objective 4 is done.</p>
+<p class="say">From this review I found four research gaps. A: small farm models give weak answers to open questions, and the better distillation methods have not been tried on them. B: no farm model can tell when it is unsure and ask a larger model for help. C: memory and speed on the farm device are rarely measured. D: no farm language model adapts how much it trusts each input, such as the photo, the text or the weather. To address them I set four objectives. The first, the study of lightweight models and compression methods, is done, and it is where these gaps came from. The second, the framework itself, addresses gaps A, B and D: the small model and the confidence monitoring are done, and adding weather and location is the next step. The third addresses gap C: we tested on two benchmarks and on GPU and CPU, and a real low-cost device is next. The fourth, the comparison with existing models, is done.</p>
 
 <h3>Slide 6. Base paper limitations and how we addressed them [long only]</h3>
 <p class="say">This table goes deeper into the base paper. On the left are six things it leaves open; on the right is what we did for each. Its open answers are weak, so we trained a stronger student that reaches 41.8 F1. It never compares distillation with plain fine-tuning, so we did that under equal compute. It uses single runs, so we used three seeds, significance tests and an independent AI judge. It reports no memory or speed, so we measured both. Its farm-cloud split is fixed, so we added a confidence score that decides which questions go to the cloud. And it was not tested on real farmer questions, so we tested on AgMMU, where we found and fixed a forgetting problem.</p>
 
 <h3>Slide 7. Proposed framework [short 6]</h3>
-<p class="say">The farmer takes a photo and types a question. The small student model answers on the farm device and gives a confidence score for its own answer. If it is confident, its answer is shown. If not, the question goes to the teacher in the cloud. The student is InternVL3-1B with 0.9 billion parameters; its language part is the same as the base paper's, which keeps the comparison fair. The teacher is Qwen2.5-VL-7B adapted with LoRA, 8.3 billion parameters. In paper 2 the student will also use the location and recent weather, with a learned gate; that completes the cross-modal part of the framework.</p>
+<p class="say">The farmer takes a photo and types a question. The small student model answers on the farm device and gives a confidence score for its own answer. If it is confident, its answer is shown. If not, the question goes to the teacher in the cloud. The student is InternVL3-1B with 0.9 billion parameters; its language part is the same as the base paper's, which keeps the comparison fair. The teacher is Qwen2.5-VL-7B adapted with LoRA, 8.3 billion parameters. As the next step, the student will also use the location and recent weather, with a learned gate; that completes the cross-modal part of the framework.</p>
 
-<h3>Slide 8. Work done and experimental setup [long only]</h3>
-<p class="say">On the left is the work done since the synopsis review, in order: training the teacher and the student on the college HPC, testing distillation, building the confidence check, measuring cost, testing on real farmer questions, extra checks, and writing the paper. On the right is the setup. We used the Agri-LLaVA benchmark: 1,839 training questions on 385 photos covering 102 pest and disease types, plus about 29 thousand instruction turns. The test set is the official 429 questions, the same as the base paper, scored with the benchmark's own code. AgMMU, 771 real farmer questions, is a second test we never trained on. Each main result is the average of three runs, and settings were chosen on a separate validation split.</p>
+<h3>Slide 8. Methodology: how the results were obtained [short 7]</h3>
+<p class="say">This slide shows how each result was obtained. First, the teacher, Qwen2.5-VL-7B, was fine-tuned with LoRA at rank 64 for two epochs. Second, the student, InternVL3-1B, was fully fine-tuned on the same data: the connector and the language model are trained, 634 million parameters, and the image encoder is frozen. This gives our main result. Third, for distillation the teacher was run once and its top 64 word probabilities were stored, because both models do not fit on one GPU slice together. The student learned to match them with four kinds of KL divergence, with and without extra weight for rare diseases. In on-policy distillation the student writes its own answers and the teacher scores them. Fourth, the confidence score comes from the probabilities of the words the student writes; a threshold fixed on a separate calibration set decides which questions go to the teacher. Fifth, we measured memory and speed on the GPU and on a 4-core CPU. Sixth, to fix forgetting we averaged the original and the fine-tuned student weights half and half, which is called WiSE-FT.</p>
 
-<h3>Slide 9. Results: comparison with published systems [short 7]</h3>
+<h3>Slide 9. Experimental setup [long only]</h3>
+<p class="say">We used the Agri-LLaVA benchmark: 1,839 training questions on 385 photos covering 102 pest and disease types, plus about 29 thousand instruction turns. The test set is the official 429 questions, the same as the base paper, scored with the benchmark's own code, and open answers were also re-marked by an independent AI judge. AgMMU, 771 real farmer questions, is a second test we never trained on. Everything ran on one 40 GB slice of the college H100, about 68 GPU-hours in total. Each main result is the average of three runs with a paired bootstrap test, and settings were chosen on a separate validation split.</p>
+
+<h3>Slide 10. Results: comparison with published systems [short 8]</h3>
 <p class="say">The top rows are published systems. The base paper has 85.9% and 28.7 F1; the 7B Agri-LLaVA has 89.3% and 30.8. Before training, our student scores only 10.5 F1. After fine-tuning it reaches 87.7% and 41.8 F1, which is 13.1 points above the base paper and 11 points above the 7B Agri-LLaVA, with a model of under one billion parameters. The teacher is the best overall at 92.2% and 47.9, but it needs about 16 GB of memory.</p>
 
-<h3>Slide 10. Results: knowledge distillation [short 8]</h3>
+<h3>Slide 11. Results: knowledge distillation [short 9]</h3>
 <p class="say">We tested whether learning from the teacher helps the student. With all the training data it does not: no distillation method was significantly better than plain fine-tuning, and the method we had planned in advance was even slightly worse on yes/no questions. But when we removed 20% of the disease categories from training, so that labelled data was limited, on-policy distillation helped clearly: yes/no accuracy went from 83.3% to 89.1%. So distillation is useful when data is scarce, not when enough data is available. We report this negative result as it is.</p>
 
-<h3>Slide 11. Results: confidence check and escalation [short 9]</h3>
+<h3>Slide 12. Results: confidence check and escalation [short 10]</h3>
 <p class="say">The student's confidence comes from the probabilities of the words it writes, so it costs nothing extra. It separates right from wrong answers well, with an AUROC of 0.88. If we send the 30% least confident questions to the teacher, the overall score is 68.4. Using the teacher for every question gives 69.5, and the difference is not significant. Sending a random 30% gives only 65.9. So the farm device answers 70% of questions alone, and the overall quality stays close to the large model's. The graph shows this for every share of questions from 0 to 100%.</p>
 
-<h3>Slide 12. Results: memory and speed [short 10]</h3>
+<h3>Slide 13. Results: memory and speed [short 11]</h3>
 <p class="say">The teacher needs 15.6 GB of GPU memory. The student needs 1.9 GB, or 1.0 GB with 4-bit weights, which is 8 to 15 times less. On a normal 4-core CPU without a GPU, the student takes about 12 seconds per question with 4 image tiles and 5.3 seconds with one tile, with almost the same accuracy. 8-bit on the CPU is faster but loses too much accuracy. The base paper reported none of these numbers.</p>
 
-<h3>Slide 13. Results: real farmer questions, AgMMU [short 11]</h3>
+<h3>Slide 14. Results: real farmer questions, AgMMU [short 12]</h3>
 <p class="say">On AgMMU, built from real farmer questions, the untrained student scores 63.8%. After our fine-tuning it falls to between 46 and 51%: it became better at the benchmark but forgot part of its general farm knowledge. The teacher, trained with LoRA, did not forget. To fix this we averaged the weights of the original and the fine-tuned student, half and half. This method is called WiSE-FT and needs no extra training. AgMMU accuracy returns to 62.3%, while the main test stays at 88.3% and 37.4 F1, still well above the base paper.</p>
 
-<h3>Slide 14. Additional checks, and methods that did not help [long only]</h3>
-<p class="say">First, a study done in December: training only on the 1,839 benchmark questions gives the same result as training on all the data, so the improvement over the base paper comes from the stronger student model and the in-domain questions, not from the large instruction set. Second, because F1 only counts matching words, an independent AI model, phi-4, re-marked all open answers. It accepted 98.2% of correct answers and only 2.7% of wrong ones, and every conclusion stayed the same. On the right are ideas that did not help, which we also report: more image tiles, training the image encoder, a learned router, and LoRA for the student. The confidence score also cannot detect diseases never seen in training, which is the topic of the third paper.</p>
+<h3>Slide 15. Additional checks, and methods that did not help [long only]</h3>
+<p class="say">First, a study done in December: training only on the 1,839 benchmark questions gives the same result as training on all the data, so the improvement over the base paper comes from the stronger student model and the in-domain questions, not from the large instruction set. Second, because F1 only counts matching words, an independent AI model, phi-4, re-marked all open answers. It accepted 98.2% of correct answers and only 2.7% of wrong ones, and every conclusion stayed the same. On the right are ideas that did not help, which we also report: more image tiles, training the image encoder, a learned router, and LoRA for the student. The confidence score also cannot detect diseases never seen in training, which is part of the future work.</p>
 
-<h3>Slide 15. Summary: base paper and our work compared [short 12]</h3>
+<h3>Slide 16. Summary: base paper and our work compared [short 13]</h3>
 <p class="say">To summarise: with the same language model as the base paper, our student is higher on both yes/no and open questions. We tested distillation fairly, ran every result three times with significance tests, added a confidence check so that only uncertain questions go to the cloud, measured memory and speed, and tested on real farmer questions. The base paper does none of these.</p>
 
-<h3>Slide 16. Future work [short 13, "Future work and publication"]</h3>
-<p class="say">Further checks for paper 1 are running on the HPC: tests on two more data splits and retrieval-based baselines. Paper 2 is the cross-modal part of the title, gap D: combining the photo with the farmer's text, the location and the weather, with a learned gate that decides which input to trust. Its dataset is built and the first experiment is queued. Paper 3 will detect new diseases and flag them for an expert. We also still need a speed test on a real low-cost device, and then the thesis chapters.</p>
-<p class="small">In the short deck this slide also has paper 1 as its first row: written and ready for submission after supervisor review and choice of venue. Say that first.</p>
+<h3>Slide 17. Future work [short 14, "Future work and publication"]</h3>
+<p class="say">These are the next steps. First, test the method on more data splits with unseen disease categories, and compare it with retrieval-based methods, RAG and RAFT. Second, add the farmer's location and recent weather to the photo and the question, with a learned gate that decides how much to trust each input; this completes the cross-modal part of the framework. Third, detect diseases that were not in the training data and flag them for an expert. Fourth, run the student on a real low-cost device such as a Jetson board. Finally, evaluate the complete framework end to end and write the thesis.</p>
+<p class="small">In the short deck this slide also has the publication below the points: the paper is written and will be submitted after supervisor review and choice of venue. If asked about progress: the extra data splits and RAG/RAFT runs are on the HPC, and the weather and location dataset is built.</p>
 
-<h3>Slide 17. References [short 14]</h3>
+<h3>Slide 18. References [short 15]</h3>
 <p class="say">These are the works cited in the slides. References 1 to 9 are the papers of the literature review. The full list of 29 references is in the paper.</p>
 
-<h3>Slide 18. Publication [long only]</h3>
-<p class="say">Paper 1, titled "Know When to Ask", is written: eight pages in IEEE conference format, with you as co-author. An anonymous version for review and a named version are ready. It will be submitted after your review and once we choose the venue, so it is not yet under review. Paper 2 is in progress and paper 3 is planned. Every number in paper 1 is produced by a script from the saved results, and the code will be made public after acceptance.</p>
+<h3>Slide 19. Publication [long only]</h3>
+<p class="say">Our paper, titled "Know When to Ask", is written: eight pages in IEEE conference format, with you as co-author. An anonymous version for review and a named version are ready. It will be submitted after your review and once we choose the venue, so it is not yet under review. Every number in the paper is produced by a script from the saved results, and the code will be made public after acceptance.</p>
 
-<h3>Slide 19. Thank you [short 15]</h3>
+<h3>Slide 20. Thank you [short 16]</h3>
 <p class="say">Thank you. I am happy to take questions and suggestions.</p>
 
 <h2>Part C: Terms used in the slides</h2>
@@ -156,9 +159,9 @@ li { margin-bottom: 3pt; }
 <tr><td>LLM judge (phi-4)</td><td>A separate large language model asked whether an answer means the same as the expert's answer.</td><td>Checks that F1 did not mislead.</td></tr>
 <tr><td>Held-out (unseen) categories</td><td>Disease categories removed from training, to test what happens with less data and with new diseases.</td><td>20% of categories removed.</td></tr>
 <tr><td>RAG, RAFT</td><td>Retrieval-augmented generation: the model looks up related examples before answering. RAFT trains the model to use such retrieved examples.</td><td>Baselines now running on the HPC.</td></tr>
-<tr><td>Learned gate (paper 2)</td><td>A small network that decides, for each question, how much to trust each input (photo, text, location, weather).</td><td>Planned for paper 2.</td></tr>
+<tr><td>Learned gate (future work)</td><td>A small network that decides, for each question, how much to trust each input (photo, text, location, weather).</td><td>Planned for paper 2.</td></tr>
 <tr><td>PBS, HPC</td><td>HPC: the college's high-performance computing cluster. PBS: the job queue system used to submit work to it.</td><td>All experiments.</td></tr>
-<tr><td>Research gap</td><td>Something the existing papers have not done or have done poorly, which a new study can address.</td><td>Gaps A to D on slide 5, each linked to an objective.</td></tr>
+<tr><td>Research gap</td><td>Something the existing papers have not done or have done poorly, which a new study can address.</td><td>Gaps A to D on slide 5.</td></tr>
 <tr><td>Mixture of experts (MoE)</td><td>A model with many small sub-networks ("experts"), of which only one or two are used for each word. More capacity for the same compute, but all experts must be kept in memory.</td><td>LLaVA-MoD [4] in the literature table.</td></tr>
 <tr><td>Preference distillation</td><td>The student is shown a better and a worse answer and learns which one the teacher prefers.</td><td>LLaVA-MoD [4]; possible later step.</td></tr>
 <tr><td>Pruning</td><td>Removing parts of a network that contribute little (for example whole channels), so the model becomes smaller and faster; accuracy drops and is often recovered by distillation.</td><td>YOLOv11-PKD [6] in the literature table; not used by us.</td></tr>
@@ -171,52 +174,56 @@ li { margin-bottom: 3pt; }
 <h2>Part D: Every number in the slides</h2>
 <table>
 <tr><th style="width:18%">Number</th><th>What it is</th><th style="width:12%">Slide</th></tr>
-<tr><td>85.9% / 28.7</td><td>Farm-LightSeek (base paper): yes/no accuracy / open F1, as reported in its paper.</td><td>4, 6, 9, 15</td></tr>
-<tr><td>89.3% / 30.8</td><td>Agri-LLaVA 7B, reported.</td><td>6, 9</td></tr>
-<tr><td>77.5/22.1, 81.1/27.3, 84.5/30.2</td><td>TinyLLaVA 2.7B, Mini-Gemini 2B, Qwen-VL-Chat 7B, as reported in the Farm-LightSeek paper.</td><td>9</td></tr>
-<tr><td>75.2% / 10.5</td><td>Our student before any training (zero-shot).</td><td>9</td></tr>
-<tr><td>87.7% / 41.8</td><td>Our student after plain fine-tuning, average of 3 seeds (± 1.5 / ± 1.0).</td><td>6, 9, 10, 14, 15</td></tr>
-<tr><td>92.2% / 47.9</td><td>Our teacher (Qwen2.5-VL-7B + LoRA), one run.</td><td>9, 12</td></tr>
-<tr><td>+13.1 F1</td><td>41.8 − 28.7: student above the base paper on open questions (about 46% higher). 11 points above Agri-LLaVA (41.8 − 30.8).</td><td>9</td></tr>
-<tr><td>0.9B / 8.3B</td><td>Student and teacher size in parameters.</td><td>7, 8, 9</td></tr>
+<tr><td>85.9% / 28.7</td><td>Farm-LightSeek (base paper): yes/no accuracy / open F1, as reported in its paper.</td><td>4, 6, 10, 16</td></tr>
+<tr><td>89.3% / 30.8</td><td>Agri-LLaVA 7B, reported.</td><td>6, 10</td></tr>
+<tr><td>77.5/22.1, 81.1/27.3, 84.5/30.2</td><td>TinyLLaVA 2.7B, Mini-Gemini 2B, Qwen-VL-Chat 7B, as reported in the Farm-LightSeek paper.</td><td>10</td></tr>
+<tr><td>75.2% / 10.5</td><td>Our student before any training (zero-shot).</td><td>10</td></tr>
+<tr><td>87.7% / 41.8</td><td>Our student after plain fine-tuning, average of 3 seeds (± 1.5 / ± 1.0).</td><td>6, 10, 11, 15, 16</td></tr>
+<tr><td>92.2% / 47.9</td><td>Our teacher (Qwen2.5-VL-7B + LoRA), one run.</td><td>10, 13</td></tr>
+<tr><td>+13.1 F1</td><td>41.8 − 28.7: student above the base paper on open questions (about 46% higher). 11 points above Agri-LLaVA (41.8 − 30.8).</td><td>10</td></tr>
+<tr><td>0.9B / 8.3B</td><td>Student and teacher size in parameters.</td><td>7, 9, 10</td></tr>
 <tr><td>16 GB</td><td>Approximate GPU memory for a 7B model (we measured 15.6 GB for the teacher).</td><td>3, 7</td></tr>
-<tr><td>1,839 / 385 / 102</td><td>Training questions / photos / pest and disease categories in the Agri-LLaVA VQA training set.</td><td>8, 14</td></tr>
-<tr><td>29,273</td><td>Instruction turns in the extra training data.</td><td>8, 14</td></tr>
-<tr><td>429 (206 + 223)</td><td>Official test questions: 206 yes/no, 223 open.</td><td>8</td></tr>
-<tr><td>771</td><td>AgMMU multiple-choice questions.</td><td>8, 13</td></tr>
-<tr><td>40 GB, 68 GPU-hours</td><td>One H100 slice; GPU time of the main training runs.</td><td>8</td></tr>
-<tr><td>87.2 / 40.5</td><td>Offline distillation with reverse KL (3 seeds).</td><td>10</td></tr>
-<tr><td>85.3 / 39.4, p = 0.005</td><td>Reverse KL + class weights, the method planned in advance; significantly worse on yes/no than plain fine-tuning.</td><td>10</td></tr>
-<tr><td>86.4–88.3 / 40.0–43.6</td><td>Range of the other six offline settings (forward, skew, skew-reverse KL, ± class weights), one seed each.</td><td>10</td></tr>
-<tr><td>88.2 / 42.2</td><td>On-policy distillation with all data (3 seeds); not significantly better.</td><td>10</td></tr>
-<tr><td>83.3 / 40.7 vs 89.1 / 44.3</td><td>With 20% of categories removed: plain fine-tuning vs on-policy distillation, scored on the remaining categories. p &lt; 0.001 (yes/no), p = 0.013 (open).</td><td>10</td></tr>
-<tr><td>30.0</td><td>Teacher's open F1 when trained on only 10% of the images; too weak to help.</td><td>10 (notes)</td></tr>
-<tr><td>0.88</td><td>AUROC of the student's confidence for spotting its own wrong answers (four scores: 0.86 to 0.89).</td><td>11, 15</td></tr>
-<tr><td>68.4 / 69.5 / 65.9</td><td>VQA score: student + 30% escalation / teacher for every question / random 30% escalation. 68.4 vs 69.5 not significant. Student alone: 64.3.</td><td>11</td></tr>
-<tr><td>30% / 70%</td><td>Share of questions sent to the teacher / answered on the farm.</td><td>7, 11, 15</td></tr>
-<tr><td>84%</td><td>Share of the student-to-teacher gap recovered at 30% escalation (random escalation recovers 30%).</td><td>11 (notes)</td></tr>
-<tr><td>15.6 GB, 0.13 s</td><td>Teacher GPU memory and median time per question.</td><td>12</td></tr>
-<tr><td>1.9 GB, 0.07 s</td><td>Student on GPU (BF16).</td><td>12, 15</td></tr>
-<tr><td>1.0 GB, 0.10 s</td><td>Student on GPU with 4-bit weights; accuracy not measured.</td><td>12, 15</td></tr>
-<tr><td>8–15×</td><td>15.6 / 1.9 ≈ 8 and 15.6 / 1.0 ≈ 15: how much less GPU memory the student needs.</td><td>12</td></tr>
-<tr><td>5.9 GB RAM, 11.8 s</td><td>Student on 4 CPU cores with 4 image tiles (88.8 / 43.6).</td><td>12</td></tr>
-<tr><td>5.3 s</td><td>Student on 4 CPU cores with 1 tile (88.3 / 42.3).</td><td>12</td></tr>
-<tr><td>8.7 GB RAM, 1.8 s</td><td>Student on CPU with 8-bit weights, 1 tile (83.0 / 33.8): too much loss.</td><td>12</td></tr>
-<tr><td>63.8%</td><td>Student on AgMMU before training.</td><td>13</td></tr>
-<tr><td>46–51%</td><td>Trained students on AgMMU (48.8, 46.3, 50.1).</td><td>13</td></tr>
-<tr><td>79.6% → 79.8%</td><td>Teacher on AgMMU before and after LoRA training: no forgetting.</td><td>13</td></tr>
-<tr><td>62.3%, 88.3 / 37.4</td><td>Student after WiSE-FT (α = 0.5): AgMMU / main test.</td><td>13</td></tr>
-<tr><td>59.9% / 38.1</td><td>Student trained with LoRA: forgets less, learns less.</td><td>13 (notes)</td></tr>
-<tr><td>87.7/34.5, 88.3/43.1, 69.6/5.4</td><td>Data study: VQA questions only 2 epochs, 5 epochs, instruction turns only. 5 epochs vs all data: p = 0.55 / 0.46. Only 88.3 / 43.1 is on the slide; 69.6 / 5.4 is in the notes.</td><td>14</td></tr>
-<tr><td>98.2% / 2.7%</td><td>phi-4 judge accepted 98.2% of correct answers and 2.7% of wrong ones.</td><td>14</td></tr>
-<tr><td>0.53</td><td>AUROC for detecting unseen diseases: chance level.</td><td>14</td></tr>
-<tr><td>8 pages, 11 tables, 4 figures, 29 references</td><td>Paper 1.</td><td>8, 18</td></tr>
-<tr><td>754 of 772</td><td>Paper 2 dataset: AgMMU questions that have 14 days of weather data.</td><td>16 (notes)</td></tr>
+<tr><td>1,839 / 385 / 102</td><td>Training questions / photos / pest and disease categories in the Agri-LLaVA VQA training set.</td><td>9, 15</td></tr>
+<tr><td>29,273</td><td>Instruction turns in the extra training data.</td><td>9, 15</td></tr>
+<tr><td>429 (206 + 223)</td><td>Official test questions: 206 yes/no, 223 open.</td><td>9</td></tr>
+<tr><td>771</td><td>AgMMU multiple-choice questions.</td><td>9, 14</td></tr>
+<tr><td>40 GB, 68 GPU-hours</td><td>One H100 slice; GPU time of the main training runs.</td><td>9</td></tr>
+<tr><td>87.2 / 40.5</td><td>Offline distillation with reverse KL (3 seeds).</td><td>11</td></tr>
+<tr><td>85.3 / 39.4, p = 0.005</td><td>Reverse KL + class weights, the method planned in advance; significantly worse on yes/no than plain fine-tuning.</td><td>11</td></tr>
+<tr><td>86.4–88.3 / 40.0–43.6</td><td>Range of the other six offline settings (forward, skew, skew-reverse KL, ± class weights), one seed each.</td><td>11</td></tr>
+<tr><td>88.2 / 42.2</td><td>On-policy distillation with all data (3 seeds); not significantly better.</td><td>11</td></tr>
+<tr><td>83.3 / 40.7 vs 89.1 / 44.3</td><td>With 20% of categories removed: plain fine-tuning vs on-policy distillation, scored on the remaining categories. p &lt; 0.001 (yes/no), p = 0.013 (open).</td><td>11</td></tr>
+<tr><td>30.0</td><td>Teacher's open F1 when trained on only 10% of the images; too weak to help.</td><td>11 (notes)</td></tr>
+<tr><td>0.88</td><td>AUROC of the student's confidence for spotting its own wrong answers (four scores: 0.86 to 0.89).</td><td>12, 16</td></tr>
+<tr><td>68.4 / 69.5 / 65.9</td><td>VQA score: student + 30% escalation / teacher for every question / random 30% escalation. 68.4 vs 69.5 not significant. Student alone: 64.3.</td><td>12</td></tr>
+<tr><td>30% / 70%</td><td>Share of questions sent to the teacher / answered on the farm.</td><td>7, 12, 16</td></tr>
+<tr><td>84%</td><td>Share of the student-to-teacher gap recovered at 30% escalation (random escalation recovers 30%).</td><td>12 (notes)</td></tr>
+<tr><td>15.6 GB, 0.13 s</td><td>Teacher GPU memory and median time per question.</td><td>13</td></tr>
+<tr><td>1.9 GB, 0.07 s</td><td>Student on GPU (BF16).</td><td>13, 16</td></tr>
+<tr><td>1.0 GB, 0.10 s</td><td>Student on GPU with 4-bit weights; accuracy not measured.</td><td>13, 16</td></tr>
+<tr><td>8–15×</td><td>15.6 / 1.9 ≈ 8 and 15.6 / 1.0 ≈ 15: how much less GPU memory the student needs.</td><td>13</td></tr>
+<tr><td>5.9 GB RAM, 11.8 s</td><td>Student on 4 CPU cores with 4 image tiles (88.8 / 43.6).</td><td>13</td></tr>
+<tr><td>5.3 s</td><td>Student on 4 CPU cores with 1 tile (88.3 / 42.3).</td><td>13</td></tr>
+<tr><td>8.7 GB RAM, 1.8 s</td><td>Student on CPU with 8-bit weights, 1 tile (83.0 / 33.8): too much loss.</td><td>13</td></tr>
+<tr><td>63.8%</td><td>Student on AgMMU before training.</td><td>14</td></tr>
+<tr><td>46–51%</td><td>Trained students on AgMMU (48.8, 46.3, 50.1).</td><td>14</td></tr>
+<tr><td>79.6% → 79.8%</td><td>Teacher on AgMMU before and after LoRA training: no forgetting.</td><td>14</td></tr>
+<tr><td>62.3%, 88.3 / 37.4</td><td>Student after WiSE-FT (α = 0.5): AgMMU / main test.</td><td>14</td></tr>
+<tr><td>59.9% / 38.1</td><td>Student trained with LoRA: forgets less, learns less.</td><td>14 (notes)</td></tr>
+<tr><td>87.7/34.5, 88.3/43.1, 69.6/5.4</td><td>Data study: VQA questions only 2 epochs, 5 epochs, instruction turns only. 5 epochs vs all data: p = 0.55 / 0.46. Only 88.3 / 43.1 is on the slide; 69.6 / 5.4 is in the notes.</td><td>15</td></tr>
+<tr><td>98.2% / 2.7%</td><td>phi-4 judge accepted 98.2% of correct answers and 2.7% of wrong ones.</td><td>15</td></tr>
+<tr><td>0.53</td><td>AUROC for detecting unseen diseases: chance level.</td><td>15</td></tr>
+<tr><td>8 pages, 11 tables, 4 figures, 29 references</td><td>The paper: 8 pages is on the slide; tables, figures and references are in the notes.</td><td>19</td></tr>
+<tr><td>754 of 772</td><td>Paper 2 dataset: AgMMU questions that have 14 days of weather data.</td><td>17 (notes)</td></tr>
 <tr><td>~400k, 221</td><td>Farm-LightSeek training samples and pest and disease types.</td><td>4</td></tr>
 <tr><td>6B; 2,498 images, 141 classes</td><td>LLMI-CDP model size and its own dataset.</td><td>4</td></tr>
 <tr><td>48; 38</td><td>Plant species in DGPlant48 [6]; classes in PlantVillage [9].</td><td>4</td></tr>
 <tr><td>4,459</td><td>Field images in the pest fusion study [8]: 3,249 colour + 1,210 thermal.</td><td>4</td></tr>
-<tr><td>2014–2026</td><td>Years of the cited papers; the literature review papers are from 2024 to 2026.</td><td>4, 17</td></tr>
+<tr><td>2014–2026</td><td>Years of the cited papers; the literature review papers are from 2024 to 2026.</td><td>4, 18</td></tr>
+<tr><td>Rank 64; 2 epochs</td><td>LoRA rank of the teacher; both models trained for 2 epochs.</td><td>8</td></tr>
+<tr><td>634M; 2×10⁻⁵</td><td>Trained parameters of the student (connector + language model); its learning rate.</td><td>8</td></tr>
+<tr><td>Top 64</td><td>Teacher word probabilities stored per position for offline distillation (401 MB in all).</td><td>8</td></tr>
+<tr><td>Half and half</td><td>WiSE-FT mixing ratio α = 0.5.</td><td>8, 14</td></tr>
 </table>
 
 <h2>Part E: The 17 references</h2>
@@ -238,7 +245,7 @@ li { margin-bottom: 3pt; }
 <h3>[8] Liu et al., Pest fusion (Insects 2025)</h3>
 <p>Pest detection from colour and thermal images plus temperature, humidity and light sensors; the sensor readings decide which camera to trust (for example thermal in low light). Own field data from two regions of China: 3,249 colour and 1,210 thermal images and about 1.4 million sensor readings. 88.0% mAP50, 25.7 images per second on a Jetson Xavier. The closest to the "adaptive" idea, but it has no language model and cannot explain or advise.</p>
 <h3>[9] Dong et al., Plant disease anomaly detection (Smart Agricultural Technology 2024)</h3>
-<p>Uses CLIP with visually guided prompt tuning to reject diseases not seen in training. Built from PlantVillage (54,309 images, 38 classes) with some classes treated as unknown. AUROC 99.85% with all data, 93.81% with two photos per class. This is the idea behind our escalation; our own confidence score does not detect unseen diseases (0.53), which is why paper 3 works on it.</p>
+<p>Uses CLIP with visually guided prompt tuning to reject diseases not seen in training. Built from PlantVillage (54,309 images, 38 classes) with some classes treated as unknown. AUROC 99.85% with all data, 93.81% with two photos per class. This is the idea behind our escalation; our own confidence score does not detect unseen diseases (0.53), which is why it is part of the future work.</p>
 <h3>[10] Wang et al., Agri-LLaVA (arXiv 2024)</h3>
 <p>A 7B agricultural VLM and the VQA benchmark we test on (pests and diseases, yes/no and open questions). Its scoring code is the one we used unchanged, which makes our numbers comparable.</p>
 <h3>[11] Gauba et al., AgMMU (arXiv 2025)</h3>

@@ -35,25 +35,27 @@ transfer: full FT makes the student forget (63.8 → 46–51%); WiSE-FT α=0.5 r
   (`literature/papers/01_Farm-LightSeek_IEEE-IoT-Mag_2025_BASE.pdf`); source is a private Claude Doc
   (https://claude.ai/artifact/CvssD8YgCP7GADwJACTQRJ), exported to PDF.
 - `presentation/exports/` — PDF of both decks (rebuilt 2026-12-07 from the deck sources with headless Chrome, for the Tuesday 2026-12-08 college presentation); the `.pptx` there is still the old 24 Nov export (old cover) — download a fresh PPTX from the live deck (Share › Export) when needed.
-- `presentation/deck/` — source of the 19-slide presentation for the college review on 2026-12-08 (HTML sections,
+- `presentation/deck/` — source of the 20-slide presentation for the college review on 2026-12-08 (HTML sections,
   order in `deck.json`). It upgrades the Phase I synopsis review. Structure (asked for by the reviewers, 2026-12-07,
   kept to few slides): cover, outline, introduction + motivation, literature review table (paper/year, objective,
-  technique, dataset, limitation; the 10 papers of `literature/Literature Review 10 Papers`), research gaps A–D
-  linked to the 4 synopsis objectives (wording unchanged) with status, base paper limitations and how we addressed
-  them, proposed framework, work done + setup, results (comparison, distillation, escalation, cost, AgMMU, extra
-  checks incl. the data study), summary vs base paper, future work, references (17, numbered by first use; [1]–[9] =
-  literature review), publication, thank you. Wording is plain sentences; design copies the synopsis deck (grey
-  #F3F2F2 background, Arial, navy rule under titles, plain tables). Cover and thank-you slide (class `college`) copy
+  technique, dataset, limitation; the 10 papers of `literature/Literature Review 10 Papers`), research gaps A–D and
+  the 4 approved objectives with status (no gap column, no "from the synopsis" label — user request), base paper
+  limitations and how we addressed them, proposed framework, methodology (method used for each result, from the
+  paper's Method/Setup sections), experimental setup, results (comparison, distillation, escalation, cost, AgMMU,
+  extra checks incl. the data study), summary vs base paper, future work as plain points (no paper numbers, no
+  queue/status), references (17, numbered by first use; [1]–[9] = literature review), publication (paper 1 only),
+  thank you. Wording is plain sentences. Style (user, 2026-12-07): white background, black text and lines, Arial;
+  light blue (#DDEBF7) only for table header rows. Cover and thank-you slide (class `college`) copy
   the NITJ front page of `~/Documents/presentation/Synopsis Review final.pptx`. The live deck is a private Claude
   Slides artifact (https://claude.ai/artifact/8QCCvQczCRaiGyDY3e2UeY); its two figures are
   `agrivlm/paper/generated/` figures uploaded as artifact assets.
 - `presentation/prep/` — speaker preparation for the 2026-12-08 presentation: `Progress_Presentation_Prep.html`
   (source; updated copy of `synopsis/Synopsis_Review_Prep.docx`) → `.docx` via `python3 make_docx.py` (stdlib only;
   macOS textutil drops tables in .docx) and `.pdf` via headless Chrome print. Parts: checks before presenting, script
-  per slide (19, with short-deck numbers), terms, every number, the 17 references, 25 likely Q&As, one-page crib.
+  per slide (20, with short-deck numbers), terms, every number, the 17 references, 25 likely Q&As, one-page crib.
   Copies in `progress report/`.
-- `presentation/deck-short/` — 15-slide subset of the same deck (same CSS and slide files; no limitations, setup,
-  extra-checks or publication slide — paper 1 status is the first row of "Future work and publication"),
+- `presentation/deck-short/` — 16-slide subset of the same deck (same CSS and slide files; no limitations, setup,
+  extra-checks or publication slide — the paper's status is under "Future work and publication"),
   live at https://claude.ai/artifact/6TpCxuCndVbJt8oHq9jjMw (private).
 - `docs/NEXT_PAPERS.md` — designs for papers 2–4 (cross-modal context fusion, open-set detection, adaptive compute).
 

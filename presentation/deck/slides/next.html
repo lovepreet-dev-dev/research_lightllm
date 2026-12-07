@@ -1,13 +1,12 @@
 <section id="next">
 <h2 class="title">Future work</h2>
-<table class="tbl l">
-<tr class="head"><th style="width:64%">Task</th><th style="width:36%">Status</th></tr>
-<tr><td>Further checks for paper 1: tests on unseen disease categories with two more data splits, and retrieval baselines (RAG and RAFT)</td><td>Running on the HPC; first split done</td></tr>
-<tr><td>Paper 2: combine the photo, the farmer's text, location and weather, with a learned gate that decides which input to trust. This completes the cross-modal part of the thesis title.</td><td>Started: dataset built, first experiment queued</td></tr>
-<tr><td>Paper 3: detect new diseases that were not in the training data and flag them for an expert</td><td>Planned</td></tr>
-<tr><td>Speed test on a real low-cost device, for example a Jetson board</td><td>To do</td></tr>
-<tr><td>Thesis chapters written from the papers</td><td>After paper 2</td></tr>
-</table>
+<ul class="pts">
+<li>Test the method on more data splits with unseen disease categories, and compare it with retrieval-based methods (RAG and RAFT).</li>
+<li>Add the farmer's location and recent weather to the photo and the question, with a learned gate that decides how much to trust each input. This completes the cross-modal part of the framework.</li>
+<li>Detect diseases that were not in the training data and flag them for an expert.</li>
+<li>Run the student on a real low-cost device, such as a Jetson board, and measure its memory and speed.</li>
+<li>Evaluate the complete framework end to end and write the thesis.</li>
+</ul>
 <div class="foot"><span>Lovepreet Sharma, M.Tech (Data Analytics), NIT Jalandhar</span><span class="pg"></span></div>
-<aside>The paper 2 dataset (AgMMU-Ctx) joins AgMMU questions with the county location and 14 days of historical weather; 754 of 772 questions have weather data. On the first new data split, on-policy distillation gave 89.2% / 42.2 F1 against 87.6% / 41.7 for plain fine-tuning on the seen categories, a smaller gain than on the first split.</aside>
+<aside>Status, if asked: the extra data splits and the RAG/RAFT runs are on the HPC (the first split is done: on-policy 89.2% / 42.2 F1 against 87.6% / 41.7 for plain fine-tuning on the seen categories). For the weather and location work, a dataset (AgMMU-Ctx) is built: AgMMU questions joined with the county location and 14 days of historical weather; 754 of 772 questions have weather data.</aside>
 </section>
