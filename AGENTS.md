@@ -40,8 +40,8 @@ transfer: full FT makes the student forget (63.8 → 46–51%); WiSE-FT α=0.5 r
   kept to few slides): cover, outline, introduction + motivation, literature review table (paper/year, objective,
   technique, dataset, limitation; the 10 papers of `literature/Literature Review 10 Papers`), research gaps A–D and
   the 4 approved objectives with status (no gap column, no "from the synopsis" label — user request), base paper
-  limitations and how we addressed them, proposed framework, methodology (method used for each result, from the
-  paper's Method/Setup sections), experimental setup, results (comparison, distillation, escalation, cost, AgMMU,
+  limitations and how we addressed them, proposed framework, methodology (numbered steps in plain sentences, one per method, from the
+  paper's Method/Setup sections; result slides no longer repeat the method text), experimental setup, results (comparison, distillation, escalation, cost, AgMMU,
   extra checks incl. the data study), summary vs base paper, future work as plain points (no paper numbers, no
   queue/status), references (17, numbered by first use; [1]–[9] = literature review), publication (paper 1 only),
   thank you. Wording is plain sentences. Style (user, 2026-12-07): white background, black text and lines, Arial;
@@ -56,7 +56,7 @@ transfer: full FT makes the student forget (63.8 → 46–51%); WiSE-FT α=0.5 r
   per slide (20, with short-deck numbers), terms, every number, the 17 references, 25 likely Q&As, one-page crib.
   Copies in `progress report/`.
 - `presentation/deck-short/` — 16-slide subset of the same deck (same CSS and slide files; no limitations, setup,
-  extra-checks or publication slide — the paper's status is under "Future work and publication"),
+  extra-checks or publication slide; future work is plain points),
   live at https://claude.ai/artifact/6TpCxuCndVbJt8oHq9jjMw (private).
 - `docs/NEXT_PAPERS.md` — designs for papers 2–4 (cross-modal context fusion, open-set detection, adaptive compute).
 
