@@ -46,7 +46,8 @@ transfer: full FT makes the student forget (63.8 → 46–51%); WiSE-FT α=0.5 r
   queue/status), references (17, numbered by first use; [1]–[9] = literature review), publication (paper 1 only),
   thank you. Wording is plain sentences. Style (user, 2026-12-07): white background, black text and lines, Arial;
   light blue (#DDEBF7) only for table header rows. Cover and thank-you slide (class `college`) copy
-  the NITJ front page of `~/Documents/presentation/Synopsis Review final.pptx`. The live deck is a private Claude
+  the layout of the NITJ front page of `~/Documents/presentation/Synopsis Review final.pptx`, but on white and without
+  its coloured corner circles (user, 2026-12-07). The live deck is a private Claude
   Slides artifact (https://claude.ai/artifact/8QCCvQczCRaiGyDY3e2UeY); its two figures are
   `agrivlm/paper/generated/` figures uploaded as artifact assets.
 - `presentation/prep/` — speaker preparation for the 2026-12-08 presentation: `Progress_Presentation_Prep.html`
