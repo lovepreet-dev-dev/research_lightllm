@@ -55,8 +55,10 @@ transfer: full FT makes the student forget (63.8 → 46–51%); WiSE-FT α=0.5 r
   macOS textutil drops tables in .docx) and `.pdf` via headless Chrome print. Parts: checks before presenting, script
   per slide (20, with short-deck numbers), terms, every number, the 17 references, 25 likely Q&As, one-page crib.
   Copies in `progress report/`.
-- `presentation/deck-short/` — 16-slide subset of the same deck (same CSS and slide files; no limitations, setup,
-  extra-checks or publication slide; future work is plain points),
+- `presentation/deck-short/` — **the deck the user presents from; since 2026-12-07 evening only this deck is edited
+  (user: "from now work on small ppt only"); the long deck is frozen.** 17 slides: same CSS and most slide files, no
+  limitations, setup, extra-checks or publication slide; methodology in two slides (`method1`, `method2`: small flow
+  diagram + numbered steps, written to be easy to explain); future work is plain points,
   live at https://claude.ai/artifact/6TpCxuCndVbJt8oHq9jjMw (private).
 - `docs/NEXT_PAPERS.md` — designs for papers 2–4 (cross-modal context fusion, open-set detection, adaptive compute).
 

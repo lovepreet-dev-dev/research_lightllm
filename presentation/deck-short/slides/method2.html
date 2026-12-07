@@ -1,0 +1,20 @@
+<section id="method2">
+<h2 class="title">Methodology (2 of 2): using and checking the student</h2>
+<div class="flow mflow">
+<div class="step"><h3>Student answers</h3><p>On the farm device</p></div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="step"><h3>Confidence score</h3><p>From the probability of each word it writes</p></div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="step"><h3>Below threshold?</h3><p>Threshold fixed on a calibration set</p></div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="step"><h3>Teacher answers</h3><p>Only for the uncertain questions</p></div>
+</div>
+<ol class="msteps" start="4">
+<li><b>Confidence and escalation.</b> The student's word probabilities give a confidence score at no extra cost. Questions below the threshold are sent to the teacher.</li>
+<li><b>Memory and speed.</b> GPU memory and time per question for both models; the student also on a 4-core CPU, with 1 or 4 image tiles and with 4-bit and 8-bit weights.</li>
+<li><b>Fixing forgetting.</b> WiSE-FT [17]: the original and fine-tuned student weights are averaged half and half, with no extra training.</li>
+<li><b>Evaluation.</b> The official 429 test questions [10] (same as the base paper), 3 seeds, paired bootstrap tests and an independent AI judge; AgMMU [11] as a second test of real farmer questions.</li>
+</ol>
+<div class="foot"><span>Lovepreet Sharma, M.Tech (Data Analytics), NIT Jalandhar</span><span class="pg"></span></div>
+<aside>Four confidence scores were compared: the mean word probability, the lowest word probability, one minus the mean entropy, and a score that uses the yes/no probability for closed questions. The calibration set is separate from the test set. Settings were chosen on a validation split (15% of the training images).</aside>
+</section>

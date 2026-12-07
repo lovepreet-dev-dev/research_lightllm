@@ -1,0 +1,19 @@
+<section id="method1">
+<h2 class="title">Methodology (1 of 2): training the teacher and the student</h2>
+<div class="flow mflow">
+<div class="step"><h3>Training data</h3><p>1,839 benchmark questions and 29,273 instruction turns</p></div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="step"><h3>Teacher</h3><p>Qwen2.5-VL-7B, fine-tuned with LoRA</p></div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="step"><h3>Teacher's answers</h3><p>Word probabilities stored once</p></div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="step"><h3>Student</h3><p>InternVL3-1B, fine-tuned or distilled</p></div>
+</div>
+<ol class="msteps">
+<li><b>Train the teacher.</b> Qwen2.5-VL-7B [13] is fine-tuned with LoRA [14] (rank 64, 2 epochs). Only small added matrices are trained, so the 8.3B model fits on one 40 GB GPU slice.</li>
+<li><b>Train the student by plain fine-tuning.</b> InternVL3-1B [12] learns from the correct answers for 2 epochs. Its connector and language model (634 million parameters) are trained; the image encoder stays frozen. This gives our main result.</li>
+<li><b>Train the student by distillation [15].</b> Offline: the student learns to match the teacher's stored word probabilities (four kinds of KL divergence [2, 3], with and without extra weight for rare diseases). On-policy [16]: the student writes its own answers and the teacher scores them.</li>
+</ol>
+<div class="foot"><span>Lovepreet Sharma, M.Tech (Data Analytics), NIT Jalandhar</span><span class="pg"></span></div>
+<aside>Say: the teacher is the large, accurate model; the student is the small model for the farm. The teacher's probabilities are stored once (top 64 words at each position, 401 MB) because the two models do not fit on the GPU together. Plain fine-tuning and distillation are compared on the next results slides.</aside>
+</section>

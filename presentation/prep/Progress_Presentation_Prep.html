@@ -22,7 +22,7 @@ li { margin-bottom: 3pt; }
 <body>
 
 <h1>Progress Presentation (M.Tech Dissertation, Phase I): Speaker Preparation</h1>
-<p class="small">For the presentation on Tuesday, 8 December 2026. Long deck: 20 slides (<a href="https://claude.ai/artifact/8QCCvQczCRaiGyDY3e2UeY">link</a>, PDF in presentation/exports). Short deck: 16 slides (<a href="https://claude.ai/artifact/6TpCxuCndVbJt8oHq9jjMw">link</a>).</p>
+<p class="small">For the presentation on Tuesday, 8 December 2026. Long deck: 20 slides (<a href="https://claude.ai/artifact/8QCCvQczCRaiGyDY3e2UeY">link</a>, PDF in presentation/exports). Short deck: 17 slides (the one to present from) (<a href="https://claude.ai/artifact/6TpCxuCndVbJt8oHq9jjMw">link</a>).</p>
 <p>This file is an updated copy of <b>synopsis/Synopsis_Review_Prep.docx</b>, the preparation file for the synopsis review. It keeps the same structure. The explanations that still apply (Farm-LightSeek, knowledge distillation, LoRA, MiniLLM and DistiLLM) are kept in shorter form. Everything else is new, because the slides now cover the work done since the synopsis review. The term explanations are adapted from Part I of reports/Complete_Report_Concepts_and_Work. Every number was checked against the paper's generated tables (agrivlm/paper/generated) and the saved results.</p>
 <p>On 7 December the decks were rearranged to the structure asked for in the review: introduction, literature review table (year, objective, technique, dataset, limitation), research gaps A to D and the objectives with their status, proposed framework, methodology (the methods used to get each result), results, future work as plain points, references and publication. The slides now use a white background and black text, with light blue only in table header rows. The long deck has 20 slides and the short deck 16.</p>
 <p>Contents: Part A, checks before you present. Part B, what to say on each slide. Part C, the terms used in the slides. Part D, every number in the slides. Part E, the 17 references. Part F, likely questions and answers. Part G, a one-page crib.</p>
@@ -51,11 +51,11 @@ li { margin-bottom: 3pt; }
 <h3>A5. Things to have ready</h3>
 <ul>
 <li>The PPTX in presentation/exports is the old 24 November file. If you present from PowerPoint, export a new one from the deck (Share, Export, PPTX), or present from the PDF.</li>
-<li>Timing: about 20 minutes for the long deck (roughly 1 minute per slide, more on slides 4, 5, 8, 10, 12 and 16). The short deck takes about 12 minutes.</li>
+<li>Timing: about 20 minutes for the long deck (roughly 1 minute per slide, more on slides 4, 5, 8, 10, 12 and 16). The short deck (17 slides) takes about 13 minutes.</li>
 </ul>
 
 <h2>Part B: What to say on each slide</h2>
-<p class="small">Slide numbers are for the long deck (20 slides); [short n] gives the slide number in the short deck (16 slides), and [long only] marks slides that are not in the short deck. The shaded text is a suggested script in plain words. You do not need to read it word for word. The speaker notes inside the deck repeat the key points.</p>
+<p class="small">Slide numbers are for the long deck (20 slides); [short n] gives the slide number in the short deck (17 slides), and [long only] marks slides that are not in the short deck. The shaded text is a suggested script in plain words. You do not need to read it word for word. The speaker notes inside the deck repeat the key points.</p>
 
 <h3>Slide 1. Cover [short 1]</h3>
 <p class="say">Good morning. I am Lovepreet Sharma, M.Tech Data Analytics, working under Dr. Jaspal Kaur Saini. My dissertation is on developing a lightweight LLM framework with cross-modal adaptive monitoring for plant disease detection. In the synopsis review I presented the problem and the plan. Today I will show the work done since then, which has become a conference paper.</p>
@@ -78,44 +78,47 @@ li { margin-bottom: 3pt; }
 <h3>Slide 7. Proposed framework [short 6]</h3>
 <p class="say">The farmer takes a photo and types a question. The small student model answers on the farm device and gives a confidence score for its own answer. If it is confident, its answer is shown. If not, the question goes to the teacher in the cloud. The student is InternVL3-1B with 0.9 billion parameters; its language part is the same as the base paper's, which keeps the comparison fair. The teacher is Qwen2.5-VL-7B adapted with LoRA, 8.3 billion parameters. As the next step, the student will also use the location and recent weather, with a learned gate; that completes the cross-modal part of the framework.</p>
 
-<h3>Slide 8. Methodology: how the results were obtained [short 7]</h3>
+<h3>Slide 8. Methodology: how the results were obtained [short 7 and 8]</h3>
 <p class="say">This slide shows how each result was obtained. First, the teacher, Qwen2.5-VL-7B, was fine-tuned with LoRA at rank 64 for two epochs. Second, the student, InternVL3-1B, was fully fine-tuned on the same data: the connector and the language model are trained, 634 million parameters, and the image encoder is frozen. This gives our main result. Third, for distillation the teacher was run once and its top 64 word probabilities were stored, because both models do not fit on one GPU slice together. The student learned to match them with four kinds of KL divergence, with and without extra weight for rare diseases. In on-policy distillation the student writes its own answers and the teacher scores them. Fourth, the confidence score comes from the probabilities of the words the student writes; a threshold fixed on a separate calibration set decides which questions go to the teacher. Fifth, we measured memory and speed on the GPU and on a 4-core CPU. Sixth, to fix forgetting we averaged the original and the fine-tuned student weights half and half, which is called WiSE-FT.</p>
+<p class="small">In the short deck the methodology is split into two slides, each with a small flow diagram on top. Use this script there.</p>
+<p class="say"><b>Short slide 7, training the teacher and the student.</b> Follow the boxes from left to right. The training data trains the teacher, Qwen2.5-VL-7B, with LoRA: only small added matrices are trained, so the 8-billion-parameter model fits on one GPU slice. The teacher's word probabilities are stored once, because the two models do not fit on the GPU together. Then the student, InternVL3-1B, is trained in two ways. In plain fine-tuning it learns from the correct answers; the connector and language model are trained and the image encoder is frozen, and this gives our main result. In distillation it learns to match the teacher's stored probabilities, with four kinds of KL divergence; in the on-policy version it writes its own answers and the teacher scores them.</p>
+<p class="say"><b>Short slide 8, using and checking the student.</b> Again follow the boxes. The student answers on the farm device, and from the probability of each word it writes we get a confidence score at no extra cost. If the score is below a threshold, fixed on a separate calibration set, the question goes to the teacher. We then measured memory and speed on GPU and on a 4-core CPU, fixed forgetting with WiSE-FT, which averages the original and fine-tuned weights half and half, and evaluated everything on the official 429 test questions with three seeds, significance tests and an AI judge, plus AgMMU as a second test.</p>
 
 <h3>Slide 9. Experimental setup [long only]</h3>
 <p class="say">We used the Agri-LLaVA benchmark: 1,839 training questions on 385 photos covering 102 pest and disease types, plus about 29 thousand instruction turns. The test set is the official 429 questions, the same as the base paper, scored with the benchmark's own code, and open answers were also re-marked by an independent AI judge. AgMMU, 771 real farmer questions, is a second test we never trained on. Everything ran on one 40 GB slice of the college H100, about 68 GPU-hours in total. Each main result is the average of three runs with a paired bootstrap test, and settings were chosen on a separate validation split.</p>
 
-<h3>Slide 10. Results: comparison with published systems [short 8]</h3>
+<h3>Slide 10. Results: comparison with published systems [short 9]</h3>
 <p class="say">The top rows are published systems. The base paper has 85.9% and 28.7 F1; the 7B Agri-LLaVA has 89.3% and 30.8. Before training, our student scores only 10.5 F1. After fine-tuning it reaches 87.7% and 41.8 F1, which is 13.1 points above the base paper and 11 points above the 7B Agri-LLaVA, with a model of under one billion parameters. The teacher is the best overall at 92.2% and 47.9, but it needs about 16 GB of memory.</p>
 
-<h3>Slide 11. Results: knowledge distillation [short 9]</h3>
+<h3>Slide 11. Results: knowledge distillation [short 10]</h3>
 <p class="say">We tested whether learning from the teacher helps the student. With all the training data it does not: no distillation method was significantly better than plain fine-tuning, and the method we had planned in advance was even slightly worse on yes/no questions. But when we removed 20% of the disease categories from training, so that labelled data was limited, on-policy distillation helped clearly: yes/no accuracy went from 83.3% to 89.1%. So distillation is useful when data is scarce, not when enough data is available. We report this negative result as it is.</p>
 
-<h3>Slide 12. Results: confidence check and escalation [short 10]</h3>
+<h3>Slide 12. Results: confidence check and escalation [short 11]</h3>
 <p class="say">The student's confidence comes from the probabilities of the words it writes, so it costs nothing extra. It separates right from wrong answers well, with an AUROC of 0.88. If we send the 30% least confident questions to the teacher, the overall score is 68.4. Using the teacher for every question gives 69.5, and the difference is not significant. Sending a random 30% gives only 65.9. So the farm device answers 70% of questions alone, and the overall quality stays close to the large model's. The graph shows this for every share of questions from 0 to 100%.</p>
 
-<h3>Slide 13. Results: memory and speed [short 11]</h3>
+<h3>Slide 13. Results: memory and speed [short 12]</h3>
 <p class="say">The teacher needs 15.6 GB of GPU memory. The student needs 1.9 GB, or 1.0 GB with 4-bit weights, which is 8 to 15 times less. On a normal 4-core CPU without a GPU, the student takes about 12 seconds per question with 4 image tiles and 5.3 seconds with one tile, with almost the same accuracy. 8-bit on the CPU is faster but loses too much accuracy. The base paper reported none of these numbers.</p>
 
-<h3>Slide 14. Results: real farmer questions, AgMMU [short 12]</h3>
+<h3>Slide 14. Results: real farmer questions, AgMMU [short 13]</h3>
 <p class="say">On AgMMU, built from real farmer questions, the untrained student scores 63.8%. After our fine-tuning it falls to between 46 and 51%: it became better at the benchmark but forgot part of its general farm knowledge. The teacher, trained with LoRA, did not forget. To fix this we averaged the weights of the original and the fine-tuned student, half and half. This method is called WiSE-FT and needs no extra training. AgMMU accuracy returns to 62.3%, while the main test stays at 88.3% and 37.4 F1, still well above the base paper.</p>
 
 <h3>Slide 15. Additional checks, and methods that did not help [long only]</h3>
 <p class="say">First, a study done in December: training only on the 1,839 benchmark questions gives the same result as training on all the data, so the improvement over the base paper comes from the stronger student model and the in-domain questions, not from the large instruction set. Second, because F1 only counts matching words, an independent AI model, phi-4, re-marked all open answers. It accepted 98.2% of correct answers and only 2.7% of wrong ones, and every conclusion stayed the same. On the right are ideas that did not help, which we also report: more image tiles, training the image encoder, a learned router, and LoRA for the student. The confidence score also cannot detect diseases never seen in training, which is part of the future work.</p>
 
-<h3>Slide 16. Summary: base paper and our work compared [short 13]</h3>
+<h3>Slide 16. Summary: base paper and our work compared [short 14]</h3>
 <p class="say">To summarise: with the same language model as the base paper, our student is higher on both yes/no and open questions. We tested distillation fairly, ran every result three times with significance tests, added a confidence check so that only uncertain questions go to the cloud, measured memory and speed, and tested on real farmer questions. The base paper does none of these.</p>
 
-<h3>Slide 17. Future work [short 14]</h3>
+<h3>Slide 17. Future work [short 15]</h3>
 <p class="say">These are the next steps. First, test the method on more data splits with unseen disease categories, and compare it with retrieval-based methods, RAG and RAFT. Second, add the farmer's location and recent weather to the photo and the question, with a learned gate that decides how much to trust each input; this completes the cross-modal part of the framework. Third, detect diseases that were not in the training data and flag them for an expert. Fourth, run the student on a real low-cost device such as a Jetson board. Finally, evaluate the complete framework end to end and write the thesis.</p>
 <p class="small">The short deck has no publication slide. If asked, say the paper is written and will be submitted after supervisor review and choice of venue. If asked about progress: the extra data splits and RAG/RAFT runs are on the HPC, and the weather and location dataset is built.</p>
 
-<h3>Slide 18. References [short 15]</h3>
+<h3>Slide 18. References [short 16]</h3>
 <p class="say">These are the works cited in the slides. References 1 to 9 are the papers of the literature review. The full list of 29 references is in the paper.</p>
 
 <h3>Slide 19. Publication [long only]</h3>
 <p class="say">Our paper, titled "Know When to Ask", is written: eight pages in IEEE conference format, with you as co-author. An anonymous version for review and a named version are ready. It will be submitted after your review and once we choose the venue, so it is not yet under review. Every number in the paper is produced by a script from the saved results, and the code will be made public after acceptance.</p>
 
-<h3>Slide 20. Thank you [short 16]</h3>
+<h3>Slide 20. Thank you [short 17]</h3>
 <p class="say">Thank you. I am happy to take questions and suggestions.</p>
 
 <h2>Part C: Terms used in the slides</h2>
