@@ -34,21 +34,26 @@ transfer: full FT makes the student forget (63.8 → 46–51%); WiSE-FT α=0.5 r
   supervisor): plain-language novelty of paper 1 vs the base paper Farm-LightSeek
   (`literature/papers/01_Farm-LightSeek_IEEE-IoT-Mag_2025_BASE.pdf`); source is a private Claude Doc
   (https://claude.ai/artifact/CvssD8YgCP7GADwJACTQRJ), exported to PDF.
-- `presentation/exports/` — PDF of both decks (rebuilt 2026-12-06 from the deck sources with headless Chrome, for the Tuesday 2026-12-08 college presentation); the `.pptx` there is still the old 24 Nov export (old cover) — download a fresh PPTX from the live deck (Share › Export) when needed.
-- `presentation/deck/` — source of the 21-slide presentation for the college review on 2026-12-08 (HTML sections,
-  order in `deck.json`). Rebuilt 2026-12-07 at the user's request: it is an upgrade of the Phase I synopsis review,
-  so it covers only the work done since then (paper 1): recap, motivation, base paper limitations and how we
-  addressed them, work done, results, comparison, paper status, future work. Old intro/background/literature
-  slides were dropped. Wording is plain sentences (no catchy lead-ins or question titles); design copies the
-  synopsis deck (grey #F3F2F2 background, Arial, navy rule under titles, plain tables, no stat tiles). Cover and
-  thank-you slide (class `college`) copy the NITJ front page of `~/Documents/presentation/Synopsis Review final.pptx`.
-  The live deck is a private Claude Slides artifact (https://claude.ai/artifact/8QCCvQczCRaiGyDY3e2UeY); its two
-  figures are `agrivlm/paper/generated/` figures uploaded as artifact assets.
+- `presentation/exports/` — PDF of both decks (rebuilt 2026-12-07 from the deck sources with headless Chrome, for the Tuesday 2026-12-08 college presentation); the `.pptx` there is still the old 24 Nov export (old cover) — download a fresh PPTX from the live deck (Share › Export) when needed.
+- `presentation/deck/` — source of the 19-slide presentation for the college review on 2026-12-08 (HTML sections,
+  order in `deck.json`). It upgrades the Phase I synopsis review. Structure (asked for by the reviewers, 2026-12-07,
+  kept to few slides): cover, outline, introduction + motivation, literature review table (paper/year, objective,
+  technique, dataset, limitation; the 10 papers of `literature/Literature Review 10 Papers`), research gaps A–D
+  linked to the 4 synopsis objectives (wording unchanged) with status, base paper limitations and how we addressed
+  them, proposed framework, work done + setup, results (comparison, distillation, escalation, cost, AgMMU, extra
+  checks incl. the data study), summary vs base paper, future work, references (17, numbered by first use; [1]–[9] =
+  literature review), publication, thank you. Wording is plain sentences; design copies the synopsis deck (grey
+  #F3F2F2 background, Arial, navy rule under titles, plain tables). Cover and thank-you slide (class `college`) copy
+  the NITJ front page of `~/Documents/presentation/Synopsis Review final.pptx`. The live deck is a private Claude
+  Slides artifact (https://claude.ai/artifact/8QCCvQczCRaiGyDY3e2UeY); its two figures are
+  `agrivlm/paper/generated/` figures uploaded as artifact assets.
 - `presentation/prep/` — speaker preparation for the 2026-12-08 presentation: `Progress_Presentation_Prep.html`
   (source; updated copy of `synopsis/Synopsis_Review_Prep.docx`) → `.docx` via `python3 make_docx.py` (stdlib only;
   macOS textutil drops tables in .docx) and `.pdf` via headless Chrome print. Parts: checks before presenting, script
-  per slide, terms, every number, the 11 references, 22 likely Q&As, one-page crib. Copies in `progress report/`.
-- `presentation/deck-short/` — 15-slide subset of the same deck (same CSS and slide files),
+  per slide (19, with short-deck numbers), terms, every number, the 17 references, 25 likely Q&As, one-page crib.
+  Copies in `progress report/`.
+- `presentation/deck-short/` — 15-slide subset of the same deck (same CSS and slide files; no limitations, setup,
+  extra-checks or publication slide — paper 1 status is the first row of "Future work and publication"),
   live at https://claude.ai/artifact/6TpCxuCndVbJt8oHq9jjMw (private).
 - `docs/NEXT_PAPERS.md` — designs for papers 2–4 (cross-modal context fusion, open-set detection, adaptive compute).
 

@@ -4,10 +4,10 @@
 <tr class="head"><th style="width:60%">Training method for the student</th><th style="width:20%">Yes/no accuracy (%)</th><th style="width:20%">Open F1</th></tr>
 <tr class="group"><td colspan="3">With all the training data (3 seeds unless noted)</td></tr>
 <tr><td>Plain fine-tuning</td><td>87.7</td><td>41.8</td></tr>
-<tr><td>Offline distillation, reverse KL [8]</td><td>87.2</td><td>40.5</td></tr>
+<tr><td>Offline distillation, reverse KL [2]</td><td>87.2</td><td>40.5</td></tr>
 <tr><td>Offline distillation, reverse KL with class weights (planned)</td><td>85.3</td><td>39.4</td></tr>
-<tr><td>Offline distillation, other divergences [9] (1 seed each)</td><td>86.4 to 88.3</td><td>40.0 to 43.6</td></tr>
-<tr><td>On-policy distillation [10]</td><td>88.2</td><td>42.2</td></tr>
+<tr><td>Offline distillation, other divergences [3] (1 seed each)</td><td>86.4 to 88.3</td><td>40.0 to 43.6</td></tr>
+<tr><td>On-policy distillation [16]</td><td>88.2</td><td>42.2</td></tr>
 <tr class="group"><td colspan="3">With 20% of the disease categories removed (scores on the remaining categories)</td></tr>
 <tr><td>Plain fine-tuning</td><td>83.3</td><td>40.7</td></tr>
 <tr class="ours"><td>On-policy distillation</td><td>89.1</td><td>44.3</td></tr>

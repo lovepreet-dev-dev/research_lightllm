@@ -3,15 +3,15 @@
 <div class="cols">
 <div>
 <p class="sub">Additional checks</p>
-<ul class="sm">
+<ul class="xxs">
+<li>Training data: the 1,839 benchmark questions alone give the same result as all the data (88.3% / 43.1 against 87.7% / 41.8, not significant). So the gain over the base paper comes from the stronger student model and the in-domain questions, not from the large instruction set.</li>
 <li>An independent AI judge (phi-4, from a different model family) re-marked all open answers. It accepted 98.2% of correct answers and 2.7% of wrong ones, and every conclusion stayed the same.</li>
-<li>A separate validation split was used to choose settings, so the test set was never used for tuning.</li>
 <li>A run with twice the training steps showed that extra training alone does not explain any gain.</li>
 </ul>
 </div>
 <div>
 <p class="sub">Methods that did not help</p>
-<ul class="sm">
+<ul class="xxs">
 <li>More image tiles, or training the image encoder: better on validation, but no gain on the test set.</li>
 <li>A learned router for escalation: no better than the simple confidence score.</li>
 <li>LoRA for the student: it forgets less, but it also learns less.</li>
@@ -20,5 +20,5 @@
 </div>
 </div>
 <div class="foot"><span>Lovepreet Sharma, M.Tech (Data Analytics), NIT Jalandhar</span><span class="pg"></span></div>
-<aside>We report the methods that did not help as well, so that the comparison is complete. The last point, detecting new diseases, is the topic of the third paper.</aside>
+<aside>The training-data result is for 5 epochs on the benchmark questions, chosen on validation (p = 0.55 for yes/no, 0.46 for open F1). Students trained only on the instruction turns score 69.6% / 5.4 because they answer in long sentences, which the word-overlap score penalises. We report the methods that did not help so that the comparison is complete. Detecting new diseases is the topic of the third paper.</aside>
 </section>

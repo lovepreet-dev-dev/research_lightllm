@@ -3,9 +3,9 @@
 <div class="figrow">
 <div class="text">
 <ul class="xs">
-<li>AgMMU [3] has 771 multiple-choice questions from real conversations between farmers and experts. We did not train on it.</li>
+<li>AgMMU [11] has 771 multiple-choice questions from real conversations between farmers and experts. We did not train on it.</li>
 <li>Before our training the student answered 63.8% correctly. After fine-tuning it fell to 46–51%, so it lost part of its general farm knowledge. The LoRA teacher did not forget (79.6% before, 79.8% after).</li>
-<li>To fix this we averaged the weights of the original and the fine-tuned student, half and half (WiSE-FT [11]). This needs no extra training.</li>
+<li>To fix this we averaged the weights of the original and the fine-tuned student, half and half (WiSE-FT [17]). This needs no extra training.</li>
 <li>After averaging, AgMMU accuracy is back to 62.3%. On the main test the student keeps 88.3% on yes/no questions and 37.4 F1 on open questions, still well above the base paper's 28.7.</li>
 </ul>
 </div>

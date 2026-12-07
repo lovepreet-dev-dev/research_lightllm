@@ -1,0 +1,12 @@
+<section id="intro">
+<h2 class="title">Introduction and motivation</h2>
+<ul class="sm">
+<li>Crop pests and diseases cause large losses every year. A farmer needs more than a disease name: what the problem is, how serious it is and what to do about it, in plain words.</li>
+<li>Image classifiers give only a label. Vision-language models can look at a photo and answer a question in words, but a 7-billion-parameter model needs about 16 GB of GPU memory. Farm devices such as a Jetson board have 4 to 8 GB.</li>
+<li>Sending every question to a cloud server needs a reliable internet connection and costs money for each question, which many farms cannot depend on.</li>
+<li>Aim of this thesis: a small model that runs on the farm, checks how sure it is of each answer, and sends only the uncertain questions to a large model in the cloud. Later it will also use weather and location along with the photo.</li>
+<li>Since the Phase I synopsis review, the experiments have been run on the college HPC and the first paper has been written. This presentation covers that work.</li>
+</ul>
+<div class="foot"><span>Lovepreet Sharma, M.Tech (Data Analytics), NIT Jalandhar</span><span class="pg"></span></div>
+<aside>The 16 GB figure is our own measurement for the 7B teacher, done later in this work. The "cross-modal" part of the title is the use of weather and location with the photo; it is the second paper.</aside>
+</section>

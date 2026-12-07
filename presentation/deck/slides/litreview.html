@@ -1,0 +1,16 @@
+<section id="litreview">
+<h2 class="title">Literature review</h2>
+<table class="tbl lr">
+<tr class="head"><th style="width:14%">Paper, year</th><th style="width:20%">Objective</th><th style="width:22%">Technique</th><th style="width:20%">Dataset</th><th style="width:24%">Limitation</th></tr>
+<tr class="ours"><td>Farm-LightSeek [1], 2025 (base paper)</td><td>Small model on the farm device, large model in the cloud</td><td>Three-stage distillation into a ~1B LLaVA-style model (Qwen2.5-0.5B)</td><td>~400k samples, 221 pest and disease types; tested on Agri-LLaVA VQA</td><td>Weak open answers (28.7 F1); memory and speed not measured; small model never asks the cloud</td></tr>
+<tr><td>MiniLLM [2], DistiLLM [3], 2024</td><td>Better distillation of text LLMs</td><td>Reverse KL; skew KL</td><td>General instruction-following data</td><td>Text only; not tested on images or farm data</td></tr>
+<tr><td>LLaVA-MoD [4], 2025</td><td>Make a small vision-language model from a large one</td><td>Mixture-of-experts student; mimic and preference distillation</td><td>General image–text benchmarks</td><td>Not tested on farm data; all experts must stay in memory</td></tr>
+<tr><td>LLMI-CDP [5], 2025</td><td>Name the crop disease or pest and advise the farmer</td><td>VisualGLM-6B with LoRA</td><td>Own set: 2,498 images, 141 classes</td><td>Still 6B parameters, too large for a farm device</td></tr>
+<tr><td>YOLOv11-PKD [6], 2026</td><td>Light plant detector for a phone app</td><td>Channel pruning, then distillation</td><td>DGPlant48 (48 plant species)</td><td>Gives labels only; the model runs on a server</td></tr>
+<tr><td>ECDR-VLM [7], 2026</td><td>Disease recognition from image and text</td><td>Cross-attention and gated fusion</td><td>PlantVillage, soybean</td><td>Needs a large model for every photo; label only, no advice</td></tr>
+<tr><td>Pest fusion [8], 2025</td><td>Pest detection in real fields</td><td>Colour + thermal images + sensors, weighted by the sensor readings</td><td>Own field data: 4,459 images and sensor readings</td><td>No language model, so it cannot explain or advise</td></tr>
+<tr><td>Anomaly detection [9], 2024</td><td>Detect diseases not seen in training</td><td>CLIP with visually guided prompt tuning</td><td>PlantVillage (38 classes)</td><td>Classifier only; not linked to a model that answers</td></tr>
+</table>
+<div class="foot"><span>Lovepreet Sharma, M.Tech (Data Analytics), NIT Jalandhar</span><span class="pg"></span></div>
+<aside>These are the ten papers of the literature review (MiniLLM and DistiLLM share a row). The farm papers report accuracy on different datasets and measures, so their numbers cannot be ranked against each other; the table shows what each one tried and what it left open.</aside>
+</section>
