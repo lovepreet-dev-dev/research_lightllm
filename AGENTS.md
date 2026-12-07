@@ -44,6 +44,10 @@ transfer: full FT makes the student forget (63.8 → 46–51%); WiSE-FT α=0.5 r
   thank-you slide (class `college`) copy the NITJ front page of `~/Documents/presentation/Synopsis Review final.pptx`.
   The live deck is a private Claude Slides artifact (https://claude.ai/artifact/8QCCvQczCRaiGyDY3e2UeY); its two
   figures are `agrivlm/paper/generated/` figures uploaded as artifact assets.
+- `presentation/prep/` — speaker preparation for the 2026-12-08 presentation: `Progress_Presentation_Prep.html`
+  (source; updated copy of `synopsis/Synopsis_Review_Prep.docx`) → `.docx` via `python3 make_docx.py` (stdlib only;
+  macOS textutil drops tables in .docx) and `.pdf` via headless Chrome print. Parts: checks before presenting, script
+  per slide, terms, every number, the 11 references, 22 likely Q&As, one-page crib. Copies in `progress report/`.
 - `presentation/deck-short/` — 15-slide subset of the same deck (same CSS and slide files),
   live at https://claude.ai/artifact/6TpCxuCndVbJt8oHq9jjMw (private).
 - `docs/NEXT_PAPERS.md` — designs for papers 2–4 (cross-modal context fusion, open-set detection, adaptive compute).
