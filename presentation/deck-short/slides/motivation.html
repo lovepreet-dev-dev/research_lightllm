@@ -1,11 +1,12 @@
 <section id="motivation">
 <h2 class="title">Motivation</h2>
-<ul class="pts">
-<li><b>Diagnosis should happen where the crop is.</b> A model on the device works without internet, without per-query cost, and without sending farm photos to someone else.</li>
-<li><b>Field photos are harder than benchmark photos.</b> Messy backgrounds, changing light and mixed symptoms are where accuracy drops.</li>
-<li><b>A small model will make mistakes.</b> It needs to know when it is unsure, so that only the hard questions go to a bigger model.</li>
-<li><b>The parts exist, but not together.</b> Compression methods are mature and farm vision-language models exist, but few works build a small one and measure its real cost.</li>
+<ul class="sm">
+<li>Farmers need more than a disease name. They need an answer in plain words: what the problem is, how serious it is and what to do about it.</li>
+<li>Vision-language models can give such answers, but a 7-billion-parameter model needs about 16 GB of GPU memory. Devices on a farm do not have this.</li>
+<li>Sending every question to a cloud server needs a reliable internet connection and costs money for each question, which many farms cannot depend on.</li>
+<li>A small model that runs on the farm will make some mistakes. If it can tell when it is unsure, only those questions need to go to a large model in the cloud.</li>
+<li>Our base paper, Farm-LightSeek, follows this farm-plus-cloud idea but leaves several questions open. Working on these questions became paper 1.</li>
 </ul>
-<div class="foot"><span>Lovepreet · M.Tech thesis progress</span><span class="pg"></span></div>
-<aside>The third point is new compared to the synopsis. It became one of the main results: the confidence check.</aside>
+<div class="foot"><span>Lovepreet Sharma, M.Tech (Data Analytics), NIT Jalandhar</span><span class="pg"></span></div>
+<aside>The 16 GB figure is our own measurement for the 7B model, done later in this work.</aside>
 </section>

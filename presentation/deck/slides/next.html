@@ -1,13 +1,13 @@
 <section id="next">
-<h2 class="title">Next steps</h2>
-<table class="tbl tbl-xl">
-<tr class="head"><th style="width:60%">Task</th><th style="width:40%">Status</th></tr>
-<tr><td>Paper 1: supervisor review, venue, submit</td><td>Ready, waiting for review</td></tr>
-<tr><td>Extra checks for paper 1: unseen-category test on two more splits; retrieval (RAG and RAFT) baselines</td><td>Running on the HPC (first split done)</td></tr>
-<tr><td>Paper 2: fuse photo, farmer’s text, location and weather, with a learned gate that decides what to trust</td><td>Started: dataset built, first experiment queued</td></tr>
-<tr><td>Paper 3: detect new, unseen diseases and flag them for an expert</td><td>Designed</td></tr>
-<tr><td>Thesis chapters from the papers</td><td>After paper 2</td></tr>
+<h2 class="title">Future work</h2>
+<table class="tbl l">
+<tr class="head"><th style="width:64%">Task</th><th style="width:36%">Status</th></tr>
+<tr><td>Further checks for paper 1: tests on unseen disease categories with two more data splits, and retrieval baselines (RAG and RAFT)</td><td>Running on the HPC; first split done</td></tr>
+<tr><td>Paper 2: combine the photo, the farmer's text, location and weather, with a learned gate that decides which input to trust. This completes the cross-modal part of the thesis title.</td><td>Started: dataset built, first experiment queued</td></tr>
+<tr><td>Paper 3: detect new diseases that were not in the training data and flag them for an expert</td><td>Planned</td></tr>
+<tr><td>Speed test on a real low-cost device, for example a Jetson board</td><td>To do</td></tr>
+<tr><td>Thesis chapters written from the papers</td><td>After paper 2</td></tr>
 </table>
-<div class="foot"><span>Lovepreet · M.Tech thesis progress</span><span class="pg"></span></div>
-<aside>Paper 2 dataset (AgMMU-Ctx): AgMMU questions joined with county location and 14 days of historical weather; 754 of 772 questions have weather. Unseen-category split 1: on-policy distillation 89.2/42.2 vs fine-tuning 87.6/41.7 on seen categories, a smaller gain than split 0. A speed test on a real low-cost device is still to do.</aside>
+<div class="foot"><span>Lovepreet Sharma, M.Tech (Data Analytics), NIT Jalandhar</span><span class="pg"></span></div>
+<aside>The paper 2 dataset (AgMMU-Ctx) joins AgMMU questions with the county location and 14 days of historical weather; 754 of 772 questions have weather data. On the first new data split, on-policy distillation gave 89.2% / 42.2 F1 against 87.6% / 41.7 for plain fine-tuning on the seen categories, a smaller gain than on the first split.</aside>
 </section>

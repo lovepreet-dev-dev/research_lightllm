@@ -1,13 +1,19 @@
 <section id="forgetting">
-<h2 class="title">Second benchmark: forgetting and the fix</h2>
-<div class="twocol">
-<div class="statcol">
-<p class="body">We tested on AgMMU: 771 multiple-choice questions from real farmers’ conversations with experts. No training on it.</p>
-<div class="stat"><p class="num">63.8% → 46–51%</p><p class="lbl">After our farm training the small model forgot part of its general knowledge. The LoRA teacher did not (79.8% vs 79.6%).</p></div>
-<div class="stat"><p class="num">62.3%</p><p class="lbl">Fix: mix the original and trained weights 50/50 (WiSE-FT). Yes/no stays at 88.3%; open F1 drops to 37.4, still above the base paper’s 28.7.</p></div>
+<h2 class="title">Results: real farmer questions (AgMMU)</h2>
+<div class="figrow">
+<div class="text">
+<ul class="xs">
+<li>AgMMU [3] has 771 multiple-choice questions from real conversations between farmers and experts. We did not train on it.</li>
+<li>Before our training the student answered 63.8% correctly. After fine-tuning it fell to 46–51%, so it lost part of its general farm knowledge. The LoRA teacher did not (79.8% before, 79.6% after).</li>
+<li>To fix this we averaged the weights of the original and the fine-tuned student, half and half (WiSE-FT [11]). This needs no extra training.</li>
+<li>After averaging, AgMMU accuracy is back to 62.3%. On the main test the student keeps 88.3% on yes/no questions and 37.4 F1 on open questions, still well above the base paper's 28.7.</li>
+</ul>
 </div>
+<div class="figbox">
 <img src="/_blob/984140cbe0607c8c406d93b78d9eb524" alt="AgMMU accuracy against VQA-Bench open F1 for different mixing ratios of original and fine-tuned weights" style="width:800px; height:588px; object-fit:contain">
+<p class="cap">AgMMU accuracy against open F1 on the main test, for different mixing ratios.</p>
 </div>
-<div class="foot"><span>Lovepreet · M.Tech thesis progress</span><span class="pg"></span></div>
-<aside>WiSE-FT needs no extra training, just averaging two sets of weights. Training the student with LoRA instead forgets less (59.9%) but also learns less (38.1 F1). Numbers are averages over 3 seeds; the figure shows one seed.</aside>
+</div>
+<div class="foot"><span>Lovepreet Sharma, M.Tech (Data Analytics), NIT Jalandhar</span><span class="pg"></span></div>
+<aside>Training the student with LoRA instead of full fine-tuning forgets less (59.9%) but also learns less (38.1 F1). The numbers in the text are averages over 3 seeds; the figure shows one seed.</aside>
 </section>

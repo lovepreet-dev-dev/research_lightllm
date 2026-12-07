@@ -1,23 +1,24 @@
 <section id="judge">
-<h2 class="title">Extra checks, and what did not work</h2>
-<div class="cols fill">
-<div class="box">
-<p class="label">CHECKS WE ADDED</p>
-<ul class="big">
-<li>An independent AI judge (phi-4, different model family) re-marked all free-text answers. It is reliable: accepts correct answers 98.2% and wrong ones 2.7% of the time. All conclusions stayed the same.</li>
-<li>A separate validation set for choosing settings, so no tuning on the test set.</li>
+<h2 class="title">Additional checks, and methods that did not help</h2>
+<div class="cols">
+<div>
+<p class="sub">Additional checks</p>
+<ul class="sm">
+<li>An independent AI judge (phi-4, from a different model family) re-marked all open answers. It accepted 98.2% of correct answers and 2.7% of wrong ones, and every conclusion stayed the same.</li>
+<li>A separate validation split was used to choose settings, so the test set was never used for tuning.</li>
+<li>A run with twice the training steps showed that extra training alone does not explain any gain.</li>
 </ul>
 </div>
-<div class="box">
-<p class="label">DID NOT HELP (REPORTED ANYWAY)</p>
-<ul class="big">
-<li>More image tiles or training the image encoder: better on validation, no gain on test.</li>
-<li>A learned router: no better than the simple confidence score.</li>
-<li>LoRA for the student: forgets less but learns less.</li>
-<li>Confidence cannot detect diseases never seen in training.</li>
+<div>
+<p class="sub">Methods that did not help</p>
+<ul class="sm">
+<li>More image tiles, or training the image encoder: better on validation, but no gain on the test set.</li>
+<li>A learned router for escalation: no better than the simple confidence score.</li>
+<li>LoRA for the student: it forgets less, but it also learns less.</li>
+<li>The confidence score does not detect diseases that were never seen in training (AUROC 0.53).</li>
 </ul>
 </div>
 </div>
-<div class="foot"><span>Lovepreet · M.Tech thesis progress</span><span class="pg"></span></div>
-<aside>Reporting what did not work makes the paper stronger, not weaker. The last point, detecting new diseases, is a topic for the third paper.</aside>
+<div class="foot"><span>Lovepreet Sharma, M.Tech (Data Analytics), NIT Jalandhar</span><span class="pg"></span></div>
+<aside>We report the methods that did not help as well, so that the comparison is complete. The last point, detecting new diseases, is the topic of the third paper.</aside>
 </section>

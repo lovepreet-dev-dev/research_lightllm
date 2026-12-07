@@ -1,15 +1,15 @@
 <section id="cost">
-<h2 class="title">Cost and speed</h2>
-<table class="tbl tbl-l">
-<tr class="head"><th style="width:46%">Setting</th><th style="width:18%">Memory</th><th style="width:18%">Time per question</th><th style="width:18%">Yes/no / F1</th></tr>
+<h2 class="title">Results: memory and speed</h2>
+<table class="tbl">
+<tr class="head"><th style="width:42%">Setting</th><th style="width:16%">Memory</th><th style="width:20%">Median time per question</th><th style="width:22%">Yes/no (%) / open F1</th></tr>
 <tr><td>Teacher 8.3B, GPU</td><td>15.6 GB</td><td>0.13 s</td><td>92.2 / 47.9</td></tr>
 <tr class="ours"><td>Student 0.9B, GPU</td><td>1.9 GB</td><td>0.07 s</td><td>88.8 / 43.3</td></tr>
 <tr class="ours"><td>Student 0.9B, GPU, 4-bit</td><td>1.0 GB</td><td>0.10 s</td><td>not measured</td></tr>
 <tr><td>Student, 4 CPU cores, 4 image tiles</td><td>5.9 GB RAM</td><td>11.8 s</td><td>88.8 / 43.6</td></tr>
 <tr class="ours"><td>Student, 4 CPU cores, 1 image tile</td><td>5.9 GB RAM</td><td>5.3 s</td><td>88.3 / 42.3</td></tr>
-<tr><td>Student, 4 CPU cores, 8-bit, 1 tile</td><td>8.7 GB RAM</td><td>1.8 s</td><td>83.0 / 33.8</td></tr>
+<tr><td>Student, 4 CPU cores, 8-bit, 1 image tile</td><td>8.7 GB RAM</td><td>1.8 s</td><td>83.0 / 33.8</td></tr>
 </table>
-<p class="note">GPU = one H100 slice. CPU = 4 cores of the HPC server, no GPU. The base paper reported none of these numbers.</p>
-<div class="foot"><span>Lovepreet · M.Tech thesis progress</span><span class="pg"></span></div>
-<aside>The student needs 8 to 15 times less GPU memory than the teacher. On CPU, using one image tile halves the time with almost no loss. 8-bit is faster but loses 5 to 10 points, so we do not recommend it. Still to do: timing on a real cheap device such as a Jetson or Raspberry Pi.</aside>
+<p class="note">GPU means one H100 slice; CPU means 4 cores of the HPC server without a GPU. The student needs 8 to 15 times less GPU memory than the teacher. On the CPU, using one image tile halves the time with almost no loss, while 8-bit loses too much accuracy. The base paper reported none of these numbers.</p>
+<div class="foot"><span>Lovepreet Sharma, M.Tech (Data Analytics), NIT Jalandhar</span><span class="pg"></span></div>
+<aside>These timings are from one student model (seed 0). The next step is to time it on a real low-cost device such as a Jetson board or a Raspberry Pi.</aside>
 </section>

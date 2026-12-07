@@ -1,0 +1,19 @@
+<section id="forgetting">
+<h2 class="title">Results: real farmer questions (AgMMU)</h2>
+<div class="figrow">
+<div class="text">
+<ul class="xs">
+<li>AgMMU [3] has 771 multiple-choice questions from real conversations between farmers and experts. We did not train on it.</li>
+<li>Before our training the student answered 63.8% correctly. After fine-tuning it fell to 46–51%, so it lost part of its general farm knowledge. The LoRA teacher did not (79.8% before, 79.6% after).</li>
+<li>To fix this we averaged the weights of the original and the fine-tuned student, half and half (WiSE-FT [11]). This needs no extra training.</li>
+<li>After averaging, AgMMU accuracy is back to 62.3%. On the main test the student keeps 88.3% on yes/no questions and 37.4 F1 on open questions, still well above the base paper's 28.7.</li>
+</ul>
+</div>
+<div class="figbox">
+<img src="/_blob/129b19dd08fb7c2aac8442b914197097" alt="AgMMU accuracy against VQA-Bench open F1 for different mixing ratios of original and fine-tuned weights" style="width:800px; height:588px; object-fit:contain">
+<p class="cap">AgMMU accuracy against open F1 on the main test, for different mixing ratios.</p>
+</div>
+</div>
+<div class="foot"><span>Lovepreet Sharma, M.Tech (Data Analytics), NIT Jalandhar</span><span class="pg"></span></div>
+<aside>Training the student with LoRA instead of full fine-tuning forgets less (59.9%) but also learns less (38.1 F1). The numbers in the text are averages over 3 seeds; the figure shows one seed.</aside>
+</section>

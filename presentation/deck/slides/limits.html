@@ -1,0 +1,14 @@
+<section id="limits">
+<h2 class="title">Base paper limitations and how we addressed them</h2>
+<table class="tbl">
+<tr class="head"><th style="width:44%">Limitation of the base paper</th><th style="width:56%">What we did in paper 1</th></tr>
+<tr><td>Answers to open questions are weak: 28.7 F1, below the 7B Agri-LLaVA (30.8).</td><td>Trained a stronger 0.9B student that uses the same language model. It reaches 41.8 F1.</td></tr>
+<tr><td>Distillation is not compared with plain fine-tuning, so its real benefit is unknown.</td><td>Compared several distillation methods with plain fine-tuning under the same compute budget.</td></tr>
+<tr><td>Each result comes from a single run, with no significance test.</td><td>Ran every main result with 3 seeds, used paired bootstrap tests, and had open answers re-marked by an independent AI judge.</td></tr>
+<tr><td>Memory and speed on the farm device are not reported.</td><td>Measured GPU memory and the time per question on a GPU and on a 4-core CPU.</td></tr>
+<tr><td>The farm–cloud split is fixed. The small model cannot tell when it is unsure.</td><td>Added a confidence score. Only the questions the student is unsure about are sent to the large model.</td></tr>
+<tr><td>Not tested on real questions from farmers.</td><td>Tested on AgMMU [3], built from real farmer questions. Found that the student forgets general knowledge, and fixed it.</td></tr>
+</table>
+<div class="foot"><span>Lovepreet Sharma, M.Tech (Data Analytics), NIT Jalandhar</span><span class="pg"></span></div>
+<aside>Each row of this table is covered by one of the result slides that follow.</aside>
+</section>

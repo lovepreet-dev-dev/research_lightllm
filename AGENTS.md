@@ -35,13 +35,16 @@ transfer: full FT makes the student forget (63.8 → 46–51%); WiSE-FT α=0.5 r
   (`literature/papers/01_Farm-LightSeek_IEEE-IoT-Mag_2025_BASE.pdf`); source is a private Claude Doc
   (https://claude.ai/artifact/CvssD8YgCP7GADwJACTQRJ), exported to PDF.
 - `presentation/exports/` — PDF of both decks (rebuilt 2026-12-06 from the deck sources with headless Chrome, for the Tuesday 2026-12-08 college presentation); the `.pptx` there is still the old 24 Nov export (old cover) — download a fresh PPTX from the live deck (Share › Export) when needed.
-- `presentation/deck/` — source of the 26-slide progress presentation (plain white academic design; slides
-  are HTML sections, order in `deck.json`). Cover (both decks, class `college`) copies the NITJ front page of the
-  Phase I synopsis review (`~/Documents/presentation/Synopsis Review final.pptx`: logo, corner circles, presenter/
-  supervisor blocks); slide `data` = plan 08 data ablation (added Dec 2026). The live deck is a private Claude Slides artifact
-  (https://claude.ai/artifact/8QCCvQczCRaiGyDY3e2UeY), downloadable as PPTX/PDF; its two figures are
-  `agrivlm/paper/generated/` figures uploaded as artifact assets.
-- `presentation/deck-short/` — 16-slide short version of the same deck (merged slides, one reference slide),
+- `presentation/deck/` — source of the 21-slide presentation for the college review on 2026-12-08 (HTML sections,
+  order in `deck.json`). Rebuilt 2026-12-07 at the user's request: it is an upgrade of the Phase I synopsis review,
+  so it covers only the work done since then (paper 1): recap, motivation, base paper limitations and how we
+  addressed them, work done, results, comparison, paper status, future work. Old intro/background/literature
+  slides were dropped. Wording is plain sentences (no catchy lead-ins or question titles); design copies the
+  synopsis deck (grey #F3F2F2 background, Arial, navy rule under titles, plain tables, no stat tiles). Cover and
+  thank-you slide (class `college`) copy the NITJ front page of `~/Documents/presentation/Synopsis Review final.pptx`.
+  The live deck is a private Claude Slides artifact (https://claude.ai/artifact/8QCCvQczCRaiGyDY3e2UeY); its two
+  figures are `agrivlm/paper/generated/` figures uploaded as artifact assets.
+- `presentation/deck-short/` — 15-slide subset of the same deck (same CSS and slide files),
   live at https://claude.ai/artifact/6TpCxuCndVbJt8oHq9jjMw (private).
 - `docs/NEXT_PAPERS.md` — designs for papers 2–4 (cross-modal context fusion, open-set detection, adaptive compute).
 

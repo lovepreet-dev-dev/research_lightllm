@@ -1,10 +1,13 @@
 <section id="setup">
-<h2 class="title">Experimental setup</h2>
-<div class="cols3 fill">
-<div class="box vc"><h3>Data</h3><p>Agri-LLaVA benchmark: 1,839 training questions on 385 photos (102 pest and disease categories) plus 29,273 conversation turns. Test set: 429 questions (206 yes/no, 223 free-text). AgMMU (771 questions) used as a second test.</p></div>
-<div class="box vc"><h3>Hardware</h3><p>College HPC, NVIDIA H100 (one 40 GB slice), jobs through the PBS queue. About 68 GPU-hours for the main training runs.</p></div>
-<div class="box vc"><h3>How we kept it fair</h3><p>Same test set and scoring code as earlier papers. Main results repeated with 3 seeds and checked with a statistical test. Failed ideas reported too.</p></div>
-</div>
-<div class="foot"><span>Lovepreet · M.Tech thesis progress</span><span class="pg"></span></div>
-<aside>Scoring: yes/no answers are right or wrong; free-text answers are scored by word overlap with the expert answer (F1, 0 to 100).</aside>
+<h2 class="title">Dataset and experimental setup</h2>
+<ul class="sm">
+<li>Dataset: Agri-LLaVA VQA benchmark [2] with 102 pest and disease categories. Training data: 1,839 questions on 385 photos, plus 29,273 instruction turns.</li>
+<li>Test set: the official 429 questions (206 yes/no and 223 open), the same test set used by the base paper.</li>
+<li>Scoring: accuracy for yes/no questions and word-overlap F1 (0 to 100) for open questions, using the benchmark's own scoring code.</li>
+<li>Second test: AgMMU [3], 771 multiple-choice questions taken from real conversations between farmers and experts. It was not used for training.</li>
+<li>Hardware: the college HPC with an NVIDIA H100 GPU (one 40 GB slice). The main training runs took about 68 GPU-hours.</li>
+<li>Each main result is the average of 3 training seeds, with a paired bootstrap test for significance. Settings were chosen on a separate validation split, never on the test set.</li>
+</ul>
+<div class="foot"><span>Lovepreet Sharma, M.Tech (Data Analytics), NIT Jalandhar</span><span class="pg"></span></div>
+<aside>The validation split is 15% of the training images, fixed with seed 1, and it is used for every choice of settings.</aside>
 </section>

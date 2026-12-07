@@ -1,81 +1,83 @@
 :root {
-  --ink: #1B2A41;
-  --body: #3A4556;
-  --muted: #6B7685;
-  --accent: #1F4E79;
-  --line: #D5DCE4;
-  --soft: #F2F5F8;
-  --bg: #FFFFFF;
+  --ink: #201E1D;
+  --body: #2E2B29;
+  --muted: #5F5B58;
+  --navy: #1B3B6F;
+  --teal: #1EA896;
+  --coral: #E8543E;
+  --line: #C9C6C3;
+  --bg: #F3F2F2;
+  --paper: #FFFFFF;
+  --tint: #E3E8F0;
 }
 
-body { font-family: 'Inter', Arial, sans-serif; color: var(--body); }
+/* plain college style: same grey background, Arial and colours as the synopsis review deck */
+body { font-family: Arial, Helvetica, sans-serif; color: var(--body); }
 
 section {
   background: var(--bg);
-  padding: 104px 128px 160px;
+  padding: 96px 128px 160px;
   box-sizing: border-box;
   counter-increment: page;
   display: flex;
   flex-direction: column;
+  font-family: Arial, Helvetica, sans-serif;
 }
 
-/* slide title with a thin rule under it */
+/* slide title with a navy rule under it */
 .title {
-  font-size: 56px;
+  font-size: 60px;
   font-weight: 700;
   color: var(--ink);
   line-height: 1.15;
-  padding-bottom: 22px;
-  border-bottom: 2px solid var(--line);
-  margin-bottom: 40px;
+  padding-bottom: 20px;
+  border-bottom: 3px solid var(--navy);
+  margin-bottom: 44px;
 }
 
-/* the main block of a slide takes all the height that is left */
-.fill { flex: 1; min-height: 0; }
-.vc { display: flex; flex-direction: column; justify-content: center; }
-.spread { display: flex; flex-direction: column; justify-content: space-between; }
+.lead { font-size: 32px; line-height: 1.45; color: var(--ink); margin-bottom: 32px; }
+.note { font-size: 26px; line-height: 1.4; color: var(--muted); margin-top: 24px; }
 
-.lead { font-size: 34px; line-height: 1.45; color: var(--ink); margin-bottom: 32px; }
-.body { font-size: 32px; line-height: 1.45; color: var(--body); }
-.note { font-size: 26px; line-height: 1.4; color: var(--muted); margin-top: 28px; }
+/* bullet and numbered lists */
+ul.pts, ol.pts { font-size: 34px; line-height: 1.4; color: var(--body); padding-left: 48px; }
+ul.pts li, ol.pts li { margin-bottom: 30px; }
+ul.sm, ol.sm { font-size: 30px; line-height: 1.4; color: var(--body); padding-left: 42px; }
+ul.sm li, ol.sm li { margin-bottom: 22px; }
+ul.xs { font-size: 28px; line-height: 1.38; color: var(--body); padding-left: 40px; }
+ul.xs li { margin-bottom: 18px; }
 
-ul.pts { font-size: 36px; line-height: 1.5; color: var(--body); padding-left: 46px; }
-ul.pts li { margin-bottom: 48px; }
-ul.big { font-size: 32px; line-height: 1.5; color: var(--body); padding-left: 40px; }
-ul.big li { margin-bottom: 34px; }
-.gapsm { margin-top: 28px; }
-ul.tight { font-size: 30px; line-height: 1.45; color: var(--body); padding-left: 38px; }
-ul.tight li { margin-bottom: 24px; }
+/* two columns with a plain bold heading each */
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; }
+.sub { font-size: 36px; font-weight: 700; color: var(--navy); margin-bottom: 22px; line-height: 1.25; }
 
-/* outline */
-.oitem { border-bottom: 1px solid var(--line); padding-bottom: 22px; }
-.oitem .ot { font-size: 38px; font-weight: 600; color: var(--ink); line-height: 1.25; }
-.oitem .od { font-size: 28px; color: var(--muted); line-height: 1.35; margin-top: 8px; }
+/* tables: white cells, thin grey lines, light blue header */
+table.tbl { width: 100%; font-size: 28px; color: var(--body); background: var(--paper); border-collapse: collapse; border: 1px solid var(--line); }
+table.tbl td, table.tbl th { padding: 16px 20px; border: 1px solid var(--line); text-align: left; line-height: 1.3; }
+table.tbl tr.head { background: var(--tint); }
+table.tbl th { color: var(--ink); font-weight: 700; }
+table.tbl tr.ours td { font-weight: 700; color: var(--ink); }
+table.tbl tr.group td { background: #EEEDEC; font-style: italic; color: var(--muted); }
+table.s { font-size: 26px; }
+table.s td, table.s th { padding: 12px 18px; }
+table.l td, table.l th { padding: 22px 22px; }
 
-.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
-.cols3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 40px; }
-.cols4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 32px; }
+/* text beside a figure */
+.figrow { display: flex; gap: 64px; align-items: flex-start; }
+.figrow .text { flex: 1; min-width: 0; }
+.figbox { width: 820px; background: var(--paper); border: 1px solid var(--line); padding: 10px; box-sizing: border-box; }
+.cap { font-size: 24px; line-height: 1.35; color: var(--muted); margin-top: 12px; }
 
-.box { background: var(--soft); border-left: 6px solid var(--accent); padding: 32px 40px; }
-.box h3 { font-size: 36px; font-weight: 600; color: var(--ink); margin-bottom: 14px; line-height: 1.25; }
-.box p { font-size: 30px; line-height: 1.45; color: var(--body); }
+/* system diagram */
+.flow { display: flex; align-items: stretch; gap: 18px; }
+.step { background: var(--paper); border: 2px solid var(--navy); padding: 26px 26px; width: 340px; box-sizing: border-box; }
+.step h3 { font-size: 30px; font-weight: 700; color: var(--navy); margin-bottom: 10px; line-height: 1.25; }
+.step p { font-size: 26px; line-height: 1.4; color: var(--body); }
+.arrow { width: 56px; height: 28px; background: var(--navy); align-self: center; }
+.gap { margin-top: 56px; }
+.cols p.txt { font-size: 30px; line-height: 1.45; color: var(--body); }
 
-.stat .num { font-size: 72px; font-weight: 700; color: var(--accent); line-height: 1.1; }
-.stat .lbl { font-size: 28px; line-height: 1.4; color: var(--body); margin-top: 10px; }
-.mini .num { font-size: 56px; }
-.mini .lbl { font-size: 26px; }
-
-table.tbl { font-size: 28px; color: var(--body); width: 100%; }
-table.tbl-s { font-size: 26px; }
-table.tbl td, table.tbl th { padding: 18px 20px; }
-table.tbl-m td, table.tbl-m th { padding: 16px 20px; }
-table.tbl-l td, table.tbl-l th { padding: 24px 20px; }
-table.tbl tr.head { background: var(--soft); }
-table.tbl th { color: var(--ink); font-weight: 600; }
-table.tbl tr.ours { background: #E8EFF6; }
-
-.label { font-size: 26px; font-weight: 600; color: var(--accent); letter-spacing: 1px; margin-bottom: 20px; }
-.gapline { margin-top: 40px; }
+/* references */
+.refs p { font-size: 27px; line-height: 1.35; color: var(--body); margin-bottom: 14px; }
 
 /* footer: one pinned row */
 .foot {
@@ -85,31 +87,6 @@ table.tbl tr.ours { background: #E8EFF6; }
   border-top: 1px solid var(--line); padding-top: 14px;
 }
 .foot .pg::after { content: counter(page); }
-
-/* cover */
-.cover { justify-content: center; }
-.cover .kicker { font-size: 30px; color: var(--accent); font-weight: 600; margin-bottom: 28px; }
-.cover h1 { font-size: 64px; font-weight: 700; color: var(--ink); line-height: 1.15; width: 1500px; }
-.cover .rule { border-top: 3px solid var(--accent); width: 160px; margin: 48px 0 40px; }
-.cover .who { font-size: 30px; line-height: 1.6; color: var(--body); }
-
-/* flow diagram */
-.flow { display: flex; align-items: stretch; gap: 18px; }
-.flow .arrow { align-self: center; }
-.twocol { display: flex; gap: 56px; align-items: center; }
-.statcol { display: flex; flex-direction: column; gap: 40px; width: 800px; }
-.step { background: var(--soft); border: 2px solid var(--line); padding: 28px 28px; width: 330px; box-sizing: border-box; }
-.step h3 { font-size: 30px; font-weight: 600; color: var(--ink); margin-bottom: 10px; }
-.step p { font-size: 26px; line-height: 1.4; color: var(--body); }
-.arrow { width: 60px; height: 28px; background: var(--accent); }
-
-/* references in two columns */
-.refs { display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; }
-.refs p { font-size: 24px; line-height: 1.3; color: var(--body); margin-bottom: 14px; }
-
-.thanks { justify-content: center; align-items: flex-start; }
-.thanks h1 { font-size: 80px; font-weight: 700; color: var(--ink); }
-.thanks p { font-size: 32px; color: var(--body); margin-top: 24px; }
 
 /* college front page: same layout as the Phase I synopsis review cover */
 .college { background: #F3F2F2; padding: 0; font-family: Arial, Helvetica, sans-serif; color: #000000; }
@@ -122,3 +99,5 @@ table.tbl tr.ours { background: #E8EFF6; }
 .college .ch { font-size: 43px; line-height: 1.2; }
 .college .cd { font-size: 32px; line-height: 1.3; }
 .college .cl { position: absolute; font-size: 27px; line-height: 1.38; color: #000000; margin: 0; text-align: left; }
+.college .tk { font-size: 72px; line-height: 1.2; }
+.college .tq { font-size: 34px; line-height: 1.3; font-weight: 400; }

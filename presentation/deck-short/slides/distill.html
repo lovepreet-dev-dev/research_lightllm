@@ -1,11 +1,18 @@
 <section id="distill">
-<h2 class="title">Does distillation help the small model?</h2>
-<p class="lead">We tested 8 versions (4 loss functions, each with and without extra weight on rare diseases), plus on-policy distillation where the teacher corrects the student’s own answers.</p>
-<div class="cols fill">
-<div class="box vc"><h3>With all the training data: no</h3><p>No version was significantly better than normal training (best: 88.2% / 42.2 vs 87.7% / 41.8). The planned version was even worse on yes/no questions (85.3%, p = 0.005).</p></div>
-<div class="box vc"><h3>With less data: yes</h3><p>With 20% of disease categories removed, on-policy distillation improved the rest: 83.3% → 89.1% yes/no (p &lt; 0.001) and 40.7 → 44.3 F1. Bigger gains for rare diseases.</p></div>
-</div>
-<p class="note">With only 10% of the images it did not help, because the teacher itself became weak (30.0 F1).</p>
-<div class="foot"><span>Lovepreet · M.Tech thesis progress</span><span class="pg"></span></div>
-<aside>Honest result: distillation is not a free win. It helps when labelled data is limited and the teacher is still strong. We also ran an equal-compute control so extra training steps cannot explain any gain.</aside>
+<h2 class="title">Results: knowledge distillation</h2>
+<table class="tbl s">
+<tr class="head"><th style="width:60%">Training method for the student</th><th style="width:20%">Yes/no accuracy (%)</th><th style="width:20%">Open F1</th></tr>
+<tr class="group"><td colspan="3">With all the training data (3 seeds unless noted)</td></tr>
+<tr><td>Plain fine-tuning</td><td>87.7</td><td>41.8</td></tr>
+<tr><td>Offline distillation, reverse KL [8]</td><td>87.2</td><td>40.5</td></tr>
+<tr><td>Offline distillation, reverse KL with class weights (planned)</td><td>85.3</td><td>39.4</td></tr>
+<tr><td>Offline distillation, other divergences [9] (1 seed each)</td><td>86.4 to 88.3</td><td>40.0 to 43.6</td></tr>
+<tr><td>On-policy distillation [10]</td><td>88.2</td><td>42.2</td></tr>
+<tr class="group"><td colspan="3">With 20% of the disease categories removed (scores on the remaining categories)</td></tr>
+<tr><td>Plain fine-tuning</td><td>83.3</td><td>40.7</td></tr>
+<tr class="ours"><td>On-policy distillation</td><td>89.1</td><td>44.3</td></tr>
+</table>
+<p class="note">With all the data, no distillation method was significantly better than plain fine-tuning, and the planned one was worse on yes/no questions (p = 0.005). With less data, on-policy distillation helped clearly (p &lt; 0.001 for yes/no, p = 0.013 for open F1).</p>
+<div class="foot"><span>Lovepreet Sharma, M.Tech (Data Analytics), NIT Jalandhar</span><span class="pg"></span></div>
+<aside>Offline distillation means the student copies the teacher's word probabilities on the reference answers. On-policy distillation means the student writes its own answers and the teacher corrects them. All methods used the same compute budget, and a run with twice the training steps ruled out extra training as the reason for any gain. With only 10% of the images, distillation did not help, because the teacher itself became weak (30.0 F1). So distillation is useful when labelled data is limited and the teacher is still strong.</aside>
 </section>

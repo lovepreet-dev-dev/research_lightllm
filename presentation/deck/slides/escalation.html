@@ -1,13 +1,19 @@
 <section id="escalation">
-<h2 class="title">Knowing when to ask: confidence and escalation</h2>
-<div class="twocol">
-<div class="statcol">
-<div class="stat"><p class="num">0.88</p><p class="lbl">AUROC: how well the student’s confidence spots its own wrong answers (0.5 = guessing)</p></div>
-<div class="stat"><p class="num">68.4 vs 69.5</p><p class="lbl">Student + 30% escalation vs teacher alone (no significant difference)</p></div>
-<div class="stat"><p class="num">65.9</p><p class="lbl">If we escalate a random 30% instead</p></div>
+<h2 class="title">Results: confidence check and escalation to the teacher</h2>
+<div class="figrow">
+<div class="text">
+<ul class="xs">
+<li>The confidence score comes from the probabilities of the words the student generates, so it needs no extra model.</li>
+<li>It separates right and wrong answers well: AUROC 0.88, where 0.5 means guessing and 1.0 is perfect.</li>
+<li>Sending the 30% least confident questions to the teacher gives a VQA score of 68.4. Using the teacher for every question gives 69.5, and the difference is not significant.</li>
+<li>Sending a random 30% of the questions gives only 65.9.</li>
+</ul>
 </div>
-<img src="/_blob/8a4a157c49bd8a8d80f837f3baab6024" alt="Combined score against the fraction of questions sent to the teacher, for our method, random escalation and the teacher alone" style="width:800px; height:588px; object-fit:contain">
+<div class="figbox">
+<img src="/_blob/8a4a157c49bd8a8d80f837f3baab6024" alt="VQA score against the fraction of questions sent to the teacher, for our method, random escalation and the teacher alone" style="width:800px; height:588px; object-fit:contain">
+<p class="cap">VQA score against the share of questions sent to the teacher.</p>
 </div>
-<div class="foot"><span>Lovepreet · M.Tech thesis progress</span><span class="pg"></span></div>
-<aside>The confidence comes for free: the student already computes word probabilities while answering. At 30% escalation the system recovers about 84% of the gap to the teacher. A learned router was not better than this simple score. Limitation: it does not detect diseases never seen in training.</aside>
+</div>
+<div class="foot"><span>Lovepreet Sharma, M.Tech (Data Analytics), NIT Jalandhar</span><span class="pg"></span></div>
+<aside>The VQA score is the average per-question score over all 429 test questions: 100 or 0 for a yes/no question and the F1 value for an open question. At 30% escalation the system recovers about 84% of the gap between student and teacher. A learned router was not better than this simple score.</aside>
 </section>

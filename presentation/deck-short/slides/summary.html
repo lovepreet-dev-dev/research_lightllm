@@ -1,29 +1,17 @@
 <section id="summary">
-<h2 class="title">Summary and next steps</h2>
-<div class="cols4">
-<div class="box stat mini"><p class="num">+13.1 F1</p><p class="lbl">over the base paper on free-text answers, with a 0.9B model</p></div>
-<div class="box stat mini"><p class="num">8–15×</p><p class="lbl">less GPU memory than the 8.3B teacher</p></div>
-<div class="box stat mini"><p class="num">30%</p><p class="lbl">of questions sent to the teacher gives teacher-level quality</p></div>
-<div class="box stat mini"><p class="num">62.3%</p><p class="lbl">on an unseen benchmark after the forgetting fix</p></div>
-</div>
-<div class="cols gapsm fill">
-<div>
-<p class="label">PAPER 1: STATUS</p>
-<ul class="tight">
-<li>8-page IEEE conference paper; anonymous and named versions ready.</li>
-<li>An independent AI judge (phi-4) re-marked all free-text answers; every conclusion held.</li>
-<li>Waiting for: supervisor review, the final author list and the choice of venue.</li>
-</ul>
-</div>
-<div>
-<p class="label">NEXT STEPS</p>
-<ul class="tight">
-<li>Paper 2 (started, dataset built): fuse photo, farmer’s text, location and weather with a learned gate. This completes the thesis title.</li>
-<li>Paper 3: detect new, unseen diseases and flag them for an expert.</li>
-<li>Speed test on a real low-cost device, then thesis chapters.</li>
-</ul>
-</div>
-</div>
-<div class="foot"><span>Lovepreet · M.Tech thesis progress</span><span class="pg"></span></div>
-<aside>Paper title: “Know When to Ask: A Sub-1B Vision–Language Model with Confidence-Routed Cloud Escalation for Agricultural Pest and Disease Question Answering”. Things that did not help, reported anyway: more image tiles, training the image encoder, a learned router, and LoRA for the student. New in December: training on the 1.8k VQA questions alone matches the full data (88.3/43.1 vs 87.7/41.8, not significant), so the gain comes from the backbone plus a little in-domain data.</aside>
+<h2 class="title">Summary: base paper and our work compared</h2>
+<table class="tbl s">
+<tr class="head"><th style="width:26%">Point</th><th style="width:30%">Farm-LightSeek (base paper)</th><th style="width:44%">Our work (paper 1)</th></tr>
+<tr><td>Small model</td><td>About 1B, Qwen2.5-0.5B language part</td><td>0.9B InternVL3-1B, same language part</td></tr>
+<tr><td>Yes/no accuracy</td><td>85.9%</td><td>87.7%</td></tr>
+<tr><td>Open-question F1</td><td>28.7</td><td>41.8</td></tr>
+<tr><td>Effect of distillation</td><td>Not tested</td><td>No gain with full data; clear gain with less data</td></tr>
+<tr><td>Reliability of results</td><td>Single run</td><td>3 seeds, significance tests, independent AI judge</td></tr>
+<tr><td>Knows when it is unsure</td><td>No</td><td>Yes, AUROC 0.88</td></tr>
+<tr><td>Farm–cloud split</td><td>Fixed</td><td>Only unsure questions go to the cloud; 30% gives teacher-level quality</td></tr>
+<tr><td>Memory and speed</td><td>Not reported</td><td>1.9 GB GPU memory (1.0 GB at 4-bit), against 15.6 GB for the teacher</td></tr>
+<tr><td>Real farmer questions</td><td>Not tested</td><td>Tested on AgMMU; forgetting found and fixed</td></tr>
+</table>
+<div class="foot"><span>Lovepreet Sharma, M.Tech (Data Analytics), NIT Jalandhar</span><span class="pg"></span></div>
+<aside>The comparison uses the same test set and the same scoring code as the base paper. The base paper's numbers are taken from its own paper, and each paper uses its own prompts.</aside>
 </section>
