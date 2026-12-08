@@ -157,7 +157,11 @@ transfer: full FT makes the student forget (63.8 → 46–51%); WiSE-FT α=0.5 r
   judgments), goal **both** a research paper and a usable tool; build it in its own folder, same HPC workflow.
 
 ## Next steps checklist
-0. Paper 3: collect plan-13 results (chain above), run the analysis, write results/discussion in `paper3/`,
+0. Paper 3, before writing the intro/related work: check CCT's novelty against entity-substitution training for
+   context faithfulness (Longpre et al. EMNLP 2021; KAFT, Li et al. 2023; DisentQA, Neeman et al. 2023) and
+   retrieval-augmented MLLM personalisation (RAP, CVPR 2025); cite them and state the difference (web search hit the
+   usage limit on 2026-12-08). Check analysis test job 48162 (`outputs/f13/partial`, partial data).
+   Paper 3: collect plan-13 results (chain above), run the analysis, write results/discussion in `paper3/`,
    build with tectonic. Plans 09 split 2, 12 (RAFT 2 seeds) and paper-2 C1 results are on the HPC (copy to the Mac).
 1. User: supervisor approval, choose venue (check page limit, template, AI-disclosure rule), similarity check,
    submit `agrivlm/paper/final/paper_anonymous_submission.pdf`.
