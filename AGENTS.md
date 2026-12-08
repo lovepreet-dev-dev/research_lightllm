@@ -62,7 +62,12 @@ transfer: full FT makes the student forget (63.8 → 46–51%); WiSE-FT α=0.5 r
   (user: "from now work on small ppt only"); the long deck is frozen.** 17 slides: same CSS and most slide files, no
   limitations, setup, extra-checks or publication slide; methodology in two slides (`method1`, `method2`: small flow
   diagram + numbered steps, written to be easy to explain); future work is plain points,
-  live at https://claude.ai/artifact/6TpCxuCndVbJt8oHq9jjMw (private).
+  live at https://claude.ai/artifact/6TpCxuCndVbJt8oHq9jjMw (private). Since 2026-12-08 the distillation slide
+  has no 20%-held-out rows (user decision); it and the summary row say distillation "helped only when training data
+  was limited and the teacher was still clearly stronger" (never "less data gives better results"); the held-out
+  numbers live in the slide's speaker notes (`<aside>`). The PDF export of a single changed slide: render it with
+  headless Chrome (1920×1080 page, `counter-reset:page N-1`) and swap the page in with poppler `pdfseparate`/`pdfunite`.
+  The prep docs (`presentation/prep/`) still describe the old distillation slide with the 20% rows.
 - `docs/NEXT_PAPERS.md` — designs for papers 2–4 (cross-modal context fusion, open-set detection, adaptive compute).
 
 ## How to run (gotchas first)
