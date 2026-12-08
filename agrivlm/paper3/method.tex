@@ -42,10 +42,11 @@ system should learn from the answer).
 \subsection{Case memory}
 The memory $\mathcal{M}=\{(\mathbf{e}_j, T_j)\}_{j=1}^n$ stores, for each labelled training image $x_j$, its
 embedding $\mathbf{e}_j=\phi(x_j)/\lVert\phi(x_j)\rVert$ under a frozen image encoder $\phi$ and its labelled
-turns $T_j$. We consider the student's own vision tower, which is frozen during fine-tuning and runs anyway to
-answer the query, and an external CLIP encoder~\cite{radford2021clip}; the encoder and the number of neighbours
-$k$ are chosen on training images only (Section~\ref{sec:setup}). The memory is small (\memMB\,MB for the
-385 VQA-Bench training images) and nothing in it is trained.
+turns $T_j$. Candidate encoders are the student's own vision tower, which is frozen during fine-tuning and runs
+anyway to answer the query, and two external self-contained encoders, CLIP~\cite{radford2021clip} and
+DINOv2~\cite{oquab2024dinov2}; the encoder and the number of neighbours $k$ are chosen on training images only
+(Section~\ref{sec:setup}). The memory is small (\memMB\,MB for the 385 VQA-Bench training images) and nothing in
+it is trained.
 
 \subsection{Familiarity and a calibrated novelty test}
 The familiarity of a query image is the mean cosine similarity to its $k$ most similar memory images,
@@ -111,5 +112,7 @@ $\Pr[\exists t: M_t\ge 1/\delta]\le\delta$: an alarm at $M_t\ge1/\delta$ has fal
 $\delta$ over the whole stream~\cite{volkhonskiy2017icm,vovk2021retrain}. Queries of a new category receive
 small $p$-values, and $M_t$ grows quickly once they appear.
 
-\textbf{Cost.} With the student's own vision tower, the monitor adds one dot product with $n$ stored vectors per
-query (about $n\cdot d$ multiply--adds, $<$1\,ms on a CPU for $n=385$) and no extra model.
+\textbf{Cost.} Per query the memory adds one forward pass of the frozen memory encoder (none if the student's own
+vision tower is chosen), one dot product with the $n$ stored vectors (about $n\cdot d$ multiply--adds, well
+under a millisecond on a CPU for $n=385$), and the reference cases in the prompt. All three are measured on a CPU
+in the results.

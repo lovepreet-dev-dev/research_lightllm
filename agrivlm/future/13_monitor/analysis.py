@@ -9,6 +9,7 @@ Sections (each skipped with a note when its inputs are missing, so partial resul
 Writes outputs/f13/summary.json, outputs/f13/tab_*.tex and outputs/f13/fig_*.pdf.
 """
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -25,6 +26,7 @@ from agrivlm.monitor import (conformal_pvalues, first_alarm, mixture_martingale,
 
 ROOT = Path("~/data/agri_llava").expanduser()
 O = Path("outputs/f13")
+W = Path(os.environ.get("F13_WRITE", O))   # where summary.json, tab_*.tex and fig_*.pdf go (a test run: elsewhere)
 SPLITS, SEEDS = (0, 1, 2), (0, 1, 2)
 OLD = {0: "outputs/e4b", 1: "outputs/f09/split1", 2: "outputs/f09/split2"}   # paper-1 held-out runs + teachers
 RNG = 0
@@ -402,9 +404,9 @@ def section_d(D, summ, tex):
                      100 * t["score"][mask & ~D.closed].mean()))
             items.setdefault("Teacher 7B (trained on seen categories)", {}).setdefault(s, []).append(t["score"])
     table = {}
-    for label, parts in res.items():
+    for label, by_part in res.items():       # (not named `parts`: that would shadow the function in this scope)
         table[label] = {}
-        for part, per in parts.items():
+        for part, per in by_part.items():
             split_means = np.array([np.nanmean(v, 0) for v in per.values()])         # splits x (closed, open)
             seed_sd = float(np.mean([np.std([x[1] for x in v], ddof=1) if len(v) > 1 else 0.0 for v in per.values()]))
             table[label][part] = {"closed": float(split_means[:, 0].mean()), "open": float(split_means[:, 1].mean()),
@@ -523,7 +525,7 @@ def figures(D, summ, tex=None):
             a.hist(xu, bins, density=True, alpha=0.55, label="unseen", color="#d62728")
         a.set_title(t, fontsize=7); a.set_yticks([])
     ax[0].legend(fontsize=6, frameon=False)
-    fig.tight_layout(); fig.savefig(O / "fig_scores.pdf"); plt.close(fig)
+    fig.tight_layout(); fig.savefig(W / "fig_scores.pdf"); plt.close(fig)
     # --- learning curve
     tab = summ.get("D_memory", {}).get("table", {})
     full_n = np.mean([len({t["image"] for t in D.train if t["category"] in D.held[s]}) / len(D.held[s]) for s in SPLITS])
@@ -541,7 +543,7 @@ def figures(D, summ, tex=None):
                 a.axhline(tab[lbl]["novel"]["open"], ls=sty, color="gray",
                           label="SFT, no memory" if sty == "--" else "SFT retrained with the new categories")
         a.set_xlabel("expert-labelled images per new category in the memory"); a.set_ylabel("open F1, new categories")
-        a.legend(fontsize=6, frameon=False); fig.tight_layout(); fig.savefig(O / "fig_learning.pdf")
+        a.legend(fontsize=6, frameon=False); fig.tight_layout(); fig.savefig(W / "fig_learning.pdf")
     plt.close(fig)
     # --- martingale traces (split 0, rho = 0.25)
     rng = np.random.default_rng(7)
@@ -553,10 +555,11 @@ def figures(D, summ, tex=None):
         lm = mixture_martingale(online_pvalues(-cal, -fam[np.array(seq)], rng))
         a.plot(np.arange(1, 301), lm / np.log(10), lw=0.8)
     a.axvline(150, color="k", lw=0.6, ls=":"); a.axhline(np.log10(100), color="r", lw=0.6, ls="--")
-    a.set_xlabel("query"); a.set_ylabel(r"$\log_{10} M_t$"); fig.tight_layout(); fig.savefig(O / "fig_stream.pdf"); plt.close(fig)
+    a.set_xlabel("query"); a.set_ylabel(r"$\log_{10} M_t$"); fig.tight_layout(); fig.savefig(W / "fig_stream.pdf"); plt.close(fig)
 
 
 def main():
+    W.mkdir(parents=True, exist_ok=True)       # before the figures are saved there
     D = Data()
     summ, tex = {"view": D.view, "k": D.k}, {}
     for f in (section_a, section_b, section_c, section_d, section_e, figures):
@@ -566,11 +569,10 @@ def main():
             import traceback
             traceback.print_exc()
             summ[f.__name__ + "_error"] = repr(e)
-    O.mkdir(parents=True, exist_ok=True)
-    (O / "summary.json").write_text(json.dumps(summ, indent=1, default=float))
+    (W / "summary.json").write_text(json.dumps(summ, indent=1, default=float))
     for name, body in tex.items():
-        (O / f"{name}.tex").write_text(body + "\n")
-    print("wrote", O / "summary.json", sorted(tex))
+        (W / f"{name}.tex").write_text(body + "\n")
+    print("wrote", W / "summary.json", sorted(tex))
 
 
 if __name__ == "__main__":

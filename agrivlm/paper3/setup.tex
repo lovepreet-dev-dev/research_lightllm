@@ -12,18 +12,38 @@ vision tower, Qwen2.5-0.5B language model). It is fine-tuned on the VQA-Bench tr
 categories (projector and language model; vision tower frozen) for five epochs with AdamW (learning rate
 $2\times10^{-5}$, effective batch 16), a recipe chosen earlier on a validation split of the training images.
 Training on these turns only (no instruction data) ensures that the withheld categories are absent from all
-task supervision. We train two students per split and seed: \emph{SFT}, the plain fine-tuned student, and
+task supervision. We train three students per split: \emph{SFT}, the plain fine-tuned student;
 \emph{RAFT}, which sees five reference cases from the memory of seen categories in every training prompt (its
-own image excluded). Each is trained with three seeds. The cloud model is Qwen2.5-VL-7B~\cite{bai2025qwen25vl}
+own image and its near-duplicates excluded); and \emph{RAFT+CCT}, the same with counterfactual case training
+($\rho=0.5$). The three differ only in their training prompts, and each is trained with three seeds. The cloud
+model is Qwen2.5-VL-7B~\cite{bai2025qwen25vl}
 with LoRA~\cite{hu2022lora}, trained on the same seen categories (VQA-Bench and instruction data). All models
 answer with greedy decoding after the instruction ``Answer the question using a single word or phrase.''
 
-\textbf{Memory encoder.} Candidate encoders are CLIP ViT-L/14 and three views of the student's own vision
-tower (CLS token, mean patch token, and the projector output that the language model sees), with $k\in\{1,3\}$.
-The choice is made without test data: the 102 training categories are split into five folds; for each fold the
-memory holds the other folds' training images, and the familiarity of the fold's images (unseen) is compared
-with that of all other training images (seen, own image left out) by AUROC. The best mean AUROC wins; ties go
-to the student's own encoder. This selected \viewName{} with $k=\viewK$ (inner AUROC \viewAuroc).
+\textbf{Memories.} The memory used by a student of split $s$ takes one of four contents, which simulate how much
+an expert has documented the new categories: \emph{seen} (training images of the seen categories only),
+\emph{seen+1} and \emph{seen+2} (plus the first one or two training images, by file name, of every withheld
+category with their labelled turns), and \emph{full} (all training images, i.e.\ every withheld category fully
+documented). The memory is never used to update weights. A farmer's new photo is rarely a near-copy of a stored
+one, but VQA-Bench contains near-duplicate images across its training and test sets: 12.8\% of the test
+questions have a training image with CLIP cosine similarity $\ge0.95$ to their own. In the main results these
+near-duplicates of the query are removed from every memory; results with them kept are given for completeness.
+
+\textbf{Memory encoder.} Candidate encoders are CLIP ViT-L/14, DINOv2-B/14 and DINOv2-L/14 (CLS token and mean
+patch token), and three views of the student's own vision tower (CLS token, mean patch token, and the projector
+output that the language model sees), each with $k\in\{1,3\}$. The choice is made without test data: the 102
+training categories are split into five folds; for each fold the memory holds the other folds' training images,
+and the familiarity of the fold's images (unseen) is compared by AUROC with that of all other training images
+(seen; the image itself and its near-duplicates left out). The best mean AUROC wins; ties (within 0.005) go to
+the student's own encoder, which needs no extra model on the device. This selected \viewName{} with $k=\viewK$
+(inner AUROC \viewAuroc; all candidates lie between 0.55 and 0.60, a first sign that single-photo novelty is
+hard to detect here). The same encoder ranks the reference cases.
+
+\textbf{Endpoints.} Fixed before any result: the primary endpoint is the open-question F1 on unseen-category
+questions with the full memory, RAFT+CCT versus RAFT, pooled over the three splits and three seeds. Secondary
+endpoints are the name F1 on unseen-category identification questions, closed accuracy, the one- and two-image
+memories, the scores on seen categories, and RAFT+CCT with the full memory versus an SFT student trained on all
+categories.
 
 \textbf{Baselines.} For novelty we compare, on the same students: the type-aware confidence and its
 components (mean and minimum token probability, token entropy)~\cite{hendrycks2017baseline,kadavath2022know},
