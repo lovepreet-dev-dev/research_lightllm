@@ -69,7 +69,7 @@ transfer: full FT makes the student forget (63.8 → 46–51%); WiSE-FT α=0.5 r
   distillation slide with the 20% rows. Alignment pass 2026-12-08 (end of `deck.css`): list markers sit on the
   title's left edge with a hanging indent (custom `::before` markers; `ol.msteps[start="4"]` resets the counter to 3),
   flow-box rows fill the full width, references have a fixed-width number column (`<span class="rn">`), cover's
-  bottom blocks mirror each other (240 px from each edge, bold labels). Running text (bullets, numbered steps, notes, paragraphs, references) is justified (user: "each line should end at the same position, like a newspaper"); tables, flow boxes, titles and the cover stay left or centred. **Rebuild the short-deck PDF with
+  bottom blocks mirror each other (240 px from each edge, same `.cblock` structure so both labels sit on one row; bold labels); cover reads "M.Tech Dissertation – Phase II" (user, 2026-12-08). Running text (bullets, numbered steps, notes, paragraphs, references) is justified (user: "each line should end at the same position, like a newspaper"); tables, flow boxes, titles and the cover stay left or centred. **Rebuild the short-deck PDF with
   `bash presentation/make_short_pdf.sh`** (headless Chrome; swaps the `/_blob/` images for local copies).
 - `docs/NEXT_PAPERS.md` — designs for papers 2–4 (cross-modal context fusion, open-set detection, adaptive compute).
 

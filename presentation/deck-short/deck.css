@@ -150,3 +150,8 @@ ol.pts > li::before, ol.msteps > li::before { content: counter(n) "."; position:
    Not used in tables, flow boxes, titles or the cover, where narrow columns would open wide gaps. */
 ul.pts li, ul.sm li, ul.xs li, ol.pts li, ol.msteps li, ul.gl li,
 p.txt, p.note, p.nextbox, p.cap, .refs p { text-align: justify; text-justify: inter-word; }
+/* cover: the two bottom blocks share one structure, so their labels and lines sit on the same rows */
+.college .cblock { width: max-content; }
+.college .cblock p { margin: 0; padding: 0; font-size: 27px; line-height: 1.38; text-align: left; }
+.college .cblock .clab { font-weight: 700; }
+.college .cblock .cdet { margin-top: 11px; font-weight: 400; }
