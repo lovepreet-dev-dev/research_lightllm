@@ -65,9 +65,12 @@ transfer: full FT makes the student forget (63.8 → 46–51%); WiSE-FT α=0.5 r
   live at https://claude.ai/artifact/6TpCxuCndVbJt8oHq9jjMw (private). Since 2026-12-08 the distillation slide
   has no 20%-held-out rows (user decision); it and the summary row say distillation "helped only when training data
   was limited and the teacher was still clearly stronger" (never "less data gives better results"); the held-out
-  numbers live in the slide's speaker notes (`<aside>`). The PDF export of a single changed slide: render it with
-  headless Chrome (1920×1080 page, `counter-reset:page N-1`) and swap the page in with poppler `pdfseparate`/`pdfunite`.
-  The prep docs (`presentation/prep/`) still describe the old distillation slide with the 20% rows.
+  numbers live in the slide's speaker notes (`<aside>`). The prep docs (`presentation/prep/`) still describe the old
+  distillation slide with the 20% rows. Alignment pass 2026-12-08 (end of `deck.css`): list markers sit on the
+  title's left edge with a hanging indent (custom `::before` markers; `ol.msteps[start="4"]` resets the counter to 3),
+  flow-box rows fill the full width, references have a fixed-width number column (`<span class="rn">`), cover's
+  bottom blocks mirror each other (240 px from each edge, bold labels). **Rebuild the short-deck PDF with
+  `bash presentation/make_short_pdf.sh`** (headless Chrome; swaps the `/_blob/` images for local copies).
 - `docs/NEXT_PAPERS.md` — designs for papers 2–4 (cross-modal context fusion, open-set detection, adaptive compute).
 
 ## How to run (gotchas first)
