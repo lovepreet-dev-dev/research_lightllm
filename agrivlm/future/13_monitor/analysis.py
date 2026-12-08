@@ -227,6 +227,32 @@ def section_a(D, summ, tex):
     print("A novelty-test validity:", json.dumps(valid))
 
 
+def _rank(x):
+    """Ranks scaled to [0, 1] (ties averaged), for an equal-weight fusion of two scores."""
+    from paper_numbers import _avg_ranks
+    return _avg_ranks(np.asarray(x, float)) / max(1, len(x) - 1)
+
+
+_UID_ANSWER = {}
+
+
+def memory_support(run, D, s):
+    """Agreement of the student's answers with the answers of its 5 reference cases (memory of seen categories,
+    near-copies removed), weighted by image similarity; None if the retrieval file is missing."""
+    from agrivlm.monitor import answer_support
+    f = O / f"rag/test_seen_nd_split{s}.jsonl"
+    if not f.exists():
+        return None
+    if not _UID_ANSWER:
+        _UID_ANSWER.update({t["uid"]: t["answer"] for t in D.train})
+    ret = {x["question_id"]: x["retrieved"] for x in map(json.loads, f.read_text().splitlines()) if x}
+    out = []
+    for r, p in zip(D.test, run["pred"]):
+        hits = ret[r["question_id"]]
+        out.append(answer_support(p["answer"], [_UID_ANSWER[h["uid"]] for h in hits], [max(h["sim"], 1e-6) for h in hits]))
+    return np.array(out)
+
+
 # ------------------------------------------------------------------------------------------- section B
 def section_b(D, summ, tex):
     res = {}
@@ -240,9 +266,16 @@ def section_b(D, summ, tex):
             sig = language_signals(run, D, s, O / f"split{s}/sft_s{seed}")
             fam, _ = D.familiarity(s)
             sig["visual familiarity (ours)"] = -fam[D.q_img]
+            sup = memory_support(run, D, s)
+            if sup is not None:
+                sig["memory support (cross-modal)"] = 1 - sup
+                tok = sig["type-aware confidence"]
+                sig["confidence + memory support (rank mean)"] = _rank(tok) + _rank(1 - sup)
             for name, sc in sig.items():
                 if 0 < err[seen].sum() < seen.sum():
                     res.setdefault(name, []).append(auroc(sc[seen], err[seen]))
+                if 0 < err.sum() < err.size:
+                    res.setdefault(name + " [all questions]", []).append(auroc(sc, err))
     summ["B_error_detection_seen"] = {n: {"mean": float(np.mean(v)), "sd": float(np.std(v, ddof=1)) if len(v) > 1 else 0.0,
                                           "n": len(v)} for n, v in res.items()}
     for n, v in sorted(res.items(), key=lambda x: -np.mean(x[1])):
@@ -317,7 +350,19 @@ MEM_ROWS = [("SFT, no memory", "sft_s{seed}"), ("SFT + seen memory", "sft_s{seed
             ("RAFT, no memory", "raft_s{seed}_none"), ("RAFT + seen memory", "raft_s{seed}_seen_nd"),
             ("RAFT + 1 expert image per new category", "raft_s{seed}_seen+1_nd"),
             ("RAFT + 2 expert images per new category", "raft_s{seed}_seen+2_nd"), ("RAFT + full memory", "raft_s{seed}_full_nd"),
-            ("RAFT + full memory, near-copies kept", "raft_s{seed}_full")]   # _nd: near-duplicates of the query removed
+            ("RAFT + full memory, near-copies kept", "raft_s{seed}_full"),
+            ("RAFT+CCT, no memory", "cct_s{seed}_none"), ("RAFT+CCT + seen memory", "cct_s{seed}_seen_nd"),
+            ("RAFT+CCT + 1 expert image per new category", "cct_s{seed}_seen+1_nd"),
+            ("RAFT+CCT + 2 expert images per new category", "cct_s{seed}_seen+2_nd"),
+            ("RAFT+CCT + full memory", "cct_s{seed}_full_nd"),
+            ("RAFT+CCT + full memory, near-copies kept", "cct_s{seed}_full")]   # _nd: near-duplicates of the query removed
+
+
+def parts(D, s):
+    """Question groups for split s: unseen (new) categories, seen categories, and new-category identification questions."""
+    from agrivlm.cct import ID_RE
+    is_id = np.array([bool(ID_RE.search(r["question"])) for r in D.test])
+    return (("novel", D.nov_q[s]), ("seen", ~D.nov_q[s]), ("novel_id", D.nov_q[s] & is_id))
 
 
 def section_d(D, summ, tex):
@@ -328,35 +373,39 @@ def section_d(D, summ, tex):
                 run = D.load(O / f"split{s}/{pat.format(seed=seed)}.jsonl")
                 if run is None:
                     continue
-                for part, mask in (("novel", D.nov_q[s]), ("seen", ~D.nov_q[s])):
-                    c = 100 * run["score"][mask & D.closed].mean(); o = 100 * run["score"][mask & ~D.closed].mean()
+                for part, mask in parts(D, s):
+                    c = 100 * run["score"][mask & D.closed].mean() if (mask & D.closed).any() else float("nan")
+                    o = 100 * run["score"][mask & ~D.closed].mean()
                     res.setdefault(label, {}).setdefault(part, {}).setdefault(s, []).append((c, o))
                 # per-question scores pooled over splits (for paired tests): average over seeds per split
                 items.setdefault(label, {}).setdefault(s, []).append(run["score"])
     # references: models trained on ALL categories (retraining with the expert cases)
     refs = {"SFT retrained on all categories (plan 08)": [f"outputs/f08/vqa_e5_s{x}.jsonl" for x in SEEDS],
-            "RAFT trained on all categories + full memory": [O / f"full/raft_s{x}_full_nd.jsonl" for x in SEEDS]}
+            "RAFT trained on all categories + full memory": [O / f"full/raft_s{x}_full_nd.jsonl" for x in SEEDS],
+            "RAFT+CCT trained on all categories + full memory": [O / f"full/cct_s{x}_full_nd.jsonl" for x in SEEDS]}
     for label, files in refs.items():
         runs = [D.load(f) for f in files]; runs = [r for r in runs if r is not None]
         for s in SPLITS:
             for run in runs:
-                for part, mask in (("novel", D.nov_q[s]), ("seen", ~D.nov_q[s])):
-                    c = 100 * run["score"][mask & D.closed].mean(); o = 100 * run["score"][mask & ~D.closed].mean()
+                for part, mask in parts(D, s):
+                    c = 100 * run["score"][mask & D.closed].mean() if (mask & D.closed).any() else float("nan")
+                    o = 100 * run["score"][mask & ~D.closed].mean()
                     res.setdefault(label, {}).setdefault(part, {}).setdefault(s, []).append((c, o))
             if runs:
                 items.setdefault(label, {}).setdefault(s, []).extend(r["score"] for r in runs)
     for s in SPLITS:
         t = D.load(f"{OLD[s]}/teacher.jsonl")
         if t is not None:
-            for part, mask in (("novel", D.nov_q[s]), ("seen", ~D.nov_q[s])):
+            for part, mask in parts(D, s):
                 res.setdefault("Teacher 7B (trained on seen categories)", {}).setdefault(part, {}).setdefault(s, []).append(
-                    (100 * t["score"][mask & D.closed].mean(), 100 * t["score"][mask & ~D.closed].mean()))
+                    (100 * t["score"][mask & D.closed].mean() if (mask & D.closed).any() else float("nan"),
+                     100 * t["score"][mask & ~D.closed].mean()))
             items.setdefault("Teacher 7B (trained on seen categories)", {}).setdefault(s, []).append(t["score"])
     table = {}
     for label, parts in res.items():
         table[label] = {}
         for part, per in parts.items():
-            split_means = np.array([np.mean(v, 0) for v in per.values()])            # splits x (closed, open)
+            split_means = np.array([np.nanmean(v, 0) for v in per.values()])         # splits x (closed, open)
             seed_sd = float(np.mean([np.std([x[1] for x in v], ddof=1) if len(v) > 1 else 0.0 for v in per.values()]))
             table[label][part] = {"closed": float(split_means[:, 0].mean()), "open": float(split_means[:, 1].mean()),
                                   "per_split": {s: np.mean(v, 0).tolist() for s, v in per.items()}, "open_seed_sd": seed_sd,
@@ -367,38 +416,51 @@ def section_d(D, summ, tex):
         for s in SPLITS:
             if s not in items.get(label, {}):
                 return None
-            mask = D.nov_q[s] if part == "novel" else ~D.nov_q[s]
-            out.append(np.mean(items[label][s], 0)[mask])
+            out.append(np.mean(items[label][s], 0)[dict(parts(D, s))[part]])
         return out
     tests = {}
     for a, b in (("RAFT + full memory", "SFT, no memory"), ("RAFT + full memory", "RAFT + seen memory"),
                  ("RAFT + 1 expert image per new category", "RAFT + seen memory"), ("SFT + full memory", "SFT, no memory"),
                  ("RAFT + full memory", "SFT retrained on all categories (plan 08)"),
-                 ("RAFT + seen memory", "SFT, no memory")):
-        for part in ("novel", "seen"):
+                 ("RAFT + seen memory", "SFT, no memory"),
+                 ("RAFT+CCT + full memory", "RAFT + full memory"), ("RAFT+CCT + full memory", "SFT, no memory"),
+                 ("RAFT+CCT + 1 expert image per new category", "RAFT + 1 expert image per new category"),
+                 ("RAFT+CCT + 2 expert images per new category", "RAFT + 2 expert images per new category"),
+                 ("RAFT+CCT + seen memory", "RAFT + seen memory"),
+                 ("RAFT+CCT + full memory", "SFT retrained on all categories (plan 08)")):
+        for part in ("novel", "seen", "novel_id"):
             pa, pb = pooled(a, part), pooled(b, part)
             if pa is None or pb is None:
                 continue
-            closed_mask = np.concatenate([D.closed[(D.nov_q[s] if part == "novel" else ~D.nov_q[s])] for s in SPLITS])
+            closed_mask = np.concatenate([D.closed[dict(parts(D, s))[part]] for s in SPLITS])
             xa, xb = np.concatenate(pa), np.concatenate(pb)
-            tests[f"{a} vs {b} [{part}]"] = {
-                "closed_delta": float(100 * (xa[closed_mask].mean() - xb[closed_mask].mean())), "closed_p": paired_p(xa[closed_mask], xb[closed_mask]),
-                "open_delta": float(100 * (xa[~closed_mask].mean() - xb[~closed_mask].mean())), "open_p": paired_p(xa[~closed_mask], xb[~closed_mask])}
+            t = {"open_delta": float(100 * (xa[~closed_mask].mean() - xb[~closed_mask].mean())),
+                 "open_p": paired_p(xa[~closed_mask], xb[~closed_mask]), "n_open": int((~closed_mask).sum())}
+            if closed_mask.any():
+                t.update(closed_delta=float(100 * (xa[closed_mask].mean() - xb[closed_mask].mean())),
+                         closed_p=paired_p(xa[closed_mask], xb[closed_mask]), n_closed=int(closed_mask.sum()))
+            tests[f"{a} vs {b} [{part}]"] = t
     summ["D_memory"] = {"table": table, "tests": tests}
     lines = ["\\begin{tabular}{lcccc}", "\\toprule",
              " & \\multicolumn{2}{c}{New categories} & \\multicolumn{2}{c}{Seen categories} \\\\",
              "\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}", "Model / memory & Closed & Open F1 & Closed & Open F1 \\\\", "\\midrule"]
+    lines[2] = " & \\multicolumn{3}{c}{New categories} & \\multicolumn{2}{c}{Seen categories} \\\\"
+    lines[3] = "\\cmidrule(lr){2-4}\\cmidrule(lr){5-6}"
+    lines[4] = "Model / memory & Closed & Open F1 & Name F1 & Closed & Open F1 \\\\"
+    lines[0] = "\\begin{tabular}{lccccc}"
     for label in [r[0] for r in MEM_ROWS] + list(refs) + ["Teacher 7B (trained on seen categories)"]:
         if label in table and "novel" in table[label]:
             n, se = table[label]["novel"], table[label].get("seen", {"closed": float("nan"), "open": float("nan")})
-            lines.append(f"{label} & {n['closed']:.1f} & {n['open']:.1f} & {se['closed']:.1f} & {se['open']:.1f} \\\\")
+            ni = table[label].get("novel_id", {"open": float("nan")})
+            lines.append(f"{label} & {n['closed']:.1f} & {n['open']:.1f} & {ni['open']:.1f} & {se['closed']:.1f} & {se['open']:.1f} \\\\")
     lines += ["\\bottomrule", "\\end{tabular}"]
     tex["tab_memory"] = "\n".join(lines)
     for label, d in table.items():
         print(f"D {label:<48} novel {d.get('novel', {}).get('closed', float('nan')):.1f}/{d.get('novel', {}).get('open', float('nan')):.1f}"
               f"  seen {d.get('seen', {}).get('closed', float('nan')):.1f}/{d.get('seen', {}).get('open', float('nan')):.1f}")
     for k, v in tests.items():
-        print(f"D test {k}: closed {v['closed_delta']:+.1f} (p {fmt_p(v['closed_p'])})  open {v['open_delta']:+.1f} (p {fmt_p(v['open_p'])})")
+        cl = f"closed {v['closed_delta']:+.1f} (p {fmt_p(v['closed_p'])})  " if "closed_delta" in v else ""
+        print(f"D test {k}: {cl}open {v['open_delta']:+.1f} (p {fmt_p(v['open_p'])}, n={v['n_open']})")
 
 
 # ------------------------------------------------------------------------------------------- section E
@@ -464,19 +526,23 @@ def figures(D, summ, tex=None):
     fig.tight_layout(); fig.savefig(O / "fig_scores.pdf"); plt.close(fig)
     # --- learning curve
     tab = summ.get("D_memory", {}).get("table", {})
-    pts = [(0, "RAFT + seen memory"), (1, "RAFT + 1 expert image per new category"), (2, "RAFT + 2 expert images per new category")]
-    if all(lbl in tab for _, lbl in pts) and "RAFT + full memory" in tab:
-        full_n = np.mean([len({t["image"] for t in D.train if t["category"] in D.held[s]}) / len(D.held[s]) for s in SPLITS])
-        xs = [p[0] for p in pts] + [full_n]
-        ys = [tab[lbl]["novel"]["open"] for _, lbl in pts] + [tab["RAFT + full memory"]["novel"]["open"]]
-        fig, a = plt.subplots(figsize=(3.4, 1.9))
-        a.plot(xs, ys, "o-", color="#2ca02c", label="RAFT student + memory (no retraining)")
+    full_n = np.mean([len({t["image"] for t in D.train if t["category"] in D.held[s]}) / len(D.held[s]) for s in SPLITS])
+    fig, a = plt.subplots(figsize=(3.4, 1.9))
+    drawn = False
+    for pre, col, lab in (("RAFT", "#2ca02c", "RAFT + memory"), ("RAFT+CCT", "#d62728", "RAFT + CCT + memory (ours)")):
+        pts = [(0, f"{pre} + seen memory"), (1, f"{pre} + 1 expert image per new category"),
+               (2, f"{pre} + 2 expert images per new category"), (full_n, f"{pre} + full memory")]
+        if all(lbl in tab for _, lbl in pts):
+            a.plot([x for x, _ in pts], [tab[lbl]["novel"]["open"] for _, lbl in pts], "o-", color=col, label=lab)
+            drawn = True
+    if drawn:
         for lbl, sty in (("SFT, no memory", "--"), ("SFT retrained on all categories (plan 08)", ":")):
             if lbl in tab:
                 a.axhline(tab[lbl]["novel"]["open"], ls=sty, color="gray",
                           label="SFT, no memory" if sty == "--" else "SFT retrained with the new categories")
         a.set_xlabel("expert-labelled images per new category in the memory"); a.set_ylabel("open F1, new categories")
-        a.legend(fontsize=6, frameon=False); fig.tight_layout(); fig.savefig(O / "fig_learning.pdf"); plt.close(fig)
+        a.legend(fontsize=6, frameon=False); fig.tight_layout(); fig.savefig(O / "fig_learning.pdf")
+    plt.close(fig)
     # --- martingale traces (split 0, rho = 0.25)
     rng = np.random.default_rng(7)
     fam, cal = D.familiarity(0)

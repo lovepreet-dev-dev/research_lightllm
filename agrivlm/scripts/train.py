@@ -52,19 +52,29 @@ def parse() -> argparse.Namespace:
     ap.add_argument("--vision-lr", type=float, default=0.0, help=">0 unfreezes the vision encoder at this LR")
     ap.add_argument("--exclude-val", action="store_true", help="hold out the fixed validation images")
     ap.add_argument("--rag-train", help="plan 12 RAFT: retrieval file keyed by uid; its context is put before each turn's question")
+    ap.add_argument("--cct", type=float, default=0.0,
+                    help="plan 13 counterfactual case training: probability of renaming an eligible turn's category "
+                         "(question, answer, same-category reference cases) with a fictitious name (needs --rag-train)")
     return ap.parse_args()
 
 
 class Pairs(torch.utils.data.Dataset):
-    def __init__(self, pairs):
+    def __init__(self, pairs, cct: float = 0.0):
         self.pairs = pairs
+        self.cct = cct
 
     def __len__(self):
         return len(self.pairs)
 
     def __getitem__(self, i):
         from agrivlm.vlm import load_image
-        return self.pairs[i], load_image(self.pairs[i]["image_path"])
+        item = self.pairs[i]
+        if self.cct and item.get("cct") and random.random() < self.cct:   # fresh fictitious name every time
+            from agrivlm.cct import cct_prompt, pseudo_name
+            q0, context, lines, names = item["cct"]
+            prompt, ans = cct_prompt(q0, item["answer"], context, lines, names, pseudo_name(random))
+            item = {**item, "question": prompt, "answer": ans}
+        return item, load_image(item["image_path"])
 
 
 def collate(batch):
@@ -96,15 +106,28 @@ def main() -> None:
     if a.student_samples:
         pairs = pairs + student_sample_pairs(pairs, a.student_samples)
     pairs = pairs[: a.limit] if a.limit else pairs
+    if a.cct and not a.rag_train:
+        raise SystemExit("--cct needs --rag-train")
     if a.rag_train:   # retrieval-augmented fine-tuning: same prompt format as infer_vqa.py --rag
-        ctx = {}
+        ctx, hits = {}, {}
         with open(a.rag_train, encoding="utf-8") as f:
             for line in f:
                 if line.strip():
-                    x = json.loads(line); ctx[x["uid"]] = x["context"]
+                    x = json.loads(line); ctx[x["uid"]] = x["context"]; hits[x["uid"]] = x.get("retrieved", [])
         miss = [p["uid"] for p in pairs if p["uid"] not in ctx]
         if miss:
             raise SystemExit(f"{len(miss)} training turns have no retrieval context, e.g. {miss[:3]}")
+        if a.cct:
+            from agrivlm.cct import category_names, eligible
+            from agrivlm.data import category_from_image
+            names = category_names(pairs)
+            n_el = 0
+            for p in pairs:
+                nm = names.get(p["category"], [])
+                same = [j + 1 for j, h in enumerate(hits[p["uid"]]) if category_from_image(h["image"]) == p["category"]]
+                if eligible(p["question"], p["answer"], ctx[p["uid"]], same, nm):
+                    p["cct"] = (p["question"], ctx[p["uid"]], same, nm); n_el += 1
+            print(f"CCT: {n_el} of {len(pairs)} turns eligible, renamed with probability {a.cct} per use")
         pairs = [{**p, "question": f"{ctx[p['uid']]}\n{p['question']}"} for p in pairs]
     weights = {}
     if a.class_balanced > 0:
@@ -151,7 +174,7 @@ def main() -> None:
     opt = torch.optim.AdamW(groups, weight_decay=0.0, betas=(0.9, 0.999), fused=True)
 
     g = torch.Generator().manual_seed(a.seed)
-    loader = torch.utils.data.DataLoader(Pairs(pairs), batch_size=a.batch_size, shuffle=True, generator=g,
+    loader = torch.utils.data.DataLoader(Pairs(pairs, a.cct), batch_size=a.batch_size, shuffle=True, generator=g,
                                          collate_fn=collate, num_workers=a.num_workers, drop_last=True,
                                          persistent_workers=True)
     total = math.ceil(len(loader) * a.epochs / a.grad_accum)

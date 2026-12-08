@@ -90,6 +90,23 @@ def embed_internvl(paths, dev, bs=16, dtype=torch.bfloat16):
     return out
 
 
+@torch.no_grad()
+def embed_dinov2(paths, dev, name, bs=16, dtype=torch.float32):
+    """DINOv2 (self-supervised ViT, strong for k-NN retrieval): CLS token and mean patch token, L2-normalised."""
+    from transformers import AutoImageProcessor, AutoModel
+
+    from agrivlm.vlm import load_image
+    m = AutoModel.from_pretrained(name, dtype=dtype).to(dev).eval()
+    p = AutoImageProcessor.from_pretrained(name)
+    cls, mean = [], []
+    for i in range(0, len(paths), bs):
+        x = p(images=[load_image(q) for q in paths[i: i + bs]], return_tensors="pt").to(dev)
+        h = m(pixel_values=x["pixel_values"].to(dtype)).last_hidden_state.float()
+        cls.append(h[:, 0]); mean.append(h[:, 1:].mean(1))
+    nz = lambda xs: torch.nn.functional.normalize(torch.cat(xs), dim=-1).cpu().numpy()  # noqa: E731
+    return nz(cls), nz(mean)
+
+
 def norm_text(s: str) -> list[str]:
     s = s.lower().translate(str.maketrans("", "", string.punctuation))
     return [w for w in s.split() if w not in {"a", "an", "the", "of", "in", "on"}]
@@ -217,7 +234,7 @@ def row_max(S: np.ndarray, rows: np.ndarray) -> np.ndarray:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--stage", choices=["embed", "analyse"], required=True)
+    ap.add_argument("--stage", choices=["embed", "extra", "analyse"], required=True)
     ap.add_argument("--emb", default="cache/f13/emb_vqa.npz")
     ap.add_argument("--out", default="outputs/f13/explore.json")
     ap.add_argument("--limit", type=int)
@@ -238,6 +255,17 @@ def main() -> None:
         Path(a.emb).parent.mkdir(parents=True, exist_ok=True)
         np.savez(a.emb, paths=np.array(paths), **views)
         print({k: v.shape for k, v in views.items()}, flush=True)
+    elif a.stage == "extra":   # add DINOv2 views to an existing embedding file (same image order)
+        torch.set_num_threads(int(os.environ.get("NCPUS", "2")))
+        z = dict(np.load(a.emb, allow_pickle=True))
+        paths = z["paths"].tolist()[: a.limit] if a.limit else z["paths"].tolist()
+        for tag, name in (("dinov2_b", "facebook/dinov2-base"), ("dinov2_l", "facebook/dinov2-large")):
+            c, m = embed_dinov2(paths, torch.device("cpu"), name)
+            z[f"{tag}_cls"], z[f"{tag}_mean"] = c, m
+            print(tag, c.shape, flush=True)
+        if not a.limit:
+            np.savez(a.emb + ".tmp.npz", **z)
+            os.replace(a.emb + ".tmp.npz", a.emb)
     else:
         analyse(a.emb, a.out)
 

@@ -83,6 +83,20 @@ stored ones. When an expert labels images of a new
 category, their turns are appended to $\mathcal{M}$: later queries of that category become familiar (and are
 no longer flagged) and receive the expert's cases as references. No gradient step is needed.
 
+\subsection{Counterfactual case training}
+RAFT alone does not teach the student to \emph{prefer} the cases: on training categories its weights and the
+cases give the same name, so either source is rewarded. A new category is the opposite situation---its name
+exists only in the cases, while the weights suggest a known, visually similar category. Counterfactual case
+training (CCT) creates this situation during training. A training turn is \emph{eligible} when its question or
+answer names its own category and one of its reference cases is a case of the same category that names it too.
+Each time an eligible turn is drawn, with probability $\rho=0.5$ every mention of the category's names---in the
+question, in the answer and in the lines of the same-category cases---is replaced by a fictitious name sampled
+afresh (\eg ``Kamorvu selti''); the image and all other cases are unchanged. The names of a category are its
+identifier and the short answers to its identification questions in the training data. Because the fictitious
+name changes every time, it cannot be memorised: the only way to produce it, or to answer a question about it,
+is to read the matching case. CCT adds no parameters and no inference cost; $\rho$ was fixed before any
+experiment.
+
 \subsection{Outbreak alarm}
 A single unfamiliar image may be an unusual photo of a known disease; many unfamiliar images in a short time
 suggest that a new pest or disease is spreading. For a stream $x_1,x_2,\ldots$ we compute smoothed conformal
