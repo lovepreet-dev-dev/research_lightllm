@@ -9,6 +9,12 @@ Official rules: `docs/NITJ_HPC_User_Manual_v2.pdf` (HPC User Manual v2.0, Feb 20
   "Your account has expired". Last expiry: 2026-10-30.
 - Home = `/Data1/it_25201809` (a data disk, so large files there are allowed). `/Data1` is shared and
   often 95–100% full because of other users — check `df -h ~` and delete our own intermediates.
+- 2026-12-08 `/Data1` hit 0.9 GB free and job 48095 died writing a 1.9 GB model ("No space left on device").
+  `/Data2–4` are not writable for us; `/tmp` is on the root disk (the manual says big files belong on `/Data*`).
+  Fix used by plan 13: transient model weights go to the RAM disk `/dev/shm/<user>_f13` (tmpfs, 504 GB; node has
+  1 TB RAM and PBS sets no memory cgroup, so stay inside the job's `mem=32gb`: training peaks ~25 GB + 1.9 GB
+  model), removed by a `trap … EXIT` when the job ends; logs and predictions stay on `/Data1`; drivers wait
+  (`space()`) while `/Data1` has < 500 MB free. All 128 cores are often assigned, so cpuq jobs may queue.
 
 ## Rules we must follow (user insists)
 - **Nothing heavy on the login node** — only `rsync`, `qsub`, `qstat`, `qdel`, `nvidia-smi`, `ls/du/cat`.

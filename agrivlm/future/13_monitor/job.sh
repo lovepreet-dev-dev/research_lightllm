@@ -4,27 +4,43 @@
 #     (VQA-Bench train, 5 epochs = plan-08 recipe), tested without memory and with the seen / full / seen+n memories
 #  3) seed 0 of each split: language-side features (hidden states, sampled answers) and WiSE-FT for the baselines
 #  4) in-distribution reference: RAFT on all categories (3 seeds), full memory
-# Models are deleted after use (disk); predictions are kept.
+# Models are deleted after use; predictions are kept.
+# Model weights (1.9 GB each) are transient, and the shared /Data1 disk is often full (48095 died writing one), so they
+# live on the node's RAM disk inside this job's 32 GB memory request (node: 1 TB RAM; peak about 27 GB while a model is
+# saved after training). They are removed when the job ends; the small training logs are copied to ckpt/f13.
 source scripts/exp/lib.sh
-P=f13; O=outputs/$P; C=cache/$P; K=ckpt/$P
+P=f13; O=outputs/$P; C=cache/$P; L=ckpt/$P; K=/dev/shm/$(id -un)_$P
+mkdir -p $K && chmod 700 $K
+trap 'rm -rf "$K"' EXIT
+trap 'exit 143' TERM INT HUP
 VIEW=${VIEW:-$(python -c "import json;print(json.load(open('outputs/f13/view.json'))['chosen']['view'])")}   # select_view.py
 echo "case-memory view: $VIEW"
 EMB=$C/emb_vqa.npz
 VQA5="--sources vqa --epochs 5"
 RAFT_MEMS="seen_nd seen+1_nd seen+2_nd full_nd seen full"   # _nd = near-duplicates of the query removed (main)
-mkdir -p $O $C $K
+mkdir -p $O $C $L
+space() { # wait (up to 6 h) until the shared disk has >= 500 MB free; predictions and features are small
+  local i
+  for i in $(seq 36); do
+    [ "$(df -Pk . | awk 'NR==2{print $4}')" -ge 512000 ] && return 0
+    echo "only $(df -Ph . | awk 'NR==2{print $4}') free on the shared disk; waiting 10 min ($(date))"; sleep 600
+  done
+}
 inf() { # inf <out> <rag file or ""> <model dir>
   local out=$1 rag=$2 m=$3
-  [ -s $out ] || { python scripts/infer_vqa.py --model $m ${rag:+--rag $rag} --batch-size 32 --out $out.tmp && mv $out.tmp $out; }
+  [ -s $out ] || { space; python scripts/infer_vqa.py --model $m ${rag:+--rag $rag} --batch-size 32 --out $out.tmp && mv $out.tmp $out; }
 }
 train() { # train <ckpt> <args...>   (models are deleted after use, so retrain whenever the weights are missing)
   local ck=$1; shift
-  [ -f $ck/model/model.safetensors ] || python scripts/train.py --model $STUDENT --out $ck $STUDENT_TRAIN "$@"
+  [ -f $ck/model/model.safetensors ] && return 0
+  space
+  python scripts/train.py --model $STUDENT --out $ck $STUDENT_TRAIN "$@"
+  mkdir -p $L/${ck#$K/} && cp $ck/args.json $ck/done.json $ck/train_log.jsonl $L/${ck#$K/}/
 }
 missing() { for f in "$@"; do [ -s "$f" ] || return 0; done; return 1; }   # true if any file is missing/empty
 # ---- 0) smoke test of every new step (tiny) ----
 if [ ! -f $O/.smoke_ok ]; then
-  S=$O/smoke; rm -rf $S; mkdir -p $S
+  S=$K/smoke; rm -rf $S; mkdir -p $S
   [ -s $EMB ] || python future/13_monitor/explore.py --stage embed --emb $EMB
   python future/13_monitor/memory_retrieve.py --emb $EMB --view $VIEW --split 2 --out-dir $S/rag
   python scripts/train.py --model $STUDENT --out $S/raft $VQA5 --limit 64 --max-steps 2 --batch-size 4 --grad-accum 1 \

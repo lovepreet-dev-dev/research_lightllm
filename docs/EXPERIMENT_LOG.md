@@ -83,3 +83,8 @@ All raw predictions are in `agrivlm/outputs/` (except raw f06/f07 files, still o
   retrieval, 0.44) → memory encoder = DINOv2-L CLS, k = 1 (48094, 48126).
 - Counterfactual case training (CCT) added before any GPU result; endpoints pre-registered in the plan README.
 - Unit tests: 61 pass (48127). Main GPU chain: 48095 → 48096 → 48097.
+- 48095 trained and tested split 0 / seed 0 SFT (predictions without memory, seen_nd, full_nd; hidden states;
+  samples), then died writing the WiSE-FT model: `/Data1` full (0.9 GB free, other users). Fix: model weights on
+  the RAM disk (`/dev/shm`, removed at job end), training logs copied to `ckpt/f13`, wait while `/Data1` < 500 MB;
+  the trained SFT model was moved to the RAM disk so the resume job (48096) continues without retraining.
+  Chain now 48096 → 48097 (analysis) and 48096 → 48159 (second resume) → 48160 (analysis); CPU benchmark 48161.
