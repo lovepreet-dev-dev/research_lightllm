@@ -7,7 +7,8 @@
 # Models are deleted after use (disk); predictions are kept.
 source scripts/exp/lib.sh
 P=f13; O=outputs/$P; C=cache/$P; K=ckpt/$P
-VIEW=${VIEW:?set VIEW (image view of the case memory, fixed in README)}
+VIEW=${VIEW:-$(python -c "import json;print(json.load(open('outputs/f13/view.json'))['chosen']['view'])")}   # select_view.py
+echo "case-memory view: $VIEW"
 EMB=$C/emb_vqa.npz
 VQA5="--sources vqa --epochs 5"
 RAFT_MEMS="seen_nd seen+1_nd seen+2_nd full_nd seen full"   # _nd = near-duplicates of the query removed (main)
