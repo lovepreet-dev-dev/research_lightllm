@@ -95,8 +95,10 @@ transfer: full FT makes the student forget (63.8 → 46–51%); WiSE-FT α=0.5 r
   escalation, AURC, scorer).
 - `agrivlm/scripts/` — `train.py`, `infer_vqa.py`, `cache_teacher.py`, `gen_student.py`, `eval_agmmu.py`,
   `escalation.py`, `paper_numbers.py`; `scripts/exp/*.sh` experiment drivers; `scripts/hpc/` PBS wrappers.
-- `agrivlm/future/NN_<plan>/` — follow-up experiments, each with README + `run.sh` (01–08 done; 09–10 running
-  for paper 1; 11 = paper 2, AgMMU-Ctx).
+- `agrivlm/future/NN_<plan>/` — follow-up experiments, each with README + `run.sh` (01–09 done; 10 deferred;
+  11 = paper 2, AgMMU-Ctx (C1 done); 12 = RAG/RAFT (RAFT seed 2 killed, rest done); 13 = paper 3).
+- `agrivlm/src/agrivlm/monitor/` (case memory, conformal novelty, 3-way routing, test martingale) and
+  `src/agrivlm/cct.py` (counterfactual case training) — paper 3; `agrivlm/paper3/` its LaTeX.
 - `agrivlm/outputs/` predictions + reports; `agrivlm/paper/` LaTeX (+ `generated/` tables/figures).
 - `agrivlm/PLAN.md` — protocol and status; `agrivlm/README.md` — quick start.
 
@@ -119,7 +121,25 @@ transfer: full FT makes the student forget (63.8 → 46–51%); WiSE-FT α=0.5 r
   students answer in long sentences (format mismatch, 69.6/5.4) — not a knowledge measure. Paper not yet edited.
   Open: supervisor approval, pick the target venue; HPC access is back (2026-12-02); raw `outputs/f06`, `outputs/f07` copied and
   verified (tables reproduce byte-identically, see `outputs/f06/PROVENANCE.md`). `/Data1` was 99% full.
-- **GPU chain submitted 2026-12-06 (strictly serial; check with `/opt/pbs/bin/qstat -u it_25201809`):**
+- **Paper 3 — the new main paper (decided 2026-12-08; user: "paper 1 has no novelty, every gain is the base
+  model; make a paper with a novel technique").** Folder `agrivlm/paper3/` (draft: intro, related work, method,
+  setup; results pending), plan `agrivlm/future/13_monitor/` (README = protocol + pre-registered endpoints).
+  Method: a training-free **case memory** (labelled training photos embedded by a frozen encoder — DINOv2-L CLS,
+  chosen on training images only by `select_view.py`) gives reference cases (RAFT format) and monitoring signals;
+  **counterfactual case training (CCT, `src/agrivlm/cct.py`, `train.py --cct 0.5`)** — eligible training turns get
+  their category renamed with a fresh fictitious name in question, answer and same-category cases — teaches the
+  0.9B student to read new pest/disease names from the memory, so a new category is added by storing a few expert
+  photos, without retraining. Also: conformal novelty p-values, three-way edge/cloud/expert routing, outbreak test
+  martingale (`src/agrivlm/monitor/`). Students for paper 3 = VQA-Bench train only, 5 epochs (plan-08 recipe).
+  Probe (2026-12-08, `outputs/f13/explore.json`): single-photo novelty detection is weak on VQA-Bench (image AUROC
+  0.52–0.70 for every encoder; token confidence 0.50–0.56) — report honestly; retrieval helps (plan-12 RAFT +
+  retrieval 45.1 open F1 vs SFT 42.8; RAFT without retrieval 32.3); checking a named pest against the memory beats
+  token confidence for wrong identifications (AUROC 0.77–0.83 vs 0.64–0.74). Near-duplicates (CLIP ≥ 0.95, 12.8%
+  of test Q) are removed from the memories used for the main numbers. **GPU chain 2026-12-08:** f13_main 48095 →
+  f13_resume 48096 → cpuq analysis 48097 (`outputs/f13/summary.json`, `tab_*.tex`, `fig_*.pdf`); then run
+  `future/13_monitor/bench.sh` (CPU latency) on cpuq. /Data1 had ~6 GB free (asked the user about deleting old
+  backed-up checkpoints).
+- **GPU chain submitted 2026-12-06 (finished 2026-12-08; strictly serial; check with `/opt/pbs/bin/qstat -u it_25201809`):**
   plan 12 RAG + RAFT (47466, MIN_GIB=20 so it runs on a 1g.24gb slice when no 3g slice is free; 47 h) → plan 09
   split 2 (47467) → resume (47468) + cpuq analysis (47469) → paper-2 C1 (47470 → 47471). Plan 09 split 1 finished 2026-12-05 (`outputs/f09/split1`, copied to the Mac;
   on-policy 89.2/42.2 vs SFT 87.6/41.7 on seen categories, weaker than split 0). **Plan 10 (2B) deferred.**
@@ -136,7 +156,8 @@ transfer: full FT makes the student forget (63.8 → 46–51%); WiSE-FT α=0.5 r
   judgments), goal **both** a research paper and a usable tool; build it in its own folder, same HPC workflow.
 
 ## Next steps checklist
-0. Collect plans 09/10 and paper-2 C1 results (jobs above), update paper 1 tables/text with 08–10.
+0. Paper 3: collect plan-13 results (chain above), run the analysis, write results/discussion in `paper3/`,
+   build with tectonic. Plans 09 split 2, 12 (RAFT 2 seeds) and paper-2 C1 results are on the HPC (copy to the Mac).
 1. User: supervisor approval, choose venue (check page limit, template, AI-disclosure rule), similarity check,
    submit `agrivlm/paper/final/paper_anonymous_submission.pdf`.
 2. Done 2026-12-02: raw f06/f07 outputs copied and verified. **Backup:** HPC `~/agrivlm/{ckpt,cache,outputs}`

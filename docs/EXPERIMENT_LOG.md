@@ -65,3 +65,21 @@ All raw predictions are in `agrivlm/outputs/` (except raw f06/f07 files, still o
 - RKL+CB fixed in advance as the main method; on-policy KD added after E4 seed-0 results, fixed before its own.
 - Validation split (15% of train images, seed 1) introduced for plan 01; no hyper-parameter tuned on test.
 - 3 seeds + paired bootstrap (10k) for headline rows; prior-work numbers copied from Farm-LightSeek Table III.
+
+## Results that landed 2026-12-07/08 (chain of 2026-12-06)
+- Plan 12 (job 47466): RAFT seed 2 was killed by the OS near the end of training (seeds 0–1 done). VQA-Bench test,
+  official scorer (closed / open F1): zero-shot 1B 75.2/10.5 → +RAG 70.4/28.8; SFT 86.9/42.8 → 86.2/41.3;
+  on-policy 88.0/42.1 → 87.7/39.6; RAFT (2 seeds) without retrieval 86.4/32.3, with retrieval 86.2/45.1; zero-shot
+  7B 73.8/11.2 → 68.4/31.1; teacher 92.2/47.9 → 89.8/46.3. RAFT AgMMU 39.4/41.4% (forgets more than SFT).
+- Plan 09 split 2 (47467) and the pooled analysis (47469) done: `outputs/f09/summary.json` (pooled unseen deltas n.s.).
+- Paper-2 C1 (47470) done for all 8 models (`outputs/p2/c1`): weather as text lowers accuracy for every model
+  (−2 to −5 points vs image only); species/place/date metadata helps (+2 to +5); AgMMU's original background is best.
+
+## Plan 13 / paper 3 (started 2026-12-08, `agrivlm/future/13_monitor/`)
+- Probe 48091 (cpuq; GPU probe cancelled for lack of slices): image embeddings (CLIP, InternViT views) and test-split
+  novelty AUROCs — image level 0.52–0.70, token confidence 0.50–0.56; claim consistency beats token confidence for
+  wrong identifications (0.77–0.83 vs 0.64–0.74).
+- Encoder rule (training images only, inner leave-categories-out): CLIP 0.590 vs DINOv2-L CLS 0.601 (also best
+  retrieval, 0.44) → memory encoder = DINOv2-L CLS, k = 1 (48094, 48126).
+- Counterfactual case training (CCT) added before any GPU result; endpoints pre-registered in the plan README.
+- Unit tests: 61 pass (48127). Main GPU chain: 48095 → 48096 → 48097.
