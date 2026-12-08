@@ -1,0 +1,174 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{amsmath,amssymb}
+\usepackage{newtxtext,newtxmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc}
+\usepackage[hidelinks]{hyperref}
+\usepackage{cite}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+
+\IfFileExists{generated/numbers.tex}{\input{generated/numbers.tex}}{}
+\providecommand{\anonymous}{0}   % 1 = double-blind submission build (see submission.tex)
+\newcommand{\eg}{e.g.,\ }
+\newcommand{\ie}{i.e.,\ }
+
+\begin{document}
+
+\title{Flagging and Learning Unseen Pests and Diseases with a Sub-1B Vision--Language Model: Training-Free Case-Memory Monitoring for Edge Agriculture}
+
+\ifnum\anonymous=1
+\author{\IEEEauthorblockN{Anonymous Authors}\IEEEauthorblockA{Paper under double-blind review}}
+\else
+\author{\IEEEauthorblockN{Lovepreet Sharma}
+\IEEEauthorblockA{Department of Information Technology\\
+Dr B R Ambedkar National Institute of Technology\\
+Jalandhar, India\\
+lovepreets.da.25@nitj.ac.in}
+\and
+\IEEEauthorblockN{Jaspal Kaur Saini}
+\IEEEauthorblockA{Department of Information Technology\\
+Dr B R Ambedkar National Institute of Technology\\
+Jalandhar, India}}
+\fi
+
+\maketitle
+
+\begin{abstract}
+\input{generated/abstract.tex}
+\end{abstract}
+
+\begin{IEEEkeywords}
+smart agriculture, vision--language models, open-set recognition, out-of-distribution detection,
+conformal prediction, retrieval augmentation, edge--cloud inference
+\end{IEEEkeywords}
+
+%======================================================================
+\section{Introduction}
+%======================================================================
+Farmers increasingly photograph a damaged plant and ask an assistant what is wrong and what to do. Small
+vision--language models (VLMs) that fit on farm devices can now answer such questions well for the pests and
+diseases they were trained on~\cite{jiang2025farmlightseek,wang2024agrillava}. The field, however, is an open
+world: new pathogens and invasive pests keep appearing, as the fall armyworm did when it reached India in
+2018~\cite{sharanabasappa2018faw}, and a deployed model will meet categories that were never in its training data. A small model
+fine-tuned on a fixed set of categories then does the worst possible thing: it answers with the name of a
+category it knows, and it does so confidently.
+
+A 0.9B student VLM fine-tuned on the Agri-LLaVA data illustrates this: its token probabilities detect its
+own errors on familiar categories well and support a useful edge--cloud cascade, but they flag questions
+about withheld categories only at chance level (Section~\ref{sec:novelty}). Sending such questions to a larger cloud
+model does not solve the problem either, because the cloud model is usually trained on the same categories.
+What is needed is a second kind of self-knowledge: not ``am I unsure about my answer?'' but ``have I ever seen
+anything like this?''---and, once an expert has labelled the new case, a way to use that label immediately,
+without retraining the edge model.
+
+This paper proposes \emph{case-memory monitoring}, a training-free method that gives a lightweight VLM this
+ability. The model keeps a small memory of its labelled training cases, embedded once by a frozen image
+encoder. A single similarity search per query yields (i) a \emph{familiarity} score, turned into a
+conformal novelty $p$-value with a guaranteed false-alarm rate using only in-distribution data;
+(ii) the most similar reference cases, which are placed in the prompt; and (iii) over a stream of queries,
+a test martingale that raises an outbreak alarm when unseen categories start to appear. We combine the two
+kinds of uncertainty in a three-way router---answer on the device, escalate to the cloud model when the
+answer is uncertain, or flag the query for a human expert when the image is unfamiliar---and close the loop:
+expert-labelled cases are appended to the memory, and a student trained to read retrieved cases uses them at
+once.
+
+Our contributions are:
+\begin{itemize}
+\item We show, on three random category splits with three seeds each, that the confidence signals of a
+fine-tuned sub-1B VLM---token probabilities, entropy, max-logit, energy, self-consistency and hidden-state
+distances---do not separate unseen from seen pests and diseases, whereas the similarity of the image to the
+model's own training cases does (Section~\ref{sec:novelty}).
+\item We propose case-memory monitoring: a familiarity score with conformal calibration that needs no
+examples of novel categories, a three-way edge/cloud/expert router built on two complementary uncertainty
+signals, and a conformal test martingale for outbreak alarms with a provable false-alarm bound
+(Section~\ref{sec:method}).
+\item We show that the same memory lets the edge model learn a new category from a handful of expert-labelled
+images without retraining, recovering most of the gain of retraining on the new category
+(Section~\ref{sec:learn}).
+\end{itemize}
+All code, prediction files and the analysis script that produces every number are released.
+
+%======================================================================
+\section{Related Work}
+%======================================================================
+\textbf{Agricultural VLMs.} Agri-LLaVA~\cite{wang2024agrillava} released instruction data and the VQA-Bench
+used here; AgroGPT~\cite{awais2024agrogpt} and CDDM~\cite{liu2024cddm} build further agricultural corpora,
+and AgMMU~\cite{gauba2025agmmu} evaluates VLMs on real grower questions. Farm-LightSeek~\cite{jiang2025farmlightseek}
+distils such a model into a 1B edge student. These systems are evaluated on categories seen in training;
+none of them detects questions about unseen pests or diseases.
+
+\textbf{Open-set plant disease recognition.} For image \emph{classifiers}, plant disease recognition has been
+extended to reject unknown classes and learn them later~\cite{dong2023openworld,dong2025anomaly}. These methods
+train dedicated detection heads or ensembles. We address generative question answering with a small VLM, where
+the label space is implicit in free text, and we require a method that is training-free and cheap enough for
+the edge device.
+
+\textbf{Out-of-distribution (OOD) detection and selective prediction.} Post-hoc OOD scores use the maximum
+softmax probability~\cite{hendrycks2017baseline}, the max-logit~\cite{hendrycks2022maxlogit}, the
+energy~\cite{liu2020energy}, Mahalanobis distances~\cite{lee2018mahalanobis} or nearest-neighbour distances
+of features~\cite{sun2022knn}; see~\cite{yang2024oodsurvey} for a survey. Nearest neighbours have also been
+used to judge whether a classifier's prediction is trustworthy~\cite{papernot2018dknn,jiang2018trust}.
+For language models, token probabilities~\cite{kadavath2022know} and the agreement of sampled
+answers~\cite{manakul2023selfcheck,kuhn2023semantic,farquhar2024semantic} estimate uncertainty, and selective
+prediction abstains on low confidence~\cite{geifman2017selective}; cascades and learning-to-defer pass hard
+inputs to a stronger model or a human~\cite{chen2023frugalgpt,madras2018defer}. We compare these signals on
+the same model and show that, after fine-tuning, the language-side signals lose the novelty information that
+the frozen visual representation keeps.
+
+\textbf{Conformal novelty detection and change detection.} Conformal $p$-values turn any score into a test
+with a guaranteed false-positive rate~\cite{vovk2005alrw,bates2023outliers,angelopoulos2023gentle}, and
+conformal test martingales detect changes in a data stream with a false-alarm bound from Ville's
+inequality~\cite{ville1939,volkhonskiy2017icm,vovk2021retrain}. We use both on top of the case memory.
+
+\textbf{Retrieval and memory-based adaptation.} Retrieval augmentation adds external knowledge at inference
+time~\cite{lewis2020rag}, and retrieval-augmented fine-tuning (RAFT) teaches a model to use retrieved
+context~\cite{zhang2024raft}. Non-parametric memories adapt models without training, \eg nearest-neighbour
+language models~\cite{khandelwal2020knnlm} and the key--value cache of Tip-Adapter for CLIP~\cite{zhang2022tipadapter}.
+We use one memory for three jobs---novelty detection, reference cases and learning new categories---in a
+sub-1B generative VLM.
+
+%======================================================================
+\section{Method}\label{sec:method}
+%======================================================================
+\input{method.tex}
+
+%======================================================================
+\section{Experimental Setup}
+%======================================================================
+\input{setup.tex}
+
+%======================================================================
+\section{Results}
+%======================================================================
+\IfFileExists{results.tex}{\input{results.tex}}{\textit{Results pending.}}
+
+%======================================================================
+\section{Discussion and Limitations}
+%======================================================================
+\IfFileExists{discussion.tex}{\input{discussion.tex}}{}
+
+%======================================================================
+\section{Conclusion}
+%======================================================================
+\IfFileExists{conclusion.tex}{\input{conclusion.tex}}{}
+
+\section*{Acknowledgment}
+\ifnum\anonymous=0
+The authors gratefully acknowledge the High Performance Computing (HPC) facility provided by Dr.\ B.\ R.\
+Ambedkar National Institute of Technology Jalandhar (NIT Jalandhar) for supporting the computational
+requirements of this research work.
+\fi
+An AI assistant (Claude, Anthropic) was used to help write and debug the experiment code and to edit the
+text. The authors checked the code, the results and the text, and take full responsibility for the content
+of this paper.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

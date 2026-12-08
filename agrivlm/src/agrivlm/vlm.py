@@ -245,6 +245,8 @@ def generate_answers(vlm: VLM, items: Sequence[dict], images: Sequence[Image.Ima
     no_ids = _variant_ids(tok, ["No", "no", " No", " no", "NO"])
     lp_yes = torch.logsumexp(logp[:, 0, yes_ids], -1)
     lp_no = torch.logsumexp(logp[:, 0, no_ids], -1)
+    max_logit = logits.max(-1).values                           # B, T  (max-logit / energy OOD baselines)
+    lse = torch.logsumexp(logits, -1)
 
     results = []
     for b in range(gen.shape[0]):
@@ -255,6 +257,8 @@ def generate_answers(vlm: VLM, items: Sequence[dict], images: Sequence[Image.Ima
             "answer": tok.decode(ids[:n], skip_special_tokens=True).strip(),
             "token_logprobs": [round(x, 5) for x in tok_lp[b, :keep].tolist()],
             "token_entropies": [round(x, 5) for x in ent[b, :keep].tolist()],
+            "token_max_logits": [round(x, 4) for x in max_logit[b, :keep].tolist()],
+            "token_logsumexp": [round(x, 4) for x in lse[b, :keep].tolist()],
             "logp_yes": float(lp_yes[b]), "logp_no": float(lp_no[b]),
             "n_tokens": n, "truncated": n == len(ids),
         })

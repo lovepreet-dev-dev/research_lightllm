@@ -1,0 +1,44 @@
+\label{sec:setup}
+\textbf{Data and unseen categories.} We use Agri-LLaVA VQA-Bench~\cite{wang2024agrillava} (CC-BY-NC-4.0): 1,839
+training turns on 385 images of 102 pest and disease categories, and 429 test questions (206 closed yes/no,
+223 open) on 97 images of 86 categories; all test categories occur in training. To create unseen categories we
+use three random category splits (seeds 0, 1, 2), each withholding 20\% of the categories (20 of 102) from all
+training data, including the memory. Test questions about withheld categories are \emph{unseen} (split 0/1/2:
+\nNovImgA/\nNovImgB/\nNovImgC{} images, \nNovQA/\nNovQB/\nNovQC{} questions); all other test questions are
+\emph{seen}.
+
+\textbf{Models.} The edge student is InternVL3-1B~\cite{zhu2025internvl3} (0.94B parameters; InternViT-300M
+vision tower, Qwen2.5-0.5B language model). It is fine-tuned on the VQA-Bench training turns of the seen
+categories (projector and language model; vision tower frozen) for five epochs with AdamW (learning rate
+$2\times10^{-5}$, effective batch 16), a recipe chosen earlier on a validation split of the training images.
+Training on these turns only (no instruction data) ensures that the withheld categories are absent from all
+task supervision. We train two students per split and seed: \emph{SFT}, the plain fine-tuned student, and
+\emph{RAFT}, which sees five reference cases from the memory of seen categories in every training prompt (its
+own image excluded). Each is trained with three seeds. The cloud model is Qwen2.5-VL-7B~\cite{bai2025qwen25vl}
+with LoRA~\cite{hu2022lora}, trained on the same seen categories (VQA-Bench and instruction data). All models
+answer with greedy decoding after the instruction ``Answer the question using a single word or phrase.''
+
+\textbf{Memory encoder.} Candidate encoders are CLIP ViT-L/14 and three views of the student's own vision
+tower (CLS token, mean patch token, and the projector output that the language model sees), with $k\in\{1,3\}$.
+The choice is made without test data: the 102 training categories are split into five folds; for each fold the
+memory holds the other folds' training images, and the familiarity of the fold's images (unseen) is compared
+with that of all other training images (seen, own image left out) by AUROC. The best mean AUROC wins; ties go
+to the student's own encoder. This selected \viewName{} with $k=\viewK$ (inner AUROC \viewAuroc).
+
+\textbf{Baselines.} For novelty we compare, on the same students: the type-aware confidence and its
+components (mean and minimum token probability, token entropy)~\cite{hendrycks2017baseline,kadavath2022know},
+the max-logit~\cite{hendrycks2022maxlogit} and energy~\cite{liu2020energy} of the first answer token,
+self-consistency of five answers sampled at temperature 1~\cite{manakul2023selfcheck}, the number of distinct
+sampled answers (a proxy for semantic entropy~\cite{kuhn2023semantic}), nearest-neighbour~\cite{sun2022knn}
+and class-conditional Mahalanobis~\cite{lee2018mahalanobis} distances of the language model's last hidden state
+to the hidden states of the training turns, the disagreement between student and cloud answers, and the
+confidence of the zero-shot model and of a weight-interpolated (WiSE-FT, $\alpha=0.5$)~\cite{wortsman2022wiseft}
+student. We also report the paper's familiarity score for every candidate encoder.
+
+\textbf{Metrics and statistics.} Novelty detection is measured by AUROC at the image level (question scores
+averaged per image) and the question level, error detection by AUROC on seen questions, and answer quality by
+closed accuracy and open token F1 with the official scorer. We report means over seeds and over the three
+splits, 95\% confidence intervals from bootstrapping images, and two-sided $p$-values from a paired bootstrap
+over questions (10k resamples). For routing, the confidence threshold is fitted on a random half of the test
+images and evaluated on the other half (20 repetitions); expert answers are counted as correct. No
+hyper-parameter is tuned on test data.

@@ -1,0 +1,87 @@
+# Plan 13 (workq, idempotent: a resume job skips finished outputs). See README.md for the protocol.
+#  1) image embeddings (CLIP + the student's own vision tower) and case-memory retrieval files per split
+#  2) per held-out split s in 0 1 2 and seed in 0 1 2: SFT and RAFT students trained on the seen categories only
+#     (VQA-Bench train, 5 epochs = plan-08 recipe), tested without memory and with the seen / full / seen+n memories
+#  3) seed 0 of each split: language-side features (hidden states, sampled answers) and WiSE-FT for the baselines
+#  4) in-distribution reference: RAFT on all categories (3 seeds), full memory
+# Models are deleted after use (disk); predictions are kept.
+source scripts/exp/lib.sh
+P=f13; O=outputs/$P; C=cache/$P; K=ckpt/$P
+VIEW=${VIEW:?set VIEW (image view of the case memory, fixed in README)}
+EMB=$C/emb_vqa.npz
+VQA5="--sources vqa --epochs 5"
+RAFT_MEMS="seen_nd seen+1_nd seen+2_nd full_nd seen full"   # _nd = near-duplicates of the query removed (main)
+mkdir -p $O $C $K
+inf() { # inf <out> <rag file or ""> <model dir>
+  local out=$1 rag=$2 m=$3
+  [ -s $out ] || { python scripts/infer_vqa.py --model $m ${rag:+--rag $rag} --batch-size 32 --out $out.tmp && mv $out.tmp $out; }
+}
+train() { # train <ckpt> <args...>   (models are deleted after use, so retrain whenever the weights are missing)
+  local ck=$1; shift
+  [ -f $ck/model/model.safetensors ] || python scripts/train.py --model $STUDENT --out $ck $STUDENT_TRAIN "$@"
+}
+missing() { for f in "$@"; do [ -s "$f" ] || return 0; done; return 1; }   # true if any file is missing/empty
+# ---- 0) smoke test of every new step (tiny) ----
+if [ ! -f $O/.smoke_ok ]; then
+  S=$O/smoke; rm -rf $S; mkdir -p $S
+  [ -s $EMB ] || python future/13_monitor/explore.py --stage embed --emb $EMB
+  python future/13_monitor/memory_retrieve.py --emb $EMB --view $VIEW --split 2 --out-dir $S/rag
+  python scripts/train.py --model $STUDENT --out $S/raft $VQA5 --limit 16 --max-steps 2 --batch-size 4 --grad-accum 1 \
+    --exclude-categories $HOME/data/agri_llava/heldout_categories_split2.json --rag-train $S/rag/train_split2.jsonl
+  python scripts/infer_vqa.py --model $S/raft/model --rag $S/rag/test_seen_nd_split2.jsonl --limit 4 --out $S/p.jsonl
+  python future/13_monitor/features.py --model $S/raft/model --split 2 --out $S/f --hidden --samples 2 --limit 4
+  rm -rf $S; touch $O/.smoke_ok
+fi
+# ---- 1) embeddings + retrieval files ----
+[ -s $EMB ] || python future/13_monitor/explore.py --stage embed --emb $EMB
+for s in 0 1 2 none; do
+  tag=$([ $s = none ] && echo full || echo split$s)
+  [ -s $O/rag/stats_$tag.json ] || python future/13_monitor/memory_retrieve.py --emb $EMB --view $VIEW --split $s --out-dir $O/rag
+done
+# ---- 2) + 3) held-out splits ----
+for s in 0 1 2; do
+  D=$O/split$s; mkdir -p $D
+  X="--exclude-categories $HOME/data/agri_llava/heldout_categories_split$s.json"
+  for seed in 0 1 2; do
+    # SFT on seen categories (no memory at training time)
+    ck=$K/split$s/sft_s$seed
+    need=($D/sft_s$seed.jsonl $D/sft_s${seed}_seen_nd.jsonl $D/sft_s${seed}_full_nd.jsonl)
+    [ $seed = 0 ] && need+=($D/sft_s0_samples.jsonl $D/wise_s0.jsonl)
+    if missing "${need[@]}"; then
+      train $ck $VQA5 --seed $seed $X
+      inf $D/sft_s$seed.jsonl "" $ck/model
+      for m in seen_nd full_nd; do inf $D/sft_s${seed}_$m.jsonl $O/rag/test_${m}_split$s.jsonl $ck/model; done
+      if [ $seed = 0 ]; then
+        [ -s $D/sft_s0_samples.jsonl ] || python future/13_monitor/features.py --model $ck/model --split $s --out $D/sft_s0 --hidden --samples 5
+        [ -f $K/split$s/wise_s0/model.safetensors ] || [ -s $D/wise_s0.jsonl ] || \
+          python future/05_wise_ft/interpolate.py --ft $ck/model --alpha 0.5 --out $K/split$s/wise_s0
+        inf $D/wise_s0.jsonl "" $K/split$s/wise_s0; rm -rf $K/split$s/wise_s0
+      fi
+      rm -rf $ck/model
+    fi
+    # RAFT on seen categories: every training turn gets its retrieved cases (memory = seen, own image excluded)
+    ck=$K/split$s/raft_s$seed
+    need=($D/raft_s${seed}_none.jsonl); for m in $RAFT_MEMS; do need+=($D/raft_s${seed}_$m.jsonl); done
+    [ $seed = 0 ] && need+=($D/raft_s0_samples.jsonl)
+    if missing "${need[@]}"; then
+      train $ck $VQA5 --seed $seed $X --rag-train $O/rag/train_split$s.jsonl
+      inf $D/raft_s${seed}_none.jsonl "" $ck/model
+      for m in $RAFT_MEMS; do inf $D/raft_s${seed}_$m.jsonl $O/rag/test_${m}_split$s.jsonl $ck/model; done
+      [ $seed = 0 ] && { [ -s $D/raft_s0_samples.jsonl ] || python future/13_monitor/features.py --model $ck/model --split $s --out $D/raft_s0 --hidden --samples 5; }
+      rm -rf $ck/model
+    fi
+  done
+done
+# ---- 4) in-distribution reference: RAFT on all categories (SFT reference = plan 08 vqa_e5_s*) ----
+D=$O/full; mkdir -p $D
+for seed in 0 1 2; do
+  ck=$K/full/raft_s$seed
+  if missing $D/raft_s${seed}_none.jsonl $D/raft_s${seed}_full.jsonl $D/raft_s${seed}_full_nd.jsonl; then
+    train $ck $VQA5 --seed $seed --rag-train $O/rag/train_full.jsonl
+    inf $D/raft_s${seed}_none.jsonl "" $ck/model
+    inf $D/raft_s${seed}_full.jsonl $O/rag/test_full_full.jsonl $ck/model
+    inf $D/raft_s${seed}_full_nd.jsonl $O/rag/test_full_nd_full.jsonl $ck/model
+    rm -rf $ck/model
+  fi
+done
+echo "plan 13 GPU part done $(date)"

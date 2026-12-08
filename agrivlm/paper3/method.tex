@@ -1,0 +1,101 @@
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize, >=Stealth,
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=8mm, inner sep=3pt},
+  data/.style={box, fill=gray!10}, model/.style={box, fill=blue!8}, proc/.style={box, fill=orange!10},
+  out/.style={box, fill=green!8}]
+\node[data] (q) {farmer: photo $x$\\+ question $q$};
+\node[proc, right=6mm of q] (enc) {frozen image\\encoder $e(x)$};
+\node[data, below=6mm of enc] (mem) {case memory $\mathcal{M}$\\labelled images + Q/A turns};
+\node[proc, right=6mm of enc] (fam) {familiarity $F(x)$\\$\to$ novelty $p$-value};
+\node[model, right=6mm of fam, yshift=6mm] (stu) {edge student (0.9B)\\answer $\hat a$ + confidence $c$\\(reference cases in prompt)};
+\node[proc, right=6mm of stu, yshift=-6mm] (route) {route};
+\node[out, right=6mm of route, yshift=9mm] (edge) {answer on device};
+\node[model, right=6mm of route] (cloud) {cloud teacher (7B)};
+\node[box, fill=red!8, right=6mm of route, yshift=-9mm] (exp) {expert: possibly\\new pest/disease};
+\node[proc, below=6mm of fam] (mart) {test martingale\\$\to$ outbreak alarm};
+\draw[->] (q) -- (enc); \draw[->] (enc) -- (fam); \draw[<->] (mem) -- (enc);
+\draw[->] (fam.east) -- ++(2mm,0) |- (stu.west); \draw[->] (mem.east) -| ([xshift=-4mm]stu.south);
+\draw[->] (stu.east) -- ++(1mm,0) |- (route.west); \draw[->] (fam.south) -- (mart.north);
+\draw[->] (route) -- node[above,font=\scriptsize]{$p>\alpha,\,c\ge\tau$} (edge.west);
+\draw[->] (route) -- node[above,font=\scriptsize]{$c<\tau$} (cloud);
+\draw[->] (route) -- node[below,font=\scriptsize]{$p\le\alpha$} (exp.west);
+\draw[->, dashed] (exp.south) |- node[pos=0.75,below,font=\scriptsize]{labelled cases are appended (no retraining)} (mem.south east);
+\end{tikzpicture}
+\caption{Case-memory monitoring. One similarity search against the memory of labelled cases gives the
+familiarity of the query image (a conformal novelty $p$-value), the reference cases placed in the student's
+prompt, and, over a stream of queries, an outbreak alarm. Unfamiliar queries go to an expert; familiar but
+uncertain ones to the cloud teacher. Expert-labelled cases are appended to the memory.}
+\label{fig:overview}
+\end{figure*}
+
+\subsection{Setting}
+An edge student $f$ is fine-tuned on labelled cases of a set of categories $\mathcal{C}$ (pests and diseases):
+images $x_i$ with question--answer turns $(q_{ij},a_{ij})$. At deployment a query $(x,q)$ may concern a category
+outside $\mathcal{C}$. Besides answering on the device, the system can escalate the query to a cloud model $g$
+(a larger VLM trained on the same data, hence also unaware of new categories) or to a human expert, who answers
+correctly but is expensive. We distinguish two kinds of not knowing: \emph{in-distribution uncertainty}, where
+the query concerns a known category but the student is unsure (the cloud model can help), and
+\emph{out-of-knowledge} queries about categories absent from training (only the expert can help, and the
+system should learn from the answer).
+
+\subsection{Case memory}
+The memory $\mathcal{M}=\{(\mathbf{e}_j, T_j)\}_{j=1}^n$ stores, for each labelled training image $x_j$, its
+embedding $\mathbf{e}_j=\phi(x_j)/\lVert\phi(x_j)\rVert$ under a frozen image encoder $\phi$ and its labelled
+turns $T_j$. We consider the student's own vision tower, which is frozen during fine-tuning and runs anyway to
+answer the query, and an external CLIP encoder~\cite{radford2021clip}; the encoder and the number of neighbours
+$k$ are chosen on training images only (Section~\ref{sec:setup}). The memory is small (\memMB\,MB for the
+385 VQA-Bench training images) and nothing in it is trained.
+
+\subsection{Familiarity and a calibrated novelty test}
+The familiarity of a query image is the mean cosine similarity to its $k$ most similar memory images,
+\begin{equation}
+F(x) = \tfrac{1}{k}\textstyle\sum_{j\in \mathrm{top}_k(x)} \langle \phi(x)/\lVert\phi(x)\rVert,\, \mathbf{e}_j\rangle .
+\end{equation}
+To turn $F$ into a test with a known false-alarm rate we need reference scores of in-distribution images that
+the memory has not stored. We obtain them without extra data by leaving each memory image out in turn, together
+with its near-duplicates (CLIP cosine similarity $\ge0.95$; a new photo is rarely a near-copy of a stored one):
+$F_i$ is the familiarity of $x_i$ against the rest of $\mathcal{M}$. The conformal novelty $p$-value of a query is
+\begin{equation}
+p(x) = \frac{1+\#\{i : F_i \le F(x)\}}{n+1}.
+\end{equation}
+If the query is exchangeable with the memory images---it shows a known category in the same way---then
+$\Pr[p(x)\le\alpha]\le\alpha$~\cite{vovk2005alrw,bates2023outliers}, so flagging queries with $p\le\alpha$
+flags at most a fraction $\alpha$ of in-distribution queries, without any example of a new category. Leaving an
+image out also removes one image of its own category from the memory, which makes the reference scores slightly
+low and the test conservative; we check the realised false-alarm rates empirically.
+
+\subsection{Three-way routing}
+The two signals are complementary: the student's \emph{type-aware} token confidence $c$ (the yes/no margin of
+the first token for closed questions and the geometric-mean token probability for open ones) detects
+in-distribution errors, and the familiarity $p$-value detects out-of-knowledge queries. The router sends a
+query to the expert if $p(x)\le\alpha$, otherwise to the cloud model if $c<\tau_r$, and otherwise answers on
+the device; $\tau_r$ is the $r$-quantile of $c$ on calibration queries, so that a fraction $r$ of the
+remaining queries is escalated.
+
+\subsection{Reference cases and learning without retraining}
+The same search returns reference cases. Following a fixed rule, for each of the 5 most similar memory images we
+take its turn whose question is closest to $q$ (CLIP text embeddings) and place the five question--answer pairs
+before the question (``Reference cases from the training data with similar images\ldots''). A student
+fine-tuned this way on every training turn, with its own image and its near-duplicates excluded from the search
+(retrieval-augmented fine-tuning, RAFT~\cite{zhang2024raft}), learns to use similar cases rather than to copy
+stored ones. When an expert labels images of a new
+category, their turns are appended to $\mathcal{M}$: later queries of that category become familiar (and are
+no longer flagged) and receive the expert's cases as references. No gradient step is needed.
+
+\subsection{Outbreak alarm}
+A single unfamiliar image may be an unusual photo of a known disease; many unfamiliar images in a short time
+suggest that a new pest or disease is spreading. For a stream $x_1,x_2,\ldots$ we compute smoothed conformal
+$p$-values online, each against the reference scores and all earlier queries~\cite{vovk2005alrw}, and the
+power-mixture martingale
+\begin{equation}
+M_t=\int_0^1 \prod_{u=1}^{t} \varepsilon\, p_u^{\varepsilon-1}\, d\varepsilon .
+\end{equation}
+While the stream stays exchangeable with the memory, the $p_u$ are independent and uniform, $M_t$ is a
+non-negative martingale with $M_0=1$, and by Ville's inequality~\cite{ville1939}
+$\Pr[\exists t: M_t\ge 1/\delta]\le\delta$: an alarm at $M_t\ge1/\delta$ has false-alarm probability at most
+$\delta$ over the whole stream~\cite{volkhonskiy2017icm,vovk2021retrain}. Queries of a new category receive
+small $p$-values, and $M_t$ grows quickly once they appear.
+
+\textbf{Cost.} With the student's own vision tower, the monitor adds one dot product with $n$ stored vectors per
+query (about $n\cdot d$ multiply--adds, $<$1\,ms on a CPU for $n=385$) and no extra model.
