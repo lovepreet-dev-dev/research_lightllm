@@ -146,3 +146,7 @@ ol.pts > li::before, ol.msteps > li::before { content: counter(n) "."; position:
 /* references: fixed-width number, wrapped lines line up with the text */
 .refs p { padding-left: 2.3em; text-indent: -2.3em; }
 .refs .rn { display: inline-block; width: 2.3em; text-indent: 0; }
+/* justified running text (user, 2026-12-08): every full line ends on the same right edge; last lines stay left.
+   Not used in tables, flow boxes, titles or the cover, where narrow columns would open wide gaps. */
+ul.pts li, ul.sm li, ul.xs li, ol.pts li, ol.msteps li, ul.gl li,
+p.txt, p.note, p.nextbox, p.cap, .refs p { text-align: justify; text-justify: inter-word; }
