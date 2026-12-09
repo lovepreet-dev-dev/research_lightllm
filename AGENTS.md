@@ -135,11 +135,7 @@ transfer: full FT makes the student forget (63.8 → 46–51%); WiSE-FT α=0.5 r
   0.52–0.70 for every encoder; token confidence 0.50–0.56) — report honestly; retrieval helps (plan-12 RAFT +
   retrieval 45.1 open F1 vs SFT 42.8; RAFT without retrieval 32.3); checking a named pest against the memory beats
   token confidence for wrong identifications (AUROC 0.77–0.83 vs 0.64–0.74). Near-duplicates (CLIP ≥ 0.95, 12.8%
-  of test Q) are removed from the memories used for the main numbers. **GPU chain 2026-12-08:** f13_main 48095
-  (died: /Data1 full) → f13_resume 48096 → cpuq analysis 48097 (`outputs/f13/summary.json`, `tab_*.tex`,
-  `fig_*.pdf`); safety resume 48159 → analysis 48160; CPU latency `bench.sh` = 48161 (cpuq). Plan-13 model weights
-  live on the RAM disk `/dev/shm/it_25201809_f13` (removed at job end; see `docs/HPC_GUIDE.md`), so /Data1 only
-  needs room for predictions. Still open with the user: deleting old backed-up checkpoints (~13 GB).
+  of test Q) are removed from the memories used for the main numbers. **Plan-13 run PAUSED (2026-12-09):** split 0 / seed 0 done (early numbers in `outputs/f13/early_split0_seed0_analysis.txt`: new-category open F1 SFT 26.1, RAFT+memory 33.5, RAFT+CCT+memory 36.1, retrained 38.5); `/Data1` hit 0 bytes free and no job is queued. `/dev/shm` is unsafe (logind RemoveIPC wipes it on logout). To resume: free our own space (needs the user's yes: backed-up ckpt/f06, e4, e4c, f01, e2 ≈ 13.5 GB), move model weights back off `/dev/shm` in `future/13_monitor/job.sh`, resubmit with `run.sh`-style chain.
 - **GPU chain submitted 2026-12-06 (finished 2026-12-08; strictly serial; check with `/opt/pbs/bin/qstat -u it_25201809`):**
   plan 12 RAG + RAFT (47466, MIN_GIB=20 so it runs on a 1g.24gb slice when no 3g slice is free; 47 h) → plan 09
   split 2 (47467) → resume (47468) + cpuq analysis (47469) → paper-2 C1 (47470 → 47471). Plan 09 split 1 finished 2026-12-05 (`outputs/f09/split1`, copied to the Mac;
