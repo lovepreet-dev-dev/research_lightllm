@@ -99,3 +99,5 @@ All raw predictions are in `agrivlm/outputs/` (except raw f06/f07 files, still o
 - RAM-disk fix is NOT safe: logind `RemoveIPC=yes` (default) deletes a user's `/dev/shm` files whenever the user's
   last login session ends (our test folder vanished after an ssh logout). Resume jobs 48159/48160 deleted (idle,
   waiting for disk). Next: free our own space on `/Data1` (user permission) and move model weights off `/dev/shm`.
+- 2026-12-09: user approved deleting backed-up ckpt/f06, e4, e4c, f01, e2 (13.5 GB, deleted). Weights back on /Data1 with
+  room checks; chain resubmitted: 48301 → 48302 → analysis 48303; benchmark 48304.

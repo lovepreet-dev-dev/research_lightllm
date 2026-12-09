@@ -5,24 +5,20 @@
 #  3) seed 0 of each split: language-side features (hidden states, sampled answers) and WiSE-FT for the baselines
 #  4) in-distribution reference: RAFT on all categories (3 seeds), full memory
 # Models are deleted after use; predictions are kept.
-# Model weights (1.9 GB each) are transient, and the shared /Data1 disk is often full (48095 died writing one), so they
-# live on the node's RAM disk inside this job's 32 GB memory request (node: 1 TB RAM; peak about 27 GB while a model is
-# saved after training). They are removed when the job ends; the small training logs are copied to ckpt/f13.
+# The shared /Data1 disk is often full (other users): one model (1.9 GB) exists at a time, and every write first waits
+# for room (space). Not /dev/shm: logind RemoveIPC wipes a user's /dev/shm files when their last ssh session ends.
 source scripts/exp/lib.sh
-P=f13; O=outputs/$P; C=cache/$P; L=ckpt/$P; K=/dev/shm/$(id -un)_$P
-mkdir -p $K && chmod 700 $K
-trap 'rm -rf "$K"' EXIT
-trap 'exit 143' TERM INT HUP
+P=f13; O=outputs/$P; C=cache/$P; L=ckpt/$P; K=ckpt/$P
 VIEW=${VIEW:-$(python -c "import json;print(json.load(open('outputs/f13/view.json'))['chosen']['view'])")}   # select_view.py
 echo "case-memory view: $VIEW"
 EMB=$C/emb_vqa.npz
 VQA5="--sources vqa --epochs 5"
 RAFT_MEMS="seen_nd seen+1_nd seen+2_nd full_nd seen full"   # _nd = near-duplicates of the query removed (main)
 mkdir -p $O $C $L
-space() { # wait (up to 6 h) until the shared disk has >= 500 MB free; predictions and features are small
-  local i
+space() { # space [MB]: wait (up to 6 h) until the shared disk has that much free (default 500 MB)
+  local i need=$(( ${1:-500} * 1024 ))
   for i in $(seq 36); do
-    [ "$(df -Pk . | awk 'NR==2{print $4}')" -ge 512000 ] && return 0
+    [ "$(df -Pk . | awk 'NR==2{print $4}')" -ge $need ] && return 0
     echo "only $(df -Ph . | awk 'NR==2{print $4}') free on the shared disk; waiting 10 min ($(date))"; sleep 600
   done
 }
@@ -33,9 +29,8 @@ inf() { # inf <out> <rag file or ""> <model dir>
 train() { # train <ckpt> <args...>   (models are deleted after use, so retrain whenever the weights are missing)
   local ck=$1; shift
   [ -f $ck/model/model.safetensors ] && return 0
-  space
+  space 2500                                   # room for the saved model (1.9 GB)
   python scripts/train.py --model $STUDENT --out $ck $STUDENT_TRAIN "$@"
-  mkdir -p $L/${ck#$K/} && cp $ck/args.json $ck/done.json $ck/train_log.jsonl $L/${ck#$K/}/
 }
 missing() { for f in "$@"; do [ -s "$f" ] || return 0; done; return 1; }   # true if any file is missing/empty
 # ---- 0) smoke test of every new step (tiny) ----
@@ -71,7 +66,7 @@ for seed in 0 1 2; do          # seed-major: every split gets seed 0 before any 
       if [ $seed = 0 ]; then
         [ -s $D/sft_s0_samples.jsonl ] || python future/13_monitor/features.py --model $ck/model --split $s --out $D/sft_s0 --hidden --samples 5
         [ -f $K/split$s/wise_s0/model.safetensors ] || [ -s $D/wise_s0.jsonl ] || \
-          python future/05_wise_ft/interpolate.py --ft $ck/model --alpha 0.5 --out $K/split$s/wise_s0
+          { space 2500; python future/05_wise_ft/interpolate.py --ft $ck/model --alpha 0.5 --out $K/split$s/wise_s0; }
         inf $D/wise_s0.jsonl "" $K/split$s/wise_s0; rm -rf $K/split$s/wise_s0
       fi
       rm -rf $ck/model
