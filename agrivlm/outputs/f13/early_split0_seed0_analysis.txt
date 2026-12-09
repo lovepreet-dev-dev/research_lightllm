@@ -1,0 +1,102 @@
+# Plan 13 early analysis (job 48097, 2026-12-09): split 0, seed 0 only; recovered from PBS undelivered log (disk full)
+A SFT: teacher disagreement                                    img 0.704  q 0.571  {0: 0.7040895061728395}
+A visual familiarity: dinov2_l_cls, k=3                        img 0.672  q 0.679  {0: 0.6242283950617284, 1: 0.7206477732793523, 2: 0.6708860759493671}
+A visual familiarity: dinov2_l_cls, k=1                        img 0.667  q 0.675  {0: 0.6450617283950617, 1: 0.7051282051282052, 2: 0.6497890295358649}
+A visual familiarity: ivit_cls, k=1                            img 0.629  q 0.641  {0: 0.566358024691358, 1: 0.6970310391363023, 2: 0.6223628691983122}
+A SFT: hidden-state kNN                                        img 0.622  q 0.517  {0: 0.6219135802469136}
+A visual familiarity: ivl_proj, k=1                            img 0.618  q 0.625  {0: 0.6195987654320988, 1: 0.6700404858299596, 2: 0.5632911392405063}
+A visual familiarity: ivit_mean, k=1                           img 0.609  q 0.615  {0: 0.5925925925925926, 1: 0.6686909581646424, 2: 0.5661040787623066}
+A visual familiarity: ivl_proj, k=3                            img 0.605  q 0.615  {0: 0.6049382716049383, 1: 0.6767881241565452, 2: 0.5330520393811533}
+A SFT: hidden-state Mahalanobis                                img 0.603  q 0.526  {0: 0.6026234567901234}
+A visual familiarity: dinov2_b_cls, k=3                        img 0.602  q 0.606  {0: 0.5246913580246914, 1: 0.6774628879892037, 2: 0.6026722925457103}
+A visual familiarity: dinov2_b_cls, k=1                        img 0.598  q 0.601  {0: 0.5462962962962963, 1: 0.6275303643724697, 2: 0.620253164556962}
+A visual familiarity: clip, k=1                                img 0.595  q 0.603  {0: 0.5216049382716049, 1: 0.6693657219973009, 2: 0.5949367088607594}
+A visual familiarity: ivit_mean, k=3                           img 0.579  q 0.588  {0: 0.5509259259259259, 1: 0.6558704453441295, 2: 0.5316455696202531}
+A SFT: self-consistency (5 samples)                            img 0.579  q 0.529  {0: 0.5794753086419753}
+A visual familiarity: ivit_cls, k=3                            img 0.578  q 0.591  {0: 0.5347222222222222, 1: 0.6477732793522267, 2: 0.5520393811533052}
+A SFT: max logit (1st token)                                   img 0.577  q 0.529  {0: 0.5767746913580247}
+A SFT: energy (1st token)                                      img 0.576  q 0.530  {0: 0.5756172839506173}
+A SFT: distinct samples                                        img 0.575  q 0.533  {0: 0.5752314814814815}
+A paper-1 on-policy KD: type-aware confidence                  img 0.572  q 0.532  {0: 0.5995370370370371, 1: 0.5600539811066126, 2: 0.5560243788091889}
+A visual familiarity: clip, k=3                                img 0.565  q 0.573  {0: 0.49151234567901236, 1: 0.6322537112010796, 2: 0.570323488045007}
+A SFT: token entropy                                           img 0.556  q 0.517  {0: 0.5555555555555556}
+A visual familiarity: dinov2_b_mean, k=3                       img 0.554  q 0.561  {0: 0.5216049382716049, 1: 0.6099865047233468, 2: 0.5309423347398031}
+A visual familiarity: dinov2_b_mean, k=1                       img 0.553  q 0.559  {0: 0.5262345679012346, 1: 0.5519568151147098, 2: 0.5794655414908579}
+A visual familiarity: dinov2_l_mean, k=3                       img 0.552  q 0.558  {0: 0.5030864197530864, 1: 0.6126855600539811, 2: 0.539381153305204}
+A visual familiarity: dinov2_l_mean, k=1                       img 0.548  q 0.555  {0: 0.4976851851851852, 1: 0.5688259109311741, 2: 0.5787623066104078}
+A SFT: min token prob.                                         img 0.547  q 0.511  {0: 0.5470679012345679}
+A SFT: type-aware confidence                                   img 0.540  q 0.519  {0: 0.5401234567901234}
+A SFT: mean token prob.                                        img 0.534  q 0.511  {0: 0.5339506172839507}
+A WiSE-FT (alpha=0.5): type-aware confidence                   img 0.530  q 0.519  {0: 0.5300925925925926}
+A paper-1 SFT (VQA+instr.): type-aware confidence              img 0.526  q 0.515  {0: 0.5082304526748972, 1: 0.5193432298695456, 2: 0.5515705578996718}
+A RAFT+memory: type-aware confidence                           img 0.517  q 0.526  {0: 0.5169753086419753}
+A zero-shot InternVL3-1B: type-aware confidence                img 0.506  q 0.507  {0: 0.4861111111111111, 1: 0.6295546558704453, 2: 0.4015471167369902}
+A near-duplicate-free: {"0": {"auroc": 0.6085069444444444, "dropped_seen_images": 9, "clip": 0.4618055555555556, "ivit_cls": 0.5251736111111112, "ivit_mean": 0.5486111111111112, "ivl_proj": 0.5833333333333334, "dinov2_b_cls": 0.5078125, "dinov2_b_mean": 0.4713541666666667, "dinov2_l_cls": 0.6085069444444444, "dinov2_l_mean": 0.4392361111111111}, "1": {"auroc": 0.6726006191950464, "dropped_seen_images": 10, "clip": 0.6207430340557275, "ivit_cls": 0.6555727554179567, "ivit_mean": 0.6222910216718266, "ivl_proj": 0.6253869969040248, "dinov2_b_cls": 0.5828173374613003, "dinov2_b_mean": 0.48761609907120745, "dinov2_l_cls": 0.6726006191950464, "dinov2_l_mean": 0.510061919504644}, "2": {"auroc": 0.6021241830065359, "dropped_seen_images": 11, "clip": 0.5294117647058824, "ivit_cls": 0.5735294117647058, "ivit_mean": 0.5106209150326797, "ivl_proj": 0.5147058823529411, "dinov2_b_cls": 0.565359477124183, "dinov2_b_mean": 0.511437908496732, "dinov2_l_cls": 0.6021241830065359, "dinov2_l_mean": 0.5106209150326797}}
+A novelty-test validity: {"0": {"alpha0.05": {"seen_flagged": 0.04938271604938271, "seen_flagged_no_dup": 0.05555555555555555, "unseen_flagged": 0.0625}, "alpha0.1": {"seen_flagged": 0.09876543209876543, "seen_flagged_no_dup": 0.1111111111111111, "unseen_flagged": 0.0625}, "alpha0.2": {"seen_flagged": 0.13580246913580246, "seen_flagged_no_dup": 0.1527777777777778, "unseen_flagged": 0.25}}, "1": {"alpha0.05": {"seen_flagged": 0.05128205128205128, "seen_flagged_no_dup": 0.058823529411764705, "unseen_flagged": 0.05263157894736842}, "alpha0.1": {"seen_flagged": 0.11538461538461539, "seen_flagged_no_dup": 0.1323529411764706, "unseen_flagged": 0.3157894736842105}, "alpha0.2": {"seen_flagged": 0.15384615384615385, "seen_flagged_no_dup": 0.17647058823529413, "unseen_flagged": 0.3684210526315789}}, "2": {"alpha0.05": {"seen_flagged": 0.05063291139240506, "seen_flagged_no_dup": 0.058823529411764705, "unseen_flagged": 0.0}, "alpha0.1": {"seen_flagged": 0.10126582278481013, "seen_flagged_no_dup": 0.11764705882352941, "unseen_flagged": 0.1111111111111111}, "alpha0.2": {"seen_flagged": 0.1518987341772152, "seen_flagged_no_dup": 0.17647058823529413, "unseen_flagged": 0.1111111111111111}}}
+B confidence + memory support (rank mean)  error AUROC (seen) 0.881
+B confidence + memory support (rank mean) [all questions] error AUROC (seen) 0.879
+B min token prob. [all questions]          error AUROC (seen) 0.877
+B type-aware confidence [all questions]    error AUROC (seen) 0.875
+B min token prob.                          error AUROC (seen) 0.871
+B type-aware confidence                    error AUROC (seen) 0.871
+B token entropy [all questions]            error AUROC (seen) 0.868
+B mean token prob. [all questions]         error AUROC (seen) 0.868
+B mean token prob.                         error AUROC (seen) 0.865
+B token entropy                            error AUROC (seen) 0.863
+B max logit (1st token) [all questions]    error AUROC (seen) 0.856
+B energy (1st token) [all questions]       error AUROC (seen) 0.850
+B max logit (1st token)                    error AUROC (seen) 0.841
+B energy (1st token)                       error AUROC (seen) 0.833
+B hidden-state kNN                         error AUROC (seen) 0.825
+B hidden-state Mahalanobis                 error AUROC (seen) 0.821
+B hidden-state Mahalanobis [all questions] error AUROC (seen) 0.819
+B distinct samples [all questions]         error AUROC (seen) 0.819
+B hidden-state kNN [all questions]         error AUROC (seen) 0.816
+B distinct samples                         error AUROC (seen) 0.812
+B self-consistency (5 samples) [all questions] error AUROC (seen) 0.799
+B memory support (cross-modal)             error AUROC (seen) 0.787
+B self-consistency (5 samples)             error AUROC (seen) 0.786
+B memory support (cross-modal) [all questions] error AUROC (seen) 0.775
+B visual familiarity (ours) [all questions] error AUROC (seen) 0.474
+B visual familiarity (ours)                error AUROC (seen) 0.472
+C a0.05_r0.1: ours 64.2  conf_cloud 62.4  conf_expert 73.8  edge_only 60.2  novel_caught_ours 6.4  novel_caught_conf 19.1  seen_flagged 4.4  expert_load 4.5  cloud_load 11.0  novel_left_on_edge_ours 84.8  novel_left_on_edge_conf 80.9
+C a0.05_r0.2: ours 65.2  conf_cloud 63.5  conf_expert 81.1  edge_only 60.2  novel_caught_ours 6.4  novel_caught_conf 32.2  seen_flagged 4.4  expert_load 4.5  cloud_load 21.0  novel_left_on_edge_ours 66.2  novel_left_on_edge_conf 67.8
+C a0.05_r0.3: ours 66.0  conf_cloud 64.2  conf_expert 86.7  edge_only 60.2  novel_caught_ours 6.4  novel_caught_conf 39.1  seen_flagged 4.4  expert_load 4.5  cloud_load 29.2  novel_left_on_edge_ours 59.4  novel_left_on_edge_conf 60.9
+C a0.1_r0.1: ours 65.7  conf_cloud 62.8  conf_expert 76.7  edge_only 60.2  novel_caught_ours 6.4  novel_caught_conf 24.8  seen_flagged 9.6  expert_load 8.9  cloud_load 10.5  novel_left_on_edge_ours 84.4  novel_left_on_edge_conf 75.2
+C a0.1_r0.2: ours 66.7  conf_cloud 63.8  conf_expert 83.2  edge_only 60.2  novel_caught_ours 6.4  novel_caught_conf 34.9  seen_flagged 9.6  expert_load 8.9  cloud_load 19.7  novel_left_on_edge_ours 66.0  novel_left_on_edge_conf 65.1
+C a0.1_r0.3: ours 67.3  conf_cloud 64.1  conf_expert 88.6  edge_only 60.2  novel_caught_ours 6.4  novel_caught_conf 42.4  seen_flagged 9.6  expert_load 8.9  cloud_load 27.9  novel_left_on_edge_ours 58.8  novel_left_on_edge_conf 57.6
+D SFT, no memory                                   novel 85.7/26.1  seen 87.1/40.1
+D SFT + seen memory                                novel 89.3/30.8  seen 90.4/40.8
+D SFT + full memory                                novel 89.3/30.0  seen 91.0/38.3
+D RAFT, no memory                                  novel 85.7/29.8  seen 86.0/29.8
+D RAFT + seen memory                               novel 89.3/31.6  seen 88.8/44.2
+D RAFT + 1 expert image per new category           novel 89.3/33.1  seen 88.8/44.2
+D RAFT + 2 expert images per new category          novel 89.3/34.8  seen 88.8/43.2
+D RAFT + full memory                               novel 89.3/33.5  seen 88.8/44.1
+D RAFT + full memory, near-copies kept             novel 89.3/34.2  seen 88.8/44.8
+D RAFT+CCT, no memory                              novel 78.6/30.3  seen 87.1/29.3
+D RAFT+CCT + seen memory                           novel 82.1/28.4  seen 88.8/43.2
+D RAFT+CCT + 1 expert image per new category       novel 82.1/31.8  seen 88.8/43.6
+D RAFT+CCT + 2 expert images per new category      novel 82.1/36.1  seen 89.3/41.8
+D RAFT+CCT + full memory                           novel 82.1/36.1  seen 89.3/41.5
+D RAFT+CCT + full memory, near-copies kept         novel 82.1/36.8  seen 89.3/42.8
+D SFT retrained on all categories (plan 08)        novel 89.7/38.5  seen 88.1/44.2
+D Teacher 7B (trained on seen categories)          novel 88.9/30.5  seen 91.8/46.9
+E split 0 rho 0.1 M>=20: {"false_alarm_rate": 0.002, "detected": 0.0, "median_delay": null, "median_novel_seen_before_alarm": null, "cusum_false_alarm_rate": 0.01, "cusum_detected": 0.0, "cusum_median_delay": null}
+E split 0 rho 0.1 M>=100: {"false_alarm_rate": 0.002, "detected": 0.0, "median_delay": null, "median_novel_seen_before_alarm": null, "cusum_false_alarm_rate": 0.002, "cusum_detected": 0.0, "cusum_median_delay": null}
+E split 0 rho 0.25 M>=20: {"false_alarm_rate": 0.01, "detected": 0.0, "median_delay": null, "median_novel_seen_before_alarm": null, "cusum_false_alarm_rate": 0.012, "cusum_detected": 0.0, "cusum_median_delay": null}
+E split 0 rho 0.25 M>=100: {"false_alarm_rate": 0.0, "detected": 0.0, "median_delay": null, "median_novel_seen_before_alarm": null, "cusum_false_alarm_rate": 0.0, "cusum_detected": 0.0, "cusum_median_delay": null}
+E split 0 rho 0.5 M>=20: {"false_alarm_rate": 0.006, "detected": 0.0, "median_delay": null, "median_novel_seen_before_alarm": null, "cusum_false_alarm_rate": 0.012, "cusum_detected": 0.0, "cusum_median_delay": null}
+E split 0 rho 0.5 M>=100: {"false_alarm_rate": 0.0, "detected": 0.0, "median_delay": null, "median_novel_seen_before_alarm": null, "cusum_false_alarm_rate": 0.0, "cusum_detected": 0.0, "cusum_median_delay": null}
+E split 1 rho 0.1 M>=20: {"false_alarm_rate": 0.006, "detected": 0.0, "median_delay": null, "median_novel_seen_before_alarm": null, "cusum_false_alarm_rate": 0.01, "cusum_detected": 0.0, "cusum_median_delay": null}
+E split 1 rho 0.1 M>=100: {"false_alarm_rate": 0.0, "detected": 0.0, "median_delay": null, "median_novel_seen_before_alarm": null, "cusum_false_alarm_rate": 0.0, "cusum_detected": 0.0, "cusum_median_delay": null}
+E split 1 rho 0.25 M>=20: {"false_alarm_rate": 0.002, "detected": 0.0, "median_delay": null, "median_novel_seen_before_alarm": null, "cusum_false_alarm_rate": 0.012, "cusum_detected": 0.0, "cusum_median_delay": null}
+E split 1 rho 0.25 M>=100: {"false_alarm_rate": 0.0, "detected": 0.0, "median_delay": null, "median_novel_seen_before_alarm": null, "cusum_false_alarm_rate": 0.002, "cusum_detected": 0.0, "cusum_median_delay": null}
+E split 1 rho 0.5 M>=20: {"false_alarm_rate": 0.016, "detected": 0.0, "median_delay": null, "median_novel_seen_before_alarm": null, "cusum_false_alarm_rate": 0.02, "cusum_detected": 0.006, "cusum_median_delay": 97.0}
+E split 1 rho 0.5 M>=100: {"false_alarm_rate": 0.0, "detected": 0.0, "median_delay": null, "median_novel_seen_before_alarm": null, "cusum_false_alarm_rate": 0.0, "cusum_detected": 0.0, "cusum_median_delay": null}
+E split 2 rho 0.1 M>=20: {"false_alarm_rate": 0.002, "detected": 0.0, "median_delay": null, "median_novel_seen_before_alarm": null, "cusum_false_alarm_rate": 0.002, "cusum_detected": 0.0, "cusum_median_delay": null}
+E split 2 rho 0.1 M>=100: {"false_alarm_rate": 0.0, "detected": 0.0, "median_delay": null, "median_novel_seen_before_alarm": null, "cusum_false_alarm_rate": 0.0, "cusum_detected": 0.0, "cusum_median_delay": null}
+E split 2 rho 0.25 M>=20: {"false_alarm_rate": 0.004, "detected": 0.0, "median_delay": null, "median_novel_seen_before_alarm": null, "cusum_false_alarm_rate": 0.004, "cusum_detected": 0.0, "cusum_median_delay": null}
+E split 2 rho 0.25 M>=100: {"false_alarm_rate": 0.0, "detected": 0.0, "median_delay": null, "median_novel_seen_before_alarm": null, "cusum_false_alarm_rate": 0.0, "cusum_detected": 0.0, "cusum_median_delay": null}
+E split 2 rho 0.5 M>=20: {"false_alarm_rate": 0.004, "detected": 0.0, "median_delay": null, "median_novel_seen_before_alarm": null, "cusum_false_alarm_rate": 0.006, "cusum_detected": 0.0, "cusum_median_delay": null}
+E split 2 rho 0.5 M>=100: {"false_alarm_rate": 0.0, "detected": 0.0, "median_delay": null, "median_novel_seen_before_alarm": null, "cusum_false_alarm_rate": 0.0, "cusum_detected": 0.0, "cusum_median_delay": null}

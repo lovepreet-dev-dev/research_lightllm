@@ -15,6 +15,9 @@ Official rules: `docs/NITJ_HPC_User_Manual_v2.pdf` (HPC User Manual v2.0, Feb 20
   1 TB RAM and PBS sets no memory cgroup, so stay inside the job's `mem=32gb`: training peaks ~25 GB + 1.9 GB
   model), removed by a `trap … EXIT` when the job ends; logs and predictions stay on `/Data1`; drivers wait
   (`space()`) while `/Data1` has < 500 MB free. All 128 cores are often assigned, so cpuq jobs may queue.
+- **Do not keep job files in `/dev/shm`:** logind `RemoveIPC=yes` deletes all of a user's `/dev/shm` files when
+  their last ssh session ends (found 2026-12-09). When `/Data1` is full PBS cannot copy job logs to `logs/`; they
+  stay readable in `/var/spool/pbs/undelivered/<jobid>.master.OU`.
 
 ## Rules we must follow (user insists)
 - **Nothing heavy on the login node** — only `rsync`, `qsub`, `qstat`, `qdel`, `nvidia-smi`, `ls/du/cat`.

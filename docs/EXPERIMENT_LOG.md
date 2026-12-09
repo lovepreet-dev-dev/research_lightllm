@@ -88,3 +88,14 @@ All raw predictions are in `agrivlm/outputs/` (except raw f06/f07 files, still o
   the RAM disk (`/dev/shm`, removed at job end), training logs copied to `ckpt/f13`, wait while `/Data1` < 500 MB;
   the trained SFT model was moved to the RAM disk so the resume job (48096) continues without retraining.
   Chain now 48096 → 48097 (analysis) and 48096 → 48159 (second resume) → 48160 (analysis); CPU benchmark 48161.
+- 2026-12-09: 48096 finished split 0 / seed 0 (SFT + WiSE, RAFT, RAFT+CCT; CCT: 221 of 1,479 turns eligible), then
+  died writing split-1 predictions: `/Data1` at 0 bytes free (other users). Analysis 48097 printed its numbers but
+  could not write them; recovered from `/var/spool/pbs/undelivered/` → `outputs/f13/early_split0_seed0_analysis.txt`.
+  Early (1 of 9 runs, not tested): open F1 on new-category questions — SFT no memory 26.1, RAFT + full memory 33.5,
+  **RAFT+CCT + full memory 36.1** (2 expert images: 36.1 vs RAFT 34.8), SFT retrained on all categories 38.5; seen
+  categories RAFT 44.1 vs CCT 41.5; new-category closed accuracy CCT 82.1 vs RAFT 89.3 (few questions). Novelty
+  AUROC (image): DINOv2 familiarity 0.667 vs token confidence 0.540. Seen-error AUROC: confidence + memory support
+  0.881 vs confidence 0.871.
+- RAM-disk fix is NOT safe: logind `RemoveIPC=yes` (default) deletes a user's `/dev/shm` files whenever the user's
+  last login session ends (our test folder vanished after an ssh logout). Resume jobs 48159/48160 deleted (idle,
+  waiting for disk). Next: free our own space on `/Data1` (user permission) and move model weights off `/dev/shm`.
