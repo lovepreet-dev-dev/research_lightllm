@@ -166,3 +166,53 @@ therefore also measure coverage on categories added after calibration.
 (Agriculture paragraph, if needed: Agri-LLaVA, AgroGPT, AgriCLIP, CDDM, AgMMU, PlantExpertVQA, LLMI-CDP and
 Farm-LightSeek train or test on fixed label sets [...]. MACE and Agri-MRAG add retrieval for large or frozen
 models [roy2026mace, liu2026agrimrag]. None tests diseases added after training.)
+
+## Open-world coverage (added 2026-12-10)
+
+Claim checked: coverage is guaranteed for diseases the model never saw in training. Calibration uses *other*
+held-out categories under category-level exchangeability. An editable photo memory extends the label space, and a
+NONE option is scored by memory familiarity. All pages were opened, and the Fisch et al. PDF was read for its setup.
+I found no 2023 "open-set conformal" paper by Wang. The open-set paper that does exist is Xie et al. 2025.
+
+- **Fisch, Schuster, Jaakkola, Barzilay**, "Few-Shot Conformal Prediction with Auxiliary Tasks", ICML 2021, PMLR
+  139:3329–3339 (`fisch2021fewshot`). **Closest.** Tasks T1..Tt+1 are assumed exchangeable. The nonconformity score and
+  quantile are meta-learned and calibrated on auxiliary tasks. Coverage holds as "task validity" for a new task with
+  only k labelled examples. Experiments include few-shot image classification on novel classes. *This already gives
+  coverage for new classes by calibrating on other classes.*
+- **Dunn, Wasserman, Ramdas**, "Distribution-Free Prediction Sets for Two-Layer Hierarchical Models", JASA
+  118(544):2491–2502, 2023 (`dunn2023twolayer`). Groups' distributions are drawn i.i.d. They give finite-sample sets for
+  an observation from a **new group** (single or repeated subsampling, double conformal). This is the statistical basis
+  for category-level exchangeability.
+- **Xie, Zhou, Liang, Favaro, Sesia**, "Conformal Inference for Open-Set and Imbalanced Classification", arXiv:2510.13037
+  (`xie2025openset`). Good-Turing conformal p-values test whether a label is unseen. A "joker" in the set stands for every
+  new label. *This is the closest precedent for our NONE option.* Theirs abstains from naming the new class; ours
+  names it from the memory.
+- **Silva-Rodríguez, Ben Ayed, Dolz**, "Conformal Prediction for Zero-Shot Models", CVPR 2025
+  (`silvarodriguez2025zeroshot`). Split conformal for CLIP-style zero-shot models, with a small labelled calibration set
+  from the downstream task, plus transductive Conf-OT. *The calibration labels come from the target task (per the
+  abstract), not from other classes.*
+- **Ding, Angelopoulos, Bates, Jordan, Tibshirani**, "Class-Conditional Conformal Prediction with Many Classes",
+  NeurIPS 2023 (`ding2023classconditional`). Clusters classes with similar score distributions, for rare classes. It is
+  relevant to per-category coverage, but every class needs calibration data.
+- **KnowNo** (`ren2023knowno`) has an "option not listed here" choice, scored by the LLM's own token probability.
+  It has no category-level calibration.
+- **Conformal retrieval-augmented classification:** nothing found beyond C-RAG (`kang2024crag`), which bounds
+  generation risk, not class-set coverage for new labels.
+
+**Verdict.** The *principle* is not new. Fisch et al. (tasks exchangeable) and Dunn et al. (new group) already give
+coverage for unseen tasks or groups by calibrating on others. "Guaranteed for never-trained diseases" is therefore a
+known result, applied here. What appears new (searched 2026-12-10) is the setting:
+1. a generative retrieval-augmented VLM, where the label set at test time comes from an expert-editable memory;
+2. units are categories held out from *training*, not few-shot episodes;
+3. a NONE option scored by memory familiarity inside the set.
+
+Safe wording: "Following the task-exchangeability argument of Fisch et al. [fisch2021fewshot] and the two-layer
+construction of Dunn et al. [dunn2023twolayer], we calibrate on held-out categories. Coverage then holds on average
+over new categories drawn like the calibration categories. It does not hold for each new disease."
+
+**Must state:**
+- The guarantee is marginal over categories. It is not conditional on a given new disease (cf. Ding et al.).
+- It needs exchangeability between calibration folds and future diseases. A truly unusual new pest breaks it.
+- With 5 folds, the number of calibration *categories* (~20 per fold) controls how loose the guarantee is. Use the
+  finite-sample correction at category level (Dunn subsampling) or report it as approximate.
+- If any threshold or NONE score is tuned on the same folds, a separate calibration split is needed.
