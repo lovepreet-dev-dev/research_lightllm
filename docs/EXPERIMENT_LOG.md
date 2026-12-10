@@ -131,3 +131,12 @@ All raw predictions are in `agrivlm/outputs/` (except raw f06/f07 files, still o
   RAFT 35.7, RAFT+CCT 36.0, retrained 47.8. **CCT ≈ RAFT in every group** (+0.3 with a same-category case, +2.1 when the
   context names the category, n.s.). Conclusion: retrieval limits all memory methods, but better retrieval would not
   make CCT beat RAFT, and the gap to retraining (~10 points) stays even when the right case is retrieved.
+
+## Plan 14 / paper 4 — CanDx (started 2026-12-10, `agrivlm/future/14_candx/`)
+- Feasibility probe (`outputs/f13/explore_dx.*`, cpuq 48769, existing plan-13 files, seed 0, 38 identification test
+  questions): seen — student correct 37–44%, memory top-1 category name 53–63%, top-3 72–85%; novel with the experts'
+  photos stored — student 0–25%, memory top-3 50–78%. Motivates giving the student candidate names.
+- Pre-registered plan committed before any result (5d18dc2). Pipeline smoke 48783 and unit tests 48785 passed; full GPU
+  run 48786 (+ resume 48787). Candidate recall on novel images (`outputs/f14/candidate_stats.json`): full memory top-1
+  38–49%, top-5 75–81%; photo1 top-1 22–32%, top-5 54–63%; seen test images (fold 0) top-1 50%, top-5 85%; own category
+  among training candidates 76–80% (renaming-eligible turns). 18 novel images have no other usable photo (photo1 = seen).
