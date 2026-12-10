@@ -8,7 +8,9 @@ Sections (each skipped with a printed note when its inputs are missing, so parti
   C  conformal differential: split-conformal LAC sets on the candidate pool (guarantee and validity check on seen
      categories only, over random calibration splits; coverage on novel images is measured, not guaranteed; set size, actions, wrong direct answers) vs sampling-only and
      memory-only pools
-  D  tab_diagnosis.tex, tab_vqa.tex, tab_differential.tex, fig_coverage.pdf, fig_memory.pdf, summary.json and
+  C2 Addendum A (README): open-world differential with a NONE option, calibrated on held-out categories of the
+     same fold (category-level splits; one image per category = finite-sample valid, 1/n weights = approximate)
+  D  tab_diagnosis.tex, tab_openworld.tex, tab_vqa.tex, tab_differential.tex, fig_coverage.pdf, fig_memory.pdf, summary.json and
      numbers.tex (every macro of MACROS.md; `n/a` when an input is missing)
 
 Environment: F14_IN (root holding outputs/f14 and cache/f14; default .), F14_WRITE (output folder; default
@@ -30,8 +32,9 @@ from paper_numbers import N_BOOT, RNG_SEED, fmt_p, paired_p  # noqa: E402
 from agrivlm.cct import ID_RE, mentions  # noqa: E402
 from agrivlm.data import load_vqa_bench  # noqa: E402
 from agrivlm.eval.agri_vqa import load_predictions, score_official  # noqa: E402
-from agrivlm.monitor.differential import (ACTIONS, Item, evaluate, lac_quantile, max_f1,  # noqa: E402
-                                          memory_pool, sampling_pool, student_pool)
+from agrivlm.monitor.differential import (ACTIONS, Item, OWArrays, category_splits, evaluate,  # noqa: E402
+                                          fit_logistic, is_correct, lac_quantile, max_f1, memory_pool,
+                                          open_world_item, predict_logistic, sampling_pool, student_pool)
 
 IN = Path(os.environ.get("F14_IN", "."))
 O = IN / "outputs/f14"
@@ -547,6 +550,109 @@ def section_c(D, n_splits=N_SPLITS, alphas=ALPHAS):
     return Cr
 
 
+# ------------------------------------------------------------------- C2: Addendum A, open-world differential
+def ow_raw(D, s, kind, mem):
+    """{item_id: (names, p_student, correct, top memory similarity)} for the novel images of one fold, or None."""
+    model = "candx_s0" if kind == "CanDx" else "sft_s0"
+    rows, ctx, it = jl(O / s / f"{model}_cand_{mem}.jsonl"), D.ctx(s, mem), D.items.get(s, {})
+    if rows is None or ctx is None:
+        return None
+    out = {}
+    for r in rows:
+        i = r["item_id"]
+        if i not in it or it[i].get("role") != "novel" or i not in ctx:
+            continue
+        names, p, _ = student_pool(r["pool"])
+        golds = D.golds(it[i]["category"])
+        cands = ctx[i].get("candidates") or []
+        out[i] = (names, p, np.array([is_correct(n, golds) for n in names], bool),
+                  float(cands[0]["sim"]) if cands else 0.0)
+    return out
+
+
+def _mean_eval(evals):
+    ev = [e for e in evals if e.get("n")]
+    keys = ("coverage", "truth_in_set", "set_size", "share_answer", "share_differential", "share_escalate", "wrong_answer")
+    return {k: float(np.mean([e[k] for e in ev])) for k in keys} if ev else None
+
+
+def section_c2(D, n_splits=N_SPLITS, alphas=ALPHAS):
+    print("\n== C2. Addendum A: open-world differential (NONE option, calibrated on held-out categories) ==")
+    R = {}
+    for mem in ("full", "photo1"):
+        for kind in ("CanDx", "SFT + candidates"):
+            raw = {s: r for s in D.folds_present if (r := ow_raw(D, s, kind, mem))}
+            if len(raw) < 2:
+                continue
+            feats = {s: (np.array([[v[3], v[1].max() if v[1].size else 0.0] for v in r.values()]),
+                         np.array([not v[2].any() for v in r.values()], float)) for s, r in raw.items()}
+            per = {"subsample": {a: [] for a in alphas}, "weighted": {a: [] for a in alphas}}
+            pooled = {"subsample": {a: [] for a in alphas}, "weighted": {a: [] for a in alphas}}
+            fits = {}
+            for fi, (s, r) in enumerate(raw.items()):
+                X = np.concatenate([feats[t][0] for t in raw if t != s])
+                y = np.concatenate([feats[t][1] for t in raw if t != s])
+                beta = fit_logistic(X, y)
+                fits[s] = {"beta": beta.tolist(), "n_fit": int(y.size), "none_rate_fit": float(y.mean()),
+                           "none_rate_fold": float(feats[s][1].mean())}
+                pn = predict_logistic(beta, feats[s][0])
+                ids = list(r)
+                items = [open_world_item(r[i][0], r[i][1], r[i][2], pn[j]) for j, i in enumerate(ids)]
+                groups = [D.items[s][i]["category"] for i in ids]
+                if len(set(groups)) < 2:
+                    continue
+                res = category_splits(OWArrays(items), groups, alphas, n_splits, seed=RNG_SEED + int(s[4:]))
+                for m in res:
+                    for a in alphas:
+                        per[m][a].append(res[m][a])
+            if not any(per["subsample"][alphas[0]]):
+                continue
+            out = {"fits": fits}
+            for m in per:
+                for a in alphas:
+                    flat = [e for fold in per[m][a] for e in fold if e.get("n")]
+                    cov = np.array([e["coverage"] for e in flat])
+                    # coverage pooled over folds within one split (the same split index in every fold)
+                    pc = [sum(f[b]["coverage"] * f[b]["n"] for f in per[m][a] if f[b].get("n")) /
+                          max(1, sum(f[b]["n"] for f in per[m][a] if f[b].get("n"))) for b in range(n_splits)]
+                    thr = 1 - a - VIOL_MARGIN
+                    out.setdefault(m, {})[str(a)] = {**_mean_eval(flat), "violation_share": float((cov < thr).mean()),
+                                                     "violation_share_pooled": float((np.array(pc) < thr).mean()),
+                                                     "coverage_pooled": float(np.mean(pc)), "n_fold_splits": len(flat)}
+            R.setdefault(mem, {})[kind] = out
+            for m in ("subsample", "weighted"):
+                for a in alphas:
+                    v = out[m][str(a)]
+                    print(f"  {mem:<6} {kind:<17} {m:<9} a={a}: cov {100 * v['coverage']:.1f} (viol {100 * v['violation_share']:.1f}%)  "
+                          f"truth in set {100 * v['truth_in_set']:.1f}  size {v['set_size']:.2f}  answer/diff/esc "
+                          f"{100 * v['share_answer']:.0f}/{100 * v['share_differential']:.0f}/{100 * v['share_escalate']:.0f}%  "
+                          f"wrong {100 * v['wrong_answer']:.1f}%")
+    if not R:
+        note("C2: no candidate-pool files for the folds")
+    return R
+
+
+def write_openworld_table(R):
+    rows = []
+    p = lambda x: f1d(None if x is None else 100 * x)  # noqa: E731
+    for mem in ("full", "photo1"):
+        for kind in ("CanDx", "SFT + candidates"):
+            for m, lab in (("subsample", "one image per category"), ("weighted", "weighted (approx.)")):
+                for a in ALPHAS:
+                    v = get(R, mem, kind, m, str(a))
+                    if v is None:
+                        rows.append([mem, kind, lab, f"{a}"] + ["n/a"] * 8)
+                        continue
+                    rows.append([mem, kind, lab, f"{a}", p(v["coverage"]), p(v["violation_share"]), p(v["truth_in_set"]),
+                                 f1d(v["set_size"], 2), p(v["share_answer"]), p(v["share_differential"]),
+                                 p(v["share_escalate"]), p(v["wrong_answer"])])
+    tex_table(W / "tab_openworld.tex",
+              ["Memory", "Pool", "Calibration", r"$\alpha$", "Coverage", "Viol.", "Truth in set", "Size", "Answer", "Diff.",
+               "Escalate", "Wrong ans."], rows, "llllrrrrrrrr",
+              "Addendum A: open-world differential (NONE option) on novel images, calibrated on other held-out categories "
+              "of the same fold; mean over folds x 1,000 category splits; percentages except set size")
+
+
 # ------------------------------------------------------------------------------------- D: outputs
 def f1d(x, nd=1):
     if x is None or (isinstance(x, float) and not math.isfinite(x)):
@@ -694,7 +800,8 @@ vqaClosedSFT vqaOpenSFT vqaClosedSFTraw vqaOpenSFTraw vqaClosedCanDx vqaOpenCanD
 vqaNovOpenSFT vqaNovOpenSFTraw vqaNovOpenCanDx vqaNovClosedSFT vqaNovClosedCanDx
 covSeen covSeenB covViol covNovel covNovelB setSeen setNovel shareAnswer shareDiff shareEsc harmAnswer
 covSampling setSampling covMemory setMemory ciSeen truthNovel truthNovelB
-nNovelImages nSeenImages nCalImages nCategories nFolds nIdQuestions nameInContext cpuPlain cpuCandx""".split()
+nNovelImages nSeenImages nCalImages nCategories nFolds nIdQuestions nameInContext cpuPlain cpuCandx
+owCov owCovB owCovPooled owViol owSet owAnswer owDiff owEsc owHarm owTruth owEscSeenCal""".split()
 
 
 def cpu_seconds():
@@ -707,7 +814,7 @@ def cpu_seconds():
     return out
 
 
-def macros(D, A, B, Cr):
+def macros(D, A, B, Cr, R=None):
     m = {}
     acc = lambda mem, role, lab: f1d(get(A, "folds", mem, role, lab, "acc"))  # noqa: E731
     m.update(dxNovSFT=acc("full", "novel", "SFT"), dxNovSFTraw=acc("full", "novel", "SFT + raw cases"),
@@ -766,6 +873,14 @@ def macros(D, A, B, Cr):
              nCategories=str(len(cats)) if cats else "n/a", nFolds=str(len(D.folds)) if D.folds else "n/a",
              nIdQuestions="n/a" if B.get("n_id_questions") is None else str(B["n_id_questions"]),
              nameInContext=f1d(B.get("name_in_context")), cpuPlain=f1d(cpu["plain"], 2), cpuCandx=f1d(cpu["candx"], 2))
+    ow = lambda a, key, meth="subsample": get(R or {}, "full", "CanDx", meth, a, key)  # noqa: E731
+    pw = lambda x: f1d(None if x is None else 100 * x)  # noqa: E731
+    m.update(owCov=pw(ow("0.1", "coverage")), owCovB=pw(ow("0.2", "coverage")),
+             owCovPooled=pw(ow("0.1", "coverage", "weighted")), owViol=pw(ow("0.1", "violation_share")),
+             owSet=f1d(ow("0.1", "set_size"), 2), owAnswer=pw(ow("0.1", "share_answer")),
+             owDiff=pw(ow("0.1", "share_differential")), owEsc=pw(ow("0.1", "share_escalate")),
+             owHarm=pw(ow("0.1", "wrong_answer")), owTruth=pw(ow("0.1", "truth_in_set")),
+             owEscSeenCal=P("CanDx", "0.1", "deployed_novel", "share_escalate"))
     missing = [k for k in MACRO_NAMES if k not in m]
     assert not missing, missing
     return m
@@ -795,13 +910,15 @@ def main() -> None:
     A = section_a(D)
     B, _ = section_b(D)
     Cr = section_c(D)
+    R = section_c2(D)
     print("\n== D. tables, figures, numbers ==")
     write_tables(A, B, Cr)
+    write_openworld_table(R)
     figs = write_figures(D, A)
-    m = macros(D, A, B, Cr)
+    m = macros(D, A, B, Cr, R)
     (W / "numbers.tex").write_text("% generated by future/14_candx/analysis.py -- do not edit\n" +
                                    "".join(f"\\newcommand{{\\{k}}}{{{v}}}\n" for k, v in m.items()))
-    summary = {"A_diagnosis": A, "B_vqa": B, "C_differential": Cr, "macros": m, "figures": figs, "notes": NOTES,
+    summary = {"A_diagnosis": A, "B_vqa": B, "C_differential": Cr, "C2_open_world": R, "macros": m, "figures": figs, "notes": NOTES,
                "settings": {"n_splits": N_SPLITS, "alphas": ALPHAS, "n_boot": N_BOOT, "seed": RNG_SEED,
                             "match_f1": MATCH, "violation_margin": VIOL_MARGIN}}
     (W / "summary.json").write_text(json.dumps(jsonable(summary), indent=1))
@@ -810,7 +927,9 @@ def main() -> None:
     print("\n== key numbers ==")
     for k in ("dxNovSFT", "dxNovSFTraw", "dxNovSFTcand", "dxNovTop", "dxNovCanDx", "dxNovCanDxZero", "dxNovOracle",
               "dPrimary", "pPrimary", "dRename", "pRename", "dSeen", "pSeen", "vqaClosedCanDx", "vqaOpenCanDx",
-              "covSeen", "covViol", "covNovel", "setSeen", "shareAnswer", "shareDiff", "shareEsc", "harmAnswer"):
+              "covSeen", "covViol", "covNovel", "setSeen", "shareAnswer", "shareDiff", "shareEsc", "harmAnswer",
+              "owCov", "owCovB", "owCovPooled", "owViol", "owSet", "owAnswer", "owDiff", "owEsc", "owHarm", "owTruth",
+              "owEscSeenCal"):
         print(f"  {k:<16} {m[k]}")
     if na:
         print("  n/a: " + " ".join(na))

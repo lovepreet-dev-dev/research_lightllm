@@ -72,3 +72,19 @@ Folds = the 5 category folds pooled (each image once as novel); `full` setting =
 | `\nCategories`, `\nFolds`, `\nIdQuestions` | 102, 5, 38 |
 | `\nameInContext` | % of novel-category test questions whose raw-case context names the category (plan 13: 31.2) |
 | `\cpuPlain`, `\cpuCandx` | CPU seconds per answer without / with candidate context (4 threads), if measured |
+
+## Addendum A — open-world differential (README Addendum A; CanDx, `full` memory, novel images)
+Label space = pool ∪ {NONE}; calibrated on the other held-out categories of the same fold (1,000 random category
+splits per fold; values = mean over folds x splits). "Subsampling" = one random image per calibration category
+(finite-sample valid); "weighted" = all calibration images weighted 1/n per category (approximate). alpha = 0.1
+unless the name ends in `B` (alpha = 0.2).
+| Macro | Meaning |
+|---|---|
+| `\owCov`, `\owCovB` | coverage on test-half novel images, subsampling version (truth label, NONE included, in the set) |
+| `\owCovPooled` | coverage, weighted (pooled 1/n) version, alpha = 0.1 |
+| `\owViol` | share of (fold, split) pairs with coverage below 1 - alpha - 0.05, subsampling version |
+| `\owSet` | mean set size (NONE counts as an entry) |
+| `\owAnswer`, `\owDiff`, `\owEsc` | action shares (%): answer / differential / escalate (NONE in set or > 3 names) |
+| `\owHarm` | wrong direct answers (% of evaluated images) |
+| `\owTruth` | % of images whose set contains a real correct name |
+| `\owEscSeenCal` | escalation share of the pre-registered seen-calibrated differential (alpha = 0.1, calibrated on cal images) on novel images |

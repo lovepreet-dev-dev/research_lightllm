@@ -214,3 +214,121 @@ def split_coverage(scores, alpha: float, n_splits: int = 1000, frac: float = 0.5
         if sizes is not None:
             size[b] = sizes(ei, q)
     return {"coverage": cov, "mean_coverage": float(np.nanmean(cov)), "set_size": size}
+
+
+# ------------------------------------------------------------- Addendum A: open-world differential (NONE option)
+# Label space = pool ∪ {NONE}; the true label is NONE when no pool entry is a correct name. p(NONE) comes from a
+# logistic model on (top memory similarity, top student pool probability), fitted on other folds' novel images;
+# pool entries get (1 - p(NONE)) * p_student. Calibration is at the category level (new diseases): either one random
+# image per calibration category (two-layer subsampling, Dunn, Wasserman & Ramdas 2022; finite-sample valid) or all
+# images weighted 1/n per category (pooled weighted quantile; approximate).
+NONE = "NONE"
+
+
+def fit_logistic(X, y, l2: float = 1e-3, iters: int = 100, tol: float = 1e-10) -> np.ndarray:
+    """L2-penalised logistic regression by Newton steps (intercept first, not penalised). Returns beta."""
+    X = np.asarray(X, dtype=np.float64)
+    y = np.asarray(y, dtype=np.float64)
+    Z = np.column_stack([np.ones(len(X)), X])
+    beta = np.zeros(Z.shape[1])
+    pen = np.full(Z.shape[1], l2)
+    pen[0] = 0.0
+    for _ in range(iters):
+        p = 1.0 / (1.0 + np.exp(-np.clip(Z @ beta, -35, 35)))
+        g = Z.T @ (p - y) + pen * beta
+        H = (Z * (p * (1 - p))[:, None]).T @ Z + np.diag(pen) + 1e-9 * np.eye(Z.shape[1])
+        step = np.linalg.solve(H, g)
+        beta -= step
+        if np.abs(step).max() < tol:
+            break
+    return beta
+
+
+def predict_logistic(beta, X) -> np.ndarray:
+    Z = np.column_stack([np.ones(len(X)), np.asarray(X, dtype=np.float64)])
+    return 1.0 / (1.0 + np.exp(-np.clip(Z @ np.asarray(beta), -35, 35)))
+
+
+def open_world_item(names: Sequence[str], p_student, correct, p_none: float) -> Item:
+    """Item over [NONE] + pool: p = [p_none, (1 - p_none) * p_student]; NONE is correct iff no pool entry is."""
+    c = np.asarray(correct, dtype=bool)
+    p = np.concatenate([[p_none], (1.0 - p_none) * np.asarray(p_student, dtype=np.float64)])
+    return Item([NONE] + list(names), p, np.concatenate([[not c.any()], c]))
+
+
+def weighted_lac_quantile(scores, groups, alpha: float) -> float:
+    """Pooled weighted quantile: each of the m calibration categories has mass 1 spread evenly over its images; a
+    test category adds mass 1 at +inf; q = smallest score whose cumulative mass reaches (1 - alpha)(m + 1)."""
+    s = np.asarray(scores, dtype=np.float64)
+    g = np.asarray(groups)
+    if s.size == 0:
+        return math.inf
+    _, inv, cnt = np.unique(g, return_inverse=True, return_counts=True)
+    w = 1.0 / cnt[inv]
+    m = cnt.size
+    order = np.argsort(s, kind="stable")
+    cum = np.cumsum(w[order])
+    k = np.searchsorted(cum, (1.0 - alpha) * (m + 1) - 1e-9)
+    return math.inf if k >= s.size else float(s[order][k])
+
+
+def subsample_lac_quantile(scores, groups, alpha: float, rng: np.random.Generator) -> float:
+    """Two-layer subsampling: one random image per calibration category, then the ordinary LAC quantile."""
+    s = np.asarray(scores, dtype=np.float64)
+    g = np.asarray(groups)
+    pick = [rng.choice(np.where(g == u)[0]) for u in np.unique(g)]
+    return lac_quantile(s[pick], alpha)
+
+
+class OWArrays:
+    """Padded arrays of open-world items (column 0 = NONE) for fast evaluation over many thresholds."""
+
+    def __init__(self, items: Sequence[Item]):
+        k = max([it.probs.size for it in items] + [1])
+        self.P = np.full((len(items), k), -1.0)      # padding: 1 - (-1) = 2 > any finite threshold
+        self.Cr = np.zeros((len(items), k), bool)
+        self.valid = np.zeros((len(items), k), bool)
+        for j, it in enumerate(items):
+            n = it.probs.size
+            self.P[j, :n], self.Cr[j, :n], self.valid[j, :n] = it.probs, it.correct, True
+        self.score = np.array([it.score for it in items])
+
+    def evaluate(self, idx, qhat: float) -> dict:
+        """Coverage (truth label, NONE included, in the set), truth in set (a real correct name in the set), set
+        size, actions (NONE in set or > 3 names or no name -> escalate; 1 name -> answer; 2-3 -> differential),
+        wrong direct answers; fractions of the items idx."""
+        idx = np.asarray(idx)
+        if idx.size == 0:
+            return {"n": 0}
+        P, Cr, V = self.P[idx], self.Cr[idx], self.valid[idx]
+        mask = V.copy() if math.isinf(qhat) else ((1.0 - P) <= qhat + 1e-12) & V
+        none_in = mask[:, 0]
+        names = mask[:, 1:].sum(1)
+        truth = (mask[:, 1:] & Cr[:, 1:]).any(1)
+        esc = none_in | (names > 3) | (names == 0)
+        ans = ~esc & (names == 1)
+        dif = ~esc & (names >= 2)
+        return {"n": int(idx.size), "coverage": float((mask & Cr).any(1).mean()), "truth_in_set": float(truth.mean()),
+                "set_size": float(mask.sum(1).mean()), "share_answer": float(ans.mean()),
+                "share_differential": float(dif.mean()), "share_escalate": float(esc.mean()),
+                "wrong_answer": float((ans & ~truth).mean())}
+
+
+def category_splits(arr: OWArrays, groups, alphas=(0.1, 0.2), n_splits: int = 1000, seed: int = 0) -> dict:
+    """Random calibration/test halves of the categories (category-level exchangeability). For each split:
+    ``subsample`` (one random image per calibration category; finite-sample valid) and ``weighted`` (all images,
+    1/n per category) thresholds, evaluated on every test-half image. Returns {method: {alpha: [eval dict per split]}}."""
+    g = np.asarray(groups)
+    cats = np.unique(g)
+    rng = np.random.default_rng(seed)
+    out = {m: {a: [] for a in alphas} for m in ("subsample", "weighted")}
+    for _ in range(n_splits):
+        perm = rng.permutation(cats)
+        cal_c = perm[:cats.size // 2]
+        is_cal = np.isin(g, cal_c)
+        ci, ti = np.where(is_cal)[0], np.where(~is_cal)[0]
+        pick = np.array([rng.choice(ci[g[ci] == c]) for c in cal_c], dtype=int)
+        for a in alphas:
+            out["subsample"][a].append(arr.evaluate(ti, lac_quantile(arr.score[pick], a)))
+            out["weighted"][a].append(arr.evaluate(ti, weighted_lac_quantile(arr.score[ci], g[ci], a)))
+    return out

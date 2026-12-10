@@ -16,9 +16,10 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from agrivlm.monitor.differential import (ANSWER, DIFFERENTIAL, ESCALATE, Item, action, dedupe, evaluate,
-                                          lac_quantile, lac_set, memory_pool, nonconformity, sampling_pool,
-                                          split_coverage, student_pool)
+from agrivlm.monitor.differential import (ANSWER, DIFFERENTIAL, ESCALATE, NONE, Item, OWArrays, action,
+                                          category_splits, dedupe, evaluate, fit_logistic, lac_quantile, lac_set,
+                                          memory_pool, nonconformity, open_world_item, predict_logistic,
+                                          sampling_pool, split_coverage, student_pool, weighted_lac_quantile)
 
 AGRI = Path(__file__).resolve().parents[1]
 MACROS_MD = AGRI / "future/14_candx/MACROS.md"
@@ -116,6 +117,61 @@ def test_coverage_on_exchangeable_sample(alpha):
         q = lac_quantile(s[:60], alpha)
         cov.append((s[60:] <= q).mean())
     assert np.mean(cov) >= 1 - alpha - 0.01
+
+
+# ------------------------------------------------------------------------- Addendum A: open-world differential
+def test_open_world_item_and_actions():
+    it = open_world_item(["a b", "c d"], [0.75, 0.25], [False, False], 0.2)
+    assert it.names[0] == NONE and it.probs.tolist() == pytest.approx([0.2, 0.6, 0.2])
+    assert it.correct.tolist() == [True, False, False] and it.score == pytest.approx(0.8)   # truth = NONE
+    items = [open_world_item(["x y"], [1.0], [True], 0.05),                       # set {x y} -> answer, right
+             open_world_item(["x y", "z w"], [0.5, 0.5], [False, True], 0.02),    # 2 names -> differential
+             open_world_item(["x y"], [1.0], [False], 0.9),                       # NONE in set -> escalate
+             open_world_item(["x y"], [1.0], [False], 0.01)]                      # answer, wrong
+    r = OWArrays(items).evaluate(np.arange(4), 0.6)
+    assert r["share_answer"] == 0.5 and r["share_differential"] == 0.25 and r["share_escalate"] == 0.25
+    assert r["wrong_answer"] == 0.25 and r["truth_in_set"] == 0.5 and r["coverage"] == 0.75
+    r = OWArrays(items).evaluate(np.arange(4), math.inf)
+    assert r["share_escalate"] == 1.0 and r["coverage"] == 1.0
+
+
+def test_weighted_quantile_and_logistic():
+    s = np.arange(1, 10, dtype=float)
+    for a in (0.1, 0.2, 0.5):                      # one image per category = ordinary LAC quantile
+        assert weighted_lac_quantile(s, np.arange(9), a) == lac_quantile(s, a)
+    # category 0 has 3 images (mass 1/3 each), categories 1, 2 one each: masses .33 .33 .33 1 1 (+1 at inf), m = 3
+    assert weighted_lac_quantile([0.1, 0.2, 0.3, 0.4, 0.5], [0, 0, 0, 1, 2], 0.5) == pytest.approx(0.4)
+    assert math.isinf(weighted_lac_quantile([0.1, 0.2], [0, 1], 0.1))
+    rng = np.random.default_rng(0)
+    X = rng.normal(size=(2000, 2))
+    y = (rng.random(2000) < 1 / (1 + np.exp(-(0.5 + 2 * X[:, 0] - X[:, 1])))).astype(float)
+    b = fit_logistic(X, y)
+    assert b == pytest.approx([0.5, 2.0, -1.0], abs=0.25)
+    assert predict_logistic(b, X).shape == (2000,)
+
+
+@pytest.mark.parametrize("alpha", [0.1, 0.2])
+def test_category_level_coverage_subsampling(alpha):
+    """Hierarchical data, exchangeable categories (shared category effect, varying sizes) -> the one-image-per-
+    category threshold covers >= 1 - alpha of new-category images on average."""
+    rng = np.random.default_rng(3)
+    covs = []
+    for rep in range(8):
+        items, groups = [], []
+        for c in range(30):
+            d = rng.normal()                       # category difficulty, shared by its images
+            for _ in range(int(rng.integers(2, 9))):
+                p = rng.dirichlet(np.ones(4) * np.exp(d))
+                y = rng.choice(4, p=p)
+                correct = np.zeros(4, bool)
+                if rng.random() > 1 / (1 + np.exp(-(d - 1.5))):
+                    correct[y] = True
+                items.append(open_world_item([f"n{j}" for j in range(4)], p, correct,
+                                             float(1 / (1 + np.exp(-(d - 1.0 + rng.normal(0, 0.5)))))))
+                groups.append(c)
+        res = category_splits(OWArrays(items), groups, (alpha,), n_splits=150, seed=rep)
+        covs += [e["coverage"] for e in res["subsample"][alpha]]
+    assert np.mean(covs) >= 1 - alpha - 0.01
 
 
 # ------------------------------------------------------------------------------------------- mock tree
@@ -333,6 +389,8 @@ def test_analysis_end_to_end_on_mock(tmp_path):
     assert 0 <= float(m["covSeen"]) <= 100 and float(m["setSeen"]) > 0
     assert re.fullmatch(r"\[-?\d+\.\d, -?\d+\.\d\]", m["ciSeen"]), m["ciSeen"]
     assert float(m["truthNovel"]) <= float(m["covNovel"])          # escalations by an infinite threshold do not count
+    assert 0 <= float(m["owCov"]) <= 100 and float(m["owSet"]) > 0
+    assert (tmp_path / "out/tab_openworld.tex").stat().st_size > 0
     s = json.loads((tmp_path / "out/summary.json").read_text())
     assert s["C_differential"]["folds"]["full"]["CanDx"]["0.1"]["validity_seen"]["n_splits"] == 100
     for f in ("tab_diagnosis.tex", "tab_vqa.tex", "tab_differential.tex", "fig_coverage.pdf", "fig_memory.pdf"):
