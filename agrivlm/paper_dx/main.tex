@@ -1,0 +1,126 @@
+% Paper 4 (plan 14, CanDx). Draft written 2026-12-10, before any result of this design.
+% Every number from the new experiments is a macro (agrivlm/future/14_candx/MACROS.md). Until the analysis has
+% run, generated/numbers.tex defines them as ?? and generated/tab_*.tex are placeholders.
+% Fill: cp ../outputs/f14/numbers.tex ../outputs/f14/tab_*.tex ../outputs/f14/fig_*.pdf generated/
+% Build: tectonic -X compile main.tex   (double-blind build: submission.tex)
+%
+% Title options (picked the first):
+%  1. Choosing from Candidates: Adding New Plant Diseases to a 1B Vision--Language Model without Retraining
+%  2. Candidate-Grounded Diagnosis with a Sub-1B Vision--Language Model: New Plant Diseases from a Photo
+%     Memory, with Conformal Differentials
+%  3. Name It from Memory: Teaching a 0.9B Agricultural VLM to Pick Diagnoses from Retrieved Candidates
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{amsmath,amssymb}
+\usepackage{newtxtext,newtxmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc}
+\usepackage[hidelinks]{hyperref}
+\usepackage{cite}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+
+\input{generated/numbers.tex}
+% Values the paper needs that are not (yet) in MACROS.md. TODO: ask the analysis to write them.
+\providecommand{\ciSeen}{[??, ??]}   % 95% bootstrap interval of \dSeen (non-inferiority, margin -3)
+\providecommand{\anonymous}{0}   % 1 = double-blind submission build (see submission.tex)
+\newcommand{\eg}{e.g.,\ }
+\newcommand{\ie}{i.e.,\ }
+% \pval{<value>} prints "p = 0.003" or "p < 0.001" from a p-value macro written by fmt_p (text mode).
+\makeatletter
+\newcommand{\pval}[1]{\edef\pv@tmp{#1}\expandafter\pv@check\pv@tmp\@nil}
+\def\pv@check#1#2\@nil{\ifx<#1$p<#2$\else$p=#1#2$\fi}
+\makeatother
+\newcommand{\figinput}[3]{% #1 file, #2 width, #3 placeholder text
+  \IfFileExists{#1}{\includegraphics[width=#2]{#1}}{\fbox{\parbox{#2}{\centering\vspace{8mm}#3\vspace{8mm}}}}}
+
+\begin{document}
+
+\title{Choosing from Candidates: Adding New Plant Diseases to a 1B Vision--Language Model without Retraining}
+
+\ifnum\anonymous=1
+\author{\IEEEauthorblockN{Anonymous Authors}\IEEEauthorblockA{Paper under double-blind review}}
+\else
+\author{\IEEEauthorblockN{Lovepreet Sharma}
+\IEEEauthorblockA{Department of Information Technology\\
+Dr B R Ambedkar National Institute of Technology\\
+Jalandhar, India\\
+lovepreets.da.25@nitj.ac.in}
+\and
+\IEEEauthorblockN{Jaspal Kaur Saini}
+\IEEEauthorblockA{Department of Information Technology\\
+Dr B R Ambedkar National Institute of Technology\\
+Jalandhar, India}}
+\fi
+
+\maketitle
+
+\begin{abstract}
+Small vision--language models (VLMs) fit on farm devices, but they misname many pests and diseases, and
+they cannot name a disease that was absent from their training data. Retraining for every new disease is
+costly. We give a 0.9B student, with every photo, the names of the five categories whose stored photos are
+most similar under a frozen image encoder. An expert extends this memory by storing labelled photos. CanDx
+trains the student to choose from the list: when the true category is listed, its name is replaced, with
+probability 0.5, by a fresh invented name, so the answer can only come from the list. A split-conformal step
+turns the student's scores over the candidates into a direct answer, a short differential or a referral to an
+expert. Its coverage is guaranteed for seen categories and measured for new ones. On Agri-LLaVA VQA-Bench, with
+five held-out category folds and pre-registered endpoints, CanDx reaches \dxNovCanDx\% diagnosis accuracy on
+photos of held-out diseases. The student with raw retrieved cases reaches \dxNovSFTraw\% (difference
+\dPrimary\ points, \pval{\pPrimary}). Renaming changes accuracy by \dRename\ points. At $\alpha=0.1$ the
+differential covers \covSeen\% of seen-category photos and \covNovel\% of new-disease photos. We report all
+results, including negative ones.
+\end{abstract}
+
+\begin{IEEEkeywords}
+smart agriculture, vision--language models, retrieval augmentation, plant disease diagnosis,
+conformal prediction, edge inference
+\end{IEEEkeywords}
+
+%======================================================================
+\section{Introduction}\label{sec:intro}
+%======================================================================
+\input{intro.tex}
+
+%======================================================================
+\section{Related Work}\label{sec:related}
+%======================================================================
+\input{related.tex}
+
+%======================================================================
+\section{Method}\label{sec:method}
+%======================================================================
+\input{method.tex}
+
+%======================================================================
+\section{Experimental Setup}\label{sec:setup}
+%======================================================================
+\input{setup.tex}
+
+%======================================================================
+\section{Results}\label{sec:results}
+%======================================================================
+\input{results.tex}
+
+%======================================================================
+\section{Discussion and Limitations}\label{sec:discussion}
+%======================================================================
+\input{discussion.tex}
+
+\section*{Acknowledgment}
+\ifnum\anonymous=0
+The authors gratefully acknowledge the High Performance Computing (HPC) facility provided by Dr.\ B.\ R.\
+Ambedkar National Institute of Technology Jalandhar (NIT Jalandhar) for supporting the computational
+requirements of this research work.
+\fi
+An AI assistant (Claude, Anthropic) was used to help write and debug the experiment code and to edit the
+text. The authors checked the code, the results and the text, and take full responsibility for the content
+of this paper.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

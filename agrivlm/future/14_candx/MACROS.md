@@ -26,7 +26,7 @@ Folds = the 5 category folds pooled (each image once as novel); `full` setting =
 | Macro | Meaning |
 |---|---|
 | `\dxPhotoSFTraw`, `\dxPhotoTop`, `\dxPhotoCanDx` | novel images, `photo1` memory (one expert photo) |
-| `\dxNovSeenSFT`, `\dxNovSeenCanDx` | novel images, `seen` memory (no expert photo of the new disease) |
+| `\dxNovSeenSFT`, `\dxNovSeenCanDx` | novel images, `seen` memory (no expert photo of the new disease): SFT + raw cases, CanDx |
 | `\dxSeenSFT`, `\dxSeenSFTraw`, `\dxSeenTop`, `\dxSeenCanDx` | seen-category test images, fold models, `seen` memory |
 | `\dxFullSFT`, `\dxFullTop`, `\dxFullCanDx` | `full` setting, test images, mean of 3 seeds |
 | `\recTopOneNov`, `\recTopFiveNov` | candidate recall@1 / @5, novel images, `full` memory |
@@ -40,6 +40,7 @@ Folds = the 5 category folds pooled (each image once as novel); `full` setting =
 | `\dTop`, `\pTop` | CanDx minus memory top-1 |
 | `\dCand`, `\pCand` | CanDx minus SFT + candidate context (no training) |
 | `\dSeen`, `\pSeen` | seen images: CanDx minus SFT (no context) |
+| `\ciSeen` | 95% paired-bootstrap interval of `\dSeen`, written as `[a, b]` (non-inferiority margin -3) |
 
 ## VQA-Bench official scores (429 Q; `full` setting, mean of 3 seeds unless stated)
 | Macro | Meaning |
@@ -57,6 +58,7 @@ Folds = the 5 category folds pooled (each image once as novel); `full` setting =
 | `\covSeen`, `\covSeenB` | empirical coverage on seen evaluation images (mean over 1,000 calibration splits) |
 | `\covViol` | share of calibration splits with coverage below 1 - alpha - 0.05 (validity check) |
 | `\covNovel`, `\covNovelB` | coverage on novel images (calibrated on seen) |
+| `\truthNovel`, `\truthNovelB` | novel images whose set really contains a correct name (%; images escalated with an infinite threshold count as not covered here) |
 | `\setSeen`, `\setNovel` | mean set size |
 | `\shareAnswer`, `\shareDiff`, `\shareEsc` | action shares (%), novel + seen evaluation images |
 | `\harmAnswer` | wrong direct answers (% of all evaluation images) |

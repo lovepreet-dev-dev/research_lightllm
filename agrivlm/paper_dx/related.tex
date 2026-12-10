@@ -1,0 +1,37 @@
+% Follows related_notes.md (literature check of 2026-12-10). Keep the differences stated there.
+\textbf{Retrieval of candidate labels.} Generative VLMs recognise fine-grained categories worse than contrastive
+models, although the information is present in their features~\cite{zhang2024whyvlm}. Retrieval can supply what
+the weights lack. RAR retrieves the top-$k$ class names with CLIP and fine-tunes a multimodal model to rank
+them~\cite{liu2024rar}. Visual RAG and DeepTaxon give retrieved labelled examples to large
+models~\cite{bonomo2025visualrag,wang2026deeptaxon}, and TUNA adds retrieved tags during instruction
+tuning~\cite{qi2024tuna}. RAP adds personal concepts by editing a retrieval database~\cite{hao2025rap}, unlike
+learned concept tokens~\cite{nguyen2024yollava,alaluf2024myvlm}. RA-VQA trains retriever and generator jointly for
+knowledge-based VQA~\cite{lin2022ravqa}, and RAFT trains on retrieved documents with distractors~\cite{zhang2024raft}.
+We use the retrieve-then-choose design for a 0.9B model and test it on categories never seen in training.
+
+\textbf{Training models to read the context.} Models often ignore context that conflicts with their memory.
+Longpre et al.\ substitute answer entities to expose and reduce this behaviour~\cite{longpre2021entity}. KAFT and
+DisentQA add counterfactual contexts during fine-tuning~\cite{li2023kaft,neeman2023disentqa}. Symbol tuning
+replaces labels with arbitrary symbols~\cite{wei2023symbol}, and SymDPO does the same for multimodal
+demonstrations~\cite{jia2025symdpo}. Link-context learning tests on invented concepts but trains on real
+names~\cite{tai2024lcl}. Our renaming applies fresh invented names to a retrieved candidate list, in the question,
+the answer, the list and the cases together, so that a correct answer must come from the list.
+
+\textbf{Conformal sets and deferral.} Split-conformal prediction gives sets with finite-sample
+coverage~\cite{angelopoulos2023gentle}, and LAC sets are the smallest sets under this guarantee~\cite{sadinle2019lac}.
+KnowNo builds such sets over options written by a language model and asks a human when the set is not a
+singleton~\cite{ren2023knowno}. Related work calibrates sampled generations, factuality, abstention and the risk
+of retrieval-augmented generation~\cite{quach2024clm,mohri2024conformal,yadkori2024abstention,kang2024crag}. For
+VLMs, conformal sets have mainly measured uncertainty on fixed multiple-choice
+options~\cite{kostumov2024uncertainty,azad2025maybe}; CALCoDe adds deferral for medical VLMs~\cite{akhtar2026calcode}.
+Our candidates come from an editable image memory, so we also measure coverage on categories added after
+calibration.
+
+\textbf{Agricultural VLMs.} Agri-LLaVA, AgroGPT, AgriCLIP, CDDM, AgMMU, PlantExpertVQA, LLMI-CDP and
+Farm-LightSeek train or test models on fixed label
+sets~\cite{wang2024agrillava,awais2024agrogpt,nawaz2025agriclip,liu2024cddm,gauba2025agmmu,sakib2025plantexpertvqa,wang2025llmicdp,jiang2025farmlightseek}.
+Open-world plant disease classifiers reject unknown classes and learn them later with dedicated
+heads~\cite{dong2023openworld}. MACE and Agri-MRAG add retrieval for large or frozen
+models~\cite{roy2026mace,liu2026agrimrag}, and Snap'n Diagnose returns similar disease images without a VLM
+answer~\cite{wei2024snap}. To our knowledge (search of December 2026), none trains a model of at most 1B
+parameters to use retrieved diagnoses or tests diseases added after training.

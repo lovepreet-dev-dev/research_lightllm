@@ -1,0 +1,15 @@
+% PLACEHOLDER (same columns as future/14_candx/analysis.py writes); replaced by outputs/f14/tab_diagnosis.tex
+\begin{tabular}{lrrrrr}
+\toprule
+Method & Novel, full mem. & Novel, one photo & Novel, seen mem. & Seen images & All categories \\
+\midrule
+SFT & \dxNovSFT & ?? & ?? & \dxSeenSFT & \dxFullSFT \\
+SFT + raw cases & \dxNovSFTraw & \dxPhotoSFTraw & \dxNovSeenSFT & \dxSeenSFTraw & ?? \\
+SFT + candidates & \dxNovSFTcand & ?? & ?? & ?? & ?? \\
+Memory top-1 & \dxNovTop & \dxPhotoTop & ?? & \dxSeenTop & \dxFullTop \\
+CanDx ($\rho=0$) & \dxNovCanDxZero & ?? & ?? & ?? & ?? \\
+CanDx ($\rho=0.5$) & \dxNovCanDx & \dxPhotoCanDx & \dxNovSeenCanDx & \dxSeenCanDx & \dxFullCanDx \\
+\midrule
+True category in the 5 candidates & \recTopFiveNov & ?? & ?? & \recTopFiveSeen & ?? \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,471 @@
+% refs.bib -- paper_dx (CanDx). Built 2026-12-10: all entries of refs_new.bib (literature check, verified)
+% plus the cited entries from paper/refs.bib and paper3/refs.bib. Keys are unique.
+
+% refs_new.bib -- CanDx (plan 14) related work. Compiled 2026-12-10.
+% Every entry below was checked against a page opened on 2026-12-10 (arXiv abstract page,
+% ACL Anthology BibTeX, PMLR page, or Crossref record). Source noted in a comment per entry.
+% Keys that already exist in paper/refs.bib or paper3/refs.bib are reused (same key, corrected data).
+% CVF open-access, OpenReview, dblp and nature.com refused automated access; where a field could only
+% be confirmed through a search-result snippet, it is left out of the entry and noted in a comment.
+
+% ---------------------------------------------------------------- (a) retrieval / candidate names
+% arXiv 2403.13805 (v1 Mar 2024, v2 May 2026). No peer-reviewed venue listed on arXiv or the project page.
+@article{liu2024rar,
+  title   = {{RAR}: Retrieving And Ranking Augmented {MLLMs} for Visual Recognition},
+  author  = {Liu, Ziyu and Sun, Zeyi and Zang, Yuhang and Li, Wei and Zhang, Pan and Dong, Xiaoyi and Xiong, Yuanjun and Lin, Dahua and Wang, Jiaqi},
+  journal = {arXiv preprint arXiv:2403.13805},
+  year    = {2024}
+}
+
+% arXiv 2501.10834. No venue listed.
+@article{bonomo2025visualrag,
+  title   = {Visual {RAG}: Expanding {MLLM} Visual Knowledge without Fine-Tuning},
+  author  = {Bonomo, Mirco and Bianco, Simone},
+  journal = {arXiv preprint arXiv:2501.10834},
+  year    = {2025}
+}
+
+% arXiv 2604.24029 (Apr 2026). No venue listed.
+@article{wang2026deeptaxon,
+  title   = {{DeepTaxon}: An Interpretable Retrieval-Augmented Multimodal Framework for Unified Species Identification and Discovery},
+  author  = {Wang, Jiawei and Lei, Ming and Yang, Yaning and Lin, Xinyan and Le, Yuquan and Ma, Qiwei and Xu, Zhiwei and Lv, Zheqi and Ang, Yuchen and Quan, Zhe and Chua, Tat-Seng},
+  journal = {arXiv preprint arXiv:2604.24029},
+  year    = {2026}
+}
+
+% arXiv 2406.10839, comments: "Main Conference at EMNLP 2024". Pages not checked.
+@inproceedings{qi2024tuna,
+  title     = {Reminding Multimodal Large Language Models of Object-aware Knowledge with Retrieved Tags},
+  author    = {Qi, Daiqing and Zhao, Handong and Wei, Zijun and Li, Sheng},
+  booktitle = {Proceedings of the Conference on Empirical Methods in Natural Language Processing (EMNLP)},
+  year      = {2024},
+  note      = {arXiv:2406.10839}
+}
+
+% arXiv 2410.13360, comments: "Accepted by CVPR 2025". CVF page blocked (403); a search snippet of the
+% CVF listing gave pp. 14538--14548 -- not added until checked on the CVF page.
+@inproceedings{hao2025rap,
+  title     = {{RAP}: Retrieval-Augmented Personalization for Multimodal Large Language Models},
+  author    = {Hao, Haoran and Han, Jiaming and Li, Changsheng and Li, Yu-Feng and Yue, Xiangyu},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2025},
+  note      = {arXiv:2410.13360}
+}
+
+% arXiv 2406.09400, comments: "NeurIPS 2024".
+@inproceedings{nguyen2024yollava,
+  title     = {Yo'{LLaVA}: Your Personalized Language and Vision Assistant},
+  author    = {Nguyen, Thao and Liu, Haotian and Li, Yuheng and Cai, Mu and Ojha, Utkarsh and Lee, Yong Jae},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2024},
+  note      = {arXiv:2406.09400}
+}
+
+% arXiv 2403.14599 + Crossref 10.1007/978-3-031-72624-8_5 (ECCV 2024, LNCS, pp. 73-91).
+@inproceedings{alaluf2024myvlm,
+  title     = {{MyVLM}: Personalizing {VLMs} for User-Specific Queries},
+  author    = {Alaluf, Yuval and Richardson, Elad and Tulyakov, Sergey and Aberman, Kfir and Cohen-Or, Daniel},
+  booktitle = {Computer Vision -- {ECCV} 2024},
+  series    = {Lecture Notes in Computer Science},
+  pages     = {73--91},
+  year      = {2024},
+  doi       = {10.1007/978-3-031-72624-8_5}
+}
+
+% arXiv 2403.10131. paper3/refs.bib lists COLM 2024; that venue could NOT be confirmed on 2026-12-10
+% (OpenReview blocked, project page certificate error). Cited as arXiv until confirmed.
+@article{zhang2024raft,
+  title   = {{RAFT}: Adapting Language Model to Domain Specific {RAG}},
+  author  = {Zhang, Tianjun and Patil, Shishir G. and Jain, Naman and Shen, Sheng and Zaharia, Matei and Stoica, Ion and Gonzalez, Joseph E.},
+  journal = {arXiv preprint arXiv:2403.10131},
+  year    = {2024}
+}
+
+% arXiv 2210.03809, comments: "Accepted to appear at the main conference of EMNLP 2022". Pages not checked.
+@inproceedings{lin2022ravqa,
+  title     = {Retrieval Augmented Visual Question Answering with Outside Knowledge},
+  author    = {Lin, Weizhe and Byrne, Bill},
+  booktitle = {Proceedings of the Conference on Empirical Methods in Natural Language Processing (EMNLP)},
+  year      = {2022},
+  note      = {arXiv:2210.03809}
+}
+
+% ---------------------------------------------------------------- (b) counterfactual / renaming training
+% ACL Anthology 2021.emnlp-main.565 (BibTeX page).
+@inproceedings{longpre2021entity,
+  title     = {Entity-Based Knowledge Conflicts in Question Answering},
+  author    = {Longpre, Shayne and Perisetla, Kartik and Chen, Anthony and Ramesh, Nikhil and DuBois, Chris and Singh, Sameer},
+  booktitle = {Proceedings of the 2021 Conference on Empirical Methods in Natural Language Processing},
+  pages     = {7052--7063},
+  year      = {2021},
+  publisher = {Association for Computational Linguistics},
+  doi       = {10.18653/v1/2021.emnlp-main.565}
+}
+
+% ACL Anthology 2023.findings-acl.112 (BibTeX page). KAFT.
+@inproceedings{li2023kaft,
+  title     = {Large Language Models with Controllable Working Memory},
+  author    = {Li, Daliang and Rawat, Ankit Singh and Zaheer, Manzil and Wang, Xin and Lukasik, Michal and Veit, Andreas and Yu, Felix and Kumar, Sanjiv},
+  booktitle = {Findings of the Association for Computational Linguistics: ACL 2023},
+  pages     = {1774--1793},
+  year      = {2023},
+  address   = {Toronto, Canada},
+  publisher = {Association for Computational Linguistics},
+  doi       = {10.18653/v1/2023.findings-acl.112}
+}
+
+% ACL Anthology 2023.acl-long.559 (BibTeX page).
+@inproceedings{neeman2023disentqa,
+  title     = {{DisentQA}: Disentangling Parametric and Contextual Knowledge with Counterfactual Question Answering},
+  author    = {Neeman, Ella and Aharoni, Roee and Honovich, Or and Choshen, Leshem and Szpektor, Idan and Abend, Omri},
+  booktitle = {Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)},
+  pages     = {10056--10070},
+  year      = {2023},
+  address   = {Toronto, Canada},
+  publisher = {Association for Computational Linguistics},
+  doi       = {10.18653/v1/2023.acl-long.559}
+}
+
+% arXiv 2305.08298, comments: "EMNLP 2023". Pages not checked.
+@inproceedings{wei2023symbol,
+  title     = {Symbol Tuning Improves In-Context Learning in Language Models},
+  author    = {Wei, Jerry and Hou, Le and Lampinen, Andrew and Chen, Xiangning and Huang, Da and Tay, Yi and Chen, Xinyun and Lu, Yifeng and Zhou, Denny and Ma, Tengyu and Le, Quoc V.},
+  booktitle = {Proceedings of the Conference on Empirical Methods in Natural Language Processing (EMNLP)},
+  year      = {2023},
+  note      = {arXiv:2305.08298}
+}
+
+% arXiv 2411.11909 (authors). CVPR 2025 per the CVPR 2025 poster listing (search result); CVF page blocked.
+% A search snippet gave pp. 9361--9371 -- not added until checked.
+@inproceedings{jia2025symdpo,
+  title     = {{SymDPO}: Boosting In-Context Learning of Large Multimodal Models with Symbol Demonstration Direct Preference Optimization},
+  author    = {Jia, Hongrui and Jiang, Chaoya and Xu, Haiyang and Ye, Wei and Dong, Mengfan and Yan, Ming and Zhang, Ji and Huang, Fei and Zhang, Shikun},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2025},
+  note      = {arXiv:2411.11909}
+}
+
+% arXiv 2308.07891 (authors); CVPR 2024 per the CVPR 2024 poster page / official repo (search result).
+@inproceedings{tai2024lcl,
+  title     = {Link-Context Learning for Multimodal {LLMs}},
+  author    = {Tai, Yan and Fan, Weichen and Zhang, Zhao and Zhu, Feng and Zhao, Rui and Liu, Ziwei},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2024},
+  note      = {arXiv:2308.07891}
+}
+
+% arXiv 2106.13884; NeurIPS 2021 (Advances in NeurIPS 34) per the NeurIPS proceedings listing.
+@inproceedings{tsimpoukelli2021frozen,
+  title     = {Multimodal Few-Shot Learning with Frozen Language Models},
+  author    = {Tsimpoukelli, Maria and Menick, Jacob and Cabi, Serkan and Eslami, S. M. Ali and Vinyals, Oriol and Hill, Felix},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  volume    = {34},
+  year      = {2021}
+}
+
+% ---------------------------------------------------------------- (c) conformal prediction
+% PMLR v229 ren23a page + arXiv 2307.01928.
+@inproceedings{ren2023knowno,
+  title     = {Robots That Ask For Help: Uncertainty Alignment for Large Language Model Planners},
+  author    = {Ren, Allen Z. and Dixit, Anushri and Bodrova, Alexandra and Singh, Sumeet and Tu, Stephen and Brown, Noah and Xu, Peng and Takayama, Leila and Xia, Fei and Varley, Jake and Xu, Zhenjia and Sadigh, Dorsa and Zeng, Andy and Majumdar, Anirudha},
+  booktitle = {Proceedings of The 7th Conference on Robot Learning (CoRL)},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {229},
+  pages     = {661--682},
+  year      = {2023}
+}
+
+% arXiv 2306.10193, comments: "ICLR 2024".
+@inproceedings{quach2024clm,
+  title     = {Conformal Language Modeling},
+  author    = {Quach, Victor and Fisch, Adam and Schuster, Tal and Yala, Adam and Sohn, Jae Ho and Jaakkola, Tommi S. and Barzilay, Regina},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2024},
+  note      = {arXiv:2306.10193}
+}
+
+% PMLR v235 mohri24a page.
+@inproceedings{mohri2024conformal,
+  title     = {Language Models with Conformal Factuality Guarantees},
+  author    = {Mohri, Christopher and Hashimoto, Tatsunori},
+  booktitle = {Proceedings of the 41st International Conference on Machine Learning (ICML)},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {235},
+  pages     = {36029--36047},
+  year      = {2024}
+}
+
+% PMLR v235 kang24a page.
+@inproceedings{kang2024crag,
+  title     = {{C-RAG}: Certified Generation Risks for Retrieval-Augmented Language Models},
+  author    = {Kang, Mintong and G{\"u}rel, Nezihe Merve and Yu, Ning and Song, Dawn and Li, Bo},
+  booktitle = {Proceedings of the 41st International Conference on Machine Learning (ICML)},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {235},
+  pages     = {22963--23000},
+  year      = {2024}
+}
+
+% arXiv 2405.01563. No venue listed.
+@article{yadkori2024abstention,
+  title   = {Mitigating {LLM} Hallucinations via Conformal Abstention},
+  author  = {Abbasi Yadkori, Yasin and Kuzborskij, Ilja and Stutz, David and Gy{\"o}rgy, Andr{\'a}s and Fisch, Adam and Doucet, Arnaud and Beloshapka, Iuliya and Weng, Wei-Hung and Yang, Yao-Yuan and Szepesv{\'a}ri, Csaba and Cemgil, Ali Taylan and Tomasev, Nenad},
+  journal = {arXiv preprint arXiv:2405.01563},
+  year    = {2024}
+}
+
+% arXiv 2110.01052. No journal-ref on arXiv; cited as preprint.
+@article{angelopoulos2021ltt,
+  title   = {Learn then Test: Calibrating Predictive Algorithms to Achieve Risk Control},
+  author  = {Angelopoulos, Anastasios N. and Bates, Stephen and Cand{\`e}s, Emmanuel J. and Jordan, Michael I. and Lei, Lihua},
+  journal = {arXiv preprint arXiv:2110.01052},
+  year    = {2021}
+}
+
+% now publishers MAL-101 (via search) + arXiv 2107.07511 (preprint title differs).
+@article{angelopoulos2023gentle,
+  title   = {Conformal Prediction: A Gentle Introduction},
+  author  = {Angelopoulos, Anastasios N. and Bates, Stephen},
+  journal = {Foundations and Trends in Machine Learning},
+  volume  = {16},
+  number  = {4},
+  pages   = {494--591},
+  year    = {2023},
+  doi     = {10.1561/2200000101}
+}
+
+% Crossref 10.1080/01621459.2017.1395341 + arXiv 1609.00451. LAC sets.
+@article{sadinle2019lac,
+  title   = {Least Ambiguous Set-Valued Classifiers With Bounded Error Levels},
+  author  = {Sadinle, Mauricio and Lei, Jing and Wasserman, Larry},
+  journal = {Journal of the American Statistical Association},
+  volume  = {114},
+  number  = {525},
+  pages   = {223--234},
+  year    = {2019},
+  doi     = {10.1080/01621459.2017.1395341}
+}
+
+% arXiv 2305.18404; ICML 2023 Neural Conversational AI (TEACH) workshop per arXiv comments.
+@article{kumar2023conformalmcqa,
+  title   = {Conformal Prediction with Large Language Models for Multi-Choice Question Answering},
+  author  = {Kumar, Bhawesh and Lu, Charlie and Gupta, Gauri and Palepu, Anil and Bellamy, David and Raskar, Ramesh and Beam, Andrew},
+  journal = {arXiv preprint arXiv:2305.18404},
+  year    = {2023}
+}
+
+% arXiv 2401.12794, comments: "accepted to NeurIPS 2024". Uses LAC and APS (checked in the HTML).
+@inproceedings{ye2024benchmarking,
+  title     = {Benchmarking {LLMs} via Uncertainty Quantification},
+  author    = {Ye, Fanghua and Yang, Mingming and Pang, Jianhui and Wang, Longyue and Wong, Derek F. and Yilmaz, Emine and Shi, Shuming and Tu, Zhaopeng},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2024},
+  note      = {arXiv:2401.12794}
+}
+
+% arXiv 2402.14418. No venue listed.
+@article{kostumov2024uncertainty,
+  title   = {Uncertainty-Aware Evaluation for Vision-Language Models},
+  author  = {Kostumov, Vasily and Nutfullin, Bulat and Pilipenko, Oleg and Ilyushin, Eugene},
+  journal = {arXiv preprint arXiv:2402.14418},
+  year    = {2024}
+}
+
+% arXiv 2509.13379. No venue listed.
+@article{azad2025maybe,
+  title   = {The Art of Saying ``Maybe'': A Conformal Lens for Uncertainty Benchmarking in {VLMs}},
+  author  = {Azad, Asif and Hossain, Mohammad Sadat and Shanto, MD Sadik Hossain and Rahman, M Saifur and Parvez, Md Rizwan},
+  journal = {arXiv preprint arXiv:2509.13379},
+  year    = {2025}
+}
+
+% arXiv 2607.28696 (Jul 2026). No venue listed.
+@article{akhtar2026calcode,
+  title   = {Mitigating Class-Tail Undercoverage in Medical Vision-Language Models under Clinical Shift},
+  author  = {Akhtar, Mushir and Tanveer, M.},
+  journal = {arXiv preprint arXiv:2607.28696},
+  year    = {2026}
+}
+
+% ---------------------------------------------------------------- (d) VLMs as classifiers, features
+% arXiv 2405.18415, comments: "Published at NeurIPS 2024". NOTE the real title (not "Why are visual-language
+% models poor image classifiers?").
+@inproceedings{zhang2024whyvlm,
+  title     = {Why are Visually-Grounded Language Models Bad at Image Classification?},
+  author    = {Zhang, Yuhui and Unell, Alyssa and Wang, Xiaohan and Ghosh, Dhruba and Su, Yuchang and Schmidt, Ludwig and Yeung-Levy, Serena},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2024},
+  note      = {arXiv:2405.18415}
+}
+
+% arXiv 2304.07193 (authors); TMLR 2024 per the mlanthology TMLR listing (OpenReview page blocked).
+@article{oquab2024dinov2,
+  title   = {{DINOv2}: Learning Robust Visual Features without Supervision},
+  author  = {Oquab, Maxime and Darcet, Timoth{\'e}e and Moutakanni, Th{\'e}o and Vo, Huy and Szafraniec, Marc and Khalidov, Vasil and Fernandez, Pierre and Haziza, Daniel and Massa, Francisco and El-Nouby, Alaaeldin and Assran, Mahmoud and Ballas, Nicolas and Galuba, Wojciech and Howes, Russell and Huang, Po-Yao and Li, Shang-Wen and Misra, Ishan and Rabbat, Michael and Sharma, Vasu and Synnaeve, Gabriel and Xu, Hu and J{\'e}gou, Herv{\'e} and Mairal, Julien and Labatut, Patrick and Joulin, Armand and Bojanowski, Piotr},
+  journal = {Transactions on Machine Learning Research},
+  year    = {2024}
+}
+
+% ---------------------------------------------------------------- (e) agriculture
+% arXiv 2412.02158. No venue listed.
+@article{wang2024agrillava,
+  title   = {{Agri-LLaVA}: Knowledge-Infused Large Multimodal Assistant on Agricultural Pests and Diseases},
+  author  = {Wang, Liqiong and Jin, Teng and Yang, Jinyu and Leonardis, Ales and Wang, Fangyi and Zheng, Feng},
+  journal = {arXiv preprint arXiv:2412.02158},
+  year    = {2024}
+}
+
+% arXiv 2410.08405, comments: "Accepted at WACV, 2025". Key kept from paper/refs.bib.
+@inproceedings{awais2024agrogpt,
+  title     = {{AgroGPT}: Efficient Agricultural Vision-Language Model with Expert Tuning},
+  author    = {Awais, Muhammad and Alharthi, Ali Husain Salem Abdulla and Kumar, Amandeep and Cholakkal, Hisham and Anwer, Rao Muhammad},
+  booktitle = {Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)},
+  year      = {2025},
+  note      = {arXiv:2410.08405}
+}
+
+% ACL Anthology 2025.coling-main.644 (BibTeX page).
+@inproceedings{nawaz2025agriclip,
+  title     = {{AgriCLIP}: Adapting {CLIP} for Agriculture and Livestock via Domain-Specialized Cross-Model Alignment},
+  author    = {Nawaz, Umair and Muhammad, Awais and Gani, Hanan and Naseer, Muzammal and Khan, Fahad Shahbaz and Khan, Salman and Anwer, Rao},
+  booktitle = {Proceedings of the 31st International Conference on Computational Linguistics (COLING)},
+  pages     = {9630--9639},
+  year      = {2025},
+  address   = {Abu Dhabi, UAE},
+  publisher = {Association for Computational Linguistics}
+}
+
+% arXiv 2506.03168 + journal DOI shown there (10.1109/MIOT.2025.3575887; arXiv page shows it with a typo).
+@article{jiang2025farmlightseek,
+  title   = {{Farm-LightSeek}: An Edge-centric Multimodal Agricultural {IoT} Data Analytics Framework with Lightweight {LLMs}},
+  author  = {Jiang, Dawen and Shen, Zhishu and Zheng, Qiushi and Zhang, Tiehua and Xiang, Wei and Jin, Jiong},
+  journal = {IEEE Internet of Things Magazine},
+  year    = {2025},
+  doi     = {10.1109/MIOT.2025.3575887},
+  note    = {arXiv:2506.03168}
+}
+
+% arXiv 2504.10568 v2 (title changed in v2: "...Understanding Benchmark"). No venue listed.
+@article{gauba2025agmmu,
+  title   = {{AgMMU}: A Comprehensive Agricultural Multimodal Understanding Benchmark},
+  author  = {Gauba, Aruna and Pi, Irene and Man, Yunze and Pang, Ziqi and Adve, Vikram S. and Wang, Yu-Xiong},
+  journal = {arXiv preprint arXiv:2504.10568},
+  year    = {2025}
+}
+
+% arXiv 2503.06973 + Crossref 10.1007/978-3-031-73016-0_10 (ECCV 2024, LNCS, pp. 157-170).
+@inproceedings{liu2024cddm,
+  title     = {A Multimodal Benchmark Dataset and Model for Crop Disease Diagnosis},
+  author    = {Liu, Xiang and Liu, Zhaoxiang and Hu, Huan and Chen, Zezhou and Wang, Kohou and Wang, Kai and Lian, Shiguo},
+  booktitle = {Computer Vision -- {ECCV} 2024},
+  series    = {Lecture Notes in Computer Science},
+  pages     = {157--170},
+  year      = {2024},
+  doi       = {10.1007/978-3-031-73016-0_10}
+}
+
+% arXiv 2508.17117. Current (v3) title is PlantExpertVQA; v1/v2 were circulated as "PlantVillageVQA".
+@article{sakib2025plantexpertvqa,
+  title   = {{PlantExpertVQA}: A Visual Question Answering Dataset for Benchmarking Vision-Language Models in Plant Science},
+  author  = {Sakib, Syed Nazmus and Haque, Nafiul and Hossain, Mohammad Zabed and Arman, Shifat E.},
+  journal = {arXiv preprint arXiv:2508.17117},
+  year    = {2025}
+}
+
+% Local PDF literature/papers/06_LLMI-CDP_SciRep_2025.pdf (first page + footer: Sci Rep (2025) 15:21959).
+@article{wang2025llmicdp,
+  title   = {A Large Language Model for Multimodal Identification of Crop Diseases and Pests},
+  author  = {Wang, Yiqun and Wang, Fahai and Chen, Wenbai and Lv, Bowen and Liu, Mengchen and Kong, Xiangyuan and Zhao, Chunjiang and Pan, Zhaocen},
+  journal = {Scientific Reports},
+  volume  = {15},
+  pages   = {21959},
+  year    = {2025},
+  doi     = {10.1038/s41598-025-01908-0}
+}
+
+% arXiv 2611.18771 (Nov 2026). No venue listed.
+@article{liu2026agrimrag,
+  title   = {{Agri-MRAG}: Parameter-Enhanced Multimodal Retrieval-Augmented Generation for Agricultural Visual Question Answering},
+  author  = {Liu, Fuyong and Lei, Xiantao and Zhang, Xining},
+  journal = {arXiv preprint arXiv:2611.18771},
+  year    = {2026}
+}
+
+% arXiv 2611.28573 (Nov 2026). No venue listed.
+@article{roy2026mace,
+  title   = {{MACE}: Memory-Augmented Crop-Disease Evaluation of Frozen Vision-Language Models},
+  author  = {Roy, Tirtho and Ganguly, Shreyan and Arshad, Muhammad Arbab and Bhattacharya, Nikhil and Sarkar, Soumik},
+  journal = {arXiv preprint arXiv:2611.28573},
+  year    = {2026}
+}
+
+% Crossref 10.1145/3696409.3700293 + arXiv 2408.14723.
+@inproceedings{wei2024snap,
+  title     = {Snap and Diagnose: An Advanced Multimodal Retrieval System for Identifying Plant Diseases in the Wild},
+  author    = {Wei, Tianqi and Chen, Zhi and Yu, Xin},
+  booktitle = {Proceedings of the 6th ACM International Conference on Multimedia in Asia (MMAsia)},
+  pages     = {1--3},
+  year      = {2024},
+  doi       = {10.1145/3696409.3700293}
+}
+
+% ---------------------------------------------------------------- (f) incremental / open world
+% arXiv 2004.10956, comments: "Accepted by CVPR 2020 (oral)". Pages not checked.
+@inproceedings{tao2020fscil,
+  title     = {Few-Shot Class-Incremental Learning},
+  author    = {Tao, Xiaoyu and Hong, Xiaopeng and Chang, Xinyuan and Dong, Songlin and Wei, Xing and Gong, Yihong},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2020},
+  note      = {arXiv:2004.10956}
+}
+
+% arXiv 1412.5687, journal-ref: CVPR 2015, 1893-1902.
+@inproceedings{bendale2015openworld,
+  title     = {Towards Open World Recognition},
+  author    = {Bendale, Abhijit and Boult, Terrance},
+  booktitle = {Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages     = {1893--1902},
+  year      = {2015}
+}
+
+% ---------------------------------------------------------------- from paper/refs.bib and paper3/refs.bib
+@article{dong2023openworld,
+  title={A New Deep Learning-based Dynamic Paradigm Towards Open-World Plant Disease Detection},
+  author={Dong, Jiuqing and Fuentes, Alvaro and Yoon, Sook and Kim, Hyongsuk and Jeong, Yongchae and Park, Dong Sun},
+  journal={Frontiers in Plant Science},
+  volume={14},
+  pages={1243822},
+  year={2023}
+}
+
+@inproceedings{radford2021clip,
+  title={Learning Transferable Visual Models From Natural Language Supervision},
+  author={Radford, Alec and Kim, Jong Wook and Hallacy, Chris and Ramesh, Aditya and Goh, Gabriel and Agarwal, Sandhini and Sastry, Girish and Askell, Amanda and Mishkin, Pamela and Clark, Jack and Krueger, Gretchen and Sutskever, Ilya},
+  booktitle={International Conference on Machine Learning (ICML)},
+  year={2021}
+}
+
+@article{sharanabasappa2018faw,
+  title={First Report of the Fall Armyworm, \emph{Spodoptera frugiperda} ({J E} Smith) ({Lepidoptera}: {Noctuidae}), an Alien Invasive Pest on Maize in {India}},
+  author={Sharanabasappa and Kalleshwaraswamy, C. M. and Asokan, R. and Mahadeva Swamy, H. M. and Maruthi, M. S. and Pavithra, H. B. and Hegde, K. and Navi, S. and Prabhu, S. T. and Goergen, G.},
+  journal={Pest Management in Horticultural Ecosystems},
+  volume={24},
+  number={1},
+  pages={23--29},
+  year={2018}
+}
+
+@article{zhu2025internvl3,
+  title   = {{InternVL3: Exploring Advanced Training and Test-Time Recipes for Open-Source Multimodal Models}},
+  author  = {Zhu, Jinguo and others},
+  journal = {arXiv preprint arXiv:2504.10479},
+  year    = {2025}
+}
+
+@inproceedings{sharma2026agentic,
+  author    = {Lovepreet Sharma and Mithilesh Kumar Tiwari and Jaspal Kaur Saini},
+  title     = {Agentic {AI} for Plant Disease Diagnosis: A Bounded-Autonomy Multi-Agent Framework Integrating Vision, Retrieval, and Reasoning},
+  booktitle = {Proc. ICCCAI},
+  year      = {2026},
+  note      = {Accepted, to appear}
+}

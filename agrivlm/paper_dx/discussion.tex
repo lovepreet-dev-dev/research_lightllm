@@ -1,0 +1,45 @@
+% RESULT-DEPENDENT: the first paragraph must be rewritten once the endpoints are known.
+\textbf{What the design tests.} CanDx changes where the name comes from. Without candidates a small student must
+recall a name from its weights, which fails for any disease absent from training and often for rare seen ones.
+With candidates it must match the photo to one of a few names. The primary comparison (CanDx versus SFT with raw
+cases, \dPrimary\ points) measures whether supplying names beats supplying cases. The renaming ablation
+(\dRename\ points) measures whether teaching the student to prefer the list adds to that. The training-free
+baselines (memory top-1 and SFT with the list) measure how much of the accuracy the frozen memory provides on its
+own. Each outcome is informative. If the memory's top-1 name is as good as CanDx, a deployed system could skip the
+VLM for diagnosis and keep it for the other questions. If CanDx with $\rho=0$ equals $\rho=0.5$, the list alone
+is enough and renaming should not be claimed.
+
+\textbf{Retrieval is the ceiling.} No list-based method can exceed the candidate recall (\recTopFiveNov\% at five
+candidates on novel images). VQA-Bench stores only 3.8 training photos per category, and in our earlier diagnosis
+the best single encoder placed a same-category photo first for 44\% of the training images (leave-one-out). Better
+encoders, more photos per category, or several views per query would raise this ceiling. The conformal step makes
+misses visible: when the true name is not in the pool, its score is infinite, so the set grows or the query is
+escalated rather than answered.
+
+\textbf{Bounded autonomy.} The conformal sets let the edge model answer alone only when one name is clearly
+supported, and pass the rest to a farmer's check or an expert. On seen categories the coverage guarantee holds
+under exchangeability, and the 1,000 random splits check it empirically. On new diseases no such guarantee exists:
+the calibration photos come from other categories, and the student scores names it was never trained on. A deployed
+system should therefore recalibrate once expert-labelled photos of the new disease are available.
+
+\textbf{Limitations.} (i) The benchmark is small: 385 training and 97 test images, 3.8 training photos per category
+and only 38 identification test questions, which is why we evaluate one canonical question per image. Bootstrap
+intervals are correspondingly wide. (ii) We use one dataset; field photos with clutter, several symptoms or poor
+light may lower both retrieval and diagnosis. (iii) Expert photos are simulated by held-out training images of the
+same dataset, which are more similar to the queries than new photos from another region would be. (iv) The frozen
+DINOv2-L encoder adds 0.3B parameters and one forward pass to a 0.9B system. (v) Coverage is guaranteed only under
+exchangeability, \ie for seen categories; coverage on novel images is measured, not guaranteed. (vi) Diagnosis is
+scored by token F1 against gold names, which can accept a name that shares words with the right one and reject a
+correct synonym. (vii) Fold students use one seed; seed variation is measured only in the full setting.
+
+%======================================================================
+\section{Conclusion}
+%======================================================================
+% RESULT-DEPENDENT
+We studied how a 0.9B vision--language model can name a plant disease that was absent from its training data. A
+frozen-feature photo memory supplies the names of the five most similar categories, CanDx trains the student to
+choose among them with fresh invented names, and a split-conformal step decides between a direct answer, a short
+differential and an expert. On five held-out category folds of VQA-Bench with pre-registered endpoints, CanDx
+reaches \dxNovCanDx\% diagnosis accuracy on photos of new diseases, against \dxNovSFTraw\% with raw retrieved
+cases. Its conformal sets cover \covSeen\% of seen-category photos at $\alpha=0.1$ and \covNovel\% of new-disease
+photos. Code, predictions and the analysis script that produces every number will be released.

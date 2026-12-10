@@ -1,0 +1,144 @@
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize, >=Stealth,
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=9mm, inner sep=3pt},
+  data/.style={box, fill=gray!10}, model/.style={box, fill=blue!8}, proc/.style={box, fill=orange!10},
+  outp/.style={box, fill=green!8}]
+\node[data] (q) {farmer: photo $x$\\+ question $q$};
+\node[proc, right=5mm of q] (enc) {frozen DINOv2-L\\embedding $\phi(x)$};
+\node[data, below=5mm of enc] (mem) {photo memory $\mathcal{M}$\\(labelled photos + turns)};
+\node[proc, right=5mm of enc] (cand) {top-5 candidate names\\+ 3 reference cases};
+\node[model, right=5mm of cand] (stu) {0.9B student\\(CanDx-trained)};
+\node[proc, right=5mm of stu] (conf) {candidate scores\\$\to$ conformal set $\Gamma(x)$};
+\node[outp, right=6mm of conf, yshift=9mm] (ans) {$|\Gamma|=1$: answer};
+\node[outp, right=6mm of conf] (diff) {$|\Gamma|\in\{2,3\}$: differential};
+\node[box, fill=red!8, right=6mm of conf, yshift=-9mm] (esc) {otherwise: expert};
+\draw[->] (q) -- (enc); \draw[->] (enc) -- (cand); \draw[<->] (mem) -- (enc);
+\draw[->] (mem.east) -| (cand.south);
+\draw[->] (cand) -- (stu); \draw[->] (stu) -- (conf);
+\draw[->] (q.north) -- ++(0,4mm) -| (stu.north);
+\draw[->] (conf.east) -- ++(1mm,0) |- (ans.west); \draw[->] (conf) -- (diff);
+\draw[->] (conf.east) -- ++(1mm,0) |- (esc.west);
+\draw[->, dashed] (esc.south) |- node[pos=0.75,below,font=\scriptsize]{expert stores labelled photos of a new disease (no retraining)} ([yshift=-2mm]mem.south east);
+\end{tikzpicture}
+\caption{CanDx. A frozen encoder finds the stored photos most similar to the farmer's photo. Their category
+names (candidates) and a few of their question--answer turns (cases) are placed in the student's prompt. The
+student scores every candidate and its own answer; a split-conformal set decides between a direct answer, a short
+differential and escalation to an expert. A new disease is added by storing its labelled photos.}
+\label{fig:overview}
+\end{figure*}
+
+\subsection{Setting}
+An edge student $f$ is fine-tuned on labelled photos of a set of categories $\mathcal{C}$ (pests and diseases):
+photos $x_i$ of category $c_i$ with question--answer turns $(q_{ij},a_{ij})$. After deployment, photos of
+categories outside $\mathcal{C}$ arrive. An expert can label a few photos of a new category, but the edge model
+cannot be retrained each time. The goal is that the student names the new category once its photos are stored,
+and that it answers alone only when this is safe.
+
+\subsection{Photo memory}
+The memory $\mathcal{M}=\{(\mathbf{e}_j,c_j,T_j)\}_{j=1}^{n}$ stores, for each labelled photo $x_j$, its
+normalised embedding $\mathbf{e}_j=\phi(x_j)/\lVert\phi(x_j)\rVert$, its category $c_j$ and its labelled turns
+$T_j$. The encoder $\phi$ is the CLS token of a frozen DINOv2-L/14~\cite{oquab2024dinov2}. In our earlier work it
+was chosen among CLIP~\cite{radford2021clip}, DINOv2 and the student's own vision tower by a category-held-out
+search on training images only. Nothing in the memory is trained. A photo whose CLIP embedding has cosine
+similarity $\ge0.95$ with the query is treated as a near-duplicate and is never retrieved, because a farmer's new
+photo is rarely a near-copy of a stored one. Adding a disease means appending its labelled photos.
+
+\subsection{Candidate list}
+Each category $c$ present in the memory gets the score $s_c(x)=\max_{j:\,c_j=c}\langle\phi(x)/\lVert\phi(x)\rVert,
+\mathbf{e}_j\rangle$, its most similar stored photo. The $K=5$ highest-scoring categories form the candidate list
+$L(x)$. Each candidate is shown with its canonical name and its score (two decimals). The canonical name is the most
+frequent short answer to the category's identification questions in the memory's turns; a category without such
+an answer is shown by its identifier written as words. Below the list we add three reference cases: for each of the
+three most similar photos, the turn whose question is closest to $q$ in CLIP text space, with the answer cut to 30
+words. Fig.~\ref{fig:prompt} shows the fixed format. The candidate lines guarantee that the right name is in the
+prompt whenever the right category is among the top five, which raw cases do not.
+
+\begin{figure}[t]
+\centering
+\fbox{\parbox{0.95\columnwidth}{\ttfamily\scriptsize\raggedright
+Possible diagnoses from similar reference photos (use them only if they match the image):\\
+1. tomato leaf mold (similarity 0.71)\\
+2. tomato septoria leaf spot (similarity 0.66)\\
+3. \ldots\ (5 lines)\\
+Reference cases:\\
+1. Q: What is wrong with this tomato leaf? A: \ldots\\
+2. Q: \ldots\ A: \ldots\ \ (3 lines)\\
+Now answer the question about the new image.\\
+\textit{<question>} Answer the question using a single word or phrase.}}
+\caption{Context given to the student (illustrative names and values). During CanDx training, the true
+category's name is replaced by an invented name in the matching candidate line, its cases, the question and the
+answer with probability $\rho$.}
+\label{fig:prompt}
+\end{figure}
+
+\subsection{CanDx training with renaming}
+Every training turn receives its context from the training memory, leaving out its own photo and that photo's
+near-duplicates, so that the list looks as it will at test time. If the turn's own category is not in its list, the
+turn is trained unchanged, because the model must still answer when retrieval misses. If it is in the list, then
+each time the turn is drawn, with probability $\rho=0.5$, every mention of the category's names is replaced by a
+fresh invented name (Algorithm~\ref{alg:candx}). The names of a category are its identifier written as words, with
+and without the crop word, the short answers of at least six characters to its identification questions, and its
+canonical name. The replacement covers the question, the answer, the category's candidate line and its own reference
+cases; the photo and all other lines are unchanged. Earlier turns of a multi-turn conversation are not renamed. The
+loss is the usual next-token cross-entropy on the answer,
+\begin{equation}
+\mathcal{L}=-\textstyle\sum_{t}\log p_\theta\big(\tilde a_t \,\big|\, x,\ \tilde{\mathrm{ctx}},\ \tilde q,\ \tilde a_{<t}\big),
+\end{equation}
+where the tilde marks the renamed text. An invented name changes at every use, so it cannot be memorised; the only
+way to produce it is to find the matching candidate. With $\rho=0$ the student still sees the true names in its
+list, but it can also answer from its weights. The comparison of $\rho=0.5$ with $\rho=0$ therefore isolates the
+effect of renaming. Renaming adds no parameters and no inference cost, and $\rho$, $K$ and the number of cases were
+fixed before any experiment.
+
+\begin{algorithm}[t]
+\caption{One CanDx training step for a turn}
+\label{alg:candx}
+\begin{algorithmic}[1]
+\Require photo $x$, question $q$, answer $a$, category $c$; context ctx with list $L$; names $N_c$; $\rho$
+\If{$c\in L$ \textbf{and} $u\sim\mathcal{U}(0,1)<\rho$}
+  \State $z\gets$ fresh invented name (\eg ``Kamorvu selti'')
+  \For{$m\in N_c$, longest first}
+    \State replace $m$ by $z$ in $q$, $a$, the line of $c$ in $L$ and the cases of category $c$
+  \EndFor
+\EndIf
+\State update $\theta$ on $-\log p_\theta(a\mid x,\mathrm{ctx},q)$
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Conformal differential diagnosis}
+For a diagnosis question the candidate pool $P(x)$ is the $K$ memory candidates together with the student's greedy
+answer, which is dropped if it matches a candidate (official token F1 $\ge0.5$). The student scores each name
+$m\in P(x)$ by the mean log-probability of answering with it, end-of-turn token included, given the same photo,
+context and question, and $\hat p(m\mid x)$ is the softmax of these scores over the pool. A pool entry is correct
+if its F1 against any gold name of the true category is at least 0.5; $P^{+}(x)$ is the set of correct entries. The nonconformity score of a labelled photo is
+\begin{equation}
+S(x,y)=\begin{cases}1-\max_{m\in P^{+}(x)}\hat p(m\mid x) & \text{if } P^{+}(x)\neq\emptyset,\\
++\infty & \text{otherwise,}\end{cases}
+\end{equation}
+so a retrieval miss can never be covered by accident. Given $n$ calibration photos with scores $S_1,\ldots,S_n$
+and a target miscoverage $\alpha$, let $\hat q$ be the $\lceil(n+1)(1-\alpha)\rceil$-th smallest score
+($\hat q=+\infty$ if this index exceeds $n$). The LAC set~\cite{sadinle2019lac} is
+\begin{equation}
+\Gamma(x)=\{m\in P(x):\ 1-\hat p(m\mid x)\le\hat q\}.
+\end{equation}
+$\Gamma(x)$ contains a correct name exactly when $S(x,y)\le\hat q$. If the calibration photos and the test photo
+are exchangeable, the standard split-conformal argument~\cite{angelopoulos2023gentle} therefore gives
+\begin{equation}
+\Pr\big[\Gamma(x)\ \text{contains a correct name}\big]\ \ge\ 1-\alpha .
+\end{equation}
+We call this guarantee \emph{certified} only for seen categories. A photo of a category added to the memory after
+calibration is not exchangeable with the calibration photos, so for new diseases coverage is measured, not
+guaranteed. The set drives a bounded-autonomy policy: a single name is \emph{answered}, two or three names are
+returned as a \emph{differential} for the farmer or an expert to confirm, and an empty set, a larger set or
+$\hat q=+\infty$ is \emph{escalated} to an expert. A wrong direct answer is the harm we count.
+The three actions follow the bounded-autonomy agent of Sharma et al.~\cite{sharma2026agentic}, which routed a
+plant-disease classifier with fixed confidence thresholds and named a calibrated routing policy as future work;
+here the routing threshold comes from a conformal calibration instead.
+
+\subsection{Cost on the edge}
+Per query, CanDx adds one forward pass of the frozen DINOv2-L encoder (0.3B parameters), one dot product with the
+$n$ stored 1024-dimensional vectors, and a longer prompt (five candidate lines and three cases). The memory of the
+385 VQA-Bench training photos takes about 1.6\,MB. The conformal step scores at most six short names with the
+same prompt prefix, and the decision itself is a threshold comparison. We measure the CPU time in
+Section~\ref{sec:results}.
