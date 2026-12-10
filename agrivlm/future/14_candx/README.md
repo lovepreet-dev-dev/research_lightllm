@@ -109,3 +109,25 @@ finished outputs), then the cpuq analysis `future/14_candx/analysis.sh`.
 The method text says reference-case answers are cut to 30 words "as in plan 12"; plan 12 actually cuts at 40. The
 pre-registered 30 words is used for the candidate (`candx`) contexts; raw contexts keep the plan-12/13 format (40
 words, 5 cases). Interpretation choices made while implementing are listed in `IMPLEMENTATION_NOTES.md`.
+
+## Addendum A — open-world certified differential (2026-12-10 ~17:00 IST)
+Written after the fold models finished but **before any CanDx result was read** (the user asked for fewer
+limitations and a clearer novelty). The pre-registered differential above is kept and reported as specified; this
+extension is reported next to it, labelled as an addendum. It needs no new GPU run (existing pools, scores and
+similarities only).
+1. **NONE option.** Label space per image = pool (memory candidates ∪ greedy answer) ∪ {NONE}; the true label is
+   NONE when no pool entry has official F1 ≥ 0.5 with a gold name (memory does not contain the disease or the
+   student cannot name it). p(NONE) = logistic(β0 + β1·top memory similarity + β2·top student pool probability),
+   fitted (no other tuning) on the *novel* images of the other four folds — never on the fold being evaluated;
+   pool entries get (1 − p(NONE))·p_student(y). A set containing NONE (or more than 3 entries) → escalate; size 1
+   → answer; 2–3 names → differential.
+2. **Calibration on new diseases (category-level exchangeability).** Within fold k, the held-out categories are
+   split at random into a calibration half and a test half (1,000 random splits). Because categories were assigned
+   to folds at random and the fold model was trained on none of them, calibration and test categories are
+   exchangeable, so coverage holds for a *newly added* disease. Finite-sample valid version: one random image per
+   calibration category (two-layer subsampling, Dunn, Wasserman & Ramdas 2022); approximate version: all images,
+   weighted 1/n per category (pooled CDF). Report coverage on the test-half images (target ≥ 1 − α for α ∈
+   {0.1, 0.2}), the share of splits with coverage < 1 − α − 0.05, set size, action shares, wrong direct answers,
+   and truth-in-set, for CanDx and SFT + candidates, `full` and `photo1` memories.
+3. Endpoint for the addendum: coverage on new-disease images under (2) with the NONE option (validity), and
+   escalation share vs the pre-registered seen-calibrated differential at the same α (efficiency).
