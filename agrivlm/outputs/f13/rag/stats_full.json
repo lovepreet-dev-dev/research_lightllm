@@ -1,0 +1,20 @@
+{
+ "view": "dinov2_l_cls",
+ "k": 5,
+ "held_out": [],
+ "memories": {
+  "full": {
+   "turns": 1839,
+   "images": 385,
+   "top1_same_category": 0.5384615384615384,
+   "topk_any_same_category": 0.8531468531468531
+  },
+  "full_nd": {
+   "turns": 1839,
+   "images": 385,
+   "top1_same_category": 0.4662004662004662,
+   "topk_any_same_category": 0.7925407925407926
+  }
+ },
+ "train_turns": 1839
+}

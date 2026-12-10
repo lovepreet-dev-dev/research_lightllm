@@ -101,3 +101,23 @@ All raw predictions are in `agrivlm/outputs/` (except raw f06/f07 files, still o
   waiting for disk). Next: free our own space on `/Data1` (user permission) and move model weights off `/dev/shm`.
 - 2026-12-09: user approved deleting backed-up ckpt/f06, e4, e4c, f01, e2 (13.5 GB, deleted). Weights back on /Data1 with
   room checks; chain resubmitted: 48301 → 48302 → analysis 48303; benchmark 48304.
+- 2026-12-10: **plan-13 run complete** (48301: 23 h 10 min, exit 0; resume 48302 had nothing left; analysis 48303 exit 0).
+  All 9 runs (3 splits × 3 seeds) + full-data RAFT/RAFT+CCT references. Outputs copied to the Mac (`outputs/f13`,
+  hidden-state npz not copied); analysis printout in `outputs/f13/analysis_full_run.txt`. Results, pooled
+  (new-category closed acc / open F1, seen in brackets):
+  SFT no memory 89.1/26.9 (87.6/42.8); SFT + full memory 88.6/32.1; RAFT + full memory 88.0/29.4 (88.1/45.0);
+  RAFT + 2 expert images 87.1/30.4; RAFT+CCT + full memory 85.8/30.0 (89.0/44.3); RAFT+CCT + 2 images 84.6/31.6;
+  SFT retrained on all categories 89.7/38.5; teacher 7B 88.9/30.5.
+  **Pre-registered primary endpoint NOT met:** RAFT+CCT vs RAFT, full_nd memory, new-category open F1 +0.6
+  (p 0.73, n = 128); name F1 on identification questions −0.8 (p 0.68). The early split-0/seed-0 gain (36.1 vs 33.5)
+  did not hold. CCT costs new-category closed accuracy (−2.2, p 0.16; −2.9, p 0.004 with the seen memory).
+  Only significant memory gain: plain SFT + full memory vs no memory, open +5.3 (p 0.002), name F1 +7.8 (p < 0.001).
+  All memory variants stay well below retraining (−8.6 to −9.2 open F1, p ≤ 0.002).
+  Retrieval is a bottleneck: with full_nd, top-1 retrieved case has the query's category for only 47% of test
+  questions (any of top 5: 79%).
+  Monitoring: novelty AUROC (image) DINOv2-L familiarity 0.667 (k = 3: 0.672) vs every token/hidden-state signal
+  ≤ 0.596; conformal test valid (seen flagged 4.9–5.1% at α = 0.05) but catches few new photos (0–6%).
+  Seen-error AUROC: confidence + memory support 0.871 vs type-aware confidence 0.865 (small). Three-way routing at
+  α = 0.1 / 20% cloud: 70.0 vs confidence-only cloud 65.9, but confidence-routed expert 85.6. Outbreak martingale:
+  **detected 0 outbreaks** in every setting (false alarms ≤ 1.6%). CPU (4 threads): answer 4.35 s plain vs 4.84 s with
+  cases (1 tile); memory encoder 0.73 s; search over 2,000 cases 0.09 ms.

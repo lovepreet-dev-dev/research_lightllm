@@ -1,0 +1,77 @@
+{
+ "view": "dinov2_l_cls",
+ "k": 5,
+ "held_out": [
+  "apple_Mosaic",
+  "beet_fly",
+  "cabbage_looper",
+  "citrus_toxoptera_citricidus",
+  "corn_mole_cricket",
+  "corn_southern_leaf_blight",
+  "corn_spot",
+  "grape_downy_mildew",
+  "lemon_canker",
+  "mango_cicadellidae",
+  "mango_deporaus_marginatus_pascoe",
+  "rice_bacterial_streak_spot_disease",
+  "rice_flax_spot",
+  "rice_hispa",
+  "rice_koji_disease",
+  "tea_algal_leaf",
+  "tomato_leaf_miner",
+  "wheat_phloeothrips",
+  "wheat_powdery_mildew",
+  "wheat_spindle_streak_mosaic_disease"
+ ],
+ "memories": {
+  "seen": {
+   "turns": 1479,
+   "images": 311,
+   "top1_same_category": 0.48484848484848486,
+   "topk_any_same_category": 0.7365967365967366
+  },
+  "seen_nd": {
+   "turns": 1479,
+   "images": 311,
+   "top1_same_category": 0.43356643356643354,
+   "topk_any_same_category": 0.696969696969697
+  },
+  "full": {
+   "turns": 1839,
+   "images": 385,
+   "top1_same_category": 0.5384615384615384,
+   "topk_any_same_category": 0.8531468531468531
+  },
+  "full_nd": {
+   "turns": 1839,
+   "images": 385,
+   "top1_same_category": 0.4662004662004662,
+   "topk_any_same_category": 0.7925407925407926
+  },
+  "seen+1": {
+   "turns": 1575,
+   "images": 331,
+   "top1_same_category": 0.5221445221445221,
+   "topk_any_same_category": 0.8065268065268065
+  },
+  "seen+1_nd": {
+   "turns": 1575,
+   "images": 331,
+   "top1_same_category": 0.44988344988344986,
+   "topk_any_same_category": 0.745920745920746
+  },
+  "seen+2": {
+   "turns": 1673,
+   "images": 351,
+   "top1_same_category": 0.5407925407925408,
+   "topk_any_same_category": 0.8344988344988346
+  },
+  "seen+2_nd": {
+   "turns": 1673,
+   "images": 351,
+   "top1_same_category": 0.46853146853146854,
+   "topk_any_same_category": 0.7738927738927739
+  }
+ },
+ "train_turns": 1479
+}

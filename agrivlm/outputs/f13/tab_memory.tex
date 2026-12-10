@@ -1,0 +1,27 @@
+\begin{tabular}{lccccc}
+\toprule
+ & \multicolumn{3}{c}{New categories} & \multicolumn{2}{c}{Seen categories} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}
+Model / memory & Closed & Open F1 & Name F1 & Closed & Open F1 \\
+\midrule
+SFT, no memory & 89.1 & 26.9 & 12.4 & 87.6 & 42.8 \\
+SFT + seen memory & 88.9 & 27.9 & 15.9 & 88.1 & 41.6 \\
+SFT + full memory & 88.6 & 32.1 & 20.1 & 88.4 & 41.4 \\
+RAFT, no memory & 86.3 & 26.8 & 10.7 & 86.3 & 30.5 \\
+RAFT + seen memory & 86.9 & 27.7 & 12.6 & 87.9 & 45.4 \\
+RAFT + 1 expert image per new category & 87.5 & 28.7 & 19.7 & 87.9 & 45.0 \\
+RAFT + 2 expert images per new category & 87.1 & 30.4 & 23.7 & 88.1 & 44.8 \\
+RAFT + full memory & 88.0 & 29.4 & 18.5 & 88.1 & 45.0 \\
+RAFT + full memory, near-copies kept & 88.0 & 29.5 & 20.2 & 88.1 & 44.9 \\
+RAFT+CCT, no memory & 85.9 & 26.1 & 10.4 & 86.5 & 30.6 \\
+RAFT+CCT + seen memory & 84.1 & 26.5 & 11.1 & 88.3 & 45.3 \\
+RAFT+CCT + 1 expert image per new category & 84.6 & 28.6 & 18.3 & 88.4 & 45.0 \\
+RAFT+CCT + 2 expert images per new category & 84.6 & 31.6 & 20.2 & 88.5 & 44.1 \\
+RAFT+CCT + full memory & 85.8 & 30.0 & 17.4 & 89.0 & 44.3 \\
+RAFT+CCT + full memory, near-copies kept & 85.8 & 29.9 & 19.1 & 89.0 & 44.5 \\
+SFT retrained on all categories (plan 08) & 89.7 & 38.5 & 29.6 & 88.1 & 44.2 \\
+RAFT trained on all categories + full memory & 86.8 & 39.6 & 32.2 & 87.1 & 43.8 \\
+RAFT+CCT trained on all categories + full memory & 87.5 & 39.4 & 29.7 & 86.4 & 45.0 \\
+Teacher 7B (trained on seen categories) & 88.9 & 30.5 & 15.1 & 91.8 & 46.9 \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,77 @@
+{
+ "view": "dinov2_l_cls",
+ "k": 5,
+ "held_out": [
+  "apple_Grey_spot",
+  "apple_powdery_mildew",
+  "beet_cabbage_army_worm",
+  "beet_cercospora_leaf_spot",
+  "citrus_bactrocera_tsuneonis",
+  "citrus_nipaecoccus_vastalor",
+  "citrus_toxoptera_citricidus",
+  "corn_leaf_beetle",
+  "cowpea_brown_spot",
+  "grape_mosaic_virus_disease",
+  "mango_chlumetia_transversa",
+  "mango_sternochetus_frigidus",
+  "rice_koji_disease",
+  "tea_algal_leaf",
+  "tea_red_leaf_spot",
+  "tomato_verticulium_wilt",
+  "vitis_colomerus_vitis",
+  "vitis_parathrene_regalis",
+  "wheat_english_grain_aphid",
+  "wheat_longlegged_spider_mite"
+ ],
+ "memories": {
+  "seen": {
+   "turns": 1478,
+   "images": 310,
+   "top1_same_category": 0.49417249417249415,
+   "topk_any_same_category": 0.745920745920746
+  },
+  "seen_nd": {
+   "turns": 1478,
+   "images": 310,
+   "top1_same_category": 0.4219114219114219,
+   "topk_any_same_category": 0.6853146853146853
+  },
+  "full": {
+   "turns": 1839,
+   "images": 385,
+   "top1_same_category": 0.5384615384615384,
+   "topk_any_same_category": 0.8531468531468531
+  },
+  "full_nd": {
+   "turns": 1839,
+   "images": 385,
+   "top1_same_category": 0.4662004662004662,
+   "topk_any_same_category": 0.7925407925407926
+  },
+  "seen+1": {
+   "turns": 1574,
+   "images": 330,
+   "top1_same_category": 0.5034965034965035,
+   "topk_any_same_category": 0.8321678321678322
+  },
+  "seen+1_nd": {
+   "turns": 1574,
+   "images": 330,
+   "top1_same_category": 0.43123543123543123,
+   "topk_any_same_category": 0.7715617715617715
+  },
+  "seen+2": {
+   "turns": 1672,
+   "images": 350,
+   "top1_same_category": 0.5268065268065268,
+   "topk_any_same_category": 0.8717948717948718
+  },
+  "seen+2_nd": {
+   "turns": 1672,
+   "images": 350,
+   "top1_same_category": 0.45454545454545453,
+   "topk_any_same_category": 0.8111888111888111
+  }
+ },
+ "train_turns": 1478
+}

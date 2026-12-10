@@ -1,0 +1,429 @@
+{"question_id": 0, "samples": ["Mango flat beam", "Wheat phloeothrips", "Wheat phloeothrips", "Hispa", "Hispa"]}
+{"question_id": 1, "samples": ["No", "No", "No", "No", "No"]}
+{"question_id": 2, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 3, "samples": ["40-60 days", "40-60 days", "40-60 days", "40-60 days", "40-60 days"]}
+{"question_id": 4, "samples": ["No", "No", "No", "No", "No"]}
+{"question_id": 5, "samples": ["Odontothrips loti", "Mango flat beam", "Odontothrips loti", "Wheat phloeothrips", "Wheat phloeothrips"]}
+{"question_id": 6, "samples": ["Blades", "Eyes", "Blades", "Blades", "Eyes"]}
+{"question_id": 7, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 8, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 9, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 10, "samples": ["Pupa 4", "8", "It changes color when the wood is treated", "4", "12 days"]}
+{"question_id": 11, "samples": ["Under the branches and trunks", "Between the branches and trunks", "Between trunks", "Under the branches and trunks", "In the branches and trunks"]}
+{"question_id": 12, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 13, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 14, "samples": ["No", "No", "No", "No", "No"]}
+{"question_id": 15, "samples": ["Apple Alternaria Leaf Spot", "Apple Alternaria Leaf Spot", "Apple Alternaria Leaf Spot", "Apple Alternaria Leaf Spot", "Apple Alternaria Leaf Spot"]}
+{"question_id": 16, "samples": ["Nipaecocus vastalor", "Yes", "Agriculture", "No", "Agricultural control"]}
+{"question_id": 17, "samples": ["5", "2-3", "3", "5", "3"]}
+{"question_id": 18, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 19, "samples": ["No", "No", "No", "No", "No"]}
+{"question_id": 20, "samples": ["Grey black spots", "Black dots", "Black dots", "Lesions", "Lesions"]}
+{"question_id": 21, "samples": ["Apple Mosaic", "Apple Mosaic", "Apple Mosaic", "Apple Mosaic", "Apple Mosaic"]}
+{"question_id": 22, "samples": ["No", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 23, "samples": ["No", "No", "No", "No", "No"]}
+{"question_id": 24, "samples": ["Lesions", "Lesions", "Lesions", "Lesions", "Lesions"]}
+{"question_id": 26, "samples": ["Grape Mosaic virus disease", "Tea bird eye spot", "Apple Grey Spot", "Grape Downy Mildew", "Grape Downy Mildew"]}
+{"question_id": 27, "samples": ["High air humidity", "Winter", "Winter", "Summer", "Summer"]}
+{"question_id": 28, "samples": ["No", "No", "No", "No", "No"]}
+{"question_id": 29, "samples": ["Lesions", "Lesions", "Spots", "Lesions", "Lesions"]}
+{"question_id": 30, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 31, "samples": ["Tea bird eye spot", "Tea bird eye spot", "Apple Grey Spot", "Apple Grey Spot", "Tea bird eye spot"]}
+{"question_id": 32, "samples": ["No", "No", "No", "No", "No"]}
+{"question_id": 33, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 34, "samples": ["Lesions", "Lesions", "Lesions", "Lesions", "Lesions"]}
+{"question_id": 36, "samples": ["No", "No", "No", "No", "No"]}
+{"question_id": 37, "samples": ["Alse measure", "Suffer more", "Reduce", "Alleviate", "Yes"]}
+{"question_id": 38, "samples": ["No", "No", "No", "No", "No"]}
+{"question_id": 39, "samples": ["White fluff", "Patches", "White fluff", "Patches", "White powdery substance"]}
+{"question_id": 40, "samples": ["Apple Powder Milk", "Apple Mosaic", "Apple Powder Milk", "Apple Mosaic", "Apple Mosaic"]}
+{"question_id": 41, "samples": ["Blades", "Blades", "Blades", "Blades", "Blades"]}
+{"question_id": 42, "samples": ["Wind and rain", "Wind and rain", "Wind, rain or airflow", "Wind and rain", "Wind and rain"]}
+{"question_id": 43, "samples": ["No", "No", "No", "No", "No"]}
+{"question_id": 44, "samples": ["Holes", "Holes", "Holes", "Holes", "Holes"]}
+{"question_id": 45, "samples": ["Cucumber Downy Mildew", "Cucumber Downy Mildew", "Cucumber target spot", "Cucumber Downy Mildew", "Cashew anthracnose"]}
+{"question_id": 46, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 47, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 49, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 50, "samples": ["No", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 51, "samples": ["On the blade", "On the blade", "On the blade", "On the blade", "On the blade"]}
+{"question_id": 52, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 53, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 54, "samples": ["Prodenia literature", "Prodenia literature", "Chimetia transversa", "Chimetia transversa", "Prodenia literature"]}
+{"question_id": 56, "samples": ["15-20 ℃", "24-30 ℃", "15-20 ℃", "29-35 ℃", "10-30 ℃"]}
+{"question_id": 57, "samples": ["No", "No", "No", "No", "No"]}
+{"question_id": 59, "samples": ["Tomato verticillium belt", "Chromorus vitis", "Tomato verticillium belt", "Tomato verticillium belt", "Tomato verticillium belt"]}
+{"question_id": 60, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 62, "samples": ["3", "3", "3", "3", "3"]}
+{"question_id": 63, "samples": ["Odontothrips loti", "Hispa", "Rice Stamfly", "Rice Stamfly", "Beet spot flies"]}
+{"question_id": 64, "samples": ["May October", "From July to August", "From July to August", "June", "From July to August"]}
+{"question_id": 65, "samples": ["Set up high-density insect prevention nets", "Insect prevention techniques", "Baiting", "Set up high density fly prevention nets", "Biting on wheat ears"]}
+{"question_id": 66, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 67, "samples": ["On the petals", "On the petals", "On the petals", "On the petals", "On the petals"]}
+{"question_id": 69, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 70, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 71, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 73, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 74, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 75, "samples": ["Yes", "No", "Yes", "No", "Yes"]}
+{"question_id": 76, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 77, "samples": ["Holes", "Holes", "Holes", "Holes", "Holes"]}
+{"question_id": 78, "samples": ["Tomato canker", "Tomato canker", "Tomato Mosaic virus disease", "Tomato canker", "Tomato canker"]}
+{"question_id": 79, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 80, "samples": ["No.", "No.", "No.", "No.", "No."]}
+{"question_id": 81, "samples": ["No.", "No.", "No.", "No.", "No."]}
+{"question_id": 82, "samples": ["No.", "No.", "No.", "No.", "No."]}
+{"question_id": 83, "samples": ["No.", "No.", "No.", "No.", "No."]}
+{"question_id": 84, "samples": ["No.", "No", "No.", "No.", "No."]}
+{"question_id": 85, "samples": ["Yes", "Yes", "Yes", "No", "Yes"]}
+{"question_id": 86, "samples": ["First generation", "First generation", "2-3", "1", "1"]}
+{"question_id": 87, "samples": ["Nipaecocus vastalor", "Rice Stamfly", "Beet arm worm", "Chimetia transversa", "Chimetia transversa"]}
+{"question_id": 89, "samples": ["Depots", "Nipaecocus vastalor", "Wheat phloeothrips", "Depthsucking worms", "Brown spot disease"]}
+{"question_id": 90, "samples": ["No", "No", "Yes", "Yes", "No"]}
+{"question_id": 91, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 92, "samples": ["Necrosis", "Resin overflow", "Resin overflow", "Absence", "Absence"]}
+{"question_id": 93, "samples": ["Polyphosphate disease", "Brown spot disease", "toLowerCase disease", "香菇酒瘕", "Cercospora leaf spots"]}
+{"question_id": 94, "samples": ["No", "No", "No", "No", "No"]}
+{"question_id": 95, "samples": ["No", "No", "No", "No", "No"]}
+{"question_id": 96, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 97, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 98, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 99, "samples": ["Gum flow disease", "Gum flow disease", "Gum flow disease", "Gum flow disease", "Gum flow disease"]}
+{"question_id": 100, "samples": ["No", "No", "No", "No", "No"]}
+{"question_id": 101, "samples": ["Resin overflow", "Spots", "Resin overflow", "Dry and rotten", "Resin overflow"]}
+{"question_id": 103, "samples": ["Gum flow disease", "Brown spot disease", "Gum flow disease", "Gum flow disease", "Gum flow disease"]}
+{"question_id": 104, "samples": ["Pseudofocus comstocki Kuwait", "Apple Powder Milk", "Pseudofocus comstocki Kuwait", "Pseudofocus comstocki Kuwait", "Pseudoafbelpus lewisi McGregor"]}
+{"question_id": 105, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 106, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 107, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 108, "samples": ["Branches and trunks", "Leaves", "Branches and trunks", "Branches and trunks", "Branches and trunks"]}
+{"question_id": 109, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 110, "samples": ["No", "No", "No", "No", "No"]}
+{"question_id": 111, "samples": ["Rice Stamfly", "Phylum Polynemme terrenG", "Neustic shrimp", "Trud Bundle Sheath Flight", "Eggs"]}
+{"question_id": 112, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 114, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 115, "samples": ["No", "No", "No", "No", "No"]}
+{"question_id": 117, "samples": ["No way", "No way", "No way", "No way", "No way"]}
+{"question_id": 118, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 119, "samples": ["No", "No", "No", "No", "No"]}
+{"question_id": 120, "samples": ["Yellowing", "Curling", "Curling", "Yellowing", "Flower and Leaf"]}
+{"question_id": 121, "samples": ["No", "No", "No", "No", "No"]}
+{"question_id": 122, "samples": ["Cowpea rust", "Cercospora leaf spots", "poblolaria literature", "Chimetia transversa", "Chimetia transversa"]}
+{"question_id": 123, "samples": ["April", "April", "From July to August", "From July to August", "April"]}
+{"question_id": 124, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 125, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 126, "samples": ["Nipaecocus vastalor", "Nipaecocus vastalor", "Nipaecocus vastalor", "Nipaecocus vastalor", "Nipaecocus vastalor"]}
+{"question_id": 127, "samples": ["No", "No", "No", "Yes", "No"]}
+{"question_id": 128, "samples": ["Fruits", "Fruit", "On the fruit", "Fruit", "Fruit"]}
+{"question_id": 129, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 130, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 131, "samples": ["No", "No", "No", "No", "No"]}
+{"question_id": 132, "samples": ["15-25 ℃", "29-35 ℃", "21-28 ℃", "15-25 ℃", "15-20 ℃"]}
+{"question_id": 133, "samples": ["Cage arm worm", "Cage arm worm", "长大正太", "Cercospora leaf spots", "Cage arm worm"]}
+{"question_id": 134, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 135, "samples": ["Larvae", "Larvae", "Larvae", "Larvae", "Larvae"]}
+{"question_id": 137, "samples": ["Citrus leafminer", "Odontothrips loti", "Odontothrips loti", "Hispa", "Bactrocera tsuneonis"]}
+{"question_id": 138, "samples": ["No", "Yes", "No", "No", "No"]}
+{"question_id": 139, "samples": ["Apple Grey Spot", "Spores", "Hispa", "Sipping milk", "Spiders mite"]}
+{"question_id": 140, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 141, "samples": ["No", "No", "No", "No", "No"]}
+{"question_id": 142, "samples": ["Leaves", "Fruit", "Fruit", "Fruit", "Fruit"]}
+{"question_id": 144, "samples": ["Fur or curls", "Milk", "Coarse needle fiber", "Red", "Occupidsocus Marginatus Pascoe"]}
+{"question_id": 146, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 147, "samples": ["Amsacta lactinea", "Amsacta lactinea", "Amsacta lactinea", "Amsacta lactinea", "Amsacta lactinea"]}
+{"question_id": 148, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 149, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 150, "samples": ["5", "3", "First loop", "6", "6"]}
+{"question_id": 151, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 152, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 153, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 154, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 155, "samples": ["On the blade", "On the blade", "On the blade", "On the blade", "On the blade"]}
+{"question_id": 156, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 157, "samples": ["Bracing", "move parts", "Sucking leaves", "Pulling the body forward", "Muscular power"]}
+{"question_id": 158, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 159, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 160, "samples": ["Adults", "Adults", "Adults", "Adults", "Larvae"]}
+{"question_id": 161, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 162, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 163, "samples": ["Deporaus Marginatus Pascoe", "Penthaleus major", "Ladybug", "ladybug", "Ladybug"]}
+{"question_id": 164, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 166, "samples": ["Grass hopper", "Mole cracket", "Grass hopper", "Mole cracket", "Mole cracket"]}
+{"question_id": 167, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 168, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 169, "samples": ["No", "No", "No", "No", "No"]}
+{"question_id": 170, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 171, "samples": ["Holes", "Harmful to maize", "Holes", "Holes", "Holes"]}
+{"question_id": 172, "samples": ["On the blade", "Blades", "On the blade", "On the blade", "Blades"]}
+{"question_id": 173, "samples": ["With the help of rainwater", "Withering", "Withering", "With the help of rainwater", "With the help of sunlight"]}
+{"question_id": 174, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 176, "samples": ["On the blade", "On the blade", "On the blade", "On the blade", "On the blade"]}
+{"question_id": 177, "samples": ["Corn southern leaf light", "Corn southern leaf light", "Corn southern leaf light", "Corn southern leaf light", "Corn spot"]}
+{"question_id": 178, "samples": ["Wind, rain or airflow", "Light yellow bug eggs", "Wind and rain", "Wind and rain", "Wind and rain"]}
+{"question_id": 179, "samples": ["No", "No", "No", "No", "No"]}
+{"question_id": 181, "samples": ["Linear", "S", "サーلان", "Oval shape", "Wedge shaped"]}
+{"question_id": 182, "samples": ["Corn leaf block", "Corn spot", "Corn southern leaf light", "Corn stem rust", "Corn southern leaf light"]}
+{"question_id": 183, "samples": ["Blades", "Blades", "Blades", "Blades", "Blades"]}
+{"question_id": 184, "samples": ["No", "No", "No", "No", "No"]}
+{"question_id": 185, "samples": ["Lesions", "Lesions", "Lesions", "Lesions", "Lesions"]}
+{"question_id": 186, "samples": ["Cowpea rust", "Soybean bacterial spot disease", "Cowpea curdle disease", "Citrus Mosaic virus disease", "Cowpea rust"]}
+{"question_id": 187, "samples": ["Airflow or rainwater", "Odors and abuse", "Resin overflow", "Airflow and rainwater", "Airflow or rainwater"]}
+{"question_id": 188, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 189, "samples": ["No", "No", "No", "No", "No"]}
+{"question_id": 190, "samples": ["Lesions", "Lesions", "Lesions", "Lesions", "Lesions"]}
+{"question_id": 191, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 192, "samples": ["Cucumber anthracnose", "Cucumber anthracnose", "Cucumber anthracnose", "Cucumber target spot", "Cucumber target spot"]}
+{"question_id": 193, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 194, "samples": ["No", "No", "No", "No", "No"]}
+{"question_id": 195, "samples": ["White spots", "Holes", "White spots", "White spot", "White spots"]}
+{"question_id": 196, "samples": ["Cucumber powdery milk", "Cucumber powdery milk", "Cucumber powdery milk", "Cucumber powdery milk", "Cucumber powdery milk"]}
+{"question_id": 197, "samples": ["Blades", "Blades", "Blades", "Blades", "Blades"]}
+{"question_id": 198, "samples": ["20-35 ℃", "Above 15 ℃", "15-20 ℃", "Above 15 ℃", "8-15 ℃"]}
+{"question_id": 199, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 200, "samples": ["Cucumber multifoma", "Cucumber target spot", "Cucumber target spot", "Cucumber target spot", "Cucumber Downy Mildew"]}
+{"question_id": 201, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 202, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 203, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 204, "samples": ["No", "No", "No", "No", "No"]}
+{"question_id": 206, "samples": ["Grape powder milk", "Grape powder milk", "Grape powder milk", "Grapevedemania disease", "Grape Downy Mildew"]}
+{"question_id": 207, "samples": ["No", "No", "No", "No", "No"]}
+{"question_id": 208, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 209, "samples": ["No", "No", "No", "No", "No"]}
+{"question_id": 210, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 211, "samples": ["On the surface", "The surface of the fruit", "The surface of the fruit", "The surface of the fruit", "On the surface of the fruit"]}
+{"question_id": 212, "samples": ["The skin of the fruit is mottled", "Grape surface mold", "Moldy layer", "Moldy layer", "The skin of the grapes is mottled"]}
+{"question_id": 213, "samples": ["Grape powder milk", "Grape powder milk", "Grape Mosaic virus disease", "Grape Mosaic virus disease", "Grape powder milk"]}
+{"question_id": 214, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 215, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 216, "samples": ["Grape powder milk", "Grape powder milk", "Grape powder milk", "Grape powder milk", "Grape powder milk"]}
+{"question_id": 217, "samples": ["From July to August", "Grape powder milk", "From July to August", "From July to August", "From July to August"]}
+{"question_id": 218, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 219, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 220, "samples": ["Moldy layer", "Grape powder milk", "Lesions", "Nipaecocus vastalor", "Grape powder milk"]}
+{"question_id": 221, "samples": ["Grape powder milk", "Grape powder milk", "Grape powder milk", "Grape powder milk", "Grape powder milk"]}
+{"question_id": 222, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 223, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 224, "samples": ["No", "No", "No", "No", "No"]}
+{"question_id": 225, "samples": ["Lesions", "Lesions", "Patches", "Lesions", "Patches"]}
+{"question_id": 226, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 227, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 228, "samples": ["citrus rust", "Citrus leafminer", "Citrus rust wall lice", "Powdery milk disease", "Citrus spores disease"]}
+{"question_id": 229, "samples": ["No", "No", "No", "No", "No"]}
+{"question_id": 231, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 232, "samples": ["Approximately 1 centimeter", "About 1 expanse", "1 centimeter", "Approximately 2 centimeters", "Lenght"]}
+{"question_id": 233, "samples": ["Bactrocera tsuneonis", "Herpetothrips loti", "Bactrocera tsuneonis", "Chimetia transversa", "Bactrocera tsuneonis"]}
+{"question_id": 234, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 235, "samples": ["The edges are withered", "Cusps", "Yellowing and scorners", "Epidermal tissue on the blade", "Lesions"]}
+{"question_id": 236, "samples": ["Tomato canker", "Apple Mosaic", "Soybean leaf miner", "Soybean leaf miner", "Soybean leaf miner"]}
+{"question_id": 237, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 238, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 240, "samples": ["On the branches and trunks", "On the branches and trunks", "On the branches and trunks", "On the branches and trunks", "On the branches and trunks"]}
+{"question_id": 241, "samples": ["Chimetia transversa", "Chimetia transversa", "Batt formidium Salm", "Chimetia transversa", "Alfalfa seed chalcid"]}
+{"question_id": 242, "samples": ["3", "3", "3", "3", "3"]}
+{"question_id": 243, "samples": ["No", "No", "No", "No", "No"]}
+{"question_id": 244, "samples": ["Leaf cicada", "Leaf cicada", "Leaf cicada", "Leaf cicada", "With the help of local languages"]}
+{"question_id": 245, "samples": ["Wheat stem chalcid", "Leaf miner", "Cage arm worm", "Nipaecocus vastalor", "Nipaecocus vastalor"]}
+{"question_id": 246, "samples": ["Adults", "Adults", "Adults", "Adults", "Adults"]}
+{"question_id": 247, "samples": ["No", "No", "No", "No", "No"]}
+{"question_id": 248, "samples": ["No", "No", "No", "No", "No"]}
+{"question_id": 249, "samples": ["Inside", "Inside", "Yes", "Inside", "Inside"]}
+{"question_id": 250, "samples": ["Mango teal bug", "Mango fruit brown light", "Mango field virus disease", "Poke injury", "Mango black light"]}
+{"question_id": 251, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 252, "samples": ["Fall armyworm", "Black flower pattern", "Mango flat beam", "Bactrocera tsuneonis", "Mango flat beam"]}
+{"question_id": 253, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 254, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 256, "samples": ["Water loss", "Chili navel rot disease", "Chili navel rot disease", "Chili navel rot disease", "Chili navel rot disease"]}
+{"question_id": 257, "samples": ["Chili navel rot disease", "Chili navel rot disease", "Chili navel rot disease", "Chili pepper virus disease", "Chili concealment"]}
+{"question_id": 258, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 259, "samples": ["White fluff", "White substance is pushed up the root", "White powder substance", "White fluff", "White liquid"]}
+{"question_id": 260, "samples": ["Soybean root rot", "Insect bites", "Cashew anthracnose", "Zizyphus leaf block", "Cucumber white stem rust"]}
+{"question_id": 261, "samples": ["Reduce production", "Reduce production", "Reduce production", "Reduce production", "Reduce production"]}
+{"question_id": 262, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 263, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 264, "samples": ["No", "No", "No", "No", "No"]}
+{"question_id": 265, "samples": ["Patches", "White spots", "Withering", "Patches", "Patches"]}
+{"question_id": 266, "samples": ["Chili pepper virus disease", "Chili pepper virus disease", "Chili pepper virus disease", "Chili pepper virus disease", "Chili navel rot disease"]}
+{"question_id": 267, "samples": ["Yellow flower pattern", "Abnormal type", "Abnormal type", "Yellow flower pattern", "Abnormal type"]}
+{"question_id": 268, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 269, "samples": ["Lesions", "Lesions", "Necrosis", "Lesions", "Lesions"]}
+{"question_id": 270, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 271, "samples": ["Brown spot disease", "Cercospora leaf spots", "Cercospora leaf spots", "Chimetia transversa", "Soybean root rot"]}
+{"question_id": 272, "samples": ["Blades", "Blades", "Blades", "Blades", "Blades"]}
+{"question_id": 273, "samples": ["No", "No", "No", "No", "No"]}
+{"question_id": 275, "samples": ["Circle", "Circle", "Circle", "Circle", "Circle"]}
+{"question_id": 276, "samples": ["Invertage", "The type of virus", "Cowpea rust", "Dasineura sp", "Abnormal production of production cells"]}
+{"question_id": 277, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 278, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 280, "samples": ["Rice Sheath Flight", "Rice Sheath Flight", "Rice Sheath Flight", "Rice Sheath Flight", "Rice Sheath Flight"]}
+{"question_id": 281, "samples": ["Blades", "Blades", "Blades", "Blades", "Blades"]}
+{"question_id": 282, "samples": ["Reduce production", "Reduce production", "Reduce production", "Reduce production", "Reduce production"]}
+{"question_id": 283, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 284, "samples": ["On the blade", "On the blade", "On the blade", "On the blade", "On the blade"]}
+{"question_id": 286, "samples": ["Odontothrips loti", "Odontothrips loti", "Odontothrips loti", "Odontothrips loti", "Odontothrips loti"]}
+{"question_id": 287, "samples": ["Wheat", "Wheat", "Wheat", "Rice", "Rice"]}
+{"question_id": 288, "samples": ["Back", "Legs", "Legs", "Legs", "Legs"]}
+{"question_id": 289, "samples": ["No", "No", "No", "No", "No"]}
+{"question_id": 290, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 291, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 292, "samples": ["1", "1", "Two", "8", "0"]}
+{"question_id": 293, "samples": ["On the blade", "On the blade", "On the blade", "On the blade", "On the blade"]}
+{"question_id": 294, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 296, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 297, "samples": ["1", "10", "10", "1", "1"]}
+{"question_id": 298, "samples": ["No", "No", "No", "No", "No"]}
+{"question_id": 299, "samples": ["Spots", "Lesions", "Lesions", "Spots", "Spots"]}
+{"question_id": 301, "samples": ["Rice leaf smut disease", "Rice leaf smut disease", "Rice leaf smut disease", "Rice leaf smut disease", "Rice leaf smut disease"]}
+{"question_id": 302, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 304, "samples": ["No", "No", "No", "No", "No"]}
+{"question_id": 305, "samples": ["Biting on leaves", "Eating leaves", "Biting on leaves", "Biting on leaves", "Biting on leaves"]}
+{"question_id": 306, "samples": ["Mango", "Grub", "Rice", "Mango", "Grub"]}
+{"question_id": 307, "samples": ["No", "No", "No", "No", "No"]}
+{"question_id": 308, "samples": ["Yellow brown spots", "Spots", "Spots", "Lesions", "Lesions"]}
+{"question_id": 309, "samples": ["Rice smut disease", "Rice Sheath Flight", "Rice Sheath Flight", "Rice Sheath Flight", "Rice smut disease"]}
+{"question_id": 310, "samples": ["Reduce production", "Reduce production", "Reduce production", "Reduce production", "Reduce production of grain"]}
+{"question_id": 311, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 312, "samples": ["24-28 ℃", "24-28 ℃", "24 ℃", "15-20 ℃", "15-20 ℃"]}
+{"question_id": 313, "samples": ["About 1 centimeter", "About 6 millimeters", "Approximately 3 centimeters", "6", "6"]}
+{"question_id": 314, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 315, "samples": ["English grain aphid", "White backed plant", "White backed plant", "Theoretical computer moth", "English grain aphid"]}
+{"question_id": 316, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 317, "samples": ["No", "No", "No", "No", "No"]}
+{"question_id": 318, "samples": ["Pupa", "Pupa", "Pupa", "Pupa", "Larvae"]}
+{"question_id": 319, "samples": ["Single fork", "Microfirs", "2", "1", "2"]}
+{"question_id": 320, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 321, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 323, "samples": ["Cowpea rust", "Cowpea rust", "Cowpea rust", "Cashew anthracnose", "Cowpea root rot"]}
+{"question_id": 324, "samples": ["Airflow or rainwater", "Airflow or rainwater", "Airflow or rainwater", "Airflow or rainwater", "Airflow or rainwater"]}
+{"question_id": 325, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 326, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 327, "samples": ["Spots", "Lesions", "Spots", "Dry and withered", "Lesions"]}
+{"question_id": 328, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 329, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 330, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 331, "samples": ["Dry and withered", "Holes", "Dry and withered", "Dry and withered", "Dry and withered"]}
+{"question_id": 332, "samples": ["Tea brown light", "Cashew anthracnose", "Tea brown light", "Tea brown light", "Tea canker"]}
+{"question_id": 333, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 334, "samples": ["Holes", "Holes", "Holes", "Holes", "Holes"]}
+{"question_id": 335, "samples": ["No", "No", "No", "No", "No"]}
+{"question_id": 336, "samples": ["Circle", "Circle", "Circle", "Circle", "Circle"]}
+{"question_id": 337, "samples": ["Tea bird eye spot", "Tea bird eye spot", "Tea bird eye spot", "Tea bird eye spot", "Tea bird eye spot"]}
+{"question_id": 338, "samples": ["Wind and rain", "Wind and rain", "Wind and rain", "Wind and rain", "Wind, rain or airflow"]}
+{"question_id": 339, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 340, "samples": ["No", "No", "No", "No", "No"]}
+{"question_id": 341, "samples": ["Dry and withered", "Dry and withered", "Dry and withered", "Dry and withered", "Dry and withered"]}
+{"question_id": 342, "samples": ["Tea brown light", "Cashew anthracnose", "Tea brown light", "Tea brown light", "Cowpea rust"]}
+{"question_id": 343, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 344, "samples": ["No", "No", "No", "No", "No"]}
+{"question_id": 345, "samples": ["Lesions", "Lesions", "Lesions", "Lesions", "Lesions"]}
+{"question_id": 347, "samples": ["Tea bird eye spot", "Tea bird eye spot", "Tea bird eye spot", "Tea bird eye spot", "Tea bird eye spot"]}
+{"question_id": 348, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 349, "samples": ["No", "No", "No", "No", "No"]}
+{"question_id": 350, "samples": ["Fruit", "Fruit", "Fruit", "Fruit", "Fruit"]}
+{"question_id": 351, "samples": ["Lesions", "Water spots", "Lesions", "Water loss", "water droplets"]}
+{"question_id": 352, "samples": ["Tomato canker", "Tomato canker", "Tomato canker", "Tomato canker", "Tomato canker"]}
+{"question_id": 353, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 354, "samples": ["No", "No", "No", "No", "No"]}
+{"question_id": 355, "samples": ["Translucent small stripes", "Curling", "Dry and withered", "Turnips early brightness", "Curling"]}
+{"question_id": 356, "samples": ["Leaves", "Blades", "Blades", "Blades", "Blades"]}
+{"question_id": 357, "samples": ["Reduce production", "Reduce production", "Reduce production", "Reduce production and increase humidity", "Reduce production"]}
+{"question_id": 358, "samples": ["No", "No", "No", "No", "No"]}
+{"question_id": 359, "samples": ["mottled", "mottled", "mottled", "mottled", "Yellowing"]}
+{"question_id": 360, "samples": ["Tomato Mosaic virus disease", "Tomato yellow leaf curl virus disease", "Tomato yellow leaf curl virus disease", "Tomato Mosaic virus disease", "Tomato Mosaic virus disease"]}
+{"question_id": 361, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 362, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 363, "samples": ["Lesions", "Lesions", "Lesions", "Lesions", "Lesions"]}
+{"question_id": 364, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 365, "samples": ["Tomato canker", "Tomato verticillium belt", "Tomato canker", "Tomato verticillium belt", "Tomato verticillium belt"]}
+{"question_id": 366, "samples": ["Yes", "Yes", "Yes", "Stems", "Yes"]}
+{"question_id": 367, "samples": ["No", "No", "No", "No", "No"]}
+{"question_id": 368, "samples": ["Dry and withered", "Dry and withered", "Dry and withered", "Lesions", "Lesions"]}
+{"question_id": 370, "samples": ["Leaf miner", "Tomato verticillium belt", "Tomato verticillium belt", "Potato early brightness", "Cashew anthracnose"]}
+{"question_id": 371, "samples": ["15-20 ℃", "10-30 ℃", "24-28 ℃", "24-30 ℃", "15-20 ℃"]}
+{"question_id": 372, "samples": ["No", "No", "No", "No", "No"]}
+{"question_id": 373, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 374, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 375, "samples": ["Tomato yellow leaf curl virus disease", "Tomato yellow leaf curl virus disease", "Tomato yellow leaf curl virus disease", "Tomato yellow leaf curl virus disease", "Tomato yellow leaf curl virus disease"]}
+{"question_id": 376, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 377, "samples": ["No", "No", "No", "No", "No"]}
+{"question_id": 378, "samples": ["Brown brown spots", "Lesions", "Lesions", "Lesions", "Lesions"]}
+{"question_id": 379, "samples": ["Apple Mosaic", "Apple Brown Spot", "Apple Mosaic", "Apple Downy Mildew", "Apple Mosaic"]}
+{"question_id": 380, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 381, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 383, "samples": ["Four pairs", "3", "4", "4", "3"]}
+{"question_id": 384, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 385, "samples": ["Penthaleus major", "Peripatus hostelarius", "Penthaleus major", "Penthaleus major", "Longlegged spider mite"]}
+{"question_id": 386, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 387, "samples": ["Biting on leaves", "Lesions", "Curling", "Curling", "Curling"]}
+{"question_id": 388, "samples": ["Grape Mosaic virus disease", "Grape Downy Mildew", "Grape powder milk", "Grape Downy Mildew", "Grape Mosaic virus disease"]}
+{"question_id": 389, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 390, "samples": ["3", "3", "3", "3", "3"]}
+{"question_id": 392, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 393, "samples": ["Citrus", "Citrus", "Citrus", "Citrus", "Citrus"]}
+{"question_id": 394, "samples": ["Blades", "Blades", "Blades", "Blades", "Blades"]}
+{"question_id": 395, "samples": ["Odontothrips loti", "Mango flat beam", "White backed plant", "Odontothrips loti", "Odontothrips loti"]}
+{"question_id": 397, "samples": ["Leaves", "Blades", "Leaves", "Blades", "Blades"]}
+{"question_id": 398, "samples": ["On the blade", "On the blade", "On the blade", "On the blade", "On the blade"]}
+{"question_id": 399, "samples": ["No", "No", "No", "No", "Yes"]}
+{"question_id": 400, "samples": ["Parathrene regalis", "Mango flat beam", "Parathrene regalis", "Parathrene regalis", "Parathrene regalis"]}
+{"question_id": 401, "samples": ["Females", "Females", "Females", "Females", "Females"]}
+{"question_id": 402, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 403, "samples": ["Blades", "Blades", "Blades", "Holes", "Blades"]}
+{"question_id": 404, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 405, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 406, "samples": ["nymphs", "Cnubs", "nymphs", "nymphs", "nymphs"]}
+{"question_id": 407, "samples": ["No", "No", "No", "No", "No"]}
+{"question_id": 408, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 409, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 411, "samples": ["Lespaerca tsuneonis", "Chimetia transversa", "Chimetia transversa", "Dasineura sp", "Delphinium family"]}
+{"question_id": 412, "samples": ["Pseudofocus comstocki Kuwait", "White backed plant", "White backed plant", "Parthenogenesis", "White backed plant"]}
+{"question_id": 413, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 414, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 415, "samples": ["Beet spot flies", "White backed plant", "Nipaecocus vastalor", "Beet spot flies", "Odontothrips loti"]}
+{"question_id": 416, "samples": ["No", "No", "No", "No", "No"]}
+{"question_id": 417, "samples": ["Yes", "No", "No", "No", "No"]}
+{"question_id": 418, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 419, "samples": ["On the blade", "On the blade", "On the blade", "On the blade", "On the blade"]}
+{"question_id": 421, "samples": ["Yes", "Yes", "No", "Yes", "Yes"]}
+{"question_id": 422, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 423, "samples": ["Wind and rain", "Snow", "Wind, rain or airflow", "Wind and rain", "Wind, rain or airflow"]}
+{"question_id": 424, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 425, "samples": ["Back", "Yes", "No", "Yes", "Back"]}
+{"question_id": 427, "samples": ["Sucking flour and water", "Sucking milk", "Sucking juices", "Biting on leaves", "Biting on leaves"]}
+{"question_id": 428, "samples": ["Green bug", "Green bug", "Green bug", "Green bug", "Green bug"]}
+{"question_id": 429, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 431, "samples": ["On the branches and trunks", "On the branches and trunks", "On the branches and trunks", "On the branches and trunks", "On the branches and trunks"]}
+{"question_id": 432, "samples": ["Spodoptera exigua Huner", "Deporaus Marginatus Pascoe", "Larvae", "Odontothrips loti", "Deporaus Marginatus Pascoe"]}
+{"question_id": 433, "samples": ["Nymphs", "nymphs", "nymphs", "Gyri", "Nymphs"]}
+{"question_id": 434, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 436, "samples": ["Penthaleus major", "Penthaleus major", "Penthaleus major", "Penthaleus major", "Penthaleus major"]}
+{"question_id": 437, "samples": ["No", "No", "No", "No", "No"]}
+{"question_id": 438, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 439, "samples": ["Spherical", "nymphs", "Spherical", "nymphs", "nymphs"]}
+{"question_id": 440, "samples": ["On the blade", "On the blade", "On the blade", "On the blade", "On the blade"]}
+{"question_id": 441, "samples": ["Back", "Back", "Spots", "Forelegs", "Forepaws"]}
+{"question_id": 442, "samples": ["No", "No", "No", "No", "No"]}
+{"question_id": 443, "samples": ["3", "3", "3", "3", "3"]}
+{"question_id": 444, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 445, "samples": ["No", "No", "No", "No", "No"]}
+{"question_id": 446, "samples": ["On the blade", "On the blade", "On the blade", "On the blade", "On the blade"]}
+{"question_id": 447, "samples": ["Biting on leaves", "Biting on leaves", "Biting on leaves", "Biting on leaves", "Biting on leaves"]}
+{"question_id": 448, "samples": ["No", "No", "No", "No", "No"]}
+{"question_id": 449, "samples": ["Rice ears", "Rice ears", "Rice ears", "Rice ears", "Rice ears"]}
+{"question_id": 450, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 451, "samples": ["Wheat leaf block", "Wheat leaf block", "Wheat leaf block", "Rice water leaf block", "Wheat stem rust"]}
+{"question_id": 452, "samples": ["Wind and rain", "Wind, rain or airflow", "Wind, rain, and airflow", "Wind and rain", "Wind and rain"]}
+{"question_id": 453, "samples": ["Translucent small dots", "Stripes", "Yellowing", "Necrosis", "Necrosis"]}
+{"question_id": 454, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 455, "samples": ["Reduce production", "Reduce production", "Reduce production", "Reduce production", "Reduce production"]}
+{"question_id": 456, "samples": ["Wheat leaf block", "Wheat leaf block", "Wheat leaf block", "Wheat leaf block", "Rice Sheath Flight"]}
+{"question_id": 457, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 458, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 459, "samples": ["Lesions", "Patches", "Patches", "Lesions", "Patches"]}
+{"question_id": 460, "samples": ["No", "No", "No", "No", "No"]}
+{"question_id": 461, "samples": ["Rice leaf smut disease", "Rice leaf smut disease", "Rice leaf smut disease", "Rice leaf smut disease", "Rice leaf smut disease"]}
+{"question_id": 462, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 463, "samples": ["On the blade", "On the blade", "On the blade", "The branches and trunks", "The branches and trunks"]}
+{"question_id": 464, "samples": ["Snow layer", "Insect eggs", "Pupa", "Puperia literature", "Pupa"]}
+{"question_id": 465, "samples": ["Soybean bacterial spot disease", "Chromorus vitis", "Soybean bacterial stream spot", "Chromorus vitis", "Soybean root rot"]}
+{"question_id": 466, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}
+{"question_id": 467, "samples": ["Yes", "Yes", "Yes", "Yes", "Yes"]}

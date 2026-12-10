@@ -1,0 +1,1138 @@
+{
+ "n_test_images": 97,
+ "n_train_images": 385,
+ "n_id_questions": 38,
+ "categories_with_id_names": 84,
+ "views": [
+  "clip",
+  "ivit_cls",
+  "ivit_mean",
+  "ivl_proj"
+ ],
+ "splits": {
+  "0": {
+   "n_novel_images": 16,
+   "n_novel_questions": 67,
+   "visual": {
+    "clip": {
+     "auroc_img_max": 0.5216049382716049,
+     "auroc_img_top3": 0.49151234567901236,
+     "auroc_q_max": 0.5314999587696875,
+     "seen_top1_same_category": 0.5925925925925926,
+     "maxsim_seen_mean": 0.8654285669326782,
+     "maxsim_novel_mean": 0.8603896498680115
+    },
+    "ivit_cls": {
+     "auroc_img_max": 0.566358024691358,
+     "auroc_img_top3": 0.5347222222222222,
+     "auroc_q_max": 0.5809763338006102,
+     "seen_top1_same_category": 0.5061728395061729,
+     "maxsim_seen_mean": 0.9990585446357727,
+     "maxsim_novel_mean": 0.9989737272262573
+    },
+    "ivit_mean": {
+     "auroc_img_max": 0.5925925925925926,
+     "auroc_img_top3": 0.5509259259259259,
+     "auroc_q_max": 0.5955306341222066,
+     "seen_top1_same_category": 0.5185185185185185,
+     "maxsim_seen_mean": 0.9935031533241272,
+     "maxsim_novel_mean": 0.9929471611976624
+    },
+    "ivl_proj": {
+     "auroc_img_max": 0.6195987654320988,
+     "auroc_img_top3": 0.6049382716049383,
+     "auroc_q_max": 0.6217943432011215,
+     "seen_top1_same_category": 0.4444444444444444,
+     "maxsim_seen_mean": 0.9854119420051575,
+     "maxsim_novel_mean": 0.9832708835601807
+    }
+   },
+   "token_conf": {
+    "sft": {
+     "auroc_q_novel": [
+      0.5051950193782468,
+      0.4988867815618042,
+      0.5251917209532448
+     ],
+     "auroc_q_error": [
+      0.8694688263505566,
+      0.8788595898129367,
+      0.8603357051632914
+     ]
+    },
+    "gkd_rkl_cb": {
+     "auroc_q_novel": [
+      0.5291292157994557,
+      0.5387977240867485,
+      0.5336439350210275
+     ],
+     "auroc_q_error": [
+      0.8674831397527164,
+      0.865804798509201,
+      0.8543606308189245
+     ]
+    }
+   },
+   "claim": {
+    "sft": {
+     "clip": [
+      {
+       "auroc_novel_claim": 0.4272030651340996,
+       "auroc_novel_maxsim": 0.5440613026819924,
+       "auroc_novel_tokconf": 0.47509578544061304,
+       "auroc_error_claim": 0.7666666666666667,
+       "auroc_error_tokconf": 0.6375,
+       "frac_unsupported_claims": 0.10526315789473684,
+       "n": 38,
+       "n_novel": 9,
+       "n_error": 30
+      },
+      {
+       "auroc_novel_claim": 0.41379310344827586,
+       "auroc_novel_maxsim": 0.5440613026819924,
+       "auroc_novel_tokconf": 0.41379310344827586,
+       "auroc_error_claim": 0.7239583333333334,
+       "auroc_error_tokconf": 0.7916666666666666,
+       "frac_unsupported_claims": 0.07894736842105263,
+       "n": 38,
+       "n_novel": 9,
+       "n_error": 32
+      },
+      {
+       "auroc_novel_claim": 0.4674329501915709,
+       "auroc_novel_maxsim": 0.5440613026819924,
+       "auroc_novel_tokconf": 0.421455938697318,
+       "auroc_error_claim": 0.7791666666666667,
+       "auroc_error_tokconf": 0.7875,
+       "frac_unsupported_claims": 0.13157894736842105,
+       "n": 38,
+       "n_novel": 9,
+       "n_error": 30
+      }
+     ],
+     "ivit_cls": [
+      {
+       "auroc_novel_claim": 0.5019157088122606,
+       "auroc_novel_maxsim": 0.5593869731800766,
+       "auroc_novel_tokconf": 0.47509578544061304,
+       "auroc_error_claim": 0.7729166666666667,
+       "auroc_error_tokconf": 0.6375,
+       "frac_unsupported_claims": 0.10526315789473684,
+       "n": 38,
+       "n_novel": 9,
+       "n_error": 30
+      },
+      {
+       "auroc_novel_claim": 0.4042145593869732,
+       "auroc_novel_maxsim": 0.5593869731800766,
+       "auroc_novel_tokconf": 0.41379310344827586,
+       "auroc_error_claim": 0.6770833333333334,
+       "auroc_error_tokconf": 0.7916666666666666,
+       "frac_unsupported_claims": 0.07894736842105263,
+       "n": 38,
+       "n_novel": 9,
+       "n_error": 32
+      },
+      {
+       "auroc_novel_claim": 0.4521072796934866,
+       "auroc_novel_maxsim": 0.5593869731800766,
+       "auroc_novel_tokconf": 0.421455938697318,
+       "auroc_error_claim": 0.7583333333333333,
+       "auroc_error_tokconf": 0.7875,
+       "frac_unsupported_claims": 0.13157894736842105,
+       "n": 38,
+       "n_novel": 9,
+       "n_error": 30
+      }
+     ],
+     "ivit_mean": [
+      {
+       "auroc_novel_claim": 0.5593869731800766,
+       "auroc_novel_maxsim": 0.5287356321839081,
+       "auroc_novel_tokconf": 0.47509578544061304,
+       "auroc_error_claim": 0.8125,
+       "auroc_error_tokconf": 0.6375,
+       "frac_unsupported_claims": 0.10526315789473684,
+       "n": 38,
+       "n_novel": 9,
+       "n_error": 30
+      },
+      {
+       "auroc_novel_claim": 0.5344827586206896,
+       "auroc_novel_maxsim": 0.5287356321839081,
+       "auroc_novel_tokconf": 0.41379310344827586,
+       "auroc_error_claim": 0.7942708333333334,
+       "auroc_error_tokconf": 0.7916666666666666,
+       "frac_unsupported_claims": 0.07894736842105263,
+       "n": 38,
+       "n_novel": 9,
+       "n_error": 32
+      },
+      {
+       "auroc_novel_claim": 0.5421455938697318,
+       "auroc_novel_maxsim": 0.5287356321839081,
+       "auroc_novel_tokconf": 0.421455938697318,
+       "auroc_error_claim": 0.8125,
+       "auroc_error_tokconf": 0.7875,
+       "frac_unsupported_claims": 0.13157894736842105,
+       "n": 38,
+       "n_novel": 9,
+       "n_error": 30
+      }
+     ],
+     "ivl_proj": [
+      {
+       "auroc_novel_claim": 0.5306513409961686,
+       "auroc_novel_maxsim": 0.6743295019157088,
+       "auroc_novel_tokconf": 0.47509578544061304,
+       "auroc_error_claim": 0.7875,
+       "auroc_error_tokconf": 0.6375,
+       "frac_unsupported_claims": 0.10526315789473684,
+       "n": 38,
+       "n_novel": 9,
+       "n_error": 30
+      },
+      {
+       "auroc_novel_claim": 0.49616858237547895,
+       "auroc_novel_maxsim": 0.6743295019157088,
+       "auroc_novel_tokconf": 0.41379310344827586,
+       "auroc_error_claim": 0.7213541666666666,
+       "auroc_error_tokconf": 0.7916666666666666,
+       "frac_unsupported_claims": 0.07894736842105263,
+       "n": 38,
+       "n_novel": 9,
+       "n_error": 32
+      },
+      {
+       "auroc_novel_claim": 0.5766283524904214,
+       "auroc_novel_maxsim": 0.6743295019157088,
+       "auroc_novel_tokconf": 0.421455938697318,
+       "auroc_error_claim": 0.7791666666666667,
+       "auroc_error_tokconf": 0.7875,
+       "frac_unsupported_claims": 0.13157894736842105,
+       "n": 38,
+       "n_novel": 9,
+       "n_error": 30
+      }
+     ]
+    },
+    "gkd_rkl_cb": {
+     "clip": [
+      {
+       "auroc_novel_claim": 0.4521072796934866,
+       "auroc_novel_maxsim": 0.5440613026819924,
+       "auroc_novel_tokconf": 0.5134099616858238,
+       "auroc_error_claim": 0.7982142857142858,
+       "auroc_error_tokconf": 0.8857142857142857,
+       "frac_unsupported_claims": 0.05263157894736842,
+       "n": 38,
+       "n_novel": 9,
+       "n_error": 28
+      },
+      {
+       "auroc_novel_claim": 0.421455938697318,
+       "auroc_novel_maxsim": 0.5440613026819924,
+       "auroc_novel_tokconf": 0.4789272030651341,
+       "auroc_error_claim": 0.7509578544061303,
+       "auroc_error_tokconf": 0.6283524904214559,
+       "frac_unsupported_claims": 0.07894736842105263,
+       "n": 38,
+       "n_novel": 9,
+       "n_error": 29
+      },
+      {
+       "auroc_novel_claim": 0.41379310344827586,
+       "auroc_novel_maxsim": 0.5440613026819924,
+       "auroc_novel_tokconf": 0.4367816091954023,
+       "auroc_error_claim": 0.7678571428571429,
+       "auroc_error_tokconf": 0.7214285714285714,
+       "frac_unsupported_claims": 0.05263157894736842,
+       "n": 38,
+       "n_novel": 9,
+       "n_error": 28
+      }
+     ],
+     "ivit_cls": [
+      {
+       "auroc_novel_claim": 0.46360153256704983,
+       "auroc_novel_maxsim": 0.5593869731800766,
+       "auroc_novel_tokconf": 0.5134099616858238,
+       "auroc_error_claim": 0.7107142857142857,
+       "auroc_error_tokconf": 0.8857142857142857,
+       "frac_unsupported_claims": 0.05263157894736842,
+       "n": 38,
+       "n_novel": 9,
+       "n_error": 28
+      },
+      {
+       "auroc_novel_claim": 0.4329501915708812,
+       "auroc_novel_maxsim": 0.5593869731800766,
+       "auroc_novel_tokconf": 0.4789272030651341,
+       "auroc_error_claim": 0.7068965517241379,
+       "auroc_error_tokconf": 0.6283524904214559,
+       "frac_unsupported_claims": 0.07894736842105263,
+       "n": 38,
+       "n_novel": 9,
+       "n_error": 29
+      },
+      {
+       "auroc_novel_claim": 0.31417624521072796,
+       "auroc_novel_maxsim": 0.5593869731800766,
+       "auroc_novel_tokconf": 0.4367816091954023,
+       "auroc_error_claim": 0.625,
+       "auroc_error_tokconf": 0.7214285714285714,
+       "frac_unsupported_claims": 0.05263157894736842,
+       "n": 38,
+       "n_novel": 9,
+       "n_error": 28
+      }
+     ],
+     "ivit_mean": [
+      {
+       "auroc_novel_claim": 0.553639846743295,
+       "auroc_novel_maxsim": 0.5287356321839081,
+       "auroc_novel_tokconf": 0.5134099616858238,
+       "auroc_error_claim": 0.7821428571428571,
+       "auroc_error_tokconf": 0.8857142857142857,
+       "frac_unsupported_claims": 0.05263157894736842,
+       "n": 38,
+       "n_novel": 9,
+       "n_error": 28
+      },
+      {
+       "auroc_novel_claim": 0.5613026819923371,
+       "auroc_novel_maxsim": 0.5287356321839081,
+       "auroc_novel_tokconf": 0.4789272030651341,
+       "auroc_error_claim": 0.7490421455938697,
+       "auroc_error_tokconf": 0.6283524904214559,
+       "frac_unsupported_claims": 0.07894736842105263,
+       "n": 38,
+       "n_novel": 9,
+       "n_error": 29
+      },
+      {
+       "auroc_novel_claim": 0.5440613026819924,
+       "auroc_novel_maxsim": 0.5287356321839081,
+       "auroc_novel_tokconf": 0.4367816091954023,
+       "auroc_error_claim": 0.7642857142857142,
+       "auroc_error_tokconf": 0.7214285714285714,
+       "frac_unsupported_claims": 0.05263157894736842,
+       "n": 38,
+       "n_novel": 9,
+       "n_error": 28
+      }
+     ],
+     "ivl_proj": [
+      {
+       "auroc_novel_claim": 0.553639846743295,
+       "auroc_novel_maxsim": 0.6743295019157088,
+       "auroc_novel_tokconf": 0.5134099616858238,
+       "auroc_error_claim": 0.6714285714285714,
+       "auroc_error_tokconf": 0.8857142857142857,
+       "frac_unsupported_claims": 0.05263157894736842,
+       "n": 38,
+       "n_novel": 9,
+       "n_error": 28
+      },
+      {
+       "auroc_novel_claim": 0.5900383141762452,
+       "auroc_novel_maxsim": 0.6743295019157088,
+       "auroc_novel_tokconf": 0.4789272030651341,
+       "auroc_error_claim": 0.7088122605363985,
+       "auroc_error_tokconf": 0.6283524904214559,
+       "frac_unsupported_claims": 0.07894736842105263,
+       "n": 38,
+       "n_novel": 9,
+       "n_error": 29
+      },
+      {
+       "auroc_novel_claim": 0.5210727969348659,
+       "auroc_novel_maxsim": 0.6743295019157088,
+       "auroc_novel_tokconf": 0.4367816091954023,
+       "auroc_error_claim": 0.6571428571428571,
+       "auroc_error_tokconf": 0.7214285714285714,
+       "frac_unsupported_claims": 0.05263157894736842,
+       "n": 38,
+       "n_novel": 9,
+       "n_error": 28
+      }
+     ]
+    }
+   }
+  },
+  "1": {
+   "n_novel_images": 19,
+   "n_novel_questions": 87,
+   "visual": {
+    "clip": {
+     "auroc_img_max": 0.6693657219973009,
+     "auroc_img_top3": 0.6322537112010796,
+     "auroc_q_max": 0.672817100221819,
+     "seen_top1_same_category": 0.6025641025641025,
+     "maxsim_seen_mean": 0.8692237734794617,
+     "maxsim_novel_mean": 0.8278716206550598
+    },
+    "ivit_cls": {
+     "auroc_img_max": 0.6970310391363023,
+     "auroc_img_top3": 0.6477732793522267,
+     "auroc_q_max": 0.7139544262956241,
+     "seen_top1_same_category": 0.47435897435897434,
+     "maxsim_seen_mean": 0.9991043210029602,
+     "maxsim_novel_mean": 0.9987908601760864
+    },
+    "ivit_mean": {
+     "auroc_img_max": 0.6686909581646424,
+     "auroc_img_top3": 0.6558704453441295,
+     "auroc_q_max": 0.6781609195402298,
+     "seen_top1_same_category": 0.5128205128205128,
+     "maxsim_seen_mean": 0.9937555193901062,
+     "maxsim_novel_mean": 0.9921258687973022
+    },
+    "ivl_proj": {
+     "auroc_img_max": 0.6700404858299596,
+     "auroc_img_top3": 0.6767881241565452,
+     "auroc_q_max": 0.6823620353565907,
+     "seen_top1_same_category": 0.47435897435897434,
+     "maxsim_seen_mean": 0.9863287210464478,
+     "maxsim_novel_mean": 0.9818263053894043
+    }
+   },
+   "token_conf": {
+    "sft": {
+     "auroc_q_novel": [
+      0.5125697385225516,
+      0.5244336895879546,
+      0.5306177320696377
+     ],
+     "auroc_q_error": [
+      0.8595217371386688,
+      0.8658158783002728,
+      0.84523974661303
+     ]
+    },
+    "gkd_rkl_cb": {
+     "auroc_q_novel": [
+      0.4986556429387645,
+      0.5583114875310883,
+      0.539120790481952
+     ],
+     "auroc_q_error": [
+      0.8699185088047958,
+      0.8450295159386069,
+      0.8708677685950413
+     ]
+    }
+   },
+   "claim": {
+    "sft": {
+     "clip": [
+      {
+       "auroc_novel_claim": 0.6582491582491582,
+       "auroc_novel_maxsim": 0.6195286195286195,
+       "auroc_novel_tokconf": 0.5824915824915825,
+       "auroc_error_claim": 0.8256704980842912,
+       "auroc_error_tokconf": 0.7394636015325671,
+       "frac_unsupported_claims": 0.10526315789473684,
+       "n": 38,
+       "n_novel": 11,
+       "n_error": 29
+      },
+      {
+       "auroc_novel_claim": 0.6481481481481481,
+       "auroc_novel_maxsim": 0.6195286195286195,
+       "auroc_novel_tokconf": 0.5892255892255892,
+       "auroc_error_claim": 0.8199233716475096,
+       "auroc_error_tokconf": 0.8467432950191571,
+       "frac_unsupported_claims": 0.07894736842105263,
+       "n": 38,
+       "n_novel": 11,
+       "n_error": 29
+      },
+      {
+       "auroc_novel_claim": 0.6262626262626263,
+       "auroc_novel_maxsim": 0.6195286195286195,
+       "auroc_novel_tokconf": 0.5757575757575758,
+       "auroc_error_claim": 0.8854166666666666,
+       "auroc_error_tokconf": 0.8041666666666667,
+       "frac_unsupported_claims": 0.05263157894736842,
+       "n": 38,
+       "n_novel": 11,
+       "n_error": 30
+      }
+     ],
+     "ivit_cls": [
+      {
+       "auroc_novel_claim": 0.6447811447811448,
+       "auroc_novel_maxsim": 0.6363636363636364,
+       "auroc_novel_tokconf": 0.5824915824915825,
+       "auroc_error_claim": 0.7509578544061303,
+       "auroc_error_tokconf": 0.7394636015325671,
+       "frac_unsupported_claims": 0.10526315789473684,
+       "n": 38,
+       "n_novel": 11,
+       "n_error": 29
+      },
+      {
+       "auroc_novel_claim": 0.6077441077441077,
+       "auroc_novel_maxsim": 0.6363636363636364,
+       "auroc_novel_tokconf": 0.5892255892255892,
+       "auroc_error_claim": 0.8045977011494253,
+       "auroc_error_tokconf": 0.8467432950191571,
+       "frac_unsupported_claims": 0.07894736842105263,
+       "n": 38,
+       "n_novel": 11,
+       "n_error": 29
+      },
+      {
+       "auroc_novel_claim": 0.6313131313131313,
+       "auroc_novel_maxsim": 0.6363636363636364,
+       "auroc_novel_tokconf": 0.5757575757575758,
+       "auroc_error_claim": 0.8708333333333333,
+       "auroc_error_tokconf": 0.8041666666666667,
+       "frac_unsupported_claims": 0.05263157894736842,
+       "n": 38,
+       "n_novel": 11,
+       "n_error": 30
+      }
+     ],
+     "ivit_mean": [
+      {
+       "auroc_novel_claim": 0.6632996632996633,
+       "auroc_novel_maxsim": 0.5656565656565656,
+       "auroc_novel_tokconf": 0.5824915824915825,
+       "auroc_error_claim": 0.7126436781609196,
+       "auroc_error_tokconf": 0.7394636015325671,
+       "frac_unsupported_claims": 0.10526315789473684,
+       "n": 38,
+       "n_novel": 11,
+       "n_error": 29
+      },
+      {
+       "auroc_novel_claim": 0.6212121212121212,
+       "auroc_novel_maxsim": 0.5656565656565656,
+       "auroc_novel_tokconf": 0.5892255892255892,
+       "auroc_error_claim": 0.8160919540229885,
+       "auroc_error_tokconf": 0.8467432950191571,
+       "frac_unsupported_claims": 0.07894736842105263,
+       "n": 38,
+       "n_novel": 11,
+       "n_error": 29
+      },
+      {
+       "auroc_novel_claim": 0.6750841750841751,
+       "auroc_novel_maxsim": 0.5656565656565656,
+       "auroc_novel_tokconf": 0.5757575757575758,
+       "auroc_error_claim": 0.8875,
+       "auroc_error_tokconf": 0.8041666666666667,
+       "frac_unsupported_claims": 0.05263157894736842,
+       "n": 38,
+       "n_novel": 11,
+       "n_error": 30
+      }
+     ],
+     "ivl_proj": [
+      {
+       "auroc_novel_claim": 0.6582491582491582,
+       "auroc_novel_maxsim": 0.6127946127946128,
+       "auroc_novel_tokconf": 0.5824915824915825,
+       "auroc_error_claim": 0.7318007662835249,
+       "auroc_error_tokconf": 0.7394636015325671,
+       "frac_unsupported_claims": 0.10526315789473684,
+       "n": 38,
+       "n_novel": 11,
+       "n_error": 29
+      },
+      {
+       "auroc_novel_claim": 0.6582491582491582,
+       "auroc_novel_maxsim": 0.6127946127946128,
+       "auroc_novel_tokconf": 0.5892255892255892,
+       "auroc_error_claim": 0.8390804597701149,
+       "auroc_error_tokconf": 0.8467432950191571,
+       "frac_unsupported_claims": 0.07894736842105263,
+       "n": 38,
+       "n_novel": 11,
+       "n_error": 29
+      },
+      {
+       "auroc_novel_claim": 0.6750841750841751,
+       "auroc_novel_maxsim": 0.6127946127946128,
+       "auroc_novel_tokconf": 0.5757575757575758,
+       "auroc_error_claim": 0.9083333333333333,
+       "auroc_error_tokconf": 0.8041666666666667,
+       "frac_unsupported_claims": 0.05263157894736842,
+       "n": 38,
+       "n_novel": 11,
+       "n_error": 30
+      }
+     ]
+    },
+    "gkd_rkl_cb": {
+     "clip": [
+      {
+       "auroc_novel_claim": 0.6750841750841751,
+       "auroc_novel_maxsim": 0.6195286195286195,
+       "auroc_novel_tokconf": 0.5252525252525253,
+       "auroc_error_claim": 0.8285714285714286,
+       "auroc_error_tokconf": 0.8,
+       "frac_unsupported_claims": 0.07894736842105263,
+       "n": 38,
+       "n_novel": 11,
+       "n_error": 28
+      },
+      {
+       "auroc_novel_claim": 0.622895622895623,
+       "auroc_novel_maxsim": 0.6195286195286195,
+       "auroc_novel_tokconf": 0.5656565656565656,
+       "auroc_error_claim": 0.7845117845117845,
+       "auroc_error_tokconf": 0.8383838383838383,
+       "frac_unsupported_claims": 0.05263157894736842,
+       "n": 38,
+       "n_novel": 11,
+       "n_error": 27
+      },
+      {
+       "auroc_novel_claim": 0.6026936026936027,
+       "auroc_novel_maxsim": 0.6195286195286195,
+       "auroc_novel_tokconf": 0.5723905723905723,
+       "auroc_error_claim": 0.7741935483870968,
+       "auroc_error_tokconf": 0.8064516129032258,
+       "frac_unsupported_claims": 0.05263157894736842,
+       "n": 38,
+       "n_novel": 11,
+       "n_error": 31
+      }
+     ],
+     "ivit_cls": [
+      {
+       "auroc_novel_claim": 0.5740740740740741,
+       "auroc_novel_maxsim": 0.6363636363636364,
+       "auroc_novel_tokconf": 0.5252525252525253,
+       "auroc_error_claim": 0.6839285714285714,
+       "auroc_error_tokconf": 0.8,
+       "frac_unsupported_claims": 0.07894736842105263,
+       "n": 38,
+       "n_novel": 11,
+       "n_error": 28
+      },
+      {
+       "auroc_novel_claim": 0.6582491582491582,
+       "auroc_novel_maxsim": 0.6363636363636364,
+       "auroc_novel_tokconf": 0.5656565656565656,
+       "auroc_error_claim": 0.6868686868686869,
+       "auroc_error_tokconf": 0.8383838383838383,
+       "frac_unsupported_claims": 0.05263157894736842,
+       "n": 38,
+       "n_novel": 11,
+       "n_error": 27
+      },
+      {
+       "auroc_novel_claim": 0.5235690235690236,
+       "auroc_novel_maxsim": 0.6363636363636364,
+       "auroc_novel_tokconf": 0.5723905723905723,
+       "auroc_error_claim": 0.652073732718894,
+       "auroc_error_tokconf": 0.8064516129032258,
+       "frac_unsupported_claims": 0.05263157894736842,
+       "n": 38,
+       "n_novel": 11,
+       "n_error": 31
+      }
+     ],
+     "ivit_mean": [
+      {
+       "auroc_novel_claim": 0.5774410774410774,
+       "auroc_novel_maxsim": 0.5656565656565656,
+       "auroc_novel_tokconf": 0.5252525252525253,
+       "auroc_error_claim": 0.7410714285714286,
+       "auroc_error_tokconf": 0.8,
+       "frac_unsupported_claims": 0.07894736842105263,
+       "n": 38,
+       "n_novel": 11,
+       "n_error": 28
+      },
+      {
+       "auroc_novel_claim": 0.6717171717171717,
+       "auroc_novel_maxsim": 0.5656565656565656,
+       "auroc_novel_tokconf": 0.5656565656565656,
+       "auroc_error_claim": 0.7289562289562289,
+       "auroc_error_tokconf": 0.8383838383838383,
+       "frac_unsupported_claims": 0.05263157894736842,
+       "n": 38,
+       "n_novel": 11,
+       "n_error": 27
+      },
+      {
+       "auroc_novel_claim": 0.5993265993265994,
+       "auroc_novel_maxsim": 0.5656565656565656,
+       "auroc_novel_tokconf": 0.5723905723905723,
+       "auroc_error_claim": 0.6889400921658986,
+       "auroc_error_tokconf": 0.8064516129032258,
+       "frac_unsupported_claims": 0.05263157894736842,
+       "n": 38,
+       "n_novel": 11,
+       "n_error": 31
+      }
+     ],
+     "ivl_proj": [
+      {
+       "auroc_novel_claim": 0.6363636363636364,
+       "auroc_novel_maxsim": 0.6127946127946128,
+       "auroc_novel_tokconf": 0.5252525252525253,
+       "auroc_error_claim": 0.7357142857142858,
+       "auroc_error_tokconf": 0.8,
+       "frac_unsupported_claims": 0.07894736842105263,
+       "n": 38,
+       "n_novel": 11,
+       "n_error": 28
+      },
+      {
+       "auroc_novel_claim": 0.7003367003367004,
+       "auroc_novel_maxsim": 0.6127946127946128,
+       "auroc_novel_tokconf": 0.5656565656565656,
+       "auroc_error_claim": 0.7441077441077442,
+       "auroc_error_tokconf": 0.8383838383838383,
+       "frac_unsupported_claims": 0.05263157894736842,
+       "n": 38,
+       "n_novel": 11,
+       "n_error": 27
+      },
+      {
+       "auroc_novel_claim": 0.5622895622895623,
+       "auroc_novel_maxsim": 0.6127946127946128,
+       "auroc_novel_tokconf": 0.5723905723905723,
+       "auroc_error_claim": 0.6774193548387096,
+       "auroc_error_tokconf": 0.8064516129032258,
+       "frac_unsupported_claims": 0.05263157894736842,
+       "n": 38,
+       "n_novel": 11,
+       "n_error": 31
+      }
+     ]
+    }
+   }
+  },
+  "2": {
+   "n_novel_images": 18,
+   "n_novel_questions": 78,
+   "visual": {
+    "clip": {
+     "auroc_img_max": 0.5949367088607594,
+     "auroc_img_top3": 0.570323488045007,
+     "auroc_q_max": 0.6060340419314778,
+     "seen_top1_same_category": 0.6708860759493671,
+     "maxsim_seen_mean": 0.8707842230796814,
+     "maxsim_novel_mean": 0.8480650782585144
+    },
+    "ivit_cls": {
+     "auroc_img_max": 0.6223628691983122,
+     "auroc_img_top3": 0.5520393811533052,
+     "auroc_q_max": 0.6276207173643071,
+     "seen_top1_same_category": 0.5189873417721519,
+     "maxsim_seen_mean": 0.9991044402122498,
+     "maxsim_novel_mean": 0.9989045262336731
+    },
+    "ivit_mean": {
+     "auroc_img_max": 0.5661040787623066,
+     "auroc_img_top3": 0.5316455696202531,
+     "auroc_q_max": 0.5715172766454818,
+     "seen_top1_same_category": 0.5443037974683544,
+     "maxsim_seen_mean": 0.993806779384613,
+     "maxsim_novel_mean": 0.993255078792572
+    },
+    "ivl_proj": {
+     "auroc_img_max": 0.5632911392405063,
+     "auroc_img_top3": 0.5330520393811533,
+     "auroc_q_max": 0.5713346482577252,
+     "seen_top1_same_category": 0.5063291139240507,
+     "maxsim_seen_mean": 0.985843300819397,
+     "maxsim_novel_mean": 0.9848591685295105
+    }
+   },
+   "token_conf": {
+    "sft": {
+     "auroc_q_novel": [
+      0.5156329899919644,
+      0.5192490320695449,
+      0.5067937760245452
+     ],
+     "auroc_q_error": [
+      0.8806196133240158,
+      0.8561747343565526,
+      0.8600604089219331
+     ]
+    },
+    "gkd_rkl_cb": {
+     "auroc_q_novel": [
+      0.5359595295492732,
+      0.5296588501716707,
+      0.5269194243553218
+     ],
+     "auroc_q_error": [
+      0.8571898187282803,
+      0.8545100354191263,
+      0.8656698846244408
+     ]
+    }
+   },
+   "claim": {
+    "sft": {
+     "clip": [
+      {
+       "auroc_novel_claim": 0.5541666666666667,
+       "auroc_novel_maxsim": 0.5708333333333333,
+       "auroc_novel_tokconf": 0.5125,
+       "auroc_error_claim": 0.7916666666666666,
+       "auroc_error_tokconf": 0.6958333333333333,
+       "frac_unsupported_claims": 0.05263157894736842,
+       "n": 38,
+       "n_novel": 8,
+       "n_error": 30
+      },
+      {
+       "auroc_novel_claim": 0.50625,
+       "auroc_novel_maxsim": 0.5708333333333333,
+       "auroc_novel_tokconf": 0.5291666666666667,
+       "auroc_error_claim": 0.9053571428571429,
+       "auroc_error_tokconf": 0.7428571428571429,
+       "frac_unsupported_claims": 0.05263157894736842,
+       "n": 38,
+       "n_novel": 8,
+       "n_error": 28
+      },
+      {
+       "auroc_novel_claim": 0.5041666666666667,
+       "auroc_novel_maxsim": 0.5708333333333333,
+       "auroc_novel_tokconf": 0.5166666666666667,
+       "auroc_error_claim": 0.775,
+       "auroc_error_tokconf": 0.6833333333333333,
+       "frac_unsupported_claims": 0.10526315789473684,
+       "n": 38,
+       "n_novel": 8,
+       "n_error": 30
+      }
+     ],
+     "ivit_cls": [
+      {
+       "auroc_novel_claim": 0.44375,
+       "auroc_novel_maxsim": 0.6041666666666666,
+       "auroc_novel_tokconf": 0.5125,
+       "auroc_error_claim": 0.7333333333333333,
+       "auroc_error_tokconf": 0.6958333333333333,
+       "frac_unsupported_claims": 0.05263157894736842,
+       "n": 38,
+       "n_novel": 8,
+       "n_error": 30
+      },
+      {
+       "auroc_novel_claim": 0.5333333333333333,
+       "auroc_novel_maxsim": 0.6041666666666666,
+       "auroc_novel_tokconf": 0.5291666666666667,
+       "auroc_error_claim": 0.8428571428571429,
+       "auroc_error_tokconf": 0.7428571428571429,
+       "frac_unsupported_claims": 0.05263157894736842,
+       "n": 38,
+       "n_novel": 8,
+       "n_error": 28
+      },
+      {
+       "auroc_novel_claim": 0.4895833333333333,
+       "auroc_novel_maxsim": 0.6041666666666666,
+       "auroc_novel_tokconf": 0.5166666666666667,
+       "auroc_error_claim": 0.7416666666666667,
+       "auroc_error_tokconf": 0.6833333333333333,
+       "frac_unsupported_claims": 0.10526315789473684,
+       "n": 38,
+       "n_novel": 8,
+       "n_error": 30
+      }
+     ],
+     "ivit_mean": [
+      {
+       "auroc_novel_claim": 0.42083333333333334,
+       "auroc_novel_maxsim": 0.55,
+       "auroc_novel_tokconf": 0.5125,
+       "auroc_error_claim": 0.83125,
+       "auroc_error_tokconf": 0.6958333333333333,
+       "frac_unsupported_claims": 0.05263157894736842,
+       "n": 38,
+       "n_novel": 8,
+       "n_error": 30
+      },
+      {
+       "auroc_novel_claim": 0.45208333333333334,
+       "auroc_novel_maxsim": 0.55,
+       "auroc_novel_tokconf": 0.5291666666666667,
+       "auroc_error_claim": 0.8821428571428571,
+       "auroc_error_tokconf": 0.7428571428571429,
+       "frac_unsupported_claims": 0.05263157894736842,
+       "n": 38,
+       "n_novel": 8,
+       "n_error": 28
+      },
+      {
+       "auroc_novel_claim": 0.4625,
+       "auroc_novel_maxsim": 0.55,
+       "auroc_novel_tokconf": 0.5166666666666667,
+       "auroc_error_claim": 0.8041666666666667,
+       "auroc_error_tokconf": 0.6833333333333333,
+       "frac_unsupported_claims": 0.10526315789473684,
+       "n": 38,
+       "n_novel": 8,
+       "n_error": 30
+      }
+     ],
+     "ivl_proj": [
+      {
+       "auroc_novel_claim": 0.3625,
+       "auroc_novel_maxsim": 0.525,
+       "auroc_novel_tokconf": 0.5125,
+       "auroc_error_claim": 0.7729166666666667,
+       "auroc_error_tokconf": 0.6958333333333333,
+       "frac_unsupported_claims": 0.05263157894736842,
+       "n": 38,
+       "n_novel": 8,
+       "n_error": 30
+      },
+      {
+       "auroc_novel_claim": 0.46041666666666664,
+       "auroc_novel_maxsim": 0.525,
+       "auroc_novel_tokconf": 0.5291666666666667,
+       "auroc_error_claim": 0.8267857142857142,
+       "auroc_error_tokconf": 0.7428571428571429,
+       "frac_unsupported_claims": 0.05263157894736842,
+       "n": 38,
+       "n_novel": 8,
+       "n_error": 28
+      },
+      {
+       "auroc_novel_claim": 0.4083333333333333,
+       "auroc_novel_maxsim": 0.525,
+       "auroc_novel_tokconf": 0.5166666666666667,
+       "auroc_error_claim": 0.75625,
+       "auroc_error_tokconf": 0.6833333333333333,
+       "frac_unsupported_claims": 0.10526315789473684,
+       "n": 38,
+       "n_novel": 8,
+       "n_error": 30
+      }
+     ]
+    },
+    "gkd_rkl_cb": {
+     "clip": [
+      {
+       "auroc_novel_claim": 0.49166666666666664,
+       "auroc_novel_maxsim": 0.5708333333333333,
+       "auroc_novel_tokconf": 0.44583333333333336,
+       "auroc_error_claim": 0.7624521072796935,
+       "auroc_error_tokconf": 0.6896551724137931,
+       "frac_unsupported_claims": 0.10526315789473684,
+       "n": 38,
+       "n_novel": 8,
+       "n_error": 29
+      },
+      {
+       "auroc_novel_claim": 0.5083333333333333,
+       "auroc_novel_maxsim": 0.5708333333333333,
+       "auroc_novel_tokconf": 0.475,
+       "auroc_error_claim": 0.8047138047138047,
+       "auroc_error_tokconf": 0.6262626262626263,
+       "frac_unsupported_claims": 0.05263157894736842,
+       "n": 38,
+       "n_novel": 8,
+       "n_error": 27
+      },
+      {
+       "auroc_novel_claim": 0.5166666666666667,
+       "auroc_novel_maxsim": 0.5708333333333333,
+       "auroc_novel_tokconf": 0.4625,
+       "auroc_error_claim": 0.7695852534562212,
+       "auroc_error_tokconf": 0.8387096774193549,
+       "frac_unsupported_claims": 0.07894736842105263,
+       "n": 38,
+       "n_novel": 8,
+       "n_error": 31
+      }
+     ],
+     "ivit_cls": [
+      {
+       "auroc_novel_claim": 0.48541666666666666,
+       "auroc_novel_maxsim": 0.6041666666666666,
+       "auroc_novel_tokconf": 0.44583333333333336,
+       "auroc_error_claim": 0.710727969348659,
+       "auroc_error_tokconf": 0.6896551724137931,
+       "frac_unsupported_claims": 0.10526315789473684,
+       "n": 38,
+       "n_novel": 8,
+       "n_error": 29
+      },
+      {
+       "auroc_novel_claim": 0.5020833333333333,
+       "auroc_novel_maxsim": 0.6041666666666666,
+       "auroc_novel_tokconf": 0.475,
+       "auroc_error_claim": 0.6952861952861953,
+       "auroc_error_tokconf": 0.6262626262626263,
+       "frac_unsupported_claims": 0.05263157894736842,
+       "n": 38,
+       "n_novel": 8,
+       "n_error": 27
+      },
+      {
+       "auroc_novel_claim": 0.49583333333333335,
+       "auroc_novel_maxsim": 0.6041666666666666,
+       "auroc_novel_tokconf": 0.4625,
+       "auroc_error_claim": 0.7557603686635944,
+       "auroc_error_tokconf": 0.8387096774193549,
+       "frac_unsupported_claims": 0.07894736842105263,
+       "n": 38,
+       "n_novel": 8,
+       "n_error": 31
+      }
+     ],
+     "ivit_mean": [
+      {
+       "auroc_novel_claim": 0.44166666666666665,
+       "auroc_novel_maxsim": 0.55,
+       "auroc_novel_tokconf": 0.44583333333333336,
+       "auroc_error_claim": 0.7222222222222222,
+       "auroc_error_tokconf": 0.6896551724137931,
+       "frac_unsupported_claims": 0.10526315789473684,
+       "n": 38,
+       "n_novel": 8,
+       "n_error": 29
+      },
+      {
+       "auroc_novel_claim": 0.425,
+       "auroc_novel_maxsim": 0.55,
+       "auroc_novel_tokconf": 0.475,
+       "auroc_error_claim": 0.7222222222222222,
+       "auroc_error_tokconf": 0.6262626262626263,
+       "frac_unsupported_claims": 0.05263157894736842,
+       "n": 38,
+       "n_novel": 8,
+       "n_error": 27
+      },
+      {
+       "auroc_novel_claim": 0.45,
+       "auroc_novel_maxsim": 0.55,
+       "auroc_novel_tokconf": 0.4625,
+       "auroc_error_claim": 0.7649769585253456,
+       "auroc_error_tokconf": 0.8387096774193549,
+       "frac_unsupported_claims": 0.07894736842105263,
+       "n": 38,
+       "n_novel": 8,
+       "n_error": 31
+      }
+     ],
+     "ivl_proj": [
+      {
+       "auroc_novel_claim": 0.43333333333333335,
+       "auroc_novel_maxsim": 0.525,
+       "auroc_novel_tokconf": 0.44583333333333336,
+       "auroc_error_claim": 0.7739463601532567,
+       "auroc_error_tokconf": 0.6896551724137931,
+       "frac_unsupported_claims": 0.10526315789473684,
+       "n": 38,
+       "n_novel": 8,
+       "n_error": 29
+      },
+      {
+       "auroc_novel_claim": 0.3875,
+       "auroc_novel_maxsim": 0.525,
+       "auroc_novel_tokconf": 0.475,
+       "auroc_error_claim": 0.7508417508417509,
+       "auroc_error_tokconf": 0.6262626262626263,
+       "frac_unsupported_claims": 0.05263157894736842,
+       "n": 38,
+       "n_novel": 8,
+       "n_error": 27
+      },
+      {
+       "auroc_novel_claim": 0.4041666666666667,
+       "auroc_novel_maxsim": 0.525,
+       "auroc_novel_tokconf": 0.4625,
+       "auroc_error_claim": 0.7603686635944701,
+       "auroc_error_tokconf": 0.8387096774193549,
+       "frac_unsupported_claims": 0.07894736842105263,
+       "n": 38,
+       "n_novel": 8,
+       "n_error": 31
+      }
+     ]
+    }
+   }
+  }
+ },
+ "full_memory_top1_same_category": {
+  "clip": 0.5876288659793815,
+  "ivit_cls": 0.4742268041237113,
+  "ivit_mean": 0.4948453608247423,
+  "ivl_proj": 0.4536082474226804
+ },
+ "rag": {
+  "zs1b": {
+   "none": [
+    75.24271844660194,
+    10.463572302137326
+   ],
+   "rag": [
+    70.3883495145631,
+    28.800982276318603
+   ],
+   "seeds": 1
+  },
+  "sft": {
+   "none": [
+    86.89320388349513,
+    42.82451894559518
+   ],
+   "rag": [
+    86.24595469255662,
+    41.294042280589366
+   ],
+   "seeds": 3
+  },
+  "ours": {
+   "none": [
+    88.02588996763753,
+    42.129688945832434
+   ],
+   "rag": [
+    87.70226537216827,
+    39.56189052601609
+   ],
+   "seeds": 3
+  },
+  "raft2": {
+   "none": [
+    86.40776699029126,
+    32.27845398248986
+   ],
+   "rag": [
+    86.16504854368932,
+    45.10463378176382
+   ],
+   "seeds": 2
+  },
+  "zs7b": {
+   "none": [
+    73.7864077669903,
+    11.160936721474839
+   ],
+   "rag": [
+    68.44660194174757,
+    31.072637997584895
+   ],
+   "seeds": 1
+  },
+  "teacher": {
+   "none": [
+    92.23300970873787,
+    47.878496690155885
+   ],
+   "rag": [
+    89.80582524271846,
+    46.269485372624395
+   ],
+   "seeds": 1
+  }
+ }
+}

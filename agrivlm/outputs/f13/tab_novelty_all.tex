@@ -1,0 +1,38 @@
+\begin{tabular}{lcccc}
+\toprule
+Signal & Split 0 & Split 1 & Split 2 & Mean \\
+\midrule
+visual familiarity: dinov2_l_cls, k=3 & 0.62 & 0.72 & 0.67 & 0.67 \\
+visual familiarity: dinov2_l_cls, k=1 & 0.65 & 0.71 & 0.65 & 0.67 \\
+visual familiarity: ivit_cls, k=1 & 0.57 & 0.70 & 0.62 & 0.63 \\
+visual familiarity: ivl_proj, k=1 & 0.62 & 0.67 & 0.56 & 0.62 \\
+visual familiarity: ivit_mean, k=1 & 0.59 & 0.67 & 0.57 & 0.61 \\
+visual familiarity: ivl_proj, k=3 & 0.60 & 0.68 & 0.53 & 0.60 \\
+visual familiarity: dinov2_b_cls, k=3 & 0.52 & 0.68 & 0.60 & 0.60 \\
+visual familiarity: dinov2_b_cls, k=1 & 0.55 & 0.63 & 0.62 & 0.60 \\
+SFT: hidden-state kNN & 0.62 & 0.54 & 0.63 & 0.60 \\
+visual familiarity: clip, k=1 & 0.52 & 0.67 & 0.59 & 0.60 \\
+visual familiarity: ivit_mean, k=3 & 0.55 & 0.66 & 0.53 & 0.58 \\
+SFT: hidden-state Mahalanobis & 0.60 & 0.53 & 0.60 & 0.58 \\
+visual familiarity: ivit_cls, k=3 & 0.53 & 0.65 & 0.55 & 0.58 \\
+paper-1 on-policy KD: type-aware confidence & 0.60 & 0.56 & 0.56 & 0.57 \\
+visual familiarity: clip, k=3 & 0.49 & 0.63 & 0.57 & 0.56 \\
+SFT: energy (1st token) & 0.55 & 0.53 & 0.61 & 0.56 \\
+SFT: teacher disagreement & 0.65 & 0.54 & 0.50 & 0.56 \\
+SFT: max logit (1st token) & 0.55 & 0.53 & 0.61 & 0.56 \\
+visual familiarity: dinov2_b_mean, k=3 & 0.52 & 0.61 & 0.53 & 0.55 \\
+visual familiarity: dinov2_b_mean, k=1 & 0.53 & 0.55 & 0.58 & 0.55 \\
+visual familiarity: dinov2_l_mean, k=3 & 0.50 & 0.61 & 0.54 & 0.55 \\
+visual familiarity: dinov2_l_mean, k=1 & 0.50 & 0.57 & 0.58 & 0.55 \\
+SFT: self-consistency (5 samples) & 0.58 & 0.59 & 0.46 & 0.54 \\
+SFT: distinct samples & 0.58 & 0.52 & 0.53 & 0.54 \\
+paper-1 SFT (VQA+instr.): type-aware confidence & 0.51 & 0.52 & 0.55 & 0.53 \\
+SFT: min token prob. & 0.50 & 0.52 & 0.55 & 0.52 \\
+SFT: token entropy & 0.54 & 0.50 & 0.52 & 0.52 \\
+WiSE-FT (alpha=0.5): type-aware confidence & 0.53 & 0.48 & 0.51 & 0.51 \\
+zero-shot InternVL3-1B: type-aware confidence & 0.49 & 0.63 & 0.40 & 0.51 \\
+SFT: mean token prob. & 0.51 & 0.50 & 0.50 & 0.51 \\
+SFT: type-aware confidence & 0.52 & 0.50 & 0.49 & 0.50 \\
+RAFT+memory: type-aware confidence & 0.48 & 0.47 & 0.55 & 0.50 \\
+\bottomrule
+\end{tabular}

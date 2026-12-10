@@ -1,0 +1,11 @@
+{
+ "model": "/dev/shm/it_25201809_f13/split0/cct_s0/model",
+ "adapter": null,
+ "n": 429,
+ "seconds": 69.7537190914154,
+ "peak_mem_gib": 5.7514872550964355,
+ "device": "NVIDIA H100 NVL MIG 1g.24gb",
+ "max_patches": 4,
+ "int8": false,
+ "rag": "outputs/f13/rag/test_seen+2_nd_split0.jsonl"
+}

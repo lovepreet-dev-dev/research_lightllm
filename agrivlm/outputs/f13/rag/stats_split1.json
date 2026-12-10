@@ -1,0 +1,77 @@
+{
+ "view": "dinov2_l_cls",
+ "k": 5,
+ "held_out": [
+  "apple_Brown_spot",
+  "ash_gourd_potassium_deficiency",
+  "beet_fly",
+  "bitter_gourd_potassium_deficiency",
+  "cabbage_looper",
+  "citrus_toxoptera_aurantii",
+  "corn_leaf_beetle",
+  "grape_rhizopus_stolnifer",
+  "lemon_canker",
+  "mango_sternochetus_frigidus",
+  "pepper_root_rot",
+  "potato_hollow_heart",
+  "rice_flax_spot",
+  "rice_grain_spreader_thrips",
+  "soybean_mosaic_disease",
+  "tea_red_leaf_spot",
+  "vitis_apolygus_lucorum",
+  "wheat_powdery_mildew",
+  "wheat_scab",
+  "wheat_spindle_streak_mosaic_disease"
+ ],
+ "memories": {
+  "seen": {
+   "turns": 1485,
+   "images": 311,
+   "top1_same_category": 0.48484848484848486,
+   "topk_any_same_category": 0.6923076923076923
+  },
+  "seen_nd": {
+   "turns": 1485,
+   "images": 311,
+   "top1_same_category": 0.42424242424242425,
+   "topk_any_same_category": 0.6433566433566433
+  },
+  "full": {
+   "turns": 1839,
+   "images": 385,
+   "top1_same_category": 0.5384615384615384,
+   "topk_any_same_category": 0.8531468531468531
+  },
+  "full_nd": {
+   "turns": 1839,
+   "images": 385,
+   "top1_same_category": 0.4662004662004662,
+   "topk_any_same_category": 0.7925407925407926
+  },
+  "seen+1": {
+   "turns": 1581,
+   "images": 331,
+   "top1_same_category": 0.5244755244755245,
+   "topk_any_same_category": 0.7878787878787878
+  },
+  "seen+1_nd": {
+   "turns": 1581,
+   "images": 331,
+   "top1_same_category": 0.4522144522144522,
+   "topk_any_same_category": 0.7272727272727273
+  },
+  "seen+2": {
+   "turns": 1675,
+   "images": 350,
+   "top1_same_category": 0.5244755244755245,
+   "topk_any_same_category": 0.8205128205128205
+  },
+  "seen+2_nd": {
+   "turns": 1675,
+   "images": 350,
+   "top1_same_category": 0.4522144522144522,
+   "topk_any_same_category": 0.7599067599067599
+  }
+ },
+ "train_turns": 1485
+}
