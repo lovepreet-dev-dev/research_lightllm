@@ -348,10 +348,10 @@ def section_b(D):
     F = D.folds_present or [f"fold{i}" for i in range(len(D.folds))]
     fold_scores = {}
     for lab, model, ctx in VQA_METHODS:
-        for grp in ("novel", "seen"):
+        for grp, gmem in (("novel", "full"), ("seen", "full"), ("seen_seenmem", "seen")):
             sc, cl, keys = [], [], []
             for s in F:
-                rs = runs(s, model, ctx.replace("{m}", "full"))
+                rs = runs(s, model, ctx.replace("{m}", gmem))
                 if not rs:
                     continue
                 held = set(D.folds[int(s[4:])])
@@ -1059,6 +1059,9 @@ nNovelImages nSeenImages nCalImages nCategories nFolds nIdQuestions nameInContex
 owCov owCovB owCovPooled owViol owSet owAnswer owDiff owEsc owHarm owTruth owEscSeenCal
 rrStudent rrTop rrLearned rrLearnedSeen pLearnedTop lbCov lbSet lbAnswer lbDiff lbEsc lbHarm lbTruth lbCovA lbEscA
 lsCov lsEsc
+pVqaNovOpen pVqaNovOpenSFT pVqaNovClosed vqaSeenOpenSFT vqaSeenClosedSFT vqaSeenOpenCanDx vqaSeenClosedCanDx
+nRename dRenameSeen pRenameSeen dxPhotoP pLearnedFree setNovelB shareAnswerB shareDiffB shareEscB harmAnswerB
+owViolB owTruthB owSetB owAnswerB owDiffB owEscB owHarmB lbViolA lbTruthA lbSetA lbAnswerA lbDiffA lbHarmA lbViol
 vqaNovOpenSFTcand vqaNovClosedSFTcand vqaNovOpenRetrained vqaNovClosedRetrained pRetrained dRetrained
 vqaNovIdSFTraw vqaNovIdCanDx vqaNovIdTop vqaNovOtherSFTraw vqaNovOtherCanDx vqaNovOpenHybrid pHybrid
 vqaNovOpenCanDxZero vqaNovOpenCanDxSub pVqaRename""".split()
@@ -1165,6 +1168,35 @@ def macros(D, A, B, Cr, R=None, R3=None, B2=None):
              vqaNovOpenHybrid=f1d(get(X, "hybrid_post_hoc", "open")), pHybrid=fp(get(X, "hybrid_post_hoc", "vs_candx_open")),
              vqaNovOpenCanDxZero=f1d(get(X, "rename", "candx0_open")), vqaNovOpenCanDxSub=f1d(get(X, "rename", "candx_open_same")),
              pVqaRename=fp(get(X, "rename")))
+    tnr, tns = get(B, "tests", "folds novel: CanDx vs SFT + raw cases"), get(B, "tests", "folds novel: CanDx vs SFT")
+    trn, trs = get(A, "tests", "novel_full_rename"), get(A, "tests", "seen_seen_rename")
+    tph, tlf = get(A, "tests", "novel_photo1_primary"), get(R3 or {}, "tests", "novel_full_CanDx: learned vs free text")
+    cr = lambda a, *k: get(Cr, "folds", "full", "CanDx", a, *k)  # noqa: E731
+    ows = lambda a, k: get(R or {}, "full", "CanDx", "subsample", a, k)  # noqa: E731
+    lbs = lambda a, k: get(R3 or {}, "open_world", "full", "CanDx", "subsample", a, k)  # noqa: E731
+    m.update(pVqaNovOpen="n/a" if tnr is None else fmt_p(tnr["open_p"]),
+             pVqaNovOpenSFT="n/a" if tns is None else fmt_p(tns["open_p"]),
+             pVqaNovClosed="n/a" if tnr is None else fmt_p(tnr["closed_p"]),
+             vqaSeenOpenSFT=f1d(get(B, "folds", "seen_seenmem", "SFT", "open")),
+             vqaSeenClosedSFT=f1d(get(B, "folds", "seen_seenmem", "SFT", "closed")),
+             vqaSeenOpenCanDx=f1d(get(B, "folds", "seen_seenmem", "CanDx", "open")),
+             vqaSeenClosedCanDx=f1d(get(B, "folds", "seen_seenmem", "CanDx", "closed")),
+             nRename="n/a" if trn is None else str(trn["n"]),
+             dRenameSeen=f1d(get(trs, "diff")), pRenameSeen="n/a" if trs is None else fmt_p(trs["p"]),
+             dxPhotoP="n/a" if tph is None else fmt_p(tph["p"]), pLearnedFree="n/a" if tlf is None else fmt_p(tlf["p"]),
+             setNovelB=f1d(cr("0.2", "shift_novel", "set_size"), 2),
+             shareAnswerB=pw(cr("0.2", "deployed_all", "share_answer")),
+             shareDiffB=pw(cr("0.2", "deployed_all", "share_differential")),
+             shareEscB=pw(cr("0.2", "deployed_all", "share_escalate")),
+             harmAnswerB=pw(cr("0.2", "deployed_all", "wrong_answer")),
+             owViolB=pw(ows("0.2", "violation_share")), owTruthB=pw(ows("0.2", "truth_in_set")),
+             owSetB=f1d(ows("0.2", "set_size"), 2), owAnswerB=pw(ows("0.2", "share_answer")),
+             owDiffB=pw(ows("0.2", "share_differential")), owEscB=pw(ows("0.2", "share_escalate")),
+             owHarmB=pw(ows("0.2", "wrong_answer")),
+             lbViolA=pw(lbs("0.1", "violation_share")), lbTruthA=pw(lbs("0.1", "truth_in_set")),
+             lbSetA=f1d(lbs("0.1", "set_size"), 2), lbAnswerA=pw(lbs("0.1", "share_answer")),
+             lbDiffA=pw(lbs("0.1", "share_differential")), lbHarmA=pw(lbs("0.1", "wrong_answer")),
+             lbViol=pw(lbs("0.2", "violation_share")))
     missing = [k for k in MACRO_NAMES if k not in m]
     assert not missing, missing
     return m

@@ -116,3 +116,19 @@ Open F1 / closed accuracy (%). Identification = OPEN questions matching `agrivlm
 | `\vqaNovOtherSFTraw`, `\vqaNovOtherCanDx` | other open questions: SFT + raw cases, CanDx (open F1) |
 | `\vqaNovOpenHybrid`, `\pHybrid` | POST HOC: memory top-1 name on identification questions, CanDx elsewhere (open F1); paired p vs CanDx |
 | `\vqaNovOpenCanDxZero`, `\vqaNovOpenCanDxSub`, `\pVqaRename` | CanDx rho = 0 and CanDx on the questions where rho = 0 exists (open F1); paired p |
+
+## Paper extras 2 — values the paper used to copy by hand (folds pooled; novel = held-out-category test questions / images)
+alpha = 0.1 unless the name ends in `B` (alpha 0.2); in the `lb...A` names A = alpha 0.1, `\lbViol` = alpha 0.2.
+| Macro | Meaning |
+|---|---|
+| `\pVqaNovOpen`, `\pVqaNovClosed` | paired p, CanDx vs SFT + raw cases (`full` memory), novel questions, open F1 / closed accuracy |
+| `\pVqaNovOpenSFT` | paired p, CanDx vs SFT (no context), novel questions, open F1 |
+| `\vqaSeenOpenSFT`, `\vqaSeenClosedSFT`, `\vqaSeenOpenCanDx`, `\vqaSeenClosedCanDx` | seen-category test questions: SFT no context / CanDx with the `seen` memory |
+| `\nRename` | number of novel images in the rho = 0 vs rho = 0.5 test (`full` memory) |
+| `\dRenameSeen`, `\pRenameSeen` | seen images: CanDx minus CanDx (rho = 0), `seen` memory, and paired p |
+| `\dxPhotoP` | paired p, CanDx vs SFT + raw cases, novel images, `photo1` memory |
+| `\pLearnedFree` | paired p, learned re-ranker vs CanDx free text, novel images, `full` memory (post hoc) |
+| `\setNovelB`, `\shareAnswerB`, `\shareDiffB`, `\shareEscB`, `\harmAnswerB` | pre-registered differential at alpha 0.2 (as `\setNovel`, `\shareAnswer`, ...) |
+| `\owViolB`, `\owTruthB`, `\owSetB`, `\owAnswerB`, `\owDiffB`, `\owEscB`, `\owHarmB` | Addendum A, subsampling, alpha 0.2 |
+| `\lbViolA`, `\lbTruthA`, `\lbSetA`, `\lbAnswerA`, `\lbDiffA`, `\lbHarmA` | Addendum B, learned scores, open-world subsampling, alpha 0.1 |
+| `\lbViol` | the same, violation share, alpha 0.2 |
