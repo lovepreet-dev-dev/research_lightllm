@@ -23,8 +23,8 @@
 \end{tikzpicture}
 \caption{CanDx. A frozen encoder finds the stored photos most similar to the farmer's photo. Their category
 names (candidates) and a few of their question--answer turns (cases) are placed in the student's prompt. The
-student scores every candidate and its own answer; a split-conformal set decides between a direct answer, a short
-differential and escalation to an expert. A new disease is added by storing its labelled photos.}
+student answers; a conformal set over the candidates decides between a direct answer, a short differential and
+escalation to an expert. A new disease is added by storing its labelled photos.}
 \label{fig:overview}
 \end{figure*}
 
@@ -87,8 +87,8 @@ loss is the usual next-token cross-entropy on the answer,
 \end{equation}
 where the tilde marks the renamed text. An invented name changes at every use, so it cannot be memorised; the only
 way to produce it is to find the matching candidate. With $\rho=0$ the student still sees the true names in its
-list, but it can also answer from its weights. The comparison of $\rho=0.5$ with $\rho=0$ therefore isolates the
-effect of renaming. Renaming adds no parameters and no inference cost, and $\rho$, $K$ and the number of cases were
+list, but it can also answer from its weights. The comparison of $\rho=0.5$ with $\rho=0$, both trained with
+candidate lists, therefore isolates the effect of renaming. Renaming adds no parameters and no inference cost, and $\rho$, $K$ and the number of cases were
 fixed before any experiment.
 
 \begin{algorithm}[t]
@@ -106,35 +106,47 @@ fixed before any experiment.
 \end{algorithmic}
 \end{algorithm}
 
-\subsection{Conformal differential diagnosis}
-For a diagnosis question the candidate pool $P(x)$ is the $K$ memory candidates together with the student's greedy
-answer, which is dropped if it matches a candidate (official token F1 $\ge0.5$). The student scores each name
-$m\in P(x)$ by the mean log-probability of answering with it, end-of-turn token included, given the same photo,
-context and question, and $\hat p(m\mid x)$ is the softmax of these scores over the pool. A pool entry is correct
-if its F1 against any gold name of the true category is at least 0.5; $P^{+}(x)$ is the set of correct entries. The nonconformity score of a labelled photo is
+\subsection{Conformal differential diagnosis}\label{sec:conformal}
+\textbf{Pool and scores (\lvPre).} For a diagnosis question the pool $P(x)$ is the $K$ memory candidates together
+with the student's greedy answer, which is dropped if it matches a candidate (official token F1 $\ge0.5$). The student
+scores each name $m\in P(x)$ by the mean log-probability of answering with it, end-of-turn token included, given the
+same photo, context and question; $\hat p(m\mid x)$ is the softmax of these scores over the pool. A pool entry is
+correct if its F1 against any gold name of the true category is at least 0.5, and $P^{+}(x)$ is the set of correct
+entries. The nonconformity score of a labelled photo is
 \begin{equation}
-S(x,y)=\begin{cases}1-\max_{m\in P^{+}(x)}\hat p(m\mid x) & \text{if } P^{+}(x)\neq\emptyset,\\
-+\infty & \text{otherwise,}\end{cases}
+S(x)=1-\max_{m\in P^{+}(x)}\hat p(m\mid x),\qquad S(x)=+\infty\ \text{if}\ P^{+}(x)=\emptyset .
 \end{equation}
-so a retrieval miss can never be covered by accident. Given $n$ calibration photos with scores $S_1,\ldots,S_n$
-and a target miscoverage $\alpha$, let $\hat q$ be the $\lceil(n+1)(1-\alpha)\rceil$-th smallest score
-($\hat q=+\infty$ if this index exceeds $n$). The LAC set~\cite{sadinle2019lac} is
-\begin{equation}
-\Gamma(x)=\{m\in P(x):\ 1-\hat p(m\mid x)\le\hat q\}.
-\end{equation}
-$\Gamma(x)$ contains a correct name exactly when $S(x,y)\le\hat q$. If the calibration photos and the test photo
-are exchangeable, the standard split-conformal argument~\cite{angelopoulos2023gentle} therefore gives
+Given calibration scores $S_1,\ldots,S_n$ and a target miscoverage $\alpha$, $\hat q$ is the
+$\lceil(n+1)(1-\alpha)\rceil$-th smallest score ($+\infty$ if this index exceeds $n$), and the LAC
+set~\cite{sadinle2019lac} is $\Gamma(x)=\{m\in P(x): 1-\hat p(m\mid x)\le\hat q\}$. It contains a correct name exactly
+when $S(x)\le\hat q$, so if calibration and test photos are exchangeable~\cite{angelopoulos2023gentle},
 \begin{equation}
 \Pr\big[\Gamma(x)\ \text{contains a correct name}\big]\ \ge\ 1-\alpha .
 \end{equation}
-We call this guarantee \emph{certified} only for seen categories. A photo of a category added to the memory after
-calibration is not exchangeable with the calibration photos, so for new diseases coverage is measured, not
-guaranteed. The set drives a bounded-autonomy policy: a single name is \emph{answered}, two or three names are
-returned as a \emph{differential} for the farmer or an expert to confirm, and an empty set, a larger set or
-$\hat q=+\infty$ is \emph{escalated} to an expert. A wrong direct answer is the harm we count.
+The pre-registered version calibrates on validation photos of seen categories. This certifies coverage for seen
+categories only; a photo of a category added after training is not exchangeable with them.
+
+\textbf{Open-world calibration (\lvAdd).} Two changes, specified after the fold models were trained but before any
+CanDx result was read, target new diseases directly. First, the label space becomes $P(x)\cup\{\textsc{none}\}$, and
+the true label is \textsc{none} when $P^{+}(x)=\emptyset$, so a retrieval miss is a label the set can contain.
+$\hat p(\textsc{none}\mid x)$ is a logistic function of the top memory similarity and the top student probability,
+fitted on the novel images of the other four folds; pool entries keep their student probabilities scaled by
+$1-\hat p(\textsc{none}\mid x)$. Second, calibration uses held-out categories. The categories of a fold are split
+at random into a calibration half and a test half. Categories were assigned to folds at random and the fold model
+was trained on none of them, so calibration and test \emph{categories} are exchangeable. Taking one random photo
+per calibration category then gives coverage $\ge1-\alpha$ for a photo of a newly added category, on average over
+categories~\cite{dunn2023twolayer,fisch2021fewshotcp}; it does not guarantee coverage for each disease.
+
+\textbf{Learned scores (\lvPost).} After reading the fold results we replaced the student probabilities by a
+conditional-logit scorer over the pool entries. Its features are the memory similarity, the gap to the top
+similarity, the rank, the student's mean log-probability and a match with the greedy answer. For fold $k$ it is
+fitted on the novel images of the other four folds (cross-fitting) and used inside both procedures above.
+
+\textbf{Actions.} A set with a single name is \emph{answered}; two or three names are returned as a
+\emph{differential} for the farmer or an expert to confirm; an empty set, a larger set, a set containing
+\textsc{none} or $\hat q=+\infty$ is \emph{escalated} to an expert. A wrong direct answer is the harm we count.
 The three actions follow the bounded-autonomy agent of Sharma et al.~\cite{sharma2026agentic}, which routed a
-plant-disease classifier with fixed confidence thresholds and named a calibrated routing policy as future work;
-here the routing threshold comes from a conformal calibration instead.
+plant-disease classifier with fixed confidence thresholds and named a calibrated routing policy as future work.
 
 \subsection{Cost on the edge}
 Per query, CanDx adds one forward pass of the frozen DINOv2-L encoder (0.3B parameters), one dot product with the

@@ -1,12 +1,12 @@
-% PLACEHOLDER (same columns as future/14_candx/analysis.py writes); replaced by outputs/f14/tab_vqa.tex
+% VQA-Bench official scores; first two columns full setting (mean +- sd over seeds)
 \begin{tabular}{lrrrrrr}
 \toprule
 Method & Closed & Open F1 & Novel closed & Novel open F1 & Seen closed & Seen open F1 \\
 \midrule
-SFT & \vqaClosedSFT & \vqaOpenSFT & \vqaNovClosedSFT & \vqaNovOpenSFT & ?? & ?? \\
-SFT + raw cases & \vqaClosedSFTraw & \vqaOpenSFTraw & ?? & \vqaNovOpenSFTraw & ?? & ?? \\
-SFT + candidates & ?? & ?? & ?? & ?? & ?? & ?? \\
-CanDx ($\rho=0$) & ?? & ?? & ?? & ?? & ?? & ?? \\
-CanDx ($\rho=0.5$) & \vqaClosedCanDx & \vqaOpenCanDx & \vqaNovClosedCanDx & \vqaNovOpenCanDx & ?? & ?? \\
+SFT & n/a & n/a & 86.9 & 27.4 & 86.7 & 40.1 \\
+SFT + raw cases & n/a & n/a & 85.9 & 30.7 & 87.4 & 38.2 \\
+SFT + candidates & n/a & n/a & 85.4 & 30.3 & 88.0 & 40.9 \\
+CanDx ($\rho=0$) & n/a & n/a & 89.4 & 36.7 & 86.5 & 43.7 \\
+CanDx ($\rho=0.5$) & n/a & n/a & 88.8 & 41.4 & 87.1 & 43.3 \\
 \bottomrule
 \end{tabular}

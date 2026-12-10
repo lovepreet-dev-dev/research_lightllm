@@ -1,0 +1,47 @@
+% POST HOC (Addendum B, exploratory): top-1 diagnosis accuracy (%) of each selection rule, folds pooled
+\begin{tabular}{lllrrrrr}
+\toprule
+Memory & Pool & Images & Free text & Student (constrained) & Memory top-1 & Learned (post hoc) & $p$ learned vs top-1 \\
+\midrule
+full & CanDx & novel & 36.1 & 33.2 & 52.5 & 52.7 & 0.797 \\
+full & CanDx & seen & 39.2 & 39.4 & 55.7 & 56.4 & 0.248 \\
+full & SFT + candidates & novel & 15.4 & 13.1 & 52.5 & 53.9 & 0.318 \\
+full & SFT + candidates & seen & 29.4 & 29.1 & 55.7 & 55.2 & 0.795 \\
+photo1 & CanDx & novel & 21.2 & 16.0 & 38.0 & 36.7 & 0.257 \\
+photo1 & CanDx & seen & 45.4 & 43.3 & 58.8 & 58.2 & 0.731 \\
+photo1 & SFT + candidates & novel & n/a & n/a & n/a & n/a & n/a \\
+photo1 & SFT + candidates & seen & n/a & n/a & n/a & n/a & n/a \\
+\bottomrule
+\end{tabular}
+
+% POST HOC: conformal differential with the learned scores, novel images (coverage measured for seen-calibrated)
+\begin{tabular}{llllrrrrrrrr}
+\toprule
+Memory & Pool & Calibration & $\alpha$ & Coverage & Viol. & Truth in set & Size & Answer & Diff. & Escalate & Wrong ans. \\
+\midrule
+full & CanDx & seen-calibrated & 0.1 & 100.0 & -- & 80.5 & 4.61 & 0.0 & 0.0 & 100.0 & 0.0 \\
+full & CanDx & open-world, subsample & 0.1 & 91.4 & 19.4 & 73.4 & 3.50 & 10.5 & 6.2 & 83.3 & 1.7 \\
+full & CanDx & open-world, weighted & 0.1 & 97.5 & 1.5 & 78.1 & 4.46 & 2.1 & 0.4 & 97.5 & 0.2 \\
+full & CanDx & seen-calibrated & 0.2 & 100.0 & -- & 80.5 & 4.61 & 0.0 & 0.0 & 100.0 & 0.0 \\
+full & CanDx & open-world, subsample & 0.2 & 82.8 & 23.8 & 67.2 & 2.55 & 23.5 & 13.6 & 62.9 & 5.6 \\
+full & CanDx & open-world, weighted & 0.2 & 87.1 & 10.7 & 70.0 & 2.85 & 16.2 & 11.0 & 72.8 & 2.4 \\
+full & SFT + candidates & seen-calibrated & 0.1 & 100.0 & -- & 80.5 & 4.62 & 0.0 & 0.0 & 100.0 & 0.0 \\
+full & SFT + candidates & open-world, subsample & 0.1 & 91.4 & 18.6 & 73.4 & 3.31 & 12.3 & 5.7 & 82.0 & 2.0 \\
+full & SFT + candidates & open-world, weighted & 0.1 & 97.5 & 1.4 & 78.1 & 4.30 & 2.4 & 0.6 & 96.9 & 0.2 \\
+full & SFT + candidates & seen-calibrated & 0.2 & 100.0 & -- & 80.5 & 4.62 & 0.0 & 0.0 & 100.0 & 0.0 \\
+full & SFT + candidates & open-world, subsample & 0.2 & 82.7 & 24.2 & 67.5 & 2.41 & 27.3 & 11.2 & 61.5 & 6.1 \\
+full & SFT + candidates & open-world, weighted & 0.2 & 86.7 & 12.0 & 69.9 & 2.64 & 20.3 & 10.3 & 69.4 & 3.2 \\
+photo1 & CanDx & seen-calibrated & 0.1 & 100.0 & -- & 65.6 & 4.73 & 0.0 & 0.0 & 100.0 & 0.0 \\
+photo1 & CanDx & open-world, subsample & 0.1 & 90.5 & 22.9 & 56.8 & 3.71 & 2.9 & 0.3 & 96.8 & 0.8 \\
+photo1 & CanDx & open-world, weighted & 0.1 & 97.7 & 1.3 & 63.6 & 4.98 & 0.0 & 0.0 & 100.0 & 0.0 \\
+photo1 & CanDx & seen-calibrated & 0.2 & 100.0 & -- & 65.6 & 4.73 & 0.0 & 0.0 & 100.0 & 0.0 \\
+photo1 & CanDx & open-world, subsample & 0.2 & 81.0 & 27.5 & 48.7 & 2.62 & 9.5 & 1.1 & 89.4 & 3.2 \\
+photo1 & CanDx & open-world, weighted & 0.2 & 85.7 & 12.1 & 52.1 & 2.87 & 4.7 & 0.5 & 94.8 & 1.0 \\
+photo1 & SFT + candidates & seen-calibrated & 0.1 & n/a & -- & n/a & n/a & n/a & n/a & n/a & n/a \\
+photo1 & SFT + candidates & open-world, subsample & 0.1 & n/a & n/a & n/a & n/a & n/a & n/a & n/a & n/a \\
+photo1 & SFT + candidates & open-world, weighted & 0.1 & n/a & n/a & n/a & n/a & n/a & n/a & n/a & n/a \\
+photo1 & SFT + candidates & seen-calibrated & 0.2 & n/a & -- & n/a & n/a & n/a & n/a & n/a & n/a \\
+photo1 & SFT + candidates & open-world, subsample & 0.2 & n/a & n/a & n/a & n/a & n/a & n/a & n/a & n/a \\
+photo1 & SFT + candidates & open-world, weighted & 0.2 & n/a & n/a & n/a & n/a & n/a & n/a & n/a & n/a \\
+\bottomrule
+\end{tabular}

@@ -1,114 +1,130 @@
-% Sentences are written to stay true whichever way the numbers go. After the analysis has run, re-read every
-% paragraph marked RESULT-DEPENDENT and state the direction and the conclusion explicitly.
+% Rewritten 2026-12-10 around the fold results (outputs/f14_partial). Full-setting runs (all categories, three seeds)
+% and some rho = 0 folds are still running; their macros print n/a or ?? until the final analysis.
+% Evidence labels: \lvPre = pre-registered, \lvAdd = Addendum A (before results), \lvPost = post hoc.
 
 \begin{table*}[t]
 \centering
-\caption{Image-level diagnosis accuracy (\%) on the canonical question. Novel = photos of held-out categories
-(five folds pooled, each image novel once); memories: full (all other photos of the new category stored), one photo,
-seen (no photo of the new category). Seen images = test images of seen categories, seen memory. Last column: full
-setting (all categories in training), test images, mean of three seeds.}
+\caption{Image-level diagnosis accuracy (\%) on the canonical question (\lvPre). Novel = photos of categories the
+fold model never trained on (five folds pooled, each image novel once, $n=\nNovelImages$); memories: full (the
+experts' other photos of the new category stored), one photo, seen (no photo of the new category). Seen images = test
+images of seen categories ($n=\nSeenImages$ over folds), seen memory. Last column: full setting, test images, mean of
+seeds. CanDx ($\rho=0$) is available for part of the folds only (\nRename{} novel images).}
 \label{tab:diagnosis}
 \resizebox{0.85\textwidth}{!}{\input{generated/tab_diagnosis.tex}}
 \end{table*}
 
-\subsection{Candidate recall}
-With the full memory, the true category is the top memory candidate for \recTopOneNov\% of novel images and is
-among the five candidates for \recTopFiveNov\% (seen test images: \recTopOneSeen\% and \recTopFiveSeen\%). Recall
-at five is the ceiling for any method that only picks from the list (last row of Table~\ref{tab:diagnosis}).
-CanDx can still answer outside the list, but a new disease is only reachable through it.
+\subsection{Naming diseases absent from training}
+\textbf{Primary endpoint (\lvPre).} With the experts' other photos stored, CanDx names the disease correctly for
+\dxNovCanDx\% of novel photos, and SFT with raw cases for \dxNovSFTraw\% (Table~\ref{tab:diagnosis}). The
+difference is \dPrimary\ points (\pval{\pPrimary}, paired bootstrap over \nNovelImages{} images); the primary
+endpoint is met. Without context SFT reaches \dxNovSFT\%; these hits come from names that share words with seen
+categories. Giving the plain SFT student the same candidate list at test time does not help (\dxNovSFTcand\%;
+CanDx minus this baseline \dCand\ points, \pval{\pCand}). The model must be trained with candidate lists to use them.
 
-\subsection{Primary endpoint: photos of new diseases}
-% RESULT-DEPENDENT
-With all other photos of the new category stored, CanDx reaches \dxNovCanDx\% diagnosis accuracy on novel images,
-and SFT with raw cases reaches \dxNovSFTraw\% (Table~\ref{tab:diagnosis}). The pre-registered difference is
-\dPrimary\ points (\pval{\pPrimary}, \nNovelImages{} images, paired bootstrap). Without any context, SFT reaches
-\dxNovSFT\%; it cannot know the names of held-out categories, so its correct answers come from names that share
-words with seen categories. On the test images of held-out categories, a student retrained on all categories
-reaches \dxNovRetrained\%, and CanDx, without retraining, reaches \dxNovCanDxTest\%.
-
-\subsection{Does renaming matter?}
-% RESULT-DEPENDENT. If dRename is not significant, say: the gain comes from the candidate list, not from renaming.
-CanDx without renaming ($\rho=0$) reaches \dxNovCanDxZero\% on novel images. Renaming changes accuracy by
-\dRename\ points (\pval{\pRename}). This comparison decides whether the renaming recipe is a contribution of its
-own or whether training with the candidate list alone explains the result. Both students see the same lists; they
-differ only in whether the true name is sometimes replaced during training.
-
-\subsection{Is training needed?}
-Two training-free uses of the same memory are strong baselines. The memory's top-1 name, with no VLM, is correct
-for \dxNovTop\% of novel images, and SFT given the candidate context at test time for \dxNovSFTcand\%. CanDx differs
-from them by \dTop\ points (\pval{\pTop}) and \dCand\ points (\pval{\pCand}). On seen images the top-1 name reaches
-\dxSeenTop\% and CanDx \dxSeenCanDx\%. These comparisons show how much of the accuracy comes from the memory
-itself and how much from teaching the student to use it.
-
-\subsection{How many expert photos are needed?}
-% RESULT-DEPENDENT
-With one stored photo of the new category, SFT with raw cases reaches \dxPhotoSFTraw\%, the top-1 name
-\dxPhotoTop\% and CanDx \dxPhotoCanDx\%. With no photo of the new category (seen memory), the right name cannot be
-in the list; SFT with raw cases reaches \dxNovSeenSFT\% and CanDx \dxNovSeenCanDx\%. Fig.~\ref{fig:memory} shows
-accuracy as the memory grows from no photo to all photos.
+\textbf{Fewer expert photos (\lvPre).} With one stored photo per new disease, CanDx reaches \dxPhotoCanDx\%, against
+\dxPhotoSFTraw\% with raw cases (\pval{\dxPhotoP}). With no photo of the new disease the right name cannot be listed,
+and all methods stay near the no-context level (SFT with raw cases \dxNovSeenSFT\%, CanDx \dxNovSeenCanDx\%;
+Fig.~\ref{fig:memory}). The true category is among the five candidates for \recTopFiveNov\% of novel photos with the
+full memory (top-1: \recTopOneNov\%), which bounds any method that picks from the list.
 
 \begin{figure}[t]
 \centering
-\figinput{generated/fig_memory.pdf}{0.95\columnwidth}{fig\_memory.pdf (written by the analysis)}
-\caption{Diagnosis accuracy on novel images as the expert stores no photo, one photo or all other photos of the new
-category (five folds pooled). Dotted line: SFT without context.}
+\figinput{generated/fig_memory.pdf}{0.8\columnwidth}{fig\_memory.pdf (written by the analysis)}
+\caption{Diagnosis accuracy on novel photos as the expert stores no photo, one photo or all other photos of the new
+disease (five folds pooled; \lvPre). Dotted line: SFT without context.}
 \label{fig:memory}
 \end{figure}
 
-\subsection{Seen categories}
-On test images of seen categories, SFT reaches \dxSeenSFT\% without context and \dxSeenSFTraw\% with raw cases,
-and CanDx reaches \dxSeenCanDx\%. The pre-registered non-inferiority margin is $-3$ points. The difference to SFT is
-\dSeen\ points (\pval{\pSeen}; 95\% interval \ciSeen); non-inferiority holds if the interval lies above $-3$. In
-the full setting, with all categories in training, SFT reaches \dxFullSFT\%, the top-1 name \dxFullTop\% and CanDx
-\dxFullCanDx\% (mean of three seeds).
+\subsection{The memory names better than the model}
+\textbf{Memory top-1 (\lvPre).} The category of the single most similar stored photo, without any VLM, is correct for
+\dxNovTop\% of novel photos. CanDx is \dTop\ points below it (\pval{\pTop}); on seen photos the gap is similar
+(\dxSeenCanDx\% vs \dxSeenTop\%).
 
-\subsection{VQA-Bench questions}
+\textbf{Re-ranking the candidates (\lvPost).} Constraining the student to choose the candidate it finds most likely
+gives \rrStudent\%, no better than its free answer. A learned re-ranker that combines the memory similarities with the
+student's scores, cross-fitted over folds, gives \rrLearned\%, the same as the memory top-1 (\rrTop\%,
+\pval{\pLearnedTop}; seen photos \rrLearnedSeen\%). For naming, the student's scores add nothing to the memory.
+
+\subsection{Renaming did not help}
+\textbf{Ablation (\lvPre).} On the folds where both students exist, renaming with invented names ($\rho=0.5$ vs
+$\rho=0$) changes novel-photo accuracy by \dRename\ points (\pval{\pRename}, \nRename{} images) and seen-photo
+accuracy by \dRenameSeen\ points (\pval{\pRenameSeen}). On VQA-Bench questions about novel categories, open F1 is
+\vqaNovOpenCanDxSub{} with renaming and \vqaNovOpenCanDxZero{} without (\pval{\pVqaRename}). On current evidence, training with
+candidate lists, not renaming, accounts for the gains above.
+% RESULT-DEPENDENT: final verdict when all rho = 0 folds are done.
+
+\subsection{Seen categories}
+\textbf{Non-inferiority (\lvPre).} On test photos of seen categories CanDx reaches \dxSeenCanDx\%, SFT
+\dxSeenSFT\% without context and \dxSeenSFTraw\% with raw cases. The difference to SFT is \dSeen\ points (95\%
+interval \ciSeen, \pval{\pSeen}), so the pre-registered non-inferiority margin of $-3$ points is met, and CanDx is in
+fact more accurate on seen diseases too.
+
+\subsection{Answering questions about new diseases}
 \begin{table}[t]
 \centering
-\caption{Official VQA-Bench scores (closed accuracy, open token F1). First two columns: full setting, 429 test
-questions, mean $\pm$ s.d.\ over seeds. Other columns: fold students, test questions about novel or seen
+\caption{Official VQA-Bench scores (closed accuracy, open token F1; \lvPre). First two columns: full setting, 429
+test questions, mean $\pm$ s.d.\ over seeds. Other columns: fold students on test questions about novel or seen
 categories, full memory.}
 \label{tab:vqa}
 \resizebox{\columnwidth}{!}{\input{generated/tab_vqa.tex}}
 \end{table}
-The candidate context is built for diagnosis, but the student also answers every other VQA-Bench question with it
-(Table~\ref{tab:vqa}). In the full setting, SFT scores \vqaClosedSFT\% closed accuracy and \vqaOpenSFT{} open F1,
-SFT with raw cases \vqaClosedSFTraw\% and \vqaOpenSFTraw, and CanDx \vqaClosedCanDx\% and \vqaOpenCanDx{}
-(CanDx vs SFT: \pval{\pVqaClosed} closed, \pval{\pVqaOpen} open). On test questions about held-out categories, open
-F1 is \vqaNovOpenSFT{} for SFT, \vqaNovOpenSFTraw{} with raw cases and \vqaNovOpenCanDx{} for CanDx; closed accuracy
-is \vqaNovClosedSFT\% and \vqaNovClosedCanDx\%.
+\textbf{All question types (\lvPre).} Most VQA-Bench questions ask about symptoms, causes and control, not the name.
+On test questions about novel categories, open F1 is \vqaNovOpenSFT{} for SFT, \vqaNovOpenSFTraw{} with raw cases,
+\vqaNovOpenSFTcand{} with the untrained candidate list and \vqaNovOpenCanDx{} for CanDx (\pval{\pVqaNovOpen} against
+raw cases; Table~\ref{tab:vqa}). This is close to CanDx's open F1 on seen categories (\vqaSeenOpenCanDx{}; SFT
+\vqaSeenOpenSFT). A student retrained with the held-out categories reaches \vqaNovOpenRetrained{} (CanDx minus
+retrained: \dRetrained\ points, \pval{\pRetrained}). Closed accuracy changes little (\vqaNovClosedSFT\% for SFT,
+\vqaNovClosedCanDx\% for CanDx).
+
+\textbf{The memory names, the model explains (\lvPost).} On identification questions about novel categories, the
+memory's top-1 name scores \vqaNovIdTop{} F1 and CanDx \vqaNovIdCanDx{} (SFT with raw cases \vqaNovIdSFTraw). On all
+other questions CanDx scores \vqaNovOtherCanDx{} (raw cases \vqaNovOtherSFTraw). Answering identification questions
+with the memory's name and all others with CanDx gives open F1 \vqaNovOpenHybrid{} (\pval{\pHybrid} vs CanDx).
 
 \subsection{Conformal differential}
 \begin{table*}[t]
 \centering
-\caption{Conformal differential with the full memory (folds pooled). Coverage on seen images is guaranteed under
-exchangeability (mean over 1,000 random calibration/evaluation splits; Viol.\ = share of splits below
-$1-\alpha-0.05$). Coverage on novel images is measured, not guaranteed. Actions and wrong direct answers: calibrated
-on validation images, evaluated on all seen and novel images. All values in \% except set sizes.}
+\caption{Conformal differential on novel photos, full memory, folds pooled. Coverage = share of test photos whose set
+contains the true label (\textsc{none} included where used); Viol.\ = share of splits with coverage below
+$1-\alpha-0.05$; Truth = sets with a real correct name. Open-world rows: one random photo per calibration category,
+mean over folds $\times$ 1,000 category splits; coverage holds on average over new categories, not per disease.
+Pre-registered rows: calibrated on seen categories; coverage on novel photos is measured, not guaranteed; actions
+over all evaluation photos. All values in \% except set size.}
 \label{tab:differential}
-\resizebox{\textwidth}{!}{\input{generated/tab_differential.tex}}
+\small
+\begin{tabular}{lllcrrrrrrrr}
+\toprule
+Level & Calibration & Scores & $\alpha$ & Cov. & Viol. & Truth & Size & Answer & Diff. & Escalate & Wrong \\
+\midrule
+\lvPre & seen categories & student & 0.1 & \covNovel & -- & \truthNovel & \setNovel & \shareAnswer & \shareDiff & \shareEsc & \harmAnswer \\
+\lvPre & seen categories & student & 0.2 & \covNovelB & -- & \truthNovelB & \setNovelB & \shareAnswerB & \shareDiffB & \shareEscB & \harmAnswerB \\
+\lvAdd & held-out categories & student + \textsc{none} & 0.1 & \owCov & \owViol & \owTruth & \owSet & \owAnswer & \owDiff & \owEsc & \owHarm \\
+\lvAdd & held-out categories & student + \textsc{none} & 0.2 & \owCovB & \owViolB & \owTruthB & \owSetB & \owAnswerB & \owDiffB & \owEscB & \owHarmB \\
+\lvPost & held-out categories & learned + \textsc{none} & 0.1 & \lbCovA & \lbViolA & \lbTruthA & \lbSetA & \lbAnswerA & \lbDiffA & \lbEscA & \lbHarmA \\
+\lvPost & held-out categories & learned + \textsc{none} & 0.2 & \lbCov & \lbViol & \lbTruth & \lbSet & \lbAnswer & \lbDiff & \lbEsc & \lbHarm \\
+\bottomrule
+\end{tabular}
 \end{table*}
-% RESULT-DEPENDENT
-At $\alpha=0.1$ the CanDx sets cover \covSeen\% of seen images (target 90\%), and \covViol\% of the random splits
-fall below 85\% (Table~\ref{tab:differential}); at $\alpha=0.2$ coverage is \covSeenB\% (target 80\%). The mean
-set size is \setSeen{} names. On novel images, calibrated on seen images only, coverage is \covNovel\% at
-$\alpha=0.1$ and \covNovelB\% at $\alpha=0.2$, with \setNovel{} names on average. This is the measured price of the
-broken exchangeability. Deployed with the validation images as calibration, the policy answers directly for
-\shareAnswer\% of photos, returns a differential for \shareDiff\% and escalates \shareEsc\%; wrong direct answers
-occur for \harmAnswer\% of all photos. A pool of ten SFT samples covers \covSampling\% of novel images with
-\setSampling{} names, and the memory candidates scored by similarity alone cover \covMemory\% with \setMemory{}
-names. Fig.~\ref{fig:coverage} shows coverage over a range of $\alpha$.
+\textbf{Seen-category calibration (\lvPre).} The pre-registered differential escalates every photo
+(Table~\ref{tab:differential}). The true category is outside the pool for more than 10\% of calibration photos, so at
+$\alpha=0.1$ the threshold is infinite and every set is the whole pool. At $\alpha=0.2$ the student's probabilities
+over the pool are nearly flat, and sets still hold \setNovelB{} names. Coverage holds on seen photos (\covSeen\% at
+$\alpha=0.1$, \covSeenB\% at $\alpha=0.2$), but only trivially. Pools of ten SFT samples (\setSampling{} names) and
+of memory candidates scored by similarity (\setMemory{} names) escalate every photo as well.
 
-\begin{figure}[t]
-\centering
-\figinput{generated/fig_coverage.pdf}{0.95\columnwidth}{fig\_coverage.pdf (written by the analysis)}
-\caption{Empirical coverage against the target miscoverage $\alpha$, full memory. Solid: seen images (guaranteed);
-dashed: novel images (measured). Dotted: the target $1-\alpha$.}
-\label{fig:coverage}
-\end{figure}
+\textbf{Open-world calibration (\lvAdd).} Calibrating on held-out categories with the \textsc{none} option gives
+\owCov\% coverage on new-disease photos at $\alpha=0.1$ and \owCovB\% at $\alpha=0.2$, at or near the target on
+average. Individual splits vary: with about ten categories per calibration half, \owViol\% of splits fall below
+85\% at $\alpha=0.1$. The sets remain large, and \owEsc\% of photos are escalated at $\alpha=0.1$ (\owEscB\% at
+$\alpha=0.2$).
+
+\textbf{Learned scores (\lvPost).} With the cross-fitted scorer inside the open-world procedure, sets shrink to
+\lbSet{} names at $\alpha=0.2$ with coverage \lbCov\%. The policy answers \lbAnswer\% of new-disease photos
+directly, returns a differential for \lbDiff\% and escalates \lbEsc\%; \lbHarm\% of all photos receive a wrong direct
+answer. At $\alpha=0.1$ coverage is \lbCovA\% and \lbEscA\% are escalated. With seen-category calibration the learned
+scores still escalate \lsEsc\%.
 
 \subsection{Cost}
-On a CPU with four threads, one answer takes \cpuPlain\,s without context and \cpuCandx\,s with the candidate
-context. In our earlier measurement on the same machine, the DINOv2-L encoder added 0.73\,s per photo and a search
-over 2,000 stored photos 0.09\,ms. The memory therefore adds little to the cost of the answer itself.
-% RESULT-DEPENDENT: check the last sentence against cpuPlain/cpuCandx.
+\textbf{CPU time (\lvPre).} On a CPU with four threads, one answer takes \cpuPlain\,s without context and \cpuCandx\,s
+with the candidate context. In our earlier measurement on the same machine, the DINOv2-L encoder added 0.73\,s per
+photo and a search over 2,000 stored photos 0.09\,ms.

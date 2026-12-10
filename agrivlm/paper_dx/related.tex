@@ -24,8 +24,9 @@ singleton~\cite{ren2023knowno}. Related work calibrates sampled generations, fac
 of retrieval-augmented generation~\cite{quach2024clm,mohri2024conformal,yadkori2024abstention,kang2024crag}. For
 VLMs, conformal sets have mainly measured uncertainty on fixed multiple-choice
 options~\cite{kostumov2024uncertainty,azad2025maybe}; CALCoDe adds deferral for medical VLMs~\cite{akhtar2026calcode}.
-Our candidates come from an editable image memory, so we also measure coverage on categories added after
-calibration.
+When whole groups, such as tasks or patients, differ, calibrating on other groups restores coverage for a new
+group on average~\cite{fisch2021fewshotcp,dunn2023twolayer}; we apply this to disease categories.
+Our candidates come from an editable image memory, so coverage must also hold for categories added after training.
 
 \textbf{Agricultural VLMs.} Agri-LLaVA, AgroGPT, AgriCLIP, CDDM, AgMMU, PlantExpertVQA, LLMI-CDP and
 Farm-LightSeek train or test models on fixed label

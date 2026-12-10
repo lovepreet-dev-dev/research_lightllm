@@ -1,15 +1,15 @@
-% PLACEHOLDER (same columns as future/14_candx/analysis.py writes); replaced by outputs/f14/tab_diagnosis.tex
+% image-level diagnosis accuracy (%); folds pooled; last column = full setting, mean of seeds
 \begin{tabular}{lrrrrr}
 \toprule
 Method & Novel, full mem. & Novel, one photo & Novel, seen mem. & Seen images & All categories \\
 \midrule
-SFT & \dxNovSFT & ?? & ?? & \dxSeenSFT & \dxFullSFT \\
-SFT + raw cases & \dxNovSFTraw & \dxPhotoSFTraw & \dxNovSeenSFT & \dxSeenSFTraw & ?? \\
-SFT + candidates & \dxNovSFTcand & ?? & ?? & ?? & ?? \\
-Memory top-1 & \dxNovTop & \dxPhotoTop & ?? & \dxSeenTop & \dxFullTop \\
-CanDx ($\rho=0$) & \dxNovCanDxZero & ?? & ?? & ?? & ?? \\
-CanDx ($\rho=0.5$) & \dxNovCanDx & \dxPhotoCanDx & \dxNovSeenCanDx & \dxSeenCanDx & \dxFullCanDx \\
+SFT & 9.3 & 9.3 & 9.3 & 30.4 & n/a \\
+SFT + raw cases & 16.4 & 12.0 & 10.2 & 34.8 & n/a \\
+SFT + candidates & 15.4 & 10.2 & 8.1 & 27.6 & n/a \\
+Memory top-1 & 52.5 & 38.0 & 13.9 & 58.8 & 55.7 \\
+CanDx ($\rho=0$) & 29.6 & 19.7 & 7.4 & 57.2 & n/a \\
+CanDx ($\rho=0.5$) & 36.1 & 21.2 & 10.0 & 45.4 & n/a \\
 \midrule
-True category in the 5 candidates & \recTopFiveNov & ?? & ?? & \recTopFiveSeen & ?? \\
+True category in the 5 candidates & 77.4 & 60.2 & 0.0 & 82.7 & 82.5 \\
 \bottomrule
 \end{tabular}

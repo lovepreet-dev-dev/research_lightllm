@@ -28,7 +28,8 @@ tower, Qwen2.5-0.5B language model). It is fine-tuned on the VQA-Bench training 
 model; vision tower frozen) for five epochs with AdamW, learning rate $2\times10^{-5}$ and effective batch 16, a
 recipe chosen earlier on the validation split. All models decode greedily after the instruction ``Answer the
 question using a single word or phrase.'' We train SFT (no context), CanDx ($\rho=0.5$) and CanDx without renaming
-($\rho=0$). The full setting uses three seeds for SFT and CanDx and one for the ablation; each fold uses seed 0.
+($\rho=0$). Each fold uses seed 0; the full setting uses three seeds for SFT and CanDx. At the time of writing the
+$\rho=0$ students exist for part of the folds (\nRename{} novel images); comparisons with them use those folds only.
 
 \textbf{Baselines.} (i) SFT without context; (ii) SFT with raw cases, the five nearest photos' closest turns
 without a candidate list, which was the best memory method of our earlier study; (iii) SFT with the candidate
@@ -41,17 +42,19 @@ modelling~\cite{quach2024clm}), and the memory candidates scored by a softmax of
 
 \textbf{Statistics.} Differences in accuracy are tested with a two-sided paired bootstrap over images (10,000
 resamples), folds pooled. VQA-Bench scores use the official scorer (closed accuracy, open token F1), averaged
-over seeds per question before the paired test. Conformal validity is checked on the seen pool (calibration and
-seen test images) of each fold, split at random into calibration and evaluation halves 1,000 times. We report
-mean coverage and the share of splits whose coverage falls below $1-\alpha-0.05$. Coverage on novel images uses
-the whole seen pool for calibration. Action shares use the validation images for calibration and all seen and
-novel images for evaluation. We use $\alpha\in\{0.1,0.2\}$.
+over seeds per question before the paired test. For the conformal step we use $\alpha\in\{0.1,0.2\}$ and
+1,000 random splits. The seen-calibrated version is checked on random halves of the seen pool and applied to novel
+images; the open-world version splits the held-out categories of each fold. We report mean coverage, the share of
+splits whose coverage falls below $1-\alpha-0.05$, set size, the share of sets that contain a real correct name, the
+action shares and wrong direct answers.
 
-\textbf{Pre-registered endpoints.} The protocol was fixed on 2026-12-10, before any result of this design. The
-primary endpoint is novel-image diagnosis accuracy with the full memory, CanDx versus SFT with raw cases, folds
-pooled. Secondary endpoints are: (a) CanDx with $\rho=0.5$ versus $\rho=0$ on novel images; (b) CanDx versus
-the memory top-1 name and versus SFT with the candidate context, on novel and seen images; (c) the one-photo memory;
-(d) seen-image accuracy, as non-inferiority with a margin of $-3$ points; (e) VQA-Bench closed accuracy and open
-F1, full setting (three seeds) and novel-category test questions in the folds; (f) the conformal differential:
-coverage on seen images (validity), coverage on novel images (shift), set size and action shares against the
-sampling and memory-only pools; (g) CPU cost. All endpoints are reported.
+\textbf{Evidence levels.} Every result carries one of three labels. \lvPre: pre-registered on 2026-12-10, before
+any result of this design. The primary endpoint is novel-image diagnosis accuracy with the full memory, CanDx versus
+SFT with raw cases, folds pooled. Secondary endpoints are: (a) CanDx with $\rho=0.5$ versus $\rho=0$; (b) CanDx
+versus the memory top-1 name and versus SFT with the candidate context; (c) the one-photo memory; (d) seen-image
+accuracy, as non-inferiority with a margin of $-3$ points; (e) VQA-Bench closed accuracy and open F1; (f) the
+seen-calibrated conformal differential; (g) CPU cost. \lvAdd: the open-world differential of
+Section~\ref{sec:conformal}, specified after the fold models were trained but before any CanDx result was read;
+its endpoint is coverage on new-disease photos and the escalation share. \lvPost: analyses chosen after reading the
+fold results, namely re-ranking the candidates, the learned conformal scores and a hybrid answer
+(Section~\ref{sec:results}). They are exploratory and need confirmation on new data.

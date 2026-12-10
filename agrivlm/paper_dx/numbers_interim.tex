@@ -1,0 +1,54 @@
+% Interim values for macros the paper needs that outputs/f14/numbers.tex does not (yet) write.
+% All \providecommand: a definition in generated/numbers.tex always wins. Values copied by hand on 2026-12-10 from
+% outputs/f14_partial (tab_vqa, tab_differential, tab_openworld, tab_rerank, summary.json; analysis of 17:23).
+% TODO (analysis agent): write these into numbers.tex and delete this file's entries.
+% --- "Paper extras" announced by the lead (names fixed); ?? = not computed yet
+\providecommand{\vqaNovOpenSFTcand}{30.3}
+\providecommand{\vqaNovClosedSFTcand}{85.4}
+\providecommand{\vqaNovOpenCanDxZero}{36.7}   % rho = 0 folds only
+\providecommand{\vqaNovOpenCanDxSub}{??}      % CanDx on the same folds as rho = 0
+\providecommand{\pVqaRename}{??}
+\providecommand{\vqaNovOpenRetrained}{??}
+\providecommand{\vqaNovClosedRetrained}{??}
+\providecommand{\dRetrained}{??}
+\providecommand{\pRetrained}{??}
+\providecommand{\vqaNovIdSFTraw}{??}
+\providecommand{\vqaNovIdCanDx}{??}
+\providecommand{\vqaNovIdTop}{??}
+\providecommand{\vqaNovOtherSFTraw}{??}
+\providecommand{\vqaNovOtherCanDx}{??}
+\providecommand{\vqaNovOpenHybrid}{??}
+\providecommand{\pHybrid}{??}
+% --- not in MACROS.md; requested from the analysis
+\providecommand{\pVqaNovOpen}{<0.001}        % novel-category open F1, CanDx vs SFT + raw cases (summary.json)
+\providecommand{\pVqaNovOpenSFT}{<0.001}     % novel-category open F1, CanDx vs SFT
+\providecommand{\pVqaNovClosed}{0.095}       % novel-category closed acc., CanDx vs SFT + raw cases
+\providecommand{\vqaSeenOpenSFT}{40.1}
+\providecommand{\vqaSeenOpenCanDx}{43.3}
+\providecommand{\vqaSeenClosedSFT}{86.7}
+\providecommand{\vqaSeenClosedCanDx}{87.1}
+\providecommand{\nRename}{203}               % novel images in folds where the rho = 0 model exists
+\providecommand{\dRenameSeen}{-10.5}         % seen images, seen memory: rho 0.5 minus rho 0
+\providecommand{\pRenameSeen}{0.007}
+\providecommand{\dxPhotoP}{<0.001}           % photo1: CanDx vs SFT + raw cases
+\providecommand{\pLearnedFree}{<0.001}       % learned re-ranker vs CanDx free text, novel
+% --- conformal table cells (alpha 0.2 for pre-registered / Addendum A; alpha 0.1 for the post-hoc rows)
+\providecommand{\setNovelB}{4.58}
+\providecommand{\shareAnswerB}{0.0}
+\providecommand{\shareDiffB}{0.0}
+\providecommand{\shareEscB}{100.0}
+\providecommand{\harmAnswerB}{0.0}
+\providecommand{\owViolB}{23.4}
+\providecommand{\owTruthB}{64.9}
+\providecommand{\owSetB}{4.23}
+\providecommand{\owAnswerB}{1.5}
+\providecommand{\owDiffB}{13.4}
+\providecommand{\owEscB}{85.1}
+\providecommand{\owHarmB}{1.0}
+\providecommand{\lbViolA}{19.4}
+\providecommand{\lbTruthA}{73.4}
+\providecommand{\lbSetA}{3.50}
+\providecommand{\lbAnswerA}{10.5}
+\providecommand{\lbDiffA}{6.2}
+\providecommand{\lbHarmA}{1.7}
+\providecommand{\lbViol}{23.8}

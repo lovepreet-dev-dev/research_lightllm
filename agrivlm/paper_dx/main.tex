@@ -4,11 +4,10 @@
 % Fill: cp ../outputs/f14/numbers.tex ../outputs/f14/tab_*.tex ../outputs/f14/fig_*.pdf generated/
 % Build: tectonic -X compile main.tex   (double-blind build: submission.tex)
 %
-% Title options (picked the first):
-%  1. Choosing from Candidates: Adding New Plant Diseases to a 1B Vision--Language Model without Retraining
-%  2. Candidate-Grounded Diagnosis with a Sub-1B Vision--Language Model: New Plant Diseases from a Photo
-%     Memory, with Conformal Differentials
-%  3. Name It from Memory: Teaching a 0.9B Agricultural VLM to Pick Diagnoses from Retrieved Candidates
+% Title options (picked the first; rewritten 2026-12-10 after the fold results):
+%  1. Adding New Plant Diseases to a 1B Vision--Language Model by Storing Photos
+%  2. The Memory Names, the Model Explains: New Plant Diseases for a 1B Vision--Language Model without Retraining
+%  3. Candidate Names from a Photo Memory Let a 1B Agricultural VLM Answer Questions about Unseen Diseases
 \documentclass[conference]{IEEEtran}
 \IEEEoverridecommandlockouts
 \usepackage{amsmath,amssymb}
@@ -25,8 +24,12 @@
 \usepackage{algpseudocode}
 
 \input{generated/numbers.tex}
-% Values the paper needs that are not (yet) in MACROS.md. TODO: ask the analysis to write them.
+\input{numbers_interim.tex}   % interim values not yet written by the analysis (all \providecommand)
 \providecommand{\ciSeen}{[??, ??]}   % 95% bootstrap interval of \dSeen (non-inferiority, margin -3)
+% Labels for the three levels of evidence (setup, "Evidence levels").
+\newcommand{\lvPre}{\textsc{pre}}     % pre-registered (fixed before any result)
+\newcommand{\lvAdd}{\textsc{add-a}}   % Addendum A (specified after training, before any CanDx result was read)
+\newcommand{\lvPost}{\textsc{post}}   % post hoc (after reading the fold results; exploratory)
 \providecommand{\anonymous}{0}   % 1 = double-blind submission build (see submission.tex)
 \newcommand{\eg}{e.g.,\ }
 \newcommand{\ie}{i.e.,\ }
@@ -40,7 +43,7 @@
 
 \begin{document}
 
-\title{Choosing from Candidates: Adding New Plant Diseases to a 1B Vision--Language Model without Retraining}
+\title{Adding New Plant Diseases to a 1B Vision--Language Model by Storing Photos}
 
 \ifnum\anonymous=1
 \author{\IEEEauthorblockN{Anonymous Authors}\IEEEauthorblockA{Paper under double-blind review}}
@@ -60,19 +63,18 @@ Jalandhar, India}}
 \maketitle
 
 \begin{abstract}
-Small vision--language models (VLMs) fit on farm devices, but they misname many pests and diseases, and
-they cannot name a disease that was absent from their training data. Retraining for every new disease is
-costly. We give a 0.9B student, with every photo, the names of the five categories whose stored photos are
-most similar under a frozen image encoder. An expert extends this memory by storing labelled photos. CanDx
-trains the student to choose from the list: when the true category is listed, its name is replaced, with
-probability 0.5, by a fresh invented name, so the answer can only come from the list. A split-conformal step
-turns the student's scores over the candidates into a direct answer, a short differential or a referral to an
-expert. Its coverage is guaranteed for seen categories and measured for new ones. On Agri-LLaVA VQA-Bench, with
-five held-out category folds and pre-registered endpoints, CanDx reaches \dxNovCanDx\% diagnosis accuracy on
-photos of held-out diseases. The student with raw retrieved cases reaches \dxNovSFTraw\% (difference
-\dPrimary\ points, \pval{\pPrimary}). Renaming changes accuracy by \dRename\ points. At $\alpha=0.1$ the
-differential covers \covSeen\% of seen-category photos and \covNovel\% of new-disease photos. We report all
-results, including negative ones.
+Small vision--language models (VLMs) fit on farm devices, but they cannot name a disease that was absent from their
+training data, and retraining for each new disease is costly. We give a 0.9B student, with every photo, the names of
+the five categories whose stored photos are most similar under a frozen image encoder. An expert adds a disease by
+storing labelled photos. On Agri-LLaVA VQA-Bench with five held-out category folds and pre-registered endpoints, the
+student trained with these candidate lists (CanDx) names diseases it never trained on in \dxNovCanDx\% of
+\nNovelImages{} photos. With raw retrieved cases it does so in \dxNovSFTraw\% (\pval{\pPrimary}).
+On all questions about these diseases, open-answer F1 rises from \vqaNovOpenSFT{} to \vqaNovOpenCanDx{}, close
+to the \vqaSeenOpenCanDx{} reached on trained diseases. Three findings limit the claims. The memory's top-1 name alone
+is right for \dxNovTop\% of the photos, so the memory should name and the model should explain. Training with invented
+names, meant to teach selection, did not help. The pre-registered conformal differential escalated every photo. Calibrated on
+held-out categories (specified before results), it meets its coverage on average but escalates \owEsc\%. With
+post-hoc learned scores, at $\alpha=0.2$ it answers \lbAnswer\%, lists \lbDiff\% and escalates \lbEsc\%.
 \end{abstract}
 
 \begin{IEEEkeywords}

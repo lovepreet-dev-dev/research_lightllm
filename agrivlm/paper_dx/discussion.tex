@@ -1,45 +1,45 @@
-% RESULT-DEPENDENT: the first paragraph must be rewritten once the endpoints are known.
-\textbf{What the design tests.} CanDx changes where the name comes from. Without candidates a small student must
-recall a name from its weights, which fails for any disease absent from training and often for rare seen ones.
-With candidates it must match the photo to one of a few names. The primary comparison (CanDx versus SFT with raw
-cases, \dPrimary\ points) measures whether supplying names beats supplying cases. The renaming ablation
-(\dRename\ points) measures whether teaching the student to prefer the list adds to that. The training-free
-baselines (memory top-1 and SFT with the list) measure how much of the accuracy the frozen memory provides on its
-own. Each outcome is informative. If the memory's top-1 name is as good as CanDx, a deployed system could skip the
-VLM for diagnosis and keep it for the other questions. If CanDx with $\rho=0$ equals $\rho=0.5$, the list alone
-is enough and renaming should not be claimed.
+\textbf{The memory names, the model explains.} The pre-registered comparison shows that candidate names help a 0.9B
+student far more than raw cases: once an expert stores photos of a new disease, the student names it more often and
+answers the other questions about it at close to its quality on trained diseases. The same data show where the
+names come from. The frozen memory's top-1 name is right more often than the student's answer, and neither the
+student's own choice among the candidates nor a learned re-ranker improves on it. This agrees with the finding that
+generative VLMs classify worse than the features they are built on~\cite{zhang2024whyvlm} and with MACE, where
+retrieved labels gave most of the gain~\cite{roy2026mace}. A deployed system should therefore take the name from the
+memory and use the trained student for symptoms, causes and control, which it answers well when the right name is in
+its context. The post-hoc hybrid follows this design; it needs confirmation on new data.
 
-\textbf{Retrieval is the ceiling.} No list-based method can exceed the candidate recall (\recTopFiveNov\% at five
-candidates on novel images). VQA-Bench stores only 3.8 training photos per category, and in our earlier diagnosis
-the best single encoder placed a same-category photo first for 44\% of the training images (leave-one-out). Better
-encoders, more photos per category, or several views per query would raise this ceiling. The conformal step makes
-misses visible: when the true name is not in the pool, its score is infinite, so the set grows or the query is
-escalated rather than answered.
+\textbf{Renaming.} Replacing the true name with invented names was meant to force the student to read the list. On
+the folds analysed so far it did not improve naming of new diseases and lowered naming of seen ones. A likely reason
+is that the student already copies listed names when it is trained with lists; renaming then mainly removes useful
+name knowledge. Our earlier renaming of raw cases also failed. We report renaming as a negative ablation.
 
-\textbf{Bounded autonomy.} The conformal sets let the edge model answer alone only when one name is clearly
-supported, and pass the rest to a farmer's check or an expert. On seen categories the coverage guarantee holds
-under exchangeability, and the 1,000 random splits check it empirically. On new diseases no such guarantee exists:
-the calibration photos come from other categories, and the student scores names it was never trained on. A deployed
-system should therefore recalibrate once expert-labelled photos of the new disease are available.
+\textbf{What the conformal step can and cannot promise.} Calibrating on seen categories, as pre-registered, is
+the wrong reference for new diseases and, with flat student scores and frequent retrieval misses, escalates
+everything. Calibrating on held-out categories with a \textsc{none} option is valid on average over new categories,
+because categories are exchangeable; but with only about ten categories per calibration half, coverage varies
+between splits, and it is not guaranteed for any particular disease. Useful set sizes need scores that separate the
+candidates. The memory similarities do; the student's probabilities do not. Even then most photos are escalated,
+which is the honest answer when only 3.8 photos per category are stored and the right name is missing from the list
+for more than a fifth of the photos.
 
 \textbf{Limitations.} (i) The benchmark is small: 385 training and 97 test images, 3.8 training photos per category
-and only 38 identification test questions, which is why we evaluate one canonical question per image. Bootstrap
-intervals are correspondingly wide. (ii) We use one dataset; field photos with clutter, several symptoms or poor
-light may lower both retrieval and diagnosis. (iii) Expert photos are simulated by held-out training images of the
-same dataset, which are more similar to the queries than new photos from another region would be. (iv) The frozen
-DINOv2-L encoder adds 0.3B parameters and one forward pass to a 0.9B system. (v) Coverage is guaranteed only under
-exchangeability, \ie for seen categories; coverage on novel images is measured, not guaranteed. (vi) Diagnosis is
-scored by token F1 against gold names, which can accept a name that shares words with the right one and reject a
-correct synonym. (vii) Fold students use one seed; seed variation is measured only in the full setting.
+and only 38 identification test questions, which is why we evaluate one canonical question per image. (ii) We use one
+dataset; field photos with clutter, several symptoms or poor light may lower both retrieval and diagnosis. (iii)
+Expert photos are simulated by other photos of the same dataset, which resemble the queries more than new photos from
+another region would. (iv) The memory's top-1 name beats the VLM at naming, so the VLM's value lies in the other
+questions. (v) Renaming did not help. (vi) The open-world differential escalates most photos, and its coverage holds
+on average over categories, not per disease; the post-hoc learned scores were chosen after seeing the fold results.
+(vii) The frozen DINOv2-L encoder adds 0.3B parameters and one forward pass. (viii) Fold students use one seed;
+diagnosis is scored by token F1 against gold names, which can accept a name that shares words with the right one and
+reject a correct synonym.
 
 %======================================================================
 \section{Conclusion}
 %======================================================================
-% RESULT-DEPENDENT
-We studied how a 0.9B vision--language model can name a plant disease that was absent from its training data. A
-frozen-feature photo memory supplies the names of the five most similar categories, CanDx trains the student to
-choose among them with fresh invented names, and a split-conformal step decides between a direct answer, a short
-differential and an expert. On five held-out category folds of VQA-Bench with pre-registered endpoints, CanDx
-reaches \dxNovCanDx\% diagnosis accuracy on photos of new diseases, against \dxNovSFTraw\% with raw retrieved
-cases. Its conformal sets cover \covSeen\% of seen-category photos at $\alpha=0.1$ and \covNovel\% of new-disease
-photos. Code, predictions and the analysis script that produces every number will be released.
+A 0.9B vision--language model can answer questions about plant diseases it was never trained on once an expert
+stores a few labelled photos and the model is trained to read candidate names from a photo memory. On five held-out
+category folds of VQA-Bench, this raised naming accuracy from \dxNovSFTraw\% with raw cases to \dxNovCanDx\% and open
+F1 from \vqaNovOpenSFTraw{} to \vqaNovOpenCanDx{} (pre-registered). The memory alone names the disease better
+(\dxNovTop\%), renaming did not help, and an open-world conformal differential is valid on average but escalates most
+photos. The memory should name and the model should explain. Code, predictions and the analysis script that produces
+every number will be released.
