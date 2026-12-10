@@ -104,3 +104,15 @@ pooled.
 | `\lbCov`, `\lbSet`, `\lbAnswer`, `\lbDiff`, `\lbEsc`, `\lbHarm`, `\lbTruth` | Addendum-A open-world procedure (NONE option, one image per calibration category) with the learned scores, alpha = 0.2: coverage, set size, action shares, wrong direct answers, truth in set (%) |
 | `\lbCovA`, `\lbEscA` | the same at alpha = 0.1: coverage, escalation share |
 | `\lsCov`, `\lsEsc` | pre-registered seen-calibrated LAC sets (calibrated on cal images) with the learned scores, alpha = 0.2, measured on novel images: coverage, escalation share |
+
+## Paper extras — VQA-Bench, novel-category test questions (folds pooled; each test question is novel in one fold)
+Open F1 / closed accuracy (%). Identification = OPEN questions matching `agrivlm.cct.ID_RE`; other = remaining OPEN.
+| Macro | Meaning |
+|---|---|
+| `\vqaNovOpenSFTcand`, `\vqaNovClosedSFTcand` | SFT + candidate context (no CanDx training) |
+| `\vqaNovOpenRetrained`, `\vqaNovClosedRetrained` | `full`-setting SFT (no context, mean of seeds 0-2) on the same pooled questions |
+| `\dRetrained`, `\pRetrained` | open F1: folds CanDx (`full` memory) minus the retrained reference, paired per question |
+| `\vqaNovIdSFTraw`, `\vqaNovIdCanDx`, `\vqaNovIdTop` | identification questions: SFT + raw cases, CanDx, memory top-1 candidate name (open F1) |
+| `\vqaNovOtherSFTraw`, `\vqaNovOtherCanDx` | other open questions: SFT + raw cases, CanDx (open F1) |
+| `\vqaNovOpenHybrid`, `\pHybrid` | POST HOC: memory top-1 name on identification questions, CanDx elsewhere (open F1); paired p vs CanDx |
+| `\vqaNovOpenCanDxZero`, `\vqaNovOpenCanDxSub`, `\pVqaRename` | CanDx rho = 0 and CanDx on the questions where rho = 0 exists (open F1); paired p |

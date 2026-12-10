@@ -306,7 +306,7 @@ def section_b(D):
     B = {"full": {}, "folds": {}, "tests": {}, "n_id_questions": None, "name_in_context": None}
     if not (qf.exists() and af.exists()):
         note(f"B: VQA ground truth not found under {DATA}")
-        return B, None
+        return B, None, {}
     gt = load_vqa_bench(qf, af)
     closed = np.array([g["answer_type"] == "CLOSED" for g in gt])
     cats = np.array([g["category"] for g in gt])
@@ -400,7 +400,75 @@ def section_b(D):
         print(f"  test {k}: closed {t['closed_diff']:+.1f} p {fmt_p(t['closed_p'])}; open {t['open_diff']:+.1f} p {fmt_p(t['open_p'])}")
     if B["name_in_context"] is not None:
         print(f"  raw-case context names the category for {B['name_in_context']:.1f}% of novel-category test questions")
-    return B, gt
+    return B, gt, {"gt": gt, "closed": closed, "fold_scores": fold_scores, "allr": allr}
+
+
+def section_b2(D, B, ctx):
+    """Paper extras on the pooled novel-category test questions of the folds: retrained reference, question types,
+    memory top-1 on identification questions, POST HOC hybrid, and the rho = 0 comparison."""
+    print("\n== B2. VQA extras on novel-category test questions (folds pooled) ==")
+    X = {}
+    if not ctx:
+        note("B2: no VQA ground truth")
+        return X
+    gt, closed, fs, allr = ctx["gt"], ctx["closed"], ctx["fold_scores"], ctx["allr"]
+    is_id = np.array([g["answer_type"] == "OPEN" and bool(ID_RE.search(g["question"])) for g in gt])
+
+    def nov(lab):
+        if (lab, "novel") not in fs:
+            return None
+        keys, sc, _ = fs[(lab, "novel")]
+        return dict(zip(keys, sc))
+
+    def score_of(d, keys, mask):
+        sel = [k for k in keys if mask[k[1]]]
+        return 100 * float(np.mean([d[k] for k in sel])) if sel and d is not None else None
+
+    def pair(da, db, mask):
+        if da is None or db is None:
+            return None
+        keys = [k for k in da if k in db and mask[k[1]]]
+        if not keys:
+            return None
+        x, y = np.array([da[k] for k in keys]), np.array([db[k] for k in keys])
+        return {"n": len(keys), "a": 100 * float(x.mean()), "b": 100 * float(y.mean()),
+                "diff": 100 * float((x - y).mean()), "p": paired_p(x, y)}
+
+    cdx, raw, cdx0 = nov("CanDx"), nov("SFT + raw cases"), nov("CanDx rho=0")
+    # (2) retrained reference: full-setting SFT (no context, mean of seeds) on the same pooled questions
+    if cdx is not None and "SFT" in allr:
+        ret_q = np.mean(allr["SFT"], 0)
+        ret = {k: float(ret_q[k[1]]) for k in cdx}
+        X["retrained"] = {"closed": score_of(ret, list(ret), closed), "open": score_of(ret, list(ret), ~closed),
+                          "seeds": len(allr["SFT"]), "vs_candx_open": pair(cdx, ret, ~closed)}
+    # (3) question types (OPEN only) and the memory top-1 answer on identification questions
+    top = {}
+    for s in D.folds_present or [f"fold{i}" for i in range(len(D.folds))]:
+        c = D.ctx(s, "full", "candx", "vqa")
+        if c is None:
+            continue
+        held = set(D.folds[int(s[4:])])
+        for j, g in enumerate(gt):
+            if g["category"] in held and g["question_id"] in c:
+                cands = c[g["question_id"]].get("candidates") or []
+                top[(s, j)] = name_f1(cands[0]["name"], g["answer"]) if cands else 0.0
+    top = top or None
+    other = ~closed & ~is_id
+    X["types"] = {"id_n": int(is_id.sum()), "SFT + raw cases": {"id": score_of(raw, list(raw or {}), is_id),
+                                                                  "other": score_of(raw, list(raw or {}), other)},
+                  "CanDx": {"id": score_of(cdx, list(cdx or {}), is_id), "other": score_of(cdx, list(cdx or {}), other)},
+                  "Memory top-1": {"id": score_of(top, list(top or {}), is_id)}}
+    # (4) POST HOC hybrid: memory top-1 name on identification questions, CanDx elsewhere
+    if cdx is not None and top is not None:
+        hyb = {k: (top[k] if is_id[k[1]] and k in top else v) for k, v in cdx.items()}
+        X["hybrid_post_hoc"] = {"open": score_of(hyb, list(hyb), ~closed), "vs_candx_open": pair(hyb, cdx, ~closed)}
+    # (5) rho = 0 vs CanDx on the questions where both exist
+    if cdx0 is not None and cdx is not None:
+        t = pair(cdx0, cdx, ~closed)
+        X["rename"] = t and {"candx0_open": t["a"], "candx_open_same": t["b"], "p": t["p"], "n": t["n"], "diff": -t["diff"]}
+    for k, v in X.items():
+        print(f"  {k}: {json.dumps(jsonable(v))[:400]}")
+    return X
 
 
 # -------------------------------------------------------------------------------- C: differential
@@ -990,7 +1058,10 @@ covSampling setSampling covMemory setMemory ciSeen truthNovel truthNovelB
 nNovelImages nSeenImages nCalImages nCategories nFolds nIdQuestions nameInContext cpuPlain cpuCandx
 owCov owCovB owCovPooled owViol owSet owAnswer owDiff owEsc owHarm owTruth owEscSeenCal
 rrStudent rrTop rrLearned rrLearnedSeen pLearnedTop lbCov lbSet lbAnswer lbDiff lbEsc lbHarm lbTruth lbCovA lbEscA
-lsCov lsEsc""".split()
+lsCov lsEsc
+vqaNovOpenSFTcand vqaNovClosedSFTcand vqaNovOpenRetrained vqaNovClosedRetrained pRetrained dRetrained
+vqaNovIdSFTraw vqaNovIdCanDx vqaNovIdTop vqaNovOtherSFTraw vqaNovOtherCanDx vqaNovOpenHybrid pHybrid
+vqaNovOpenCanDxZero vqaNovOpenCanDxSub pVqaRename""".split()
 
 
 def cpu_seconds():
@@ -1003,7 +1074,7 @@ def cpu_seconds():
     return out
 
 
-def macros(D, A, B, Cr, R=None, R3=None):
+def macros(D, A, B, Cr, R=None, R3=None, B2=None):
     m = {}
     acc = lambda mem, role, lab: f1d(get(A, "folds", mem, role, lab, "acc"))  # noqa: E731
     m.update(dxNovSFT=acc("full", "novel", "SFT"), dxNovSFTraw=acc("full", "novel", "SFT + raw cases"),
@@ -1081,6 +1152,19 @@ def macros(D, A, B, Cr, R=None, R3=None):
              lbHarm=lb("0.2", "wrong_answer"), lbTruth=lb("0.2", "truth_in_set"),
              lbCovA=lb("0.1", "coverage"), lbEscA=lb("0.1", "share_escalate"),
              lsCov=ls("coverage"), lsEsc=ls("share_escalate"))
+    X = B2 or {}
+    fp = lambda t: "n/a" if t is None else fmt_p(t["p"])  # noqa: E731
+    m.update(vqaNovOpenSFTcand=f1d(get(B, "folds", "novel", "SFT + candidates", "open")),
+             vqaNovClosedSFTcand=f1d(get(B, "folds", "novel", "SFT + candidates", "closed")),
+             vqaNovOpenRetrained=f1d(get(X, "retrained", "open")), vqaNovClosedRetrained=f1d(get(X, "retrained", "closed")),
+             pRetrained=fp(get(X, "retrained", "vs_candx_open")), dRetrained=f1d(get(X, "retrained", "vs_candx_open", "diff")),
+             vqaNovIdSFTraw=f1d(get(X, "types", "SFT + raw cases", "id")), vqaNovIdCanDx=f1d(get(X, "types", "CanDx", "id")),
+             vqaNovIdTop=f1d(get(X, "types", "Memory top-1", "id")),
+             vqaNovOtherSFTraw=f1d(get(X, "types", "SFT + raw cases", "other")),
+             vqaNovOtherCanDx=f1d(get(X, "types", "CanDx", "other")),
+             vqaNovOpenHybrid=f1d(get(X, "hybrid_post_hoc", "open")), pHybrid=fp(get(X, "hybrid_post_hoc", "vs_candx_open")),
+             vqaNovOpenCanDxZero=f1d(get(X, "rename", "candx0_open")), vqaNovOpenCanDxSub=f1d(get(X, "rename", "candx_open_same")),
+             pVqaRename=fp(get(X, "rename")))
     missing = [k for k in MACRO_NAMES if k not in m]
     assert not missing, missing
     return m
@@ -1108,7 +1192,8 @@ def main() -> None:
     if D.items:
         print("  items: " + ", ".join(f"{s} {len(v)}" for s, v in D.items.items()))
     A = section_a(D)
-    B, _ = section_b(D)
+    B, _, bctx = section_b(D)
+    B2 = section_b2(D, B, bctx)
     Cr = section_c(D)
     R = section_c2(D)
     R3 = section_c3(D)
@@ -1117,10 +1202,10 @@ def main() -> None:
     write_openworld_table(R)
     write_rerank_table(R3)
     figs = write_figures(D, A)
-    m = macros(D, A, B, Cr, R, R3)
+    m = macros(D, A, B, Cr, R, R3, B2)
     (W / "numbers.tex").write_text("% generated by future/14_candx/analysis.py -- do not edit\n" +
                                    "".join(f"\\newcommand{{\\{k}}}{{{v}}}\n" for k, v in m.items()))
-    summary = {"A_diagnosis": A, "B_vqa": B, "C_differential": Cr, "C2_open_world": R, "C3_post_hoc": R3, "macros": m, "figures": figs, "notes": NOTES,
+    summary = {"A_diagnosis": A, "B_vqa": B, "B2_vqa_extras": B2, "C_differential": Cr, "C2_open_world": R, "C3_post_hoc": R3, "macros": m, "figures": figs, "notes": NOTES,
                "settings": {"n_splits": N_SPLITS, "alphas": ALPHAS, "n_boot": N_BOOT, "seed": RNG_SEED,
                             "match_f1": MATCH, "violation_margin": VIOL_MARGIN}}
     (W / "summary.json").write_text(json.dumps(jsonable(summary), indent=1))

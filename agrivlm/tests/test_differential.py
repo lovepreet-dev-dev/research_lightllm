@@ -252,13 +252,14 @@ def make_mock(root, seed=0):
         items[f"fold{f}"] = rows
     for s, rows in items.items():
         _w(C / f"items_{s}.jsonl", rows)
-    # VQA-Bench mock ground truth: two questions per test image (one identification, one yes/no)
+    # VQA-Bench mock ground truth: three questions per test image (identification, yes/no, other open)
     qs, ans = [], []
     for c in CATS:
         for i, s in imgs[c]:
             if s != "test":
                 continue
-            for q, a, t in ((question, _gold(c)[0], "OPEN"), ("Is the leaf damaged?", rng.choice(["yes", "no"]), "CLOSED")):
+            for q, a, t in ((question, _gold(c)[0], "OPEN"), ("Is the leaf damaged?", rng.choice(["yes", "no"]), "CLOSED"),
+                            ("How can farmers control it?", rng.choice(["spray neem oil", "remove infected leaves"]), "OPEN")):
                 qid = len(qs)
                 qs.append({"question_id": qid, "image": i, "question": q})
                 ans.append({"question_id": qid, "image": i, "answer": a, "answer_type": t})
@@ -411,6 +412,7 @@ def test_analysis_end_to_end_on_mock(tmp_path):
     assert (tmp_path / "out/tab_openworld.tex").stat().st_size > 0
     assert (tmp_path / "out/tab_rerank.tex").stat().st_size > 0 and "POST HOC" in stdout
     assert 0 <= float(m["rrLearned"]) <= 100 and 0 <= float(m["lbCov"]) <= 100
+    assert float(m["vqaNovOpenHybrid"]) >= 0 and re.fullmatch(r"<0\.001|[01]\.\d{3}", m["pRetrained"])
     s = json.loads((tmp_path / "out/summary.json").read_text())
     assert s["C_differential"]["folds"]["full"]["CanDx"]["0.1"]["validity_seen"]["n_splits"] == 100
     for f in ("tab_diagnosis.tex", "tab_vqa.tex", "tab_differential.tex", "fig_coverage.pdf", "fig_memory.pdf"):
