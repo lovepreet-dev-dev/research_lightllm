@@ -1,0 +1,72 @@
+# Paper-4 number macros (contract between `analysis.py` and `agrivlm/paper_dx/`)
+
+`future/14_candx/analysis.py` writes `outputs/f14/numbers.tex` with one `\newcommand` per macro below (values only,
+no `%` sign, one decimal for percentages, p-values via `fmt_p` of `scripts/paper_numbers.py`, e.g. `0.003` or
+`<0.001`). The paper copies it to `agrivlm/paper_dx/generated/numbers.tex`; until then
+`generated/numbers.tex` holds the same names defined as `??` (`\providecommand`). LaTeX names are letters only.
+Unavailable values are written as `n/a`.
+
+"Diagnosis accuracy" = image-level accuracy (%) on the canonical question (official F1 >= 0.5 against any gold name).
+Folds = the 5 category folds pooled (each image once as novel); `full` setting = mean over seeds 0-2 on the 97 test images.
+
+## Diagnosis accuracy, novel images, `full` memory (fold models)
+| Macro | Meaning |
+|---|---|
+| `\dxNovSFT` | SFT, no context |
+| `\dxNovSFTraw` | SFT + raw cases (best previous memory method) |
+| `\dxNovSFTcand` | SFT + candidate context, no CanDx training |
+| `\dxNovTop` | memory top-1 candidate name (no VLM) |
+| `\dxNovCanDx` | CanDx (rho = 0.5) |
+| `\dxNovCanDxZero` | CanDx without renaming (rho = 0) |
+| `\dxNovRetrained` | `full`-setting SFT (trained on all categories) on the test images of held-out categories |
+| `\dxNovCanDxTest` | CanDx on the same test-image subset as `\dxNovRetrained` |
+| `\dxNovOracle` | true category among the 5 candidates (recall@5, ceiling of picking from the list) |
+
+## Other memories and image groups
+| Macro | Meaning |
+|---|---|
+| `\dxPhotoSFTraw`, `\dxPhotoTop`, `\dxPhotoCanDx` | novel images, `photo1` memory (one expert photo) |
+| `\dxNovSeenSFT`, `\dxNovSeenCanDx` | novel images, `seen` memory (no expert photo of the new disease) |
+| `\dxSeenSFT`, `\dxSeenSFTraw`, `\dxSeenTop`, `\dxSeenCanDx` | seen-category test images, fold models, `seen` memory |
+| `\dxFullSFT`, `\dxFullTop`, `\dxFullCanDx` | `full` setting, test images, mean of 3 seeds |
+| `\recTopOneNov`, `\recTopFiveNov` | candidate recall@1 / @5, novel images, `full` memory |
+| `\recTopOneSeen`, `\recTopFiveSeen` | candidate recall@1 / @5, seen test images |
+
+## Paired tests (points of difference and p-value, novel images, `full` memory)
+| Macro | Meaning |
+|---|---|
+| `\dPrimary`, `\pPrimary` | CanDx minus SFT + raw cases (primary endpoint) |
+| `\dRename`, `\pRename` | CanDx minus CanDx (rho = 0) |
+| `\dTop`, `\pTop` | CanDx minus memory top-1 |
+| `\dCand`, `\pCand` | CanDx minus SFT + candidate context (no training) |
+| `\dSeen`, `\pSeen` | seen images: CanDx minus SFT (no context) |
+
+## VQA-Bench official scores (429 Q; `full` setting, mean of 3 seeds unless stated)
+| Macro | Meaning |
+|---|---|
+| `\vqaClosedSFT`, `\vqaOpenSFT` | SFT, no context |
+| `\vqaClosedSFTraw`, `\vqaOpenSFTraw` | SFT + raw cases |
+| `\vqaClosedCanDx`, `\vqaOpenCanDx` | CanDx with candidate context |
+| `\pVqaClosed`, `\pVqaOpen` | CanDx vs SFT (paired, seed-averaged per question) |
+| `\vqaNovOpenSFT`, `\vqaNovOpenSFTraw`, `\vqaNovOpenCanDx` | folds: open F1 on novel-category test questions, `full` memory |
+| `\vqaNovClosedSFT`, `\vqaNovClosedCanDx` | folds: closed accuracy on novel-category test questions |
+
+## Certified differential (alpha = 0.1 unless the name ends in `B` = alpha 0.2; CanDx, `full` memory)
+| Macro | Meaning |
+|---|---|
+| `\covSeen`, `\covSeenB` | empirical coverage on seen evaluation images (mean over 1,000 calibration splits) |
+| `\covViol` | share of calibration splits with coverage below 1 - alpha - 0.05 (validity check) |
+| `\covNovel`, `\covNovelB` | coverage on novel images (calibrated on seen) |
+| `\setSeen`, `\setNovel` | mean set size |
+| `\shareAnswer`, `\shareDiff`, `\shareEsc` | action shares (%), novel + seen evaluation images |
+| `\harmAnswer` | wrong direct answers (% of all evaluation images) |
+| `\covSampling`, `\setSampling` | baseline pool = 10 student samples (SFT): coverage, set size, novel images |
+| `\covMemory`, `\setMemory` | baseline pool = memory candidates scored by similarity only, novel images |
+
+## Counts and cost
+| Macro | Meaning |
+|---|---|
+| `\nNovelImages`, `\nSeenImages`, `\nCalImages` | images per role, summed over folds |
+| `\nCategories`, `\nFolds`, `\nIdQuestions` | 102, 5, 38 |
+| `\nameInContext` | % of novel-category test questions whose raw-case context names the category (plan 13: 31.2) |
+| `\cpuPlain`, `\cpuCandx` | CPU seconds per answer without / with candidate context (4 threads), if measured |

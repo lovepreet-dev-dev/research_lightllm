@@ -1,0 +1,106 @@
+# Plan 14 — CanDx: candidate-grounded, certified differential diagnosis for a 1B agricultural VLM (paper 4)
+
+Written 2026-12-10, **before any result of this design** (pre-registration). It replaces paper 3's main method
+(RAFT + counterfactual case training on raw retrieved cases), whose primary endpoint failed (`docs/EXPERIMENT_LOG.md`,
+2026-12-10). Paper folder: `agrivlm/paper_dx/`. Outputs `outputs/f14`, cache `cache/f14`, checkpoints `ckpt/f14`.
+
+## Why (evidence already in hand, plan 13)
+- Raw retrieved cases rarely name the disease: only 25% of training turns name their category, and the context of a
+  new-category test question named the category for 31% of questions. A model cannot copy a name that is not there,
+  which is why RAFT and CCT did not help (CCT eligible for only 221 of 1,479 turns).
+- Names of the categories of visually similar stored photos (DINOv2-L CLS, near-duplicates removed) are a far better
+  diagnosis than the fine-tuned 0.9B student's own answer (`outputs/f13/explore_dx.json`, identification questions,
+  seed 0): seen categories — student correct 37–44%, top-1 photo's category 53–63%, top-3 72–85%; new categories with
+  the experts' photos stored — student 0–25%, top-3 50–78%. Training images, leave-one-out: category top-5 recall 77%.
+- So: give the student the **candidate diagnoses** (names), always, and teach it to choose among them.
+
+## Method
+1. **Case memory** (training-free, unchanged from plan 13): labelled photos embedded by frozen DINOv2-L (CLS);
+   near-duplicates of the query (CLIP ViT-L/14 cosine ≥ 0.95) never retrieved. Adding a disease = storing its photos
+   with their expert labels.
+2. **Candidate list.** Categories ranked by the highest cosine similarity of any of their memory photos to the query;
+   the top **K = 5** are listed with their canonical name (most frequent short answer to the category's identification
+   questions in the memory's turns; fallback: the category id as words) and similarity (2 decimals). Below the list,
+   the **3** nearest photos' closest-question turns (plan-12 rule: CLIP text similarity of questions) as reference cases.
+   Context (fixed):
+   ```
+   Possible diagnoses from similar reference photos (use them only if they match the image):
+   1. <name> (similarity 0.71)
+   ... (5 lines)
+   Reference cases:
+   1. Q: ... A: ...            (3 lines; answers cut to 30 words as in plan 12)
+   Now answer the question about the new image.
+   ```
+3. **Candidate-conditioned training with counterfactual renaming (CanDx).** Every training turn gets its context from
+   the training memory, leave-one-out (own image and its near-duplicates excluded). If the turn's own category is in
+   its candidate list, then with probability **ρ = 0.5** per use every mention of that category's names (CCT name
+   list: category id as words with and without the crop word, short answers to its identification questions,
+   ≥ 6 characters, plus its canonical name) in the question, the answer, its candidate line and its own-category case
+   lines is replaced by a fresh fictitious name (`agrivlm.cct.pseudo_name`). A name the model has never seen can only
+   come from the list, so the model learns to pick a candidate by the photo instead of recalling names from its
+   weights; at test time a new disease is usable as soon as its photos are stored. Turns whose category is not in the
+   list are trained unchanged (the model must still answer when retrieval misses).
+4. **Certified differential diagnosis (bounded autonomy).** For a diagnosis question the candidate pool is the K
+   memory candidates ∪ the student's greedy answer (deduplicated by official F1 ≥ 0.5). Each pool name is scored by the
+   student's mean token log-probability of answering with it (same image, question and context); p = softmax over the
+   pool. Split-conformal LAC sets (Sadinle et al. 2019): nonconformity 1 − p(true); the true diagnosis absent from the
+   pool counts as +∞. Calibrated on held-out seen-category images, target miscoverage α ∈ {0.1, 0.2}. Action: set of
+   size 1 → **answer**; size 2–3 → **differential** (short list for the farmer or expert to confirm); larger, empty, or
+   unreachable → **escalate** to an expert (the bounded-autonomy policy of our ICCCAI 2026 agentic paper, now with a
+   coverage guarantee). Harm = a wrong direct answer.
+
+## Protocol
+- Data: Agri-LLaVA VQA-Bench only (CC-BY-NC; nothing committed). Students: InternVL3-1B-hf, VQA train only, 5 epochs,
+  lr 2e-5, batch 8 × accumulation 2 (plan-08 recipe), **`--exclude-val`** for every student (the fixed validation
+  images, 15% of train images, become the calibration pool; nothing is tuned on them or on test).
+- **Image-level diagnosis evaluation** (VQA-Bench has only 38 identification test questions): every evaluation image
+  gets one canonical question, `What is the name of the pest or disease in the picture?`; correct = official F1 ≥ 0.5
+  against any gold name of its category (CCT name list built from all VQA turns); mean max-F1 also reported.
+- **Settings.**
+  - `full`: all 102 categories; memory = all train images (`all`). Queries: test images (97) and val images (cal).
+  - `fold0..fold4`: **new** 5-fold split of the 102 categories (seed 2026, never used before). Students trained on the
+    other folds' categories. Queries: every image (train ∪ test) of the held-out categories = *novel* (so each of the
+    482 images is novel once), seen-category test images = *seen*, seen-category val images = *cal*.
+    Memories (train images only, the query and its near-duplicates always excluded): `seen` (seen categories only),
+    `photo1` (seen + one other photo of the query's category — the first in file order that is not a near-duplicate),
+    `full` (seen + all other photos of the held-out categories).
+  - VQA-Bench official test (429 Q, all types): every model, without context and with each context kind/memory.
+- **Models** (seed 0 unless stated): `full`: SFT (seeds 0–2), CanDx ρ=0.5 (seeds 0–2), CanDx ρ=0 (`candx0`),
+  RAFT on raw cases (`raft`, optional, last); each fold: SFT, CanDx ρ=0.5, CanDx ρ=0. Weights deleted after use.
+- **Baselines.** Student without context; student + raw cases (plan-13 "SFT + memory", the best previous memory method,
+  k = 5 cases, no names guaranteed); student + candidate list at test time only (training-free); memory top-1 name
+  (no VLM); CanDx without renaming (ρ = 0); for test images of held-out categories, the student retrained on all
+  categories (`full` SFT) as the upper reference.
+
+## Pre-registered endpoints (fixed 2026-12-10, before results)
+- **Primary:** novel-image diagnosis accuracy with the `full` memory, **CanDx (ρ = 0.5) vs SFT + raw cases**, pooled
+  over the 5 folds (paired bootstrap over images, 10k resamples, two-sided).
+- **Secondary:** (a) CanDx ρ=0.5 vs ρ=0 on novel images (does renaming matter?); (b) CanDx vs memory top-1 name
+  and vs SFT + candidate list without training, novel and seen; (c) `photo1` memory (one expert photo); (d) seen-image
+  diagnosis accuracy (non-inferiority, −3 points); (e) VQA-Bench official closed accuracy / open F1, `full` setting,
+  CanDx vs SFT (3 seeds), and on novel-category test questions in the folds; (f) conformal differential: empirical
+  coverage on seen evaluation images over 1,000 random calibration/evaluation splits of the seen pool (validity),
+  coverage on novel images (shift), mean set size and action shares vs a sampling-only pool (10 student samples) and a
+  memory-only pool (similarity scores); (g) CPU cost of the memory lookup and the longer prompt.
+- Everything is reported, including negative results.
+
+## File contracts (for the code, analysis and paper)
+- `outputs/f14/folds.json` — `{"seed": 2026, "folds": [[category, ...] x 5]}`.
+- `cache/f14/names.json` — `{"gold": {cat: [names]}, "canonical": {cat: name}}` (gold from all VQA turns; canonical from
+  train turns).
+- `cache/f14/items_<setting>.jsonl` — `{item_id, image, image_path, category, split: train|test, role: novel|seen|cal,
+  question}` (`item_id` = image file name).
+- `cache/f14/ctx/train_<setting>.jsonl` — `{uid, context, candidates: [{category, name, sim}], retrieved: [{image,
+  category, sim}], cct_lines: [context line indices of the turn's own category], own_in_candidates}`.
+- `cache/f14/ctx/{vqa,items}_<setting>_<memory>_<kind>.jsonl`, kind ∈ {raw, candx} — `{question_id | item_id, context,
+  candidates, retrieved}`; memory ∈ {all} for `full`, {seen, photo1, full} for folds.
+- Predictions in `outputs/f14/<setting>/`: `<model>_vqa_none.jsonl`, `<model>_vqa_<memory>_<kind>.jsonl` (infer_vqa
+  format: question_id, answer, token_logprobs, ...); `<model>_items_none.jsonl`, `<model>_items_<memory>_<kind>.jsonl`
+  (`item_id`, answer, token_logprobs, ...); `<model>_cand_<memory>.jsonl` (`item_id`, `pool: [{name, source:
+  memory|greedy, category, sum_logprob, n_tokens}]`); `<model>_samples_<memory|none>.jsonl` (`item_id`, `samples`
+  (10, temperature 1)). `<model>` ∈ {sft_s0..2, candx_s0..2, candx0_s0, raft_s0}.
+- Analysis: `outputs/f14/summary.json`, `tab_*.tex`, `fig_*.pdf`, `numbers.tex` (LaTeX macros used by the paper).
+
+## Run
+`qsub -N f14_run -v EXP=future/14_candx/job.sh,MIN_GIB=20 scripts/hpc/run_gpu.pbs` (idempotent; a resume job skips
+finished outputs), then the cpuq analysis `future/14_candx/analysis.sh`.

@@ -1,0 +1,10 @@
+identification questions in test: 38 of 429 ; categories with ID names: 84
+split 0
+  seen  n=29  greedy 37.9  samples5 48.3  seen_nd@1 55.2  seen_nd@3 75.9  seen_nd@5 75.9  seen+1_nd@1 51.7  seen+1_nd@3 75.9  seen+1_nd@5 75.9  full_nd@1 44.8  full_nd@3 72.4  full_nd@5 75.9  union_full_nd 79.3  union_seen_nd 79.3
+  novel n=9  greedy 0.0  samples5 0.0  seen_nd@1 11.1  seen_nd@3 11.1  seen_nd@5 11.1  seen+1_nd@1 33.3  seen+1_nd@3 55.6  seen+1_nd@5 55.6  full_nd@1 66.7  full_nd@3 77.8  full_nd@5 77.8  union_full_nd 77.8  union_seen_nd 11.1
+split 1
+  seen  n=27  greedy 44.4  samples5 55.6  seen_nd@1 63.0  seen_nd@3 85.2  seen_nd@5 85.2  seen+1_nd@1 63.0  seen+1_nd@3 85.2  seen+1_nd@5 85.2  full_nd@1 59.3  full_nd@3 81.5  full_nd@5 85.2  union_full_nd 92.6  union_seen_nd 92.6
+  novel n=11  greedy 9.1  samples5 9.1  seen_nd@1 18.2  seen_nd@3 27.3  seen_nd@5 27.3  seen+1_nd@1 18.2  seen+1_nd@3 36.4  seen+1_nd@5 36.4  full_nd@1 27.3  full_nd@3 54.5  full_nd@5 54.5  union_full_nd 54.5  union_seen_nd 27.3
+split 2
+  seen  n=30  greedy 36.7  samples5 50.0  seen_nd@1 53.3  seen_nd@3 83.3  seen_nd@5 86.7  seen+1_nd@1 50.0  seen+1_nd@3 80.0  seen+1_nd@5 86.7  full_nd@1 50.0  full_nd@3 80.0  full_nd@5 83.3  union_full_nd 90.0  union_seen_nd 90.0
+  novel n=8  greedy 25.0  samples5 37.5  seen_nd@1 37.5  seen_nd@3 37.5  seen_nd@5 37.5  seen+1_nd@1 50.0  seen+1_nd@3 50.0  seen+1_nd@5 50.0  full_nd@1 50.0  full_nd@3 50.0  full_nd@5 50.0  union_full_nd 62.5  union_seen_nd 50.0
