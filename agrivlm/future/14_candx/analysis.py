@@ -693,7 +693,7 @@ dPrimary pPrimary dRename pRename dTop pTop dCand pCand dSeen pSeen
 vqaClosedSFT vqaOpenSFT vqaClosedSFTraw vqaOpenSFTraw vqaClosedCanDx vqaOpenCanDx pVqaClosed pVqaOpen
 vqaNovOpenSFT vqaNovOpenSFTraw vqaNovOpenCanDx vqaNovClosedSFT vqaNovClosedCanDx
 covSeen covSeenB covViol covNovel covNovelB setSeen setNovel shareAnswer shareDiff shareEsc harmAnswer
-covSampling setSampling covMemory setMemory
+covSampling setSampling covMemory setMemory ciSeen truthNovel truthNovelB
 nNovelImages nSeenImages nCalImages nCategories nFolds nIdQuestions nameInContext cpuPlain cpuCandx""".split()
 
 
@@ -729,6 +729,8 @@ def macros(D, A, B, Cr):
         t = get(A, "tests", key)
         m["d" + mac] = f1d(get(t, "diff"))
         m["p" + mac] = "n/a" if t is None else fmt_p(t["p"])
+    ci = get(A, "tests", "seen_seen_vs_sft_noctx", "ci")
+    m["ciSeen"] = "n/a" if ci is None else f"[{ci[0]:.1f}, {ci[1]:.1f}]"
     m.update(vqaClosedSFT=f1d(get(B, "full", "SFT", "closed")), vqaOpenSFT=f1d(get(B, "full", "SFT", "open")),
              vqaClosedSFTraw=f1d(get(B, "full", "SFT + raw cases", "closed")),
              vqaOpenSFTraw=f1d(get(B, "full", "SFT + raw cases", "open")),
@@ -754,6 +756,8 @@ def macros(D, A, B, Cr):
              covSampling=P("Sampling (SFT)", "0.1", "shift_novel", "coverage"),
              setSampling=f1d(get(Cr, "folds", "full", "Sampling (SFT)", "0.1", "shift_novel", "set_size"), 2),
              covMemory=P("Memory only", "0.1", "shift_novel", "coverage"),
+             truthNovel=P("CanDx", "0.1", "shift_novel", "truth_in_set"),
+             truthNovelB=P("CanDx", "0.2", "shift_novel", "truth_in_set"),
              setMemory=f1d(get(Cr, "folds", "full", "Memory only", "0.1", "shift_novel", "set_size"), 2))
     cnt = lambda role: str(sum(len(D.ids(s, role)) for s in D.folds_present)) if D.folds_present else "n/a"  # noqa: E731
     cats = {c for f in D.folds for c in f}

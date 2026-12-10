@@ -331,6 +331,8 @@ def test_analysis_end_to_end_on_mock(tmp_path):
     assert re.fullmatch(r"<0\.001|[01]\.\d{3}", m["pPrimary"])
     assert float(m["dxNovCanDx"]) > float(m["dxNovSFT"])            # the mock is built that way
     assert 0 <= float(m["covSeen"]) <= 100 and float(m["setSeen"]) > 0
+    assert re.fullmatch(r"\[-?\d+\.\d, -?\d+\.\d\]", m["ciSeen"]), m["ciSeen"]
+    assert float(m["truthNovel"]) <= float(m["covNovel"])          # escalations by an infinite threshold do not count
     s = json.loads((tmp_path / "out/summary.json").read_text())
     assert s["C_differential"]["folds"]["full"]["CanDx"]["0.1"]["validity_seen"]["n_splits"] == 100
     for f in ("tab_diagnosis.tex", "tab_vqa.tex", "tab_differential.tex", "fig_coverage.pdf", "fig_memory.pdf"):
