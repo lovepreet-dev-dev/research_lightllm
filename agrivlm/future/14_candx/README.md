@@ -131,3 +131,16 @@ similarities only).
    and truth-in-set, for CanDx and SFT + candidates, `full` and `photo1` memories.
 3. Endpoint for the addendum: coverage on new-disease images under (2) with the NONE option (validity), and
    escalation share vs the pre-registered seen-calibrated differential at the same α (efficiency).
+
+## Addendum B — post hoc (2026-12-10 ~17:40 IST, AFTER reading the fold results; exploratory, labelled as such)
+Observed: CanDx's free-text answer names a new disease less often than the memory's top-1 candidate (36.1% vs 52.5%,
+`full` memory) and the student's pool probabilities are nearly flat, so the pre-registered conformal sets hold ~4.6
+names and every image is escalated. Post-hoc analyses (no new GPU run, no change to any pre-registered number):
+1. **Candidate re-ranking.** Choose the diagnosis among the pool by (a) the student's mean token log-probability
+   (constrained selection), (b) memory similarity (= memory top-1), (c) a conditional-logit scorer with features
+   [memory similarity, gap to the top similarity, rank, student mean log-probability, greedy-answer match],
+   fitted for fold k on the novel images of the other four folds (cross-fitting; plain numpy, L2 1e-3).
+2. **Certified differential with the learned scores**: the Addendum-A procedure (NONE option, calibration on held-out
+   categories, subsampling and weighted versions) and the pre-registered seen-calibrated LAC sets, using (c).
+3. Report top-1 accuracy (novel / seen; full and photo1 memories), set size, coverage, truth-in-set and actions;
+   always next to the pre-registered results. A confirmation on new data is future work.
