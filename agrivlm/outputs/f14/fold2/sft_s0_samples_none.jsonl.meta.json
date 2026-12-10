@@ -1,0 +1,14 @@
+{
+ "model": "ckpt/f14/fold2/sft_s0/model",
+ "kind": "samples",
+ "context": null,
+ "items": "cache/f14/items_fold2.jsonl",
+ "max_patches": 4,
+ "samples": 10,
+ "temperature": 1.0,
+ "seed": 0,
+ "n": 218,
+ "seconds": 52.67913293838501,
+ "device": "NVIDIA H100 NVL MIG 3g.47gb",
+ "peak_mem_gib": 6.952690601348877
+}

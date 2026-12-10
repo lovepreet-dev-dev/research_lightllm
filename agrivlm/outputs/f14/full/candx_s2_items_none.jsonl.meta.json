@@ -1,0 +1,11 @@
+{
+ "model": "ckpt/f14/full/candx_s2/model",
+ "kind": "items",
+ "context": null,
+ "items": "cache/f14/items_full.jsonl",
+ "max_patches": 4,
+ "n": 155,
+ "seconds": 21.35191512107849,
+ "device": "NVIDIA H100 NVL MIG 3g.47gb",
+ "peak_mem_gib": 8.27182912826538
+}

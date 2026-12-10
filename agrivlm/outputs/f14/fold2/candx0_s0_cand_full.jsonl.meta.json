@@ -1,0 +1,15 @@
+{
+ "model": "ckpt/f14/fold2/candx0_s0/model",
+ "kind": "cand",
+ "context": "cache/f14/ctx/items_fold2_full_candx.jsonl",
+ "items": "cache/f14/items_fold2.jsonl",
+ "max_patches": 4,
+ "greedy": "outputs/f14/fold2/candx0_s0_items_full_candx.jsonl",
+ "failed": 0,
+ "mean_pool": 5.13302752293578,
+ "score": "sum log p(answer tokens + end token)",
+ "n": 218,
+ "seconds": 49.10756874084473,
+ "device": "NVIDIA H100 NVL MIG 3g.47gb",
+ "peak_mem_gib": 5.751515865325928
+}

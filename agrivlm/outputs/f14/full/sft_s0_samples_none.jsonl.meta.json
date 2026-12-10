@@ -1,0 +1,14 @@
+{
+ "model": "ckpt/f14/full/sft_s0/model",
+ "kind": "samples",
+ "context": null,
+ "items": "cache/f14/items_full.jsonl",
+ "max_patches": 4,
+ "samples": 10,
+ "temperature": 1.0,
+ "seed": 0,
+ "n": 155,
+ "seconds": 43.52034306526184,
+ "device": "NVIDIA H100 NVL MIG 3g.47gb",
+ "peak_mem_gib": 6.9526896476745605
+}

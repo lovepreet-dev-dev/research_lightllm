@@ -1,0 +1,9 @@
+{
+ "latency_mean_s": 4.196714566616962,
+ "latency_p50_s": 4.144667702494189,
+ "n": 30,
+ "tiles": 1,
+ "threads": 4,
+ "memory_encoder_s": 0.6383774088385205,
+ "context_tokens_mean": 171.15151515151516
+}
