@@ -1,0 +1,166 @@
+{
+ "part1_training_only": {
+  "n_images": 385,
+  "n_categories": 102,
+  "images_per_category": {
+   "mean": 3.7745098039215685,
+   "median": 4.0,
+   "min": 1,
+   "max": 7
+  },
+  "queries_with_same_category_in_memory": 0.9662337662337662,
+  "same_category_images_left_mean": 3.0753246753246755,
+  "image_retrieval": {
+   "clip": {
+    "top1_same": 0.4155844155844156,
+    "top5_any_same": 0.6649350649350649
+   },
+   "ivit_cls": {
+    "top1_same": 0.33766233766233766,
+    "top5_any_same": 0.5324675324675324
+   },
+   "ivit_mean": {
+    "top1_same": 0.34545454545454546,
+    "top5_any_same": 0.5688311688311688
+   },
+   "ivl_proj": {
+    "top1_same": 0.3246753246753247,
+    "top5_any_same": 0.5636363636363636
+   },
+   "dinov2_b_cls": {
+    "top1_same": 0.41818181818181815,
+    "top5_any_same": 0.6545454545454545
+   },
+   "dinov2_b_mean": {
+    "top1_same": 0.37922077922077924,
+    "top5_any_same": 0.5662337662337662
+   },
+   "dinov2_l_cls": {
+    "top1_same": 0.43896103896103894,
+    "top5_any_same": 0.6857142857142857
+   },
+   "dinov2_l_mean": {
+    "top1_same": 0.3922077922077922,
+    "top5_any_same": 0.612987012987013
+   }
+  },
+  "category_ranking": {
+   "dinov2_l_cls: nearest image": {
+    "top1": 0.43896103896103894,
+    "top5": 0.7610389610389611
+   },
+   "dinov2_l_cls: mean of 2 nearest": {
+    "top1": 0.38181818181818183,
+    "top5": 0.7298701298701299
+   },
+   "clip: nearest image": {
+    "top1": 0.4155844155844156,
+    "top5": 0.6857142857142857
+   },
+   "clip: mean of 2 nearest": {
+    "top1": 0.42597402597402595,
+    "top5": 0.6623376623376623
+   },
+   "DINOv2-L + CLIP (z-sum): nearest image": {
+    "top1": 0.4649350649350649,
+    "top5": 0.7714285714285715
+   },
+   "all views (z-sum): nearest image": {
+    "top1": 0.4909090909090909,
+    "top5": 0.7558441558441559
+   },
+   "CLIP zero-shot: category name only": {
+    "top1": 0.17142857142857143,
+    "top5": 0.44155844155844154
+   },
+   "image (z-sum) + 0.25 x name": {
+    "top1": 0.44415584415584414,
+    "top5": 0.7688311688311689
+   },
+   "image (z-sum) + 0.5 x name": {
+    "top1": 0.42077922077922075,
+    "top5": 0.7688311688311689
+   },
+   "image (z-sum) + 1.0 x name": {
+    "top1": 0.38961038961038963,
+    "top5": 0.7610389610389611
+   },
+   "image (z-sum) + 2.0 x name": {
+    "top1": 0.3220779220779221,
+    "top5": 0.6571428571428571
+   }
+  },
+  "images_with_a_naming_turn": 0.7376623376623377,
+  "turns_naming_their_category": 0.25067971723762916
+ },
+ "part2_test_post_hoc": {
+  "n_novel_open": 128,
+  "share": {
+   "hit": 0.6953125,
+   "top1": 0.3515625,
+   "named": 0.3125
+  },
+  "groups": {
+   "all": {
+    "n": 128,
+    "SFT, no memory": 26.808035714285715,
+    "SFT + full memory": 32.11805555555556,
+    "RAFT + full memory": 29.174727182539684,
+    "RAFT+CCT + full memory": 29.77657903439153,
+    "SFT retrained on all categories": 38.40384875541125,
+    "CCT - RAFT": 0.6018518518518479,
+    "CCT vs RAFT p": 0.7314
+   },
+   "same-category case in top 5": {
+    "n": 89,
+    "SFT, no memory": 32.9778253373759,
+    "SFT + full memory": 39.46436002615778,
+    "RAFT + full memory": 35.67772427322989,
+    "RAFT+CCT + full memory": 36.00647999524404,
+    "SFT retrained on all categories": 47.823256643481365,
+    "CCT - RAFT": 0.32875572201415126,
+    "CCT vs RAFT p": 0.894
+   },
+   "no same-category case": {
+    "n": 39,
+    "SFT, no memory": 12.728259394926061,
+    "SFT + full memory": 15.353412020078686,
+    "RAFT + full memory": 14.334554334554337,
+    "RAFT+CCT + full memory": 15.559625559625559,
+    "SFT retrained on all categories": 16.90827690827691,
+    "CCT - RAFT": 1.2250712250712226,
+    "CCT vs RAFT p": 0.6484
+   },
+   "top case same category": {
+    "n": 45,
+    "SFT, no memory": 27.69664902998236,
+    "SFT + full memory": 36.40564373897707,
+    "RAFT + full memory": 39.34038800705466,
+    "RAFT+CCT + full memory": 37.84832451499117,
+    "SFT retrained on all categories": 48.410934744268076,
+    "CCT - RAFT": -1.4920634920634945,
+    "CCT vs RAFT p": 0.6368
+   },
+   "context names the category": {
+    "n": 40,
+    "SFT, no memory": 30.087301587301585,
+    "SFT + full memory": 37.98809523809524,
+    "RAFT + full memory": 34.55555555555556,
+    "RAFT+CCT + full memory": 36.62103174603175,
+    "SFT retrained on all categories": 44.67857142857143,
+    "CCT - RAFT": 2.06547619047619,
+    "CCT vs RAFT p": 0.6032
+   },
+   "context does not name it": {
+    "n": 88,
+    "SFT, no memory": 25.317460317460316,
+    "SFT + full memory": 29.449855699855704,
+    "RAFT + full memory": 26.728896103896105,
+    "RAFT+CCT + full memory": 26.665464165464165,
+    "SFT retrained on all categories": 35.551702085792996,
+    "CCT - RAFT": -0.0634319384319404,
+    "CCT vs RAFT p": 0.9476
+   }
+  }
+ }
+}

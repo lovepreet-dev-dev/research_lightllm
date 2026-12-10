@@ -121,3 +121,13 @@ All raw predictions are in `agrivlm/outputs/` (except raw f06/f07 files, still o
   α = 0.1 / 20% cloud: 70.0 vs confidence-only cloud 65.9, but confidence-routed expert 85.6. Outbreak martingale:
   **detected 0 outbreaks** in every setting (false alarms ≤ 1.6%). CPU (4 threads): answer 4.35 s plain vs 4.84 s with
   cases (1 tile); memory encoder 0.73 s; search over 2,000 cases 0.09 ms.
+- 2026-12-10: **retrieval diagnosis** (`future/13_monitor/diag_retrieval.py`, cpuq 48748; `outputs/f13/diag_retrieval.{json,txt}`;
+  exploratory, nothing chosen on test). Training images, leave-one-out, near-duplicates removed: only 3.8 images per
+  category (min 1; 385 images / 102 categories); best single encoder (DINOv2-L) puts a same-category photo first for
+  44% (any of top 5: 69%); summing all encoder views 49% top-1; CLIP zero-shot by category name 17% top-1, and adding
+  it to the image score lowers top-1. Only 25% of training turns name their category (74% of images have one such
+  turn). Test, post hoc (128 new-category open questions): same-category case in the top 5 for 70%, context names the
+  category for 31%. Without a same-category case every method scores 13–17 open F1; with one, SFT + memory 39.5,
+  RAFT 35.7, RAFT+CCT 36.0, retrained 47.8. **CCT ≈ RAFT in every group** (+0.3 with a same-category case, +2.1 when the
+  context names the category, n.s.). Conclusion: retrieval limits all memory methods, but better retrieval would not
+  make CCT beat RAFT, and the gap to retraining (~10 points) stays even when the right case is retrieved.

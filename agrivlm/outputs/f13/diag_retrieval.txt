@@ -1,0 +1,34 @@
+PART 1 (training images, leave-one-image-out, near-duplicates removed)
+  n_images: 385
+  n_categories: 102
+  images_per_category: {'mean': 3.7745098039215685, 'median': 4.0, 'min': 1, 'max': 7}
+  queries_with_same_category_in_memory: 0.9662337662337662
+  same_category_images_left_mean: 3.0753246753246755
+  images_with_a_naming_turn: 0.7376623376623377
+  turns_naming_their_category: 0.25067971723762916
+  image dinov2_l_cls   top-1 same 0.439  top-5 any 0.686
+  image dinov2_b_cls   top-1 same 0.418  top-5 any 0.655
+  image clip           top-1 same 0.416  top-5 any 0.665
+  image dinov2_l_mean  top-1 same 0.392  top-5 any 0.613
+  image dinov2_b_mean  top-1 same 0.379  top-5 any 0.566
+  image ivit_mean      top-1 same 0.345  top-5 any 0.569
+  image ivit_cls       top-1 same 0.338  top-5 any 0.532
+  image ivl_proj       top-1 same 0.325  top-5 any 0.564
+  category dinov2_l_cls: nearest image                top-1 0.439  top-5 0.761
+  category dinov2_l_cls: mean of 2 nearest            top-1 0.382  top-5 0.730
+  category clip: nearest image                        top-1 0.416  top-5 0.686
+  category clip: mean of 2 nearest                    top-1 0.426  top-5 0.662
+  category DINOv2-L + CLIP (z-sum): nearest image     top-1 0.465  top-5 0.771
+  category all views (z-sum): nearest image           top-1 0.491  top-5 0.756
+  category CLIP zero-shot: category name only         top-1 0.171  top-5 0.442
+  category image (z-sum) + 0.25 x name                top-1 0.444  top-5 0.769
+  category image (z-sum) + 0.5 x name                 top-1 0.421  top-5 0.769
+  category image (z-sum) + 1.0 x name                 top-1 0.390  top-5 0.761
+  category image (z-sum) + 2.0 x name                 top-1 0.322  top-5 0.657
+PART 2 (test, post hoc): 128 new-category open questions; shares {'hit': 0.6953125, 'top1': 0.3515625, 'named': 0.3125}
+  all                            n 128  SFT, no memory 26.8  SFT + full memory 32.1  RAFT + full memory 29.2  RAFT+CCT + full memory 29.8  SFT retrained on all categories 38.4  CCT - RAFT 0.6  CCT vs RAFT p 0.7314
+  same-category case in top 5    n 89  SFT, no memory 33.0  SFT + full memory 39.5  RAFT + full memory 35.7  RAFT+CCT + full memory 36.0  SFT retrained on all categories 47.8  CCT - RAFT 0.3  CCT vs RAFT p 0.894
+  no same-category case          n 39  SFT, no memory 12.7  SFT + full memory 15.4  RAFT + full memory 14.3  RAFT+CCT + full memory 15.6  SFT retrained on all categories 16.9  CCT - RAFT 1.2  CCT vs RAFT p 0.6484
+  top case same category         n 45  SFT, no memory 27.7  SFT + full memory 36.4  RAFT + full memory 39.3  RAFT+CCT + full memory 37.8  SFT retrained on all categories 48.4  CCT - RAFT -1.5  CCT vs RAFT p 0.6368
+  context names the category     n 40  SFT, no memory 30.1  SFT + full memory 38.0  RAFT + full memory 34.6  RAFT+CCT + full memory 36.6  SFT retrained on all categories 44.7  CCT - RAFT 2.1  CCT vs RAFT p 0.6032
+  context does not name it       n 88  SFT, no memory 25.3  SFT + full memory 29.4  RAFT + full memory 26.7  RAFT+CCT + full memory 26.7  SFT retrained on all categories 35.6  CCT - RAFT -0.1  CCT vs RAFT p 0.9476
