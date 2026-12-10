@@ -33,7 +33,7 @@ transfer: full FT makes the student forget (63.8 → 46–51%); WiSE-FT α=0.5 r
   Copies of all reports are in `progress report/`. **`Novelty_vs_Base_Paper.pdf`** (3 pp, Dec 2026, for the
   supervisor): plain-language novelty of paper 1 vs the base paper Farm-LightSeek
   (`literature/papers/01_Farm-LightSeek_IEEE-IoT-Mag_2025_BASE.pdf`); source is a private Claude Doc
-  (https://claude.ai/artifact/CvssD8YgCP7GADwJACTQRJ), exported to PDF.
+  (https://claude.ai/artifact/CvssD8YgCP7GADwJACTQRJ), exported to PDF. **Experiments So Far — Progress Summary** (1 page, 2026-12-10, for the supervisor): one table of all 20 experiments so far; private Claude Doc https://claude.ai/artifact/FCmiCutN8XDSEE4ZQL3s5y.
 - `presentation/exports/` — PDF of both decks (rebuilt 2026-12-07 from the deck sources with headless Chrome, for the Tuesday 2026-12-08 college presentation); the `.pptx` there is still the old 24 Nov export (old cover) — download a fresh PPTX from the live deck (Share › Export) when needed.
 - `presentation/deck/` — source of the 20-slide presentation for the college review on 2026-12-08 (HTML sections,
   order in `deck.json`). It upgrades the Phase I synopsis review. Structure (asked for by the reviewers, 2026-12-07,
