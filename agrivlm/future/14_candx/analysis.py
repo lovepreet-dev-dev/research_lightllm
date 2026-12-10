@@ -1,0 +1,816 @@
+"""Plan 14 (CanDx, paper 4) analysis (cpuq): every number, table and figure of the paper, from prediction files.
+
+Sections (each skipped with a printed note when its inputs are missing, so partial results can be inspected):
+  A  image-level diagnosis accuracy (correct = max official F1 >= 0.5 against the gold names of the item's category)
+     per model x context x memory, by role, per fold and pooled; memory top-1 name; candidate recall@1/@5; the
+     retrained reference; paired bootstrap tests (10k, image level, seed 0)
+  B  VQA-Bench official closed accuracy / open F1: `full` setting (3 seeds) and novel/seen-category test questions
+  C  conformal differential: split-conformal LAC sets on the candidate pool (guarantee and validity check on seen
+     categories only, over random calibration splits; coverage on novel images is measured, not guaranteed; set size, actions, wrong direct answers) vs sampling-only and
+     memory-only pools
+  D  tab_diagnosis.tex, tab_vqa.tex, tab_differential.tex, fig_coverage.pdf, fig_memory.pdf, summary.json and
+     numbers.tex (every macro of MACROS.md; `n/a` when an input is missing)
+
+Environment: F14_IN (root holding outputs/f14 and cache/f14; default .), F14_WRITE (output folder; default
+<F14_IN>/outputs/f14), F14_DATA (Agri-LLaVA root with vqa/agri_llava_vqa_test_{question.jsonl,answer.json};
+default ~/data/agri_llava), F14_SPLITS (random calibration splits; default 1000).
+"""
+import json
+import math
+import os
+import sys
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[1] / "scripts"))
+from paper_numbers import N_BOOT, RNG_SEED, fmt_p, paired_p  # noqa: E402
+
+from agrivlm.cct import ID_RE, mentions  # noqa: E402
+from agrivlm.data import load_vqa_bench  # noqa: E402
+from agrivlm.eval.agri_vqa import load_predictions, score_official  # noqa: E402
+from agrivlm.monitor.differential import (ACTIONS, Item, evaluate, lac_quantile, max_f1,  # noqa: E402
+                                          memory_pool, sampling_pool, student_pool)
+
+IN = Path(os.environ.get("F14_IN", "."))
+O = IN / "outputs/f14"
+C = IN / "cache/f14"
+W = Path(os.environ.get("F14_WRITE", O))
+DATA = Path(os.environ.get("F14_DATA", "~/data/agri_llava")).expanduser()
+N_SPLITS = int(os.environ.get("F14_SPLITS", 1000))
+ALPHAS = (0.1, 0.2)
+VIOL_MARGIN = 0.05
+MATCH = 0.5
+FOLD_MEMS = ("full", "photo1", "seen")
+NOTES: list[str] = []
+
+
+def note(msg: str) -> None:
+    NOTES.append(msg)
+    print(f"  [skip] {msg}")
+
+
+def jl(path):
+    p = Path(path)
+    if not p.exists():
+        return None
+    with open(p, encoding="utf-8") as f:
+        return [json.loads(x) for x in f if x.strip()]
+
+
+def pct(x):
+    return None if x is None else 100.0 * float(x)
+
+
+def boot_ci(d: np.ndarray) -> tuple[float, float]:
+    rng = np.random.default_rng(RNG_SEED)
+    b = d[rng.integers(0, d.size, (N_BOOT, d.size))].mean(1)
+    return float(np.percentile(b, 2.5)), float(np.percentile(b, 97.5))
+
+
+# ----------------------------------------------------------------------------------------------- data
+class Dx:
+    def __init__(self):
+        fj = O / "folds.json"
+        self.folds = json.loads(fj.read_text())["folds"] if fj.exists() else []
+        if not self.folds:
+            note(f"{fj} missing: no fold settings")
+        nj = C / "names.json"
+        nm = json.loads(nj.read_text()) if nj.exists() else {"gold": {}, "canonical": {}}
+        if not nj.exists():
+            note(f"{nj} missing: gold names fall back to the category id as words")
+        self.gold, self.canon = nm.get("gold", {}), nm.get("canonical", {})
+        self.fold_settings = [f"fold{i}" for i in range(len(self.folds))]
+        self.items = {}
+        for s in ["full"] + self.fold_settings:
+            rows = jl(C / f"items_{s}.jsonl")
+            if rows is None:
+                note(f"items_{s}.jsonl missing")
+                continue
+            self.items[s] = {r["item_id"]: r for r in rows}
+        self.folds_present = [s for s in self.fold_settings if s in self.items]
+        self._runs, self._ctx = {}, {}
+
+    def golds(self, cat):
+        g = self.gold.get(cat) or []
+        return g if g else [cat.replace("_", " ")]
+
+    def ids(self, s, role):
+        it = self.items.get(s, {})
+        if role == "test":
+            return [i for i, r in it.items() if r.get("split") == "test" and r.get("role") != "cal"]
+        if role == "novel_test":
+            return [i for i, r in it.items() if r.get("role") == "novel" and r.get("split") == "test"]
+        return [i for i, r in it.items() if r.get("role") == role]
+
+    def runs(self, s, model, ctx):
+        """Per-seed {item_id: max F1} for <model>_s<k>_items_<ctx>.jsonl."""
+        key = (s, model, ctx)
+        if key not in self._runs:
+            out = []
+            for f in sorted((O / s).glob(f"{model}_s[0-9]_items_{ctx}.jsonl")):
+                cat = {i: r["category"] for i, r in self.items.get(s, {}).items()}
+                d = {}
+                for p in jl(f):
+                    if p["item_id"] in cat:
+                        d[p["item_id"]] = max_f1(p.get("answer", ""), self.golds(cat[p["item_id"]]))
+                out.append(d)
+            self._runs[key] = out
+        return self._runs[key]
+
+    def ctx(self, s, mem, kind="candx", what="items"):
+        key = (s, mem, kind, what)
+        if key not in self._ctx:
+            rows = jl(C / "ctx" / f"{what}_{s}_{mem}_{kind}.jsonl")
+            idk = "item_id" if what == "items" else "question_id"
+            self._ctx[key] = None if rows is None else {r[idk]: r for r in rows}
+        return self._ctx[key]
+
+    def vals(self, s, spec):
+        """{item_id: (correct in [0, 1] (seed mean), max F1 (seed mean))} for one method spec."""
+        kind = spec[0]
+        if kind == "m":
+            runs = self.runs(s, spec[1], spec[2])
+            if not runs:
+                return {}
+            common = set(runs[0]).intersection(*runs[1:]) if len(runs) > 1 else set(runs[0])
+            return {i: (float(np.mean([r[i] >= MATCH for r in runs])), float(np.mean([r[i] for r in runs])))
+                    for i in common}
+        ctx = self.ctx(s, spec[1])
+        if ctx is None:
+            return {}
+        out = {}
+        for i, r in self.items.get(s, {}).items():
+            if i not in ctx:
+                continue
+            cands = ctx[i].get("candidates") or []
+            if kind == "top":
+                f = max_f1(cands[0]["name"], self.golds(r["category"])) if cands else 0.0
+                out[i] = (float(f >= MATCH), f)
+            elif kind == "rec":
+                hit = float(any(c.get("category") == r["category"] for c in cands[:spec[2]]))
+                out[i] = (hit, hit)
+        return out
+
+
+def fill(spec, mem):
+    return tuple(x.replace("{m}", mem) if isinstance(x, str) else x for x in spec)
+
+
+METHODS = [
+    ("SFT", ("m", "sft", "none")),
+    ("SFT + raw cases", ("m", "sft", "{m}_raw")),
+    ("SFT + candidates", ("m", "sft", "{m}_candx")),
+    ("Memory top-1", ("top", "{m}")),
+    ("CanDx rho=0", ("m", "candx0", "{m}_candx")),
+    ("CanDx", ("m", "candx", "{m}_candx")),
+    ("CanDx, no context", ("m", "candx", "none")),
+    ("RAFT", ("m", "raft", "{m}_raw")),
+    ("Recall@1", ("rec", "{m}", 1)),
+    ("Recall@5", ("rec", "{m}", 5)),
+]
+SPEC = dict(METHODS)
+
+
+def collect(D, spec, role, settings):
+    """Concatenate one method's per-item values over settings for a role; None if nothing is available."""
+    keys, c, f, per = [], [], [], {}
+    for s in settings:
+        v = D.vals(s, spec)
+        ids = [i for i in D.ids(s, role) if i in v]
+        if not ids:
+            continue
+        keys += [(s, i) for i in ids]
+        c += [v[i][0] for i in ids]
+        f += [v[i][1] for i in ids]
+        per[s] = 100 * float(np.mean([v[i][0] for i in ids]))
+    if not keys:
+        return None
+    return {"keys": keys, "c": np.array(c), "f": np.array(f), "per": per}
+
+
+def stats(col):
+    if col is None:
+        return None
+    return {"acc": 100 * float(col["c"].mean()), "meanF1": 100 * float(col["f"].mean()), "n": len(col["keys"]),
+            "per_fold": col["per"]}
+
+
+def paired(colA, colB):
+    if colA is None or colB is None:
+        return None
+    b = dict(zip(colB["keys"], colB["c"]))
+    keys = [k for k in colA["keys"] if k in b]
+    if not keys:
+        return None
+    a_ = dict(zip(colA["keys"], colA["c"]))
+    x, y = np.array([a_[k] for k in keys]), np.array([b[k] for k in keys])
+    lo, hi = boot_ci(100 * (x - y))
+    return {"n": len(keys), "a": 100 * float(x.mean()), "b": 100 * float(y.mean()),
+            "diff": 100 * float((x - y).mean()), "ci": [lo, hi], "p": paired_p(x, y)}
+
+
+# -------------------------------------------------------------------------------------- A: diagnosis
+def section_a(D):
+    print("\n== A. image-level diagnosis accuracy ==")
+    A = {"folds": {}, "full": {}, "tests": {}, "retrained": None}
+    F = D.folds_present
+    if F:
+        for mem in FOLD_MEMS:
+            A["folds"][mem] = {}
+            for role in ("novel", "seen", "cal"):
+                A["folds"][mem][role] = {lab: st for lab, sp in METHODS
+                                         if (st := stats(collect(D, fill(sp, mem), role, F))) is not None}
+        tests = [("primary", "CanDx", "SFT + raw cases"), ("rename", "CanDx", "CanDx rho=0"),
+                 ("top", "CanDx", "Memory top-1"), ("cand", "CanDx", "SFT + candidates"),
+                 ("raw_vs_sft", "SFT + raw cases", "SFT")]
+        for mem in FOLD_MEMS:
+            for role in ("novel", "seen"):
+                for name, a, b in tests:
+                    r = paired(collect(D, fill(SPEC[a], mem), role, F), collect(D, fill(SPEC[b], mem), role, F))
+                    if r:
+                        A["tests"][f"{role}_{mem}_{name}"] = {"a": a, "b": b, **r}
+                r = paired(collect(D, fill(SPEC["CanDx"], mem), role, F), collect(D, SPEC["SFT"], role, F))
+                if r:
+                    A["tests"][f"{role}_{mem}_vs_sft_noctx"] = {"a": "CanDx", "b": "SFT (no context)", **r}
+    else:
+        note("A folds: no fold items")
+    if "full" in D.items:
+        for role in ("test", "cal"):
+            A["full"][role] = {}
+            for lab, sp in METHODS:
+                sp = fill(sp, "all")
+                st = stats(collect(D, sp, role, ["full"]))
+                if st is None:
+                    continue
+                if sp[0] == "m":
+                    ids = D.ids("full", role)
+                    st["acc_seeds"] = [100 * float(np.mean([r[i] >= MATCH for i in ids if i in r]))
+                                       for r in D.runs("full", sp[1], sp[2]) if any(i in r for i in ids)]
+                    st["seeds"] = len(st["acc_seeds"])
+                A["full"][role][lab] = st
+        for name, a, b in [("full_vs_sft", "CanDx", "SFT"), ("full_vs_top", "CanDx", "Memory top-1"),
+                           ("full_vs_raw", "CanDx", "SFT + raw cases")]:
+            r = paired(collect(D, fill(SPEC[a], "all"), "test", ["full"]), collect(D, fill(SPEC[b], "all"), "test", ["full"]))
+            if r:
+                A["tests"][name] = {"a": a, "b": b, **r}
+        # retrained reference: full-setting SFT (all categories, no context) on test images of held-out categories
+        if F:
+            ret = D.vals("full", SPEC["SFT"])
+            cdx = collect(D, fill(SPEC["CanDx"], "full"), "novel_test", F)
+            if ret and cdx is not None:
+                keys = [k for k in cdx["keys"] if k[1] in ret]
+                if keys:
+                    cm = dict(zip(cdx["keys"], cdx["c"]))
+                    x = np.array([cm[k] for k in keys])
+                    y = np.array([ret[k[1]][0] for k in keys])
+                    A["retrained"] = {"n": len(keys), "retrained_sft": 100 * float(y.mean()),
+                                      "candx": 100 * float(x.mean()), "diff": 100 * float((x - y).mean()),
+                                      "p": paired_p(x, y)}
+    else:
+        note("A full: items_full.jsonl missing")
+    # print
+    for mem, roles in A["folds"].items():
+        for role, d in roles.items():
+            if d:
+                print(f"  folds, memory {mem:<6} {role:<5} " +
+                      "  ".join(f"{k} {v['acc']:.1f} (n {v['n']})" for k, v in d.items()))
+    for role, d in A["full"].items():
+        if d:
+            print(f"  full setting {role:<5} " + "  ".join(f"{k} {v['acc']:.1f}" for k, v in d.items()))
+    for k, t in A["tests"].items():
+        print(f"  test {k:<28} {t['diff']:+.1f} pts [{t['ci'][0]:+.1f}, {t['ci'][1]:+.1f}] p {fmt_p(t['p'])} (n {t['n']}; {t['a']} vs {t['b']})")
+    if A["retrained"]:
+        r = A["retrained"]
+        print(f"  retrained reference (novel test images, n {r['n']}): full SFT {r['retrained_sft']:.1f}  "
+              f"CanDx {r['candx']:.1f}  p {fmt_p(r['p'])}")
+    return A
+
+
+# ------------------------------------------------------------------------------------------- B: VQA
+VQA_METHODS = [("SFT", "sft", "none"), ("SFT + raw cases", "sft", "{m}_raw"), ("SFT + candidates", "sft", "{m}_candx"),
+               ("CanDx rho=0", "candx0", "{m}_candx"), ("CanDx", "candx", "{m}_candx"),
+               ("CanDx, no context", "candx", "none"), ("RAFT", "raft", "{m}_raw")]
+
+
+def section_b(D):
+    print("\n== B. VQA-Bench official scores ==")
+    qf, af = DATA / "vqa/agri_llava_vqa_test_question.jsonl", DATA / "vqa/agri_llava_vqa_test_answer.json"
+    B = {"full": {}, "folds": {}, "tests": {}, "n_id_questions": None, "name_in_context": None}
+    if not (qf.exists() and af.exists()):
+        note(f"B: VQA ground truth not found under {DATA}")
+        return B, None
+    gt = load_vqa_bench(qf, af)
+    closed = np.array([g["answer_type"] == "CLOSED" for g in gt])
+    cats = np.array([g["category"] for g in gt])
+    B["n_id_questions"] = int(sum(g["answer_type"] == "OPEN" and bool(ID_RE.search(g["question"])) for g in gt))
+    B["n_questions"] = len(gt)
+
+    def score(f):
+        m = {p["question_id"]: p for p in load_predictions(f)}
+        try:
+            pred = [m[g["question_id"]] for g in gt]
+        except KeyError:
+            note(f"B: {f} does not cover every test question")
+            return None
+        return np.array([i["score"] for i in score_official(gt, pred)[1]])
+
+    def runs(s, model, ctx):
+        out = [score(f) for f in sorted((O / s).glob(f"{model}_s[0-9]_vqa_{ctx}.jsonl"))]
+        return [r for r in out if r is not None]
+
+    allr = {}
+    for lab, model, ctx in VQA_METHODS:
+        rs = runs("full", model, ctx.replace("{m}", "all"))
+        if rs:
+            allr[lab] = rs
+            c = [100 * r[closed].mean() for r in rs]
+            o = [100 * r[~closed].mean() for r in rs]
+            B["full"][lab] = {"closed": float(np.mean(c)), "open": float(np.mean(o)), "closed_seeds": c, "open_seeds": o,
+                              "closed_sd": float(np.std(c, ddof=1)) if len(c) > 1 else None,
+                              "open_sd": float(np.std(o, ddof=1)) if len(o) > 1 else None, "seeds": len(rs)}
+    if not B["full"]:
+        note("B full: no VQA prediction files")
+    for a, b in (("CanDx", "SFT"), ("CanDx", "SFT + raw cases"), ("SFT + raw cases", "SFT")):
+        if a in allr and b in allr:
+            x, y = np.mean(allr[a], 0), np.mean(allr[b], 0)
+            B["tests"][f"full: {a} vs {b}"] = {
+                "closed_diff": 100 * float((x - y)[closed].mean()), "closed_p": paired_p(x[closed], y[closed]),
+                "open_diff": 100 * float((x - y)[~closed].mean()), "open_p": paired_p(x[~closed], y[~closed])}
+    # folds: per-question scores pooled (novel: each question once; seen: once per fold where it is seen)
+    F = D.folds_present or [f"fold{i}" for i in range(len(D.folds))]
+    fold_scores = {}
+    for lab, model, ctx in VQA_METHODS:
+        for grp in ("novel", "seen"):
+            sc, cl, keys = [], [], []
+            for s in F:
+                rs = runs(s, model, ctx.replace("{m}", "full"))
+                if not rs:
+                    continue
+                held = set(D.folds[int(s[4:])])
+                m = np.isin(cats, list(held)) if grp == "novel" else ~np.isin(cats, list(held))
+                sc.append(np.mean(rs, 0)[m])
+                cl.append(closed[m])
+                keys += [(s, j) for j in np.where(m)[0]]
+            if sc:
+                sc, cl = np.concatenate(sc), np.concatenate(cl)
+                fold_scores[(lab, grp)] = (keys, sc, cl)
+                B["folds"].setdefault(grp, {})[lab] = {"closed": 100 * float(sc[cl].mean()) if cl.any() else None,
+                                                       "open": 100 * float(sc[~cl].mean()) if (~cl).any() else None,
+                                                       "n": int(sc.size), "folds": len({k[0] for k in keys})}
+    if not B["folds"]:
+        note("B folds: no VQA prediction files")
+    for a, b in (("CanDx", "SFT"), ("CanDx", "SFT + raw cases")):
+        if (a, "novel") in fold_scores and (b, "novel") in fold_scores:
+            ka, xa, ca = fold_scores[(a, "novel")]
+            kb, xb, _ = fold_scores[(b, "novel")]
+            mb = dict(zip(kb, xb))
+            sel = [i for i, k in enumerate(ka) if k in mb]
+            x, y, cl = xa[sel], np.array([mb[ka[i]] for i in sel]), ca[sel]
+            B["tests"][f"folds novel: {a} vs {b}"] = {
+                "closed_diff": 100 * float((x - y)[cl].mean()), "closed_p": paired_p(x[cl], y[cl]),
+                "open_diff": 100 * float((x - y)[~cl].mean()), "open_p": paired_p(x[~cl], y[~cl])}
+    # share of novel-category test questions whose raw-case context names their category (full memory)
+    hit = tot = 0
+    for s in F:
+        ctx = D.ctx(s, "full", "raw", "vqa")
+        if ctx is None:
+            continue
+        held = set(D.folds[int(s[4:])])
+        for g in gt:
+            if g["category"] in held and g["question_id"] in ctx:
+                names = sorted(set(D.golds(g["category"]) + [D.canon.get(g["category"], "")]) - {""}, key=len, reverse=True)
+                hit += mentions(ctx[g["question_id"]].get("context", ""), names)
+                tot += 1
+    B["name_in_context"] = 100 * hit / tot if tot else None
+    for lab, v in B["full"].items():
+        print(f"  full {lab:<20} closed {v['closed']:.1f}  open {v['open']:.1f}  ({v['seeds']} seeds)")
+    for grp, d in B["folds"].items():
+        for lab, v in d.items():
+            print(f"  folds {grp:<5} {lab:<20} closed {v['closed'] if v['closed'] is None else round(v['closed'], 1)}  "
+                  f"open {v['open'] if v['open'] is None else round(v['open'], 1)}  (n {v['n']})")
+    for k, t in B["tests"].items():
+        print(f"  test {k}: closed {t['closed_diff']:+.1f} p {fmt_p(t['closed_p'])}; open {t['open_diff']:+.1f} p {fmt_p(t['open_p'])}")
+    if B["name_in_context"] is not None:
+        print(f"  raw-case context names the category for {B['name_in_context']:.1f}% of novel-category test questions")
+    return B, gt
+
+
+# -------------------------------------------------------------------------------- C: differential
+def pool_items(D, s, kind, mem):
+    """{item_id: Item} for one pool kind in one setting, or None if the input file is missing."""
+    rows, it = None, D.items.get(s, {})
+    out = {}
+    if kind in ("CanDx", "SFT + candidates"):
+        model = "candx_s0" if kind == "CanDx" else "sft_s0"
+        rows = jl(O / s / f"{model}_cand_{mem}.jsonl")
+        if rows is None:
+            return None
+        for r in rows:
+            if r["item_id"] in it:
+                names, p, _ = student_pool(r["pool"])
+                out[r["item_id"]] = Item.from_pool(names, p, D.golds(it[r["item_id"]]["category"]))
+    elif kind == "Sampling (SFT)":
+        rows = jl(O / s / "sft_s0_samples_none.jsonl") or jl(O / s / f"sft_s0_samples_{mem}.jsonl")
+        if rows is None:
+            return None
+        for r in rows:
+            if r["item_id"] in it:
+                names, p = sampling_pool(r["samples"])
+                out[r["item_id"]] = Item.from_pool(names, p, D.golds(it[r["item_id"]]["category"]))
+    elif kind == "Memory only":
+        ctx = D.ctx(s, mem)
+        if ctx is None:
+            return None
+        for i, r in ctx.items():
+            if i in it:
+                names, p = memory_pool(r.get("candidates") or [])
+                out[i] = Item.from_pool(names, p, D.golds(it[i]["category"]))
+    return out
+
+
+def wavg(results, key):
+    n = sum(r["n"] for r in results if r.get("n"))
+    return sum(r[key] * r["n"] for r in results if r.get("n")) / n if n else None
+
+
+def pooled_eval(per_fold, keys=("coverage", "truth_in_set", "set_size", "wrong_answer") + tuple(f"share_{a}" for a in ACTIONS)):
+    per_fold = [r for r in per_fold if r.get("n")]
+    if not per_fold:
+        return None
+    return {"n": sum(r["n"] for r in per_fold), **{k: wavg(per_fold, k) for k in keys},
+            "qhat": [r.get("qhat") for r in per_fold]}
+
+
+def validity(groups, alpha, n_splits, seed=RNG_SEED):
+    """groups: per fold, list of Items (cal ∪ seen). Each split halves every fold's pool at random; returns the
+    pooled-over-folds coverage per split, per-fold-split coverage, and mean set size on the evaluation halves."""
+    rng = np.random.default_rng(seed)
+    sc = [np.array([it.score for it in g]) for g in groups]
+    lens = [np.array([it.probs.size for it in g]) for g in groups]
+    mats = []
+    for g in groups:
+        k = max([it.probs.size for it in g] + [1])
+        P = np.full((len(g), k), -1.0)          # padding: 1 - (-1) = 2 > any finite threshold
+        for j, it in enumerate(g):
+            P[j, :it.probs.size] = it.probs
+        mats.append(P)
+    pooled_cov, fold_cov, sizes = [], [], []
+    for _ in range(n_splits):
+        hit = tot = sz = 0
+        for s, P, ln in zip(sc, mats, lens):
+            perm = rng.permutation(s.size)
+            h = s.size // 2
+            ci, ei = perm[:h], perm[h:]
+            q = lac_quantile(s[ci], alpha)
+            cov = s[ei] <= q
+            fold_cov.append(float(cov.mean()))
+            hit += int(cov.sum())
+            tot += ei.size
+            sz += int(ln[ei].sum()) if math.isinf(q) else int(((1.0 - P[ei]) <= q + 1e-12).sum())
+        pooled_cov.append(hit / tot)
+        sizes.append(sz / tot)
+    pooled_cov, fold_cov = np.array(pooled_cov), np.array(fold_cov)
+    thr = 1 - alpha - VIOL_MARGIN
+    return {"coverage": float(pooled_cov.mean()), "coverage_sd": float(pooled_cov.std()),
+            "violation_share": float((pooled_cov < thr).mean()),
+            "violation_share_per_fold": float((fold_cov < thr).mean()),
+            "fold_coverage": float(fold_cov.mean()), "set_size": float(np.mean(sizes)), "n_splits": n_splits,
+            "n_pool": int(sum(s.size for s in sc))}
+
+
+POOLS = ("CanDx", "SFT + candidates", "Sampling (SFT)", "Memory only")
+
+
+def section_c(D, n_splits=N_SPLITS, alphas=ALPHAS):
+    print("\n== C. conformal differential (split-conformal LAC; guaranteed on seen categories, measured on novel) ==")
+    Cr = {"folds": {}, "full": {}, "reach": {}}
+    for mem in FOLD_MEMS:
+        for kind in POOLS:
+            per = {}
+            for s in D.folds_present:
+                its = pool_items(D, s, kind, mem)
+                if its is None:
+                    continue
+                per[s] = {role: [its[i] for i in D.ids(s, role) if i in its] for role in ("cal", "seen", "novel")}
+            if not per:
+                continue
+            res = {}
+            for role in ("cal", "seen", "novel"):
+                allit = [x for v in per.values() for x in v[role]]
+                if allit:
+                    Cr["reach"].setdefault(mem, {}).setdefault(kind, {})[role] = 100 * float(np.mean([np.isfinite(x.score) for x in allit]))
+            for alpha in alphas:
+                r = {}
+                dep_seen, dep_nov, dep_all, shift = [], [], [], []
+                for s, g in per.items():
+                    if not g["cal"]:
+                        continue
+                    q = lac_quantile([x.score for x in g["cal"]], alpha)
+                    dep_seen.append({"qhat": q, **evaluate(g["seen"], q)})
+                    dep_nov.append({"qhat": q, **evaluate(g["novel"], q)})
+                    dep_all.append({"qhat": q, **evaluate(g["seen"] + g["novel"], q)})
+                    qs = lac_quantile([x.score for x in g["cal"] + g["seen"]], alpha)
+                    shift.append({"qhat": qs, **evaluate(g["novel"], qs)})
+                r["deployed_seen"] = pooled_eval(dep_seen)
+                r["deployed_novel"] = pooled_eval(dep_nov)
+                r["deployed_all"] = pooled_eval(dep_all)
+                r["shift_novel"] = pooled_eval(shift)
+                groups = [g["cal"] + g["seen"] for g in per.values() if len(g["cal"] + g["seen"]) >= 4]
+                r["validity_seen"] = validity(groups, alpha, n_splits) if groups else None
+                res[str(alpha)] = r
+            Cr["folds"].setdefault(mem, {})[kind] = res
+    if not Cr["folds"]:
+        note("C folds: no candidate-pool files")
+    # full setting (summary only): calibrate on val images, evaluate on the test images
+    for kind in POOLS:
+        its = pool_items(D, "full", kind, "all") if "full" in D.items else None
+        if not its:
+            continue
+        cal = [its[i] for i in D.ids("full", "cal") if i in its]
+        te = [its[i] for i in D.ids("full", "test") if i in its]
+        if not cal or not te:
+            continue
+        Cr["full"][kind] = {str(a): {"deployed_test": {"qhat": (q := lac_quantile([x.score for x in cal], a)), **evaluate(te, q)},
+                                     "validity": validity([cal + te], a, n_splits)} for a in alphas}
+    for mem, d in Cr["folds"].items():
+        for kind, res in d.items():
+            for a, r in res.items():
+                v, sh, dep = r["validity_seen"], r["shift_novel"], r["deployed_all"]
+                if v is None or sh is None or dep is None:
+                    continue
+                print(f"  {mem:<6} {kind:<17} a={a}: seen cov {100 * v['coverage']:.1f} (viol {100 * v['violation_share']:.1f}%, "
+                      f"size {v['set_size']:.2f})  novel cov (measured) {100 * sh['coverage']:.1f}, truth in set {100 * sh['truth_in_set']:.1f} (size {sh['set_size']:.2f})  "
+                      f"answer/diff/esc {100 * dep['share_answer']:.0f}/{100 * dep['share_differential']:.0f}/"
+                      f"{100 * dep['share_escalate']:.0f}%  wrong answers {100 * dep['wrong_answer']:.1f}%")
+    return Cr
+
+
+# ------------------------------------------------------------------------------------- D: outputs
+def f1d(x, nd=1):
+    if x is None or (isinstance(x, float) and not math.isfinite(x)):
+        return "n/a"
+    return f"{x:.{nd}f}"
+
+
+def get(d, *path):
+    for k in path:
+        if not isinstance(d, dict) or k not in d or d[k] is None:
+            return None
+        d = d[k]
+    return d
+
+
+def tex_table(path, header, rows, colspec, caption_note=""):
+    lines = [r"\begin{tabular}{" + colspec + "}", r"\toprule", " & ".join(header) + r" \\", r"\midrule"]
+    for r in rows:
+        lines.append(r"\midrule" if r == "mid" else " & ".join(r) + r" \\")
+    lines += [r"\bottomrule", r"\end{tabular}"]
+    if caption_note:
+        lines.insert(0, f"% {caption_note}")
+    path.write_text("\n".join(lines) + "\n")
+
+
+def write_tables(A, B, Cr):
+    W.mkdir(parents=True, exist_ok=True)
+    labs = ["SFT", "SFT + raw cases", "SFT + candidates", "Memory top-1", "CanDx rho=0", "CanDx"]
+    show = {"CanDx rho=0": r"CanDx ($\rho=0$)", "CanDx": r"CanDx ($\rho=0.5$)", "Recall@5": "True category in the 5 candidates"}
+    rows = []
+    for lab in labs + ["mid", "Recall@5"]:
+        if lab == "mid":
+            rows.append("mid")
+            continue
+        r = [show.get(lab, lab)]
+        for mem, role in (("full", "novel"), ("photo1", "novel"), ("seen", "novel"), ("seen", "seen")):
+            r.append(f1d(get(A, "folds", mem, role, lab, "acc")))
+        r.append(f1d(get(A, "full", "test", lab, "acc")))
+        rows.append(r)
+    tex_table(W / "tab_diagnosis.tex",
+              ["Method", "Novel, full mem.", "Novel, one photo", "Novel, seen mem.", "Seen images", "All categories"],
+              rows, "lrrrrr", "image-level diagnosis accuracy (%); folds pooled; last column = full setting, mean of seeds")
+    rows = []
+    for lab in ["SFT", "SFT + raw cases", "SFT + candidates", "CanDx rho=0", "CanDx"]:
+        fu = get(B, "full", lab) or {}
+
+        def ms(k):
+            v, sd = fu.get(k), fu.get(k + "_sd")
+            return "n/a" if v is None else (f"{v:.1f}" + (f" $\\pm$ {sd:.1f}" if sd is not None else ""))
+        rows.append([show.get(lab, lab), ms("closed"), ms("open"),
+                     f1d(get(B, "folds", "novel", lab, "closed")), f1d(get(B, "folds", "novel", lab, "open")),
+                     f1d(get(B, "folds", "seen", lab, "closed")), f1d(get(B, "folds", "seen", lab, "open"))])
+    tex_table(W / "tab_vqa.tex", ["Method", "Closed", "Open F1", "Novel closed", "Novel open F1", "Seen closed", "Seen open F1"],
+              rows, "lrrrrrr", "VQA-Bench official scores; first two columns full setting (mean +- sd over seeds)")
+    rows = []
+    for kind in POOLS:
+        for a in ALPHAS:
+            r = get(Cr, "folds", "full", kind, str(a))
+            if r is None:
+                rows.append([kind, f"{a}"] + ["n/a"] * 9)
+                continue
+            v, sh, dep = r.get("validity_seen") or {}, r.get("shift_novel") or {}, r.get("deployed_all") or {}
+            p = lambda x: f1d(None if x is None else 100 * x)  # noqa: E731
+            rows.append([kind, f"{a}", p(v.get("coverage")), p(v.get("violation_share")), p(sh.get("coverage")),
+                         f1d(v.get("set_size"), 2), f1d(sh.get("set_size"), 2), p(dep.get("share_answer")),
+                         p(dep.get("share_differential")), p(dep.get("share_escalate")), p(dep.get("wrong_answer"))])
+    tex_table(W / "tab_differential.tex",
+              ["Pool", r"$\alpha$", "Cov. seen", "Viol.", "Cov. novel (measured)", "Size seen", "Size novel", "Answer", "Diff.",
+               "Escalate", "Wrong ans."], rows, "llrrrrrrrrr",
+              "conformal differential, full memory, folds pooled; percentages except set sizes; coverage is guaranteed only for seen categories (novel: measured)")
+
+
+def write_figures(D, A):
+    try:
+        import matplotlib
+        matplotlib.use("Agg")
+        import matplotlib.pyplot as plt
+    except Exception as e:  # pragma: no cover
+        note(f"figures: matplotlib unavailable ({e})")
+        return []
+    made = []
+    plt.rcParams.update({"font.family": "sans-serif", "font.size": 8})
+    # coverage vs alpha (full memory): seen (guaranteed; mean over splits) and novel (measured under shift)
+    grid = np.round(np.arange(0.05, 0.31, 0.05), 2)
+    curves = {}
+    for kind in ("CanDx", "Memory only", "Sampling (SFT)"):
+        per = {}
+        for s in D.folds_present:
+            its = pool_items(D, s, kind, "full")
+            if its:
+                per[s] = {role: [its[i] for i in D.ids(s, role) if i in its] for role in ("cal", "seen", "novel")}
+        if not per:
+            continue
+        seen_c, nov_c = [], []
+        for a in grid:
+            groups = [g["cal"] + g["seen"] for g in per.values() if len(g["cal"] + g["seen"]) >= 4]
+            seen_c.append(validity(groups, a, min(200, N_SPLITS))["coverage"] if groups else np.nan)
+            sh = pooled_eval([{"qhat": (q := lac_quantile([x.score for x in g["cal"] + g["seen"]], a)), **evaluate(g["novel"], q)}
+                              for g in per.values()])
+            nov_c.append(sh["coverage"] if sh else np.nan)
+        curves[kind] = (seen_c, nov_c)
+    if curves:
+        fig, ax = plt.subplots(figsize=(3.4, 2.4))
+        ax.plot(grid, 1 - grid, color="black", lw=0.8, ls=":", label="target $1-\\alpha$")
+        sty = {"CanDx": "tab:blue", "Memory only": "tab:orange", "Sampling (SFT)": "tab:green"}
+        for kind, (sc, nc) in curves.items():
+            ax.plot(grid, sc, color=sty[kind], marker="o", ms=3, lw=1, label=f"{kind}, seen")
+            ax.plot(grid, nc, color=sty[kind], marker="s", ms=3, lw=1, ls="--", label=f"{kind}, novel (measured)")
+        ax.set_xlabel("target miscoverage $\\alpha$")
+        ax.set_ylabel("empirical coverage")
+        ax.legend(fontsize=6, frameon=False)
+        fig.tight_layout()
+        fig.savefig(W / "fig_coverage.pdf")
+        plt.close(fig)
+        made.append("fig_coverage.pdf")
+    # accuracy on novel images by memory
+    labs = ["SFT + raw cases", "Memory top-1", "SFT + candidates", "CanDx"]
+    mems = [m for m in ("seen", "photo1", "full") if get(A, "folds", m, "novel")]
+    if mems:
+        fig, ax = plt.subplots(figsize=(3.4, 2.4))
+        w = 0.8 / len(labs)
+        for j, lab in enumerate(labs):
+            ys = [get(A, "folds", m, "novel", lab, "acc") for m in mems]
+            ax.bar(np.arange(len(mems)) + (j - (len(labs) - 1) / 2) * w, [np.nan if y is None else y for y in ys],
+                   w, label=lab)
+        sft = get(A, "folds", "full", "novel", "SFT", "acc")
+        if sft is not None:
+            ax.axhline(sft, color="black", lw=0.8, ls=":", label="SFT, no context")
+        ax.set_xticks(range(len(mems)))
+        ax.set_xticklabels({"seen": "no photo of\nnew disease", "photo1": "one photo", "full": "all photos"}[m] for m in mems)
+        ax.set_ylabel("diagnosis accuracy, novel images (%)")
+        ax.legend(fontsize=6, frameon=False)
+        fig.tight_layout()
+        fig.savefig(W / "fig_memory.pdf")
+        plt.close(fig)
+        made.append("fig_memory.pdf")
+    return made
+
+
+MACRO_NAMES = """dxNovSFT dxNovSFTraw dxNovSFTcand dxNovTop dxNovCanDx dxNovCanDxZero dxNovRetrained dxNovCanDxTest dxNovOracle
+dxPhotoSFTraw dxPhotoTop dxPhotoCanDx dxNovSeenSFT dxNovSeenCanDx dxSeenSFT dxSeenSFTraw dxSeenTop dxSeenCanDx
+dxFullSFT dxFullTop dxFullCanDx recTopOneNov recTopFiveNov recTopOneSeen recTopFiveSeen
+dPrimary pPrimary dRename pRename dTop pTop dCand pCand dSeen pSeen
+vqaClosedSFT vqaOpenSFT vqaClosedSFTraw vqaOpenSFTraw vqaClosedCanDx vqaOpenCanDx pVqaClosed pVqaOpen
+vqaNovOpenSFT vqaNovOpenSFTraw vqaNovOpenCanDx vqaNovClosedSFT vqaNovClosedCanDx
+covSeen covSeenB covViol covNovel covNovelB setSeen setNovel shareAnswer shareDiff shareEsc harmAnswer
+covSampling setSampling covMemory setMemory
+nNovelImages nSeenImages nCalImages nCategories nFolds nIdQuestions nameInContext cpuPlain cpuCandx""".split()
+
+
+def cpu_seconds():
+    """CPU seconds per answer (4 threads) from bench_latency.py outputs, if measured: outputs/f14/cpu_plain.json and
+    outputs/f14/cpu_candx.json (key latency_mean_s)."""
+    out = {}
+    for k in ("plain", "candx"):
+        f = O / f"cpu_{k}.json"
+        out[k] = json.loads(f.read_text()).get("latency_mean_s") if f.exists() else None
+    return out
+
+
+def macros(D, A, B, Cr):
+    m = {}
+    acc = lambda mem, role, lab: f1d(get(A, "folds", mem, role, lab, "acc"))  # noqa: E731
+    m.update(dxNovSFT=acc("full", "novel", "SFT"), dxNovSFTraw=acc("full", "novel", "SFT + raw cases"),
+             dxNovSFTcand=acc("full", "novel", "SFT + candidates"), dxNovTop=acc("full", "novel", "Memory top-1"),
+             dxNovCanDx=acc("full", "novel", "CanDx"), dxNovCanDxZero=acc("full", "novel", "CanDx rho=0"),
+             dxNovRetrained=f1d(get(A, "retrained", "retrained_sft")), dxNovCanDxTest=f1d(get(A, "retrained", "candx")),
+             dxNovOracle=acc("full", "novel", "Recall@5"),
+             dxPhotoSFTraw=acc("photo1", "novel", "SFT + raw cases"), dxPhotoTop=acc("photo1", "novel", "Memory top-1"),
+             dxPhotoCanDx=acc("photo1", "novel", "CanDx"),
+             dxNovSeenSFT=acc("seen", "novel", "SFT + raw cases"), dxNovSeenCanDx=acc("seen", "novel", "CanDx"),
+             dxSeenSFT=acc("seen", "seen", "SFT"), dxSeenSFTraw=acc("seen", "seen", "SFT + raw cases"),
+             dxSeenTop=acc("seen", "seen", "Memory top-1"), dxSeenCanDx=acc("seen", "seen", "CanDx"),
+             dxFullSFT=f1d(get(A, "full", "test", "SFT", "acc")), dxFullTop=f1d(get(A, "full", "test", "Memory top-1", "acc")),
+             dxFullCanDx=f1d(get(A, "full", "test", "CanDx", "acc")),
+             recTopOneNov=acc("full", "novel", "Recall@1"), recTopFiveNov=acc("full", "novel", "Recall@5"),
+             recTopOneSeen=acc("seen", "seen", "Recall@1"), recTopFiveSeen=acc("seen", "seen", "Recall@5"))
+    for mac, key in (("Primary", "novel_full_primary"), ("Rename", "novel_full_rename"), ("Top", "novel_full_top"),
+                     ("Cand", "novel_full_cand"), ("Seen", "seen_seen_vs_sft_noctx")):
+        t = get(A, "tests", key)
+        m["d" + mac] = f1d(get(t, "diff"))
+        m["p" + mac] = "n/a" if t is None else fmt_p(t["p"])
+    m.update(vqaClosedSFT=f1d(get(B, "full", "SFT", "closed")), vqaOpenSFT=f1d(get(B, "full", "SFT", "open")),
+             vqaClosedSFTraw=f1d(get(B, "full", "SFT + raw cases", "closed")),
+             vqaOpenSFTraw=f1d(get(B, "full", "SFT + raw cases", "open")),
+             vqaClosedCanDx=f1d(get(B, "full", "CanDx", "closed")), vqaOpenCanDx=f1d(get(B, "full", "CanDx", "open")))
+    t = get(B, "tests", "full: CanDx vs SFT")
+    m["pVqaClosed"] = "n/a" if t is None else fmt_p(t["closed_p"])
+    m["pVqaOpen"] = "n/a" if t is None else fmt_p(t["open_p"])
+    m.update(vqaNovOpenSFT=f1d(get(B, "folds", "novel", "SFT", "open")),
+             vqaNovOpenSFTraw=f1d(get(B, "folds", "novel", "SFT + raw cases", "open")),
+             vqaNovOpenCanDx=f1d(get(B, "folds", "novel", "CanDx", "open")),
+             vqaNovClosedSFT=f1d(get(B, "folds", "novel", "SFT", "closed")),
+             vqaNovClosedCanDx=f1d(get(B, "folds", "novel", "CanDx", "closed")))
+    P = lambda *path: f1d(None if get(Cr, "folds", "full", *path) is None else 100 * get(Cr, "folds", "full", *path))  # noqa: E731
+    m.update(covSeen=P("CanDx", "0.1", "validity_seen", "coverage"), covSeenB=P("CanDx", "0.2", "validity_seen", "coverage"),
+             covViol=P("CanDx", "0.1", "validity_seen", "violation_share"),
+             covNovel=P("CanDx", "0.1", "shift_novel", "coverage"), covNovelB=P("CanDx", "0.2", "shift_novel", "coverage"),
+             setSeen=f1d(get(Cr, "folds", "full", "CanDx", "0.1", "validity_seen", "set_size"), 2),
+             setNovel=f1d(get(Cr, "folds", "full", "CanDx", "0.1", "shift_novel", "set_size"), 2),
+             shareAnswer=P("CanDx", "0.1", "deployed_all", "share_answer"),
+             shareDiff=P("CanDx", "0.1", "deployed_all", "share_differential"),
+             shareEsc=P("CanDx", "0.1", "deployed_all", "share_escalate"),
+             harmAnswer=P("CanDx", "0.1", "deployed_all", "wrong_answer"),
+             covSampling=P("Sampling (SFT)", "0.1", "shift_novel", "coverage"),
+             setSampling=f1d(get(Cr, "folds", "full", "Sampling (SFT)", "0.1", "shift_novel", "set_size"), 2),
+             covMemory=P("Memory only", "0.1", "shift_novel", "coverage"),
+             setMemory=f1d(get(Cr, "folds", "full", "Memory only", "0.1", "shift_novel", "set_size"), 2))
+    cnt = lambda role: str(sum(len(D.ids(s, role)) for s in D.folds_present)) if D.folds_present else "n/a"  # noqa: E731
+    cats = {c for f in D.folds for c in f}
+    cpu = cpu_seconds()
+    m.update(nNovelImages=cnt("novel"), nSeenImages=cnt("seen"), nCalImages=cnt("cal"),
+             nCategories=str(len(cats)) if cats else "n/a", nFolds=str(len(D.folds)) if D.folds else "n/a",
+             nIdQuestions="n/a" if B.get("n_id_questions") is None else str(B["n_id_questions"]),
+             nameInContext=f1d(B.get("name_in_context")), cpuPlain=f1d(cpu["plain"], 2), cpuCandx=f1d(cpu["candx"], 2))
+    missing = [k for k in MACRO_NAMES if k not in m]
+    assert not missing, missing
+    return m
+
+
+def jsonable(x):
+    if isinstance(x, dict):
+        return {str(k): jsonable(v) for k, v in x.items()}
+    if isinstance(x, (list, tuple)):
+        return [jsonable(v) for v in x]
+    if isinstance(x, (np.floating, float)):
+        x = float(x)
+        return x if math.isfinite(x) else ("inf" if x > 0 else ("-inf" if x < 0 else None))
+    if isinstance(x, np.integer):
+        return int(x)
+    if isinstance(x, np.ndarray):
+        return jsonable(x.tolist())
+    return x
+
+
+def main() -> None:
+    print(f"plan 14 analysis: inputs {IN.resolve()}, outputs {W.resolve()}, VQA data {DATA}, {N_SPLITS} splits")
+    W.mkdir(parents=True, exist_ok=True)
+    D = Dx()
+    if D.items:
+        print("  items: " + ", ".join(f"{s} {len(v)}" for s, v in D.items.items()))
+    A = section_a(D)
+    B, _ = section_b(D)
+    Cr = section_c(D)
+    print("\n== D. tables, figures, numbers ==")
+    write_tables(A, B, Cr)
+    figs = write_figures(D, A)
+    m = macros(D, A, B, Cr)
+    (W / "numbers.tex").write_text("% generated by future/14_candx/analysis.py -- do not edit\n" +
+                                   "".join(f"\\newcommand{{\\{k}}}{{{v}}}\n" for k, v in m.items()))
+    summary = {"A_diagnosis": A, "B_vqa": B, "C_differential": Cr, "macros": m, "figures": figs, "notes": NOTES,
+               "settings": {"n_splits": N_SPLITS, "alphas": ALPHAS, "n_boot": N_BOOT, "seed": RNG_SEED,
+                            "match_f1": MATCH, "violation_margin": VIOL_MARGIN}}
+    (W / "summary.json").write_text(json.dumps(jsonable(summary), indent=1))
+    na = [k for k, v in m.items() if v == "n/a"]
+    print(f"  wrote numbers.tex ({len(m)} macros, {len(na)} n/a), tab_diagnosis/vqa/differential.tex, {figs}, summary.json")
+    print("\n== key numbers ==")
+    for k in ("dxNovSFT", "dxNovSFTraw", "dxNovSFTcand", "dxNovTop", "dxNovCanDx", "dxNovCanDxZero", "dxNovOracle",
+              "dPrimary", "pPrimary", "dRename", "pRename", "dSeen", "pSeen", "vqaClosedCanDx", "vqaOpenCanDx",
+              "covSeen", "covViol", "covNovel", "setSeen", "shareAnswer", "shareDiff", "shareEsc", "harmAnswer"):
+        print(f"  {k:<16} {m[k]}")
+    if na:
+        print("  n/a: " + " ".join(na))
+
+
+if __name__ == "__main__":
+    main()
