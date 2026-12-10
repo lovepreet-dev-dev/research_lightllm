@@ -140,3 +140,16 @@ All raw predictions are in `agrivlm/outputs/` (except raw f06/f07 files, still o
   run 48786 (+ resume 48787). Candidate recall on novel images (`outputs/f14/candidate_stats.json`): full memory top-1
   38–49%, top-5 75–81%; photo1 top-1 22–32%, top-5 54–63%; seen test images (fold 0) top-1 50%, top-5 85%; own category
   among training candidates 76–80% (renaming-eligible turns). 18 novel images have no other usable photo (photo1 = seen).
+- 2026-12-10 ~17:00: **fold models (sft_s0, candx_s0) done for all 5 folds** (job 48786, ~4.5 h); partial analysis cpuq
+  48934 → `outputs/f14_partial` on the HPC. Image-level diagnosis, new-disease photos (n = 482), `full` memory: SFT 9.3%,
+  SFT + raw cases 16.4%, SFT + candidates (no training) 15.4%, **CanDx 36.1%** (primary: +19.7 points [14.9, 24.5],
+  p < 0.001 — **met**), memory top-1 name **52.5%** (beats CanDx by 16.4, p < 0.001), recall@5 77.4%. `photo1`:
+  CanDx 21.2 vs SFT + raw 12.0 (p < 0.001), memory top-1 38.0. Seen photos: CanDx 45.4 vs SFT 30.4 (p < 0.001),
+  memory top-1 58.8. Renaming (rho 0.5 vs 0), folds done so far: +2.0 to +3.1 on novel (n.s.), −10 to −11 on seen
+  (p < 0.02) — final verdict after all folds. **VQA-Bench novel-category test questions (all types, folds pooled):
+  open F1 SFT 27.4, SFT + raw cases 30.7, CanDx 41.4 (p < 0.001 vs both); closed 86.9 / 85.9 / 88.8 (n.s.)**; seen-
+  category questions: CanDx open 43.3 vs SFT 40.1. Pre-registered conformal differential: student pool scores nearly
+  flat → sets ~4.6 names, 100% escalation at alpha 0.1 and 0.2 (coverage trivially met). Addendum A (open-world,
+  NONE option, category-level calibration): mean coverage 91.4% at alpha 0.1 (valid on average; 20.8% of splits
+  below 1 − alpha − 0.05 with ~10 categories per half), still 95.5% escalation. Addendum B (post hoc re-ranking with a
+  cross-fitted scorer) recorded before computing (af847d8).
