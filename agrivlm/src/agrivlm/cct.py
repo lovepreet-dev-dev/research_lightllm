@@ -87,3 +87,11 @@ def eligible(question: str, answer: str, context: str, same_lines: Sequence[int]
         return False
     lines = context.split("\n")
     return any(mentions(lines[i], names) for i in same_lines if 0 <= i < len(lines))
+
+
+def candx_names(names: Sequence[str], candidates: Sequence[dict], category: str) -> list[str]:
+    """Plan 14 (CanDx) renaming list of a turn's category: its CCT names plus the canonical name shown in its
+    candidate line, longest first (the substitution regex tries alternatives in order)."""
+    out = set(names)
+    out.update(c["name"] for c in candidates if c["category"] == category and c.get("name"))
+    return sorted(out, key=lambda n: (-len(n), n.lower()))

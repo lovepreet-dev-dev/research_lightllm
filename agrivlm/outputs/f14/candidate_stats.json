@@ -1,0 +1,462 @@
+{
+ "full": {
+  "held_out": [],
+  "items": {
+   "all/seen": {
+    "n": 97,
+    "recall@1": 0.4639,
+    "recall@5": 0.8247,
+    "raw_cases_any_own_category": 0.7835
+   },
+   "all/cal": {
+    "n": 58,
+    "recall@1": 0.3966,
+    "recall@5": 0.7414,
+    "raw_cases_any_own_category": 0.6207
+   }
+  },
+  "train": {
+   "turns": 1562,
+   "own_in_candidates": 0.7625,
+   "own_top1": 0.4373,
+   "mean_cct_lines": 2.252
+  }
+ },
+ "fold0": {
+  "held_out": [
+   "alfalfa_seed_chalcid",
+   "beet_cercospora_leaf_spot",
+   "cashew_gumosis",
+   "citrus_phyllocoptes_oleiverus_ashmead",
+   "corn_amsacta_lactinea",
+   "corn_grasshoper",
+   "corn_potosiabre_vitarsis",
+   "corn_southern_leaf_blight",
+   "corn_spot",
+   "cowpea_rust",
+   "grape_downy_mildew",
+   "mango_cicadellidae",
+   "potato_hollow_heart",
+   "soybean_root_rot",
+   "tea_algal_leaf",
+   "vitis_brevipoalpus_lewisi_mcgregor",
+   "vitis_erythroneura_apicalis",
+   "wheat_green_bug",
+   "wheat_longlegged_spider_mite",
+   "wheat_phloeothrips",
+   "wheat_spindle_streak_mosaic_disease"
+  ],
+  "items": {
+   "seen/novel": {
+    "n": 98,
+    "recall@1": 0.0,
+    "recall@5": 0.0,
+    "raw_cases_any_own_category": 0.0
+   },
+   "seen/seen": {
+    "n": 78,
+    "recall@1": 0.5,
+    "recall@5": 0.8462,
+    "raw_cases_any_own_category": 0.8333
+   },
+   "seen/cal": {
+    "n": 43,
+    "recall@1": 0.4186,
+    "recall@5": 0.7674,
+    "raw_cases_any_own_category": 0.6512
+   },
+   "photo1/novel": {
+    "n": 98,
+    "recall@1": 0.3163,
+    "recall@5": 0.6327,
+    "raw_cases_any_own_category": 0.551,
+    "no_photo_available": 6
+   },
+   "photo1/seen": {
+    "n": 78,
+    "recall@1": 0.5,
+    "recall@5": 0.8462,
+    "raw_cases_any_own_category": 0.8333
+   },
+   "photo1/cal": {
+    "n": 43,
+    "recall@1": 0.4186,
+    "recall@5": 0.7674,
+    "raw_cases_any_own_category": 0.6512
+   },
+   "full/novel": {
+    "n": 98,
+    "recall@1": 0.4898,
+    "recall@5": 0.7959,
+    "raw_cases_any_own_category": 0.7347
+   },
+   "full/seen": {
+    "n": 78,
+    "recall@1": 0.4487,
+    "recall@5": 0.8462,
+    "raw_cases_any_own_category": 0.8077
+   },
+   "full/cal": {
+    "n": 43,
+    "recall@1": 0.3488,
+    "recall@5": 0.7209,
+    "raw_cases_any_own_category": 0.5814
+   }
+  },
+  "train": {
+   "turns": 1256,
+   "own_in_candidates": 0.7667,
+   "own_top1": 0.4825,
+   "mean_cct_lines": 2.325
+  }
+ },
+ "fold1": {
+  "held_out": [
+   "beet_sericaorient_alismots_chulsky",
+   "beet_spot_flies",
+   "bitter_gourd_potassium_deficiency",
+   "blueberry_healthy",
+   "citrus_bactrocera_tsuneonis",
+   "citrus_parlatoria_zizyphus_lucus",
+   "cowpea_brown_spot",
+   "cucumber_powdery_mildew",
+   "cucumber_target_spot",
+   "mango_dasineura_sp",
+   "mango_deporaus_marginatus_pascoe",
+   "mango_sternochetus_frigidus",
+   "pepper_blossom_end_rot",
+   "rice_grain_spreader_thrips",
+   "rice_leaf_smut",
+   "rice_paddy_stem_maggot",
+   "rice_sogatella",
+   "soybean_mosaic_disease",
+   "tomato_verticulium_wilt",
+   "vitis_polyphagotars_onemus_latus",
+   "wheat_septoria"
+  ],
+  "items": {
+   "seen/novel": {
+    "n": 105,
+    "recall@1": 0.0,
+    "recall@5": 0.0,
+    "raw_cases_any_own_category": 0.0
+   },
+   "seen/seen": {
+    "n": 74,
+    "recall@1": 0.527,
+    "recall@5": 0.8243,
+    "raw_cases_any_own_category": 0.7838
+   },
+   "seen/cal": {
+    "n": 47,
+    "recall@1": 0.4681,
+    "recall@5": 0.7447,
+    "raw_cases_any_own_category": 0.6809
+   },
+   "photo1/novel": {
+    "n": 105,
+    "recall@1": 0.2857,
+    "recall@5": 0.5429,
+    "raw_cases_any_own_category": 0.4762,
+    "no_photo_available": 0
+   },
+   "photo1/seen": {
+    "n": 74,
+    "recall@1": 0.527,
+    "recall@5": 0.8243,
+    "raw_cases_any_own_category": 0.7838
+   },
+   "photo1/cal": {
+    "n": 47,
+    "recall@1": 0.4681,
+    "recall@5": 0.7447,
+    "raw_cases_any_own_category": 0.6809
+   },
+   "full/novel": {
+    "n": 105,
+    "recall@1": 0.4476,
+    "recall@5": 0.7524,
+    "raw_cases_any_own_category": 0.6571
+   },
+   "full/seen": {
+    "n": 74,
+    "recall@1": 0.473,
+    "recall@5": 0.8243,
+    "raw_cases_any_own_category": 0.7703
+   },
+   "full/cal": {
+    "n": 47,
+    "recall@1": 0.4468,
+    "recall@5": 0.7234,
+    "raw_cases_any_own_category": 0.6809
+   }
+  },
+  "train": {
+   "turns": 1227,
+   "own_in_candidates": 0.8003,
+   "own_top1": 0.4336,
+   "mean_cct_lines": 2.258
+  }
+ },
+ "fold2": {
+  "held_out": [
+   "alfalfa_odontothrips_loti",
+   "apple_alternaria_leaf_spot",
+   "beet_army_worm",
+   "beet_cabbage_army_worm",
+   "citrus_phyllocnistis_citrella_stainton",
+   "citrus_prodenia_litura",
+   "corn_fall_armyworm",
+   "corn_leaf_beetle",
+   "corn_mole_cricket",
+   "corn_mythimnaseparata_walker",
+   "cucumber_downy_mildew",
+   "grape_mosaic_virus_disease",
+   "lemon_canker",
+   "mango_flat_beak",
+   "pepper_virus_disease",
+   "soybean_bacterial_spotted_disease",
+   "tea_bird_eye_spot",
+   "tomato_yellow_leaf_curl_virus",
+   "vitis_parathrene_regalis",
+   "wheat_penthaleus_major"
+  ],
+  "items": {
+   "seen/novel": {
+    "n": 96,
+    "recall@1": 0.0,
+    "recall@5": 0.0,
+    "raw_cases_any_own_category": 0.0
+   },
+   "seen/seen": {
+    "n": 77,
+    "recall@1": 0.4805,
+    "recall@5": 0.8052,
+    "raw_cases_any_own_category": 0.7792
+   },
+   "seen/cal": {
+    "n": 45,
+    "recall@1": 0.4222,
+    "recall@5": 0.7333,
+    "raw_cases_any_own_category": 0.6444
+   },
+   "photo1/novel": {
+    "n": 96,
+    "recall@1": 0.25,
+    "recall@5": 0.5938,
+    "raw_cases_any_own_category": 0.4583,
+    "no_photo_available": 1
+   },
+   "photo1/seen": {
+    "n": 77,
+    "recall@1": 0.4805,
+    "recall@5": 0.8052,
+    "raw_cases_any_own_category": 0.7792
+   },
+   "photo1/cal": {
+    "n": 45,
+    "recall@1": 0.4222,
+    "recall@5": 0.7333,
+    "raw_cases_any_own_category": 0.6444
+   },
+   "full/novel": {
+    "n": 96,
+    "recall@1": 0.4792,
+    "recall@5": 0.8125,
+    "raw_cases_any_own_category": 0.7604
+   },
+   "full/seen": {
+    "n": 77,
+    "recall@1": 0.4416,
+    "recall@5": 0.8052,
+    "raw_cases_any_own_category": 0.7662
+   },
+   "full/cal": {
+    "n": 45,
+    "recall@1": 0.3778,
+    "recall@5": 0.7333,
+    "raw_cases_any_own_category": 0.5778
+   }
+  },
+  "train": {
+   "turns": 1265,
+   "own_in_candidates": 0.7731,
+   "own_top1": 0.4893,
+   "mean_cct_lines": 2.323
+  }
+ },
+ "fold3": {
+  "held_out": [
+   "apple_Brown_spot",
+   "apple_Mosaic",
+   "apple_powdery_mildew",
+   "cabbage_looper",
+   "cashew_anthracnose",
+   "grape_powdery_mildew",
+   "mango_chlumetia_transversa",
+   "pepper_root_rot",
+   "potato_early_blight",
+   "rice_flax_spot",
+   "rice_koji_disease",
+   "rice_sheath_blight",
+   "tomato_canker",
+   "tomato_leaf_miner",
+   "tomato_mosaic_virus",
+   "vitis_apolygus_lucorum",
+   "vitis_pseudococcus_comstocki_kuwana",
+   "wheat_cerodonta_denticornis",
+   "wheat_chillella_leaf_blight",
+   "wheat_scab"
+  ],
+  "items": {
+   "seen/novel": {
+    "n": 93,
+    "recall@1": 0.0,
+    "recall@5": 0.0,
+    "raw_cases_any_own_category": 0.0
+   },
+   "seen/seen": {
+    "n": 79,
+    "recall@1": 0.519,
+    "recall@5": 0.8481,
+    "raw_cases_any_own_category": 0.7975
+   },
+   "seen/cal": {
+    "n": 44,
+    "recall@1": 0.3864,
+    "recall@5": 0.7727,
+    "raw_cases_any_own_category": 0.6364
+   },
+   "photo1/novel": {
+    "n": 93,
+    "recall@1": 0.2796,
+    "recall@5": 0.6129,
+    "raw_cases_any_own_category": 0.5269,
+    "no_photo_available": 6
+   },
+   "photo1/seen": {
+    "n": 79,
+    "recall@1": 0.519,
+    "recall@5": 0.8481,
+    "raw_cases_any_own_category": 0.7975
+   },
+   "photo1/cal": {
+    "n": 44,
+    "recall@1": 0.3864,
+    "recall@5": 0.7727,
+    "raw_cases_any_own_category": 0.6364
+   },
+   "full/novel": {
+    "n": 93,
+    "recall@1": 0.4194,
+    "recall@5": 0.7527,
+    "raw_cases_any_own_category": 0.7097
+   },
+   "full/seen": {
+    "n": 79,
+    "recall@1": 0.481,
+    "recall@5": 0.8354,
+    "raw_cases_any_own_category": 0.7975
+   },
+   "full/cal": {
+    "n": 44,
+    "recall@1": 0.3864,
+    "recall@5": 0.7727,
+    "raw_cases_any_own_category": 0.6364
+   }
+  },
+  "train": {
+   "turns": 1269,
+   "own_in_candidates": 0.7762,
+   "own_top1": 0.4626,
+   "mean_cct_lines": 2.316
+  }
+ },
+ "fold4": {
+  "held_out": [
+   "Tea_red_leaf_spot",
+   "apple_Grey_spot",
+   "ash_gourd_potassium_deficiency",
+   "beet_fly",
+   "citrus_nipaecoccus_vastalor",
+   "citrus_toxoptera_aurantii",
+   "citrus_toxoptera_citricidus",
+   "corn_grub",
+   "corn_spodoptera_exigua_huner",
+   "cucumber_anthracnose",
+   "grape_rhizopus_stolnifer",
+   "rice_bacterial_streak_spot_disease",
+   "rice_hispa",
+   "rice_stemfly",
+   "tea_brown_blight",
+   "tea_red_leaf_spot",
+   "vitis_colomerus_vitis",
+   "wheat_english_grain_aphid",
+   "wheat_powdery_mildew",
+   "wheat_stem_rust"
+  ],
+  "items": {
+   "seen/novel": {
+    "n": 90,
+    "recall@1": 0.0,
+    "recall@5": 0.0,
+    "raw_cases_any_own_category": 0.0
+   },
+   "seen/seen": {
+    "n": 80,
+    "recall@1": 0.5125,
+    "recall@5": 0.8125,
+    "raw_cases_any_own_category": 0.8
+   },
+   "seen/cal": {
+    "n": 53,
+    "recall@1": 0.434,
+    "recall@5": 0.7925,
+    "raw_cases_any_own_category": 0.6792
+   },
+   "photo1/novel": {
+    "n": 90,
+    "recall@1": 0.2222,
+    "recall@5": 0.6333,
+    "raw_cases_any_own_category": 0.5333,
+    "no_photo_available": 5
+   },
+   "photo1/seen": {
+    "n": 80,
+    "recall@1": 0.5125,
+    "recall@5": 0.8125,
+    "raw_cases_any_own_category": 0.8
+   },
+   "photo1/cal": {
+    "n": 53,
+    "recall@1": 0.434,
+    "recall@5": 0.7925,
+    "raw_cases_any_own_category": 0.6792
+   },
+   "full/novel": {
+    "n": 90,
+    "recall@1": 0.3778,
+    "recall@5": 0.7556,
+    "raw_cases_any_own_category": 0.6667
+   },
+   "full/seen": {
+    "n": 80,
+    "recall@1": 0.475,
+    "recall@5": 0.8125,
+    "raw_cases_any_own_category": 0.775
+   },
+   "full/cal": {
+    "n": 53,
+    "recall@1": 0.4151,
+    "recall@5": 0.7547,
+    "raw_cases_any_own_category": 0.6226
+   }
+  },
+  "train": {
+   "turns": 1231,
+   "own_in_candidates": 0.7937,
+   "own_top1": 0.4785,
+   "mean_cct_lines": 2.317
+  }
+ }
+}

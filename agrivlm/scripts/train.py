@@ -55,6 +55,10 @@ def parse() -> argparse.Namespace:
     ap.add_argument("--cct", type=float, default=0.0,
                     help="plan 13 counterfactual case training: probability of renaming an eligible turn's category "
                          "(question, answer, same-category reference cases) with a fictitious name (needs --rag-train)")
+    ap.add_argument("--cct-mode", default="cases", choices=["cases", "candx"],
+                    help="cases: plan-13 eligibility (names in turn and a same-category case); candx: plan 14, "
+                         "eligible = own category in the context's candidate list (own_in_candidates), renamed lines = "
+                         "the file's cct_lines, names = category_names(pairs) + the category's name in its candidate line")
     return ap.parse_args()
 
 
@@ -109,15 +113,28 @@ def main() -> None:
     if a.cct and not a.rag_train:
         raise SystemExit("--cct needs --rag-train")
     if a.rag_train:   # retrieval-augmented fine-tuning: same prompt format as infer_vqa.py --rag
-        ctx, hits = {}, {}
+        ctx, hits, cand = {}, {}, {}
         with open(a.rag_train, encoding="utf-8") as f:
             for line in f:
                 if line.strip():
                     x = json.loads(line); ctx[x["uid"]] = x["context"]; hits[x["uid"]] = x.get("retrieved", [])
+                    if a.cct_mode == "candx":
+                        cand[x["uid"]] = x
         miss = [p["uid"] for p in pairs if p["uid"] not in ctx]
         if miss:
             raise SystemExit(f"{len(miss)} training turns have no retrieval context, e.g. {miss[:3]}")
-        if a.cct:
+        if a.cct and a.cct_mode == "candx":   # plan 14 (CanDx): rename when the own category is a candidate
+            from agrivlm.cct import candx_names, category_names
+            names = category_names(pairs)
+            n_el = 0
+            for p in pairs:
+                x = cand[p["uid"]]
+                if x["own_in_candidates"]:
+                    nm = candx_names(names.get(p["category"], []), x["candidates"], p["category"])
+                    p["cct"] = (p["question"], ctx[p["uid"]], list(x["cct_lines"]), nm); n_el += 1
+            print(f"CanDx renaming: {n_el} of {len(pairs)} turns eligible (own category in the candidate list), "
+                  f"renamed with probability {a.cct} per use")
+        elif a.cct:
             from agrivlm.cct import category_names, eligible
             from agrivlm.data import category_from_image
             names = category_names(pairs)

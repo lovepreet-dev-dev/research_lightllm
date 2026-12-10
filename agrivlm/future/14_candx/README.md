@@ -104,3 +104,8 @@ Written 2026-12-10, **before any result of this design** (pre-registration). It 
 ## Run
 `qsub -N f14_run -v EXP=future/14_candx/job.sh,MIN_GIB=20 scripts/hpc/run_gpu.pbs` (idempotent; a resume job skips
 finished outputs), then the cpuq analysis `future/14_candx/analysis.sh`.
+
+## Erratum (2026-12-10, before any result)
+The method text says reference-case answers are cut to 30 words "as in plan 12"; plan 12 actually cuts at 40. The
+pre-registered 30 words is used for the candidate (`candx`) contexts; raw contexts keep the plan-12/13 format (40
+words, 5 cases). Interpretation choices made while implementing are listed in `IMPLEMENTATION_NOTES.md`.
