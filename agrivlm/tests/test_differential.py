@@ -17,7 +17,8 @@ import numpy as np
 import pytest
 
 from agrivlm.monitor.differential import (ANSWER, DIFFERENTIAL, ESCALATE, NONE, Item, OWArrays, action,
-                                          category_splits, dedupe, evaluate, fit_logistic, lac_quantile, lac_set,
+                                          category_splits, conditional_logit_probs, dedupe, evaluate,
+                                          fit_conditional_logit, fit_logistic, lac_quantile, lac_set,
                                           memory_pool, nonconformity, open_world_item, predict_logistic,
                                           sampling_pool, split_coverage, student_pool, weighted_lac_quantile)
 
@@ -172,6 +173,23 @@ def test_category_level_coverage_subsampling(alpha):
         res = category_splits(OWArrays(items), groups, (alpha,), n_splits=150, seed=rep)
         covs += [e["coverage"] for e in res["subsample"][alpha]]
     assert np.mean(covs) >= 1 - alpha - 0.01
+
+
+def test_conditional_logit_recovers_weights():
+    rng = np.random.default_rng(7)
+    w_true = np.array([1.5, -1.0, 0.5])
+    Xs, Cs = [], []
+    for _ in range(3000):
+        X = rng.normal(size=(int(rng.integers(3, 7)), 3))
+        c = np.zeros(len(X), bool)
+        c[rng.choice(len(X), p=conditional_logit_probs(w_true, X))] = True
+        Xs.append(X)
+        Cs.append(c)
+    Xs.append(rng.normal(size=(4, 3)))           # an item without a correct entry is ignored
+    Cs.append(np.zeros(4, bool))
+    w = fit_conditional_logit(Xs, Cs)
+    assert w == pytest.approx(w_true, abs=0.15)
+    assert conditional_logit_probs(w, Xs[0]).sum() == pytest.approx(1.0)
 
 
 # ------------------------------------------------------------------------------------------- mock tree
@@ -391,6 +409,8 @@ def test_analysis_end_to_end_on_mock(tmp_path):
     assert float(m["truthNovel"]) <= float(m["covNovel"])          # escalations by an infinite threshold do not count
     assert 0 <= float(m["owCov"]) <= 100 and float(m["owSet"]) > 0
     assert (tmp_path / "out/tab_openworld.tex").stat().st_size > 0
+    assert (tmp_path / "out/tab_rerank.tex").stat().st_size > 0 and "POST HOC" in stdout
+    assert 0 <= float(m["rrLearned"]) <= 100 and 0 <= float(m["lbCov"]) <= 100
     s = json.loads((tmp_path / "out/summary.json").read_text())
     assert s["C_differential"]["folds"]["full"]["CanDx"]["0.1"]["validity_seen"]["n_splits"] == 100
     for f in ("tab_diagnosis.tex", "tab_vqa.tex", "tab_differential.tex", "fig_coverage.pdf", "fig_memory.pdf"):

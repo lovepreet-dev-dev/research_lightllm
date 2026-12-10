@@ -10,7 +10,9 @@ Sections (each skipped with a printed note when its inputs are missing, so parti
      memory-only pools
   C2 Addendum A (README): open-world differential with a NONE option, calibrated on held-out categories of the
      same fold (category-level splits; one image per category = finite-sample valid, 1/n weights = approximate)
-  D  tab_diagnosis.tex, tab_openworld.tex, tab_vqa.tex, tab_differential.tex, fig_coverage.pdf, fig_memory.pdf, summary.json and
+  C3 Addendum B (README), POST HOC / exploratory: candidate re-ranking (student log-prob, memory top-1, cross-fitted
+     conditional logit) and the learned scores in the section-C and Addendum-A procedures
+  D  tab_diagnosis.tex, tab_openworld.tex, tab_rerank.tex, tab_vqa.tex, tab_differential.tex, fig_coverage.pdf, fig_memory.pdf, summary.json and
      numbers.tex (every macro of MACROS.md; `n/a` when an input is missing)
 
 Environment: F14_IN (root holding outputs/f14 and cache/f14; default .), F14_WRITE (output folder; default
@@ -32,9 +34,10 @@ from paper_numbers import N_BOOT, RNG_SEED, fmt_p, paired_p  # noqa: E402
 from agrivlm.cct import ID_RE, mentions  # noqa: E402
 from agrivlm.data import load_vqa_bench  # noqa: E402
 from agrivlm.eval.agri_vqa import load_predictions, score_official  # noqa: E402
-from agrivlm.monitor.differential import (ACTIONS, Item, OWArrays, category_splits, evaluate,  # noqa: E402
-                                          fit_logistic, is_correct, lac_quantile, max_f1, memory_pool,
-                                          open_world_item, predict_logistic, sampling_pool, student_pool)
+from agrivlm.monitor.differential import (ACTIONS, Item, OWArrays, category_splits, conditional_logit_probs,  # noqa: E402
+                                          dedupe, evaluate, fit_conditional_logit, fit_logistic, is_correct,
+                                          lac_quantile, max_f1, memory_pool, name_f1, open_world_item,
+                                          predict_logistic, sampling_pool, student_pool)
 
 IN = Path(os.environ.get("F14_IN", "."))
 O = IN / "outputs/f14"
@@ -576,60 +579,244 @@ def _mean_eval(evals):
     return {k: float(np.mean([e[k] for e in ev])) for k in keys} if ev else None
 
 
+def open_world(D, raw, n_splits=N_SPLITS, alphas=ALPHAS):
+    """Addendum-A procedure on {fold: {item_id: (names, p, correct, top memory similarity)}} (novel images):
+    p(NONE) by a logistic model fitted on the other folds, then 1,000 category splits per fold."""
+    if len(raw) < 2:
+        return None
+    feats = {s: (np.array([[v[3], v[1].max() if v[1].size else 0.0] for v in r.values()]),
+                 np.array([not v[2].any() for v in r.values()], float)) for s, r in raw.items()}
+    per = {"subsample": {a: [] for a in alphas}, "weighted": {a: [] for a in alphas}}
+    fits = {}
+    for s, r in raw.items():
+        X = np.concatenate([feats[t][0] for t in raw if t != s])
+        y = np.concatenate([feats[t][1] for t in raw if t != s])
+        beta = fit_logistic(X, y)
+        fits[s] = {"beta": beta.tolist(), "n_fit": int(y.size), "none_rate_fit": float(y.mean()),
+                   "none_rate_fold": float(feats[s][1].mean())}
+        pn = predict_logistic(beta, feats[s][0])
+        ids = list(r)
+        items = [open_world_item(r[i][0], r[i][1], r[i][2], pn[j]) for j, i in enumerate(ids)]
+        groups = [D.items[s][i]["category"] for i in ids]
+        if len(set(groups)) < 2:
+            continue
+        res = category_splits(OWArrays(items), groups, alphas, n_splits, seed=RNG_SEED + int(s[4:]))
+        for m in res:
+            for a in alphas:
+                per[m][a].append(res[m][a])
+    if not any(per["subsample"][alphas[0]]):
+        return None
+    out = {"fits": fits}
+    for m in per:
+        for a in alphas:
+            flat = [e for fold in per[m][a] for e in fold if e.get("n")]
+            cov = np.array([e["coverage"] for e in flat])
+            # coverage pooled over folds within one split (the same split index in every fold)
+            pc = [sum(f[b]["coverage"] * f[b]["n"] for f in per[m][a] if f[b].get("n")) /
+                  max(1, sum(f[b]["n"] for f in per[m][a] if f[b].get("n"))) for b in range(n_splits)]
+            thr = 1 - a - VIOL_MARGIN
+            out.setdefault(m, {})[str(a)] = {**_mean_eval(flat), "violation_share": float((cov < thr).mean()),
+                                             "violation_share_pooled": float((np.array(pc) < thr).mean()),
+                                             "coverage_pooled": float(np.mean(pc)), "n_fold_splits": len(flat)}
+    return out
+
+
+def print_ow(prefix, out, alphas=ALPHAS):
+    for m in ("subsample", "weighted"):
+        for a in alphas:
+            v = out[m][str(a)]
+            print(f"  {prefix} {m:<9} a={a}: cov {100 * v['coverage']:.1f} (viol {100 * v['violation_share']:.1f}%)  "
+                  f"truth in set {100 * v['truth_in_set']:.1f}  size {v['set_size']:.2f}  answer/diff/esc "
+                  f"{100 * v['share_answer']:.0f}/{100 * v['share_differential']:.0f}/{100 * v['share_escalate']:.0f}%  "
+                  f"wrong {100 * v['wrong_answer']:.1f}%")
+
+
 def section_c2(D, n_splits=N_SPLITS, alphas=ALPHAS):
     print("\n== C2. Addendum A: open-world differential (NONE option, calibrated on held-out categories) ==")
     R = {}
     for mem in ("full", "photo1"):
         for kind in ("CanDx", "SFT + candidates"):
             raw = {s: r for s in D.folds_present if (r := ow_raw(D, s, kind, mem))}
-            if len(raw) < 2:
+            out = open_world(D, raw, n_splits, alphas)
+            if out is None:
                 continue
-            feats = {s: (np.array([[v[3], v[1].max() if v[1].size else 0.0] for v in r.values()]),
-                         np.array([not v[2].any() for v in r.values()], float)) for s, r in raw.items()}
-            per = {"subsample": {a: [] for a in alphas}, "weighted": {a: [] for a in alphas}}
-            pooled = {"subsample": {a: [] for a in alphas}, "weighted": {a: [] for a in alphas}}
-            fits = {}
-            for fi, (s, r) in enumerate(raw.items()):
-                X = np.concatenate([feats[t][0] for t in raw if t != s])
-                y = np.concatenate([feats[t][1] for t in raw if t != s])
-                beta = fit_logistic(X, y)
-                fits[s] = {"beta": beta.tolist(), "n_fit": int(y.size), "none_rate_fit": float(y.mean()),
-                           "none_rate_fold": float(feats[s][1].mean())}
-                pn = predict_logistic(beta, feats[s][0])
-                ids = list(r)
-                items = [open_world_item(r[i][0], r[i][1], r[i][2], pn[j]) for j, i in enumerate(ids)]
-                groups = [D.items[s][i]["category"] for i in ids]
-                if len(set(groups)) < 2:
-                    continue
-                res = category_splits(OWArrays(items), groups, alphas, n_splits, seed=RNG_SEED + int(s[4:]))
-                for m in res:
-                    for a in alphas:
-                        per[m][a].append(res[m][a])
-            if not any(per["subsample"][alphas[0]]):
-                continue
-            out = {"fits": fits}
-            for m in per:
-                for a in alphas:
-                    flat = [e for fold in per[m][a] for e in fold if e.get("n")]
-                    cov = np.array([e["coverage"] for e in flat])
-                    # coverage pooled over folds within one split (the same split index in every fold)
-                    pc = [sum(f[b]["coverage"] * f[b]["n"] for f in per[m][a] if f[b].get("n")) /
-                          max(1, sum(f[b]["n"] for f in per[m][a] if f[b].get("n"))) for b in range(n_splits)]
-                    thr = 1 - a - VIOL_MARGIN
-                    out.setdefault(m, {})[str(a)] = {**_mean_eval(flat), "violation_share": float((cov < thr).mean()),
-                                                     "violation_share_pooled": float((np.array(pc) < thr).mean()),
-                                                     "coverage_pooled": float(np.mean(pc)), "n_fold_splits": len(flat)}
             R.setdefault(mem, {})[kind] = out
-            for m in ("subsample", "weighted"):
-                for a in alphas:
-                    v = out[m][str(a)]
-                    print(f"  {mem:<6} {kind:<17} {m:<9} a={a}: cov {100 * v['coverage']:.1f} (viol {100 * v['violation_share']:.1f}%)  "
-                          f"truth in set {100 * v['truth_in_set']:.1f}  size {v['set_size']:.2f}  answer/diff/esc "
-                          f"{100 * v['share_answer']:.0f}/{100 * v['share_differential']:.0f}/{100 * v['share_escalate']:.0f}%  "
-                          f"wrong {100 * v['wrong_answer']:.1f}%")
+            print_ow(f"{mem:<6} {kind:<17}", out, alphas)
     if not R:
         note("C2: no candidate-pool files for the folds")
     return R
+
+
+# ------------------------------------------------------------- C3: Addendum B (POST HOC) re-ranking + learned scores
+def rr_raw(D, s, kind, mem):
+    """Per item (all roles): pool names after dedupe, features [sim, sim - top sim, rank, mean log-prob, greedy match],
+    correctness, memory flags; None if inputs are missing."""
+    model = "candx_s0" if kind == "CanDx" else "sft_s0"
+    rows, ctx, it = jl(O / s / f"{model}_cand_{mem}.jsonl"), D.ctx(s, mem), D.items.get(s, {})
+    if rows is None or ctx is None:
+        return None
+    out = {}
+    for r in rows:
+        i = r["item_id"]
+        if i not in it or i not in ctx:
+            continue
+        cands = ctx[i].get("candidates") or []
+        sims = [float(c["sim"]) for c in cands] or [0.0]
+        top, low = max(sims), min(sims)
+        by_cat = {c.get("category"): (k + 1, float(c["sim"])) for k, c in enumerate(cands)}
+        pool = r["pool"]
+        names_all = [str(e["name"]) for e in pool]
+        keep = dedupe(names_all)                         # memory entries come first: a matching greedy answer merges
+        greedy = next((str(e["name"]) for e in pool if e.get("source") == "greedy"), None)
+        golds = D.golds(it[i]["category"])
+        X, ok, is_mem, names = [], [], [], []
+        n_mem = 0
+        for j in keep:
+            e = pool[j]
+            if e.get("source") == "memory":
+                rank, sim = by_cat.get(e.get("category"), (n_mem + 1, sims[min(n_mem, len(sims) - 1)]))
+                n_mem += 1
+            else:
+                rank, sim = 6, low
+            lp = float(e["sum_logprob"]) / max(1, int(e["n_tokens"]))
+            gm = float(greedy is not None and max(name_f1(greedy, e["name"]), name_f1(e["name"], greedy)) >= MATCH)
+            X.append([sim, sim - top, rank, lp, gm])
+            ok.append(is_correct(e["name"], golds))
+            is_mem.append(e.get("source") == "memory")
+            names.append(str(e["name"]))
+        if not X:
+            continue
+        out[i] = {"names": names, "X": np.array(X), "correct": np.array(ok, bool), "mem": np.array(is_mem, bool),
+                  "role": it[i].get("role"), "top": top}
+    return out
+
+
+def seen_calibrated(per, alphas=ALPHAS, n_splits=N_SPLITS):
+    """Section-C procedure on {fold: {role: [Item]}}: calibrate on cal, evaluate on seen / novel; validity splits of
+    cal ∪ seen; shift (cal ∪ seen -> novel)."""
+    res = {}
+    for alpha in alphas:
+        dep_seen, dep_nov, dep_all, shift = [], [], [], []
+        for g in per.values():
+            if not g["cal"]:
+                continue
+            q = lac_quantile([x.score for x in g["cal"]], alpha)
+            dep_seen.append({"qhat": q, **evaluate(g["seen"], q)})
+            dep_nov.append({"qhat": q, **evaluate(g["novel"], q)})
+            dep_all.append({"qhat": q, **evaluate(g["seen"] + g["novel"], q)})
+            qs = lac_quantile([x.score for x in g["cal"] + g["seen"]], alpha)
+            shift.append({"qhat": qs, **evaluate(g["novel"], qs)})
+        groups = [g["cal"] + g["seen"] for g in per.values() if len(g["cal"] + g["seen"]) >= 4]
+        res[str(alpha)] = {"deployed_seen": pooled_eval(dep_seen), "deployed_novel": pooled_eval(dep_nov),
+                           "deployed_all": pooled_eval(dep_all), "shift_novel": pooled_eval(shift),
+                           "validity_seen": validity(groups, alpha, n_splits) if groups else None}
+    return res
+
+
+def section_c3(D, n_splits=N_SPLITS, alphas=ALPHAS):
+    print("\n== C3. Addendum B -- POST HOC (exploratory): candidate re-ranking and learned scores ==")
+    R = {"rerank": {}, "tests": {}, "seen_calibrated": {}, "open_world": {}, "weights": {}}
+    for mem in ("full", "photo1"):
+        for kind in ("CanDx", "SFT + candidates"):
+            raw = {s: r for s in D.folds_present if (r := rr_raw(D, s, kind, mem))}
+            if len(raw) < 2:
+                continue
+            learned, weights = {}, {}
+            for s in raw:
+                Xs = [v["X"] for t in raw if t != s for v in raw[t].values() if v["role"] == "novel"]
+                Cs = [v["correct"] for t in raw if t != s for v in raw[t].values() if v["role"] == "novel"]
+                w = fit_conditional_logit(Xs, Cs)
+                weights[s] = w.tolist()
+                learned[s] = {i: conditional_logit_probs(w, v["X"]) for i, v in raw[s].items()}
+            R["weights"].setdefault(mem, {})[kind] = {"features": ["sim", "sim - top sim", "rank", "mean log-prob",
+                                                                    "greedy match"], "per_fold": weights}
+            # (1) top-1 accuracy of each selection rule
+            chosen = {"student (constrained)": {}, "memory top-1": {}, "learned": {}}
+            for s, r in raw.items():
+                for i, v in r.items():
+                    lp = np.where(v["mem"], v["X"][:, 3], -np.inf)
+                    a = int(np.argmax(lp)) if v["mem"].any() else int(np.argmax(v["X"][:, 3]))
+                    b = int(np.argmin(v["X"][:, 2]))
+                    c = int(np.argmax(learned[s][i]))
+                    for lab, j in (("student (constrained)", a), ("memory top-1", b), ("learned", c)):
+                        chosen[lab][(s, i)] = float(v["correct"][j])
+            for role in ("novel", "seen"):
+                cols = {}
+                for lab, d in chosen.items():
+                    keys = [k for k in d if raw[k[0]][k[1]]["role"] == role]
+                    if keys:
+                        cols[lab] = {"keys": keys, "c": np.array([d[k] for k in keys]), "f": np.array([d[k] for k in keys]), "per": {}}
+                free = collect(D, ("m", "candx" if kind == "CanDx" else "sft", f"{mem}_candx"), role, list(raw))
+                if free is not None:
+                    cols["free text"] = free
+                R["rerank"].setdefault(mem, {}).setdefault(kind, {})[role] = {lab: stats(col) for lab, col in cols.items()}
+                for a_, b_ in (("learned", "memory top-1"), ("learned", "free text"), ("student (constrained)", "memory top-1"),
+                               ("student (constrained)", "free text")):
+                    t = paired(cols.get(a_), cols.get(b_))
+                    if t:
+                        R["tests"][f"{role}_{mem}_{kind}: {a_} vs {b_}"] = {"a": a_, "b": b_, **t}
+                print(f"  POST HOC {mem:<6} {kind:<17} {role:<5} top-1: " +
+                      "  ".join(f"{lab} {100 * col['c'].mean():.1f}" for lab, col in cols.items()) + f"  (n {len(next(iter(cols.values()))['keys'])})")
+            # (2) learned probabilities in the conformal procedures
+            per = {s: {role: [Item(raw[s][i]["names"], learned[s][i], raw[s][i]["correct"]) for i in D.ids(s, role) if i in raw[s]]
+                       for role in ("cal", "seen", "novel")} for s in raw}
+            sc = seen_calibrated(per, alphas, n_splits)
+            R["seen_calibrated"].setdefault(mem, {})[kind] = sc
+            for a in alphas:
+                v, dn = sc[str(a)]["validity_seen"], sc[str(a)]["deployed_novel"]
+                if v and dn:
+                    print(f"  POST HOC {mem:<6} {kind:<17} seen-calibrated a={a}: seen cov {100 * v['coverage']:.1f} (viol "
+                          f"{100 * v['violation_share']:.1f}%)  novel cov (measured) {100 * dn['coverage']:.1f}, truth in set "
+                          f"{100 * dn['truth_in_set']:.1f}, size {dn['set_size']:.2f}, answer/diff/esc {100 * dn['share_answer']:.0f}/"
+                          f"{100 * dn['share_differential']:.0f}/{100 * dn['share_escalate']:.0f}%, wrong {100 * dn['wrong_answer']:.1f}%")
+            owr = {s: {i: (raw[s][i]["names"], learned[s][i], raw[s][i]["correct"], raw[s][i]["top"])
+                       for i in raw[s] if raw[s][i]["role"] == "novel"} for s in raw}
+            ow = open_world(D, owr, n_splits, alphas)
+            if ow is not None:
+                R["open_world"].setdefault(mem, {})[kind] = ow
+                print_ow(f"POST HOC {mem:<6} {kind:<17} open-world", ow, alphas)
+    for k, t in R["tests"].items():
+        print(f"  POST HOC test {k}: {t['diff']:+.1f} pts p {fmt_p(t['p'])} (n {t['n']})")
+    if not R["rerank"]:
+        note("C3: no candidate-pool files for the folds")
+    return R
+
+
+def write_rerank_table(R3):
+    p = lambda x: f1d(None if x is None else 100 * x)  # noqa: E731
+    rows = []
+    for mem in ("full", "photo1"):
+        for kind in ("CanDx", "SFT + candidates"):
+            for role in ("novel", "seen"):
+                d = get(R3, "rerank", mem, kind, role) or {}
+                t = lambda a, b: get(R3, "tests", f"{role}_{mem}_{kind}: {a} vs {b}", "p")  # noqa: E731
+                pt = t("learned", "memory top-1")
+                rows.append([mem, kind, role] + [f1d(get(d, lab, "acc")) for lab in
+                                                 ("free text", "student (constrained)", "memory top-1", "learned")]
+                            + ["n/a" if pt is None else fmt_p(pt)])
+    lines = ["% POST HOC (Addendum B, exploratory): top-1 diagnosis accuracy (%) of each selection rule, folds pooled",
+             r"\begin{tabular}{lllrrrrr}", r"\toprule",
+             r"Memory & Pool & Images & Free text & Student (constrained) & Memory top-1 & Learned (post hoc) & $p$ learned vs top-1 \\",
+             r"\midrule"] + [" & ".join(r) + r" \\" for r in rows] + [r"\bottomrule", r"\end{tabular}", ""]
+    rows = []
+    for mem in ("full", "photo1"):
+        for kind in ("CanDx", "SFT + candidates"):
+            for a in ALPHAS:
+                sc = get(R3, "seen_calibrated", mem, kind, str(a)) or {}
+                dn = sc.get("deployed_novel") or {}
+                rows.append([mem, kind, "seen-calibrated", f"{a}", p(dn.get("coverage")), "--", p(dn.get("truth_in_set")),
+                             f1d(dn.get("set_size"), 2), p(dn.get("share_answer")), p(dn.get("share_differential")),
+                             p(dn.get("share_escalate")), p(dn.get("wrong_answer"))])
+                for m in ("subsample", "weighted"):
+                    v = get(R3, "open_world", mem, kind, m, str(a)) or {}
+                    rows.append([mem, kind, f"open-world, {m}", f"{a}", p(v.get("coverage")), p(v.get("violation_share")),
+                                 p(v.get("truth_in_set")), f1d(v.get("set_size"), 2), p(v.get("share_answer")),
+                                 p(v.get("share_differential")), p(v.get("share_escalate")), p(v.get("wrong_answer"))])
+    lines += ["% POST HOC: conformal differential with the learned scores, novel images (coverage measured for seen-calibrated)",
+              r"\begin{tabular}{llllrrrrrrrr}", r"\toprule",
+              r"Memory & Pool & Calibration & $\alpha$ & Coverage & Viol. & Truth in set & Size & Answer & Diff. & Escalate & Wrong ans. \\",
+              r"\midrule"] + [" & ".join(r) + r" \\" for r in rows] + [r"\bottomrule", r"\end{tabular}"]
+    (W / "tab_rerank.tex").write_text("\n".join(lines) + "\n")
 
 
 def write_openworld_table(R):
@@ -801,7 +988,9 @@ vqaNovOpenSFT vqaNovOpenSFTraw vqaNovOpenCanDx vqaNovClosedSFT vqaNovClosedCanDx
 covSeen covSeenB covViol covNovel covNovelB setSeen setNovel shareAnswer shareDiff shareEsc harmAnswer
 covSampling setSampling covMemory setMemory ciSeen truthNovel truthNovelB
 nNovelImages nSeenImages nCalImages nCategories nFolds nIdQuestions nameInContext cpuPlain cpuCandx
-owCov owCovB owCovPooled owViol owSet owAnswer owDiff owEsc owHarm owTruth owEscSeenCal""".split()
+owCov owCovB owCovPooled owViol owSet owAnswer owDiff owEsc owHarm owTruth owEscSeenCal
+rrStudent rrTop rrLearned rrLearnedSeen pLearnedTop lbCov lbSet lbAnswer lbDiff lbEsc lbHarm lbTruth lbCovA lbEscA
+lsCov lsEsc""".split()
 
 
 def cpu_seconds():
@@ -814,7 +1003,7 @@ def cpu_seconds():
     return out
 
 
-def macros(D, A, B, Cr, R=None):
+def macros(D, A, B, Cr, R=None, R3=None):
     m = {}
     acc = lambda mem, role, lab: f1d(get(A, "folds", mem, role, lab, "acc"))  # noqa: E731
     m.update(dxNovSFT=acc("full", "novel", "SFT"), dxNovSFTraw=acc("full", "novel", "SFT + raw cases"),
@@ -881,6 +1070,17 @@ def macros(D, A, B, Cr, R=None):
              owDiff=pw(ow("0.1", "share_differential")), owEsc=pw(ow("0.1", "share_escalate")),
              owHarm=pw(ow("0.1", "wrong_answer")), owTruth=pw(ow("0.1", "truth_in_set")),
              owEscSeenCal=P("CanDx", "0.1", "deployed_novel", "share_escalate"))
+    rr = lambda role, lab: f1d(get(R3 or {}, "rerank", "full", "CanDx", role, lab, "acc"))  # noqa: E731
+    tl = get(R3 or {}, "tests", "novel_full_CanDx: learned vs memory top-1")
+    lb = lambda a, key: pw(get(R3 or {}, "open_world", "full", "CanDx", "subsample", a, key))  # noqa: E731
+    ls = lambda key: pw(get(R3 or {}, "seen_calibrated", "full", "CanDx", "0.2", "deployed_novel", key))  # noqa: E731
+    m.update(rrStudent=rr("novel", "student (constrained)"), rrTop=rr("novel", "memory top-1"), rrLearned=rr("novel", "learned"),
+             rrLearnedSeen=rr("seen", "learned"), pLearnedTop="n/a" if tl is None else fmt_p(tl["p"]),
+             lbCov=lb("0.2", "coverage"), lbSet=f1d(get(R3 or {}, "open_world", "full", "CanDx", "subsample", "0.2", "set_size"), 2),
+             lbAnswer=lb("0.2", "share_answer"), lbDiff=lb("0.2", "share_differential"), lbEsc=lb("0.2", "share_escalate"),
+             lbHarm=lb("0.2", "wrong_answer"), lbTruth=lb("0.2", "truth_in_set"),
+             lbCovA=lb("0.1", "coverage"), lbEscA=lb("0.1", "share_escalate"),
+             lsCov=ls("coverage"), lsEsc=ls("share_escalate"))
     missing = [k for k in MACRO_NAMES if k not in m]
     assert not missing, missing
     return m
@@ -911,14 +1111,16 @@ def main() -> None:
     B, _ = section_b(D)
     Cr = section_c(D)
     R = section_c2(D)
+    R3 = section_c3(D)
     print("\n== D. tables, figures, numbers ==")
     write_tables(A, B, Cr)
     write_openworld_table(R)
+    write_rerank_table(R3)
     figs = write_figures(D, A)
-    m = macros(D, A, B, Cr, R)
+    m = macros(D, A, B, Cr, R, R3)
     (W / "numbers.tex").write_text("% generated by future/14_candx/analysis.py -- do not edit\n" +
                                    "".join(f"\\newcommand{{\\{k}}}{{{v}}}\n" for k, v in m.items()))
-    summary = {"A_diagnosis": A, "B_vqa": B, "C_differential": Cr, "C2_open_world": R, "macros": m, "figures": figs, "notes": NOTES,
+    summary = {"A_diagnosis": A, "B_vqa": B, "C_differential": Cr, "C2_open_world": R, "C3_post_hoc": R3, "macros": m, "figures": figs, "notes": NOTES,
                "settings": {"n_splits": N_SPLITS, "alphas": ALPHAS, "n_boot": N_BOOT, "seed": RNG_SEED,
                             "match_f1": MATCH, "violation_margin": VIOL_MARGIN}}
     (W / "summary.json").write_text(json.dumps(jsonable(summary), indent=1))
@@ -929,7 +1131,8 @@ def main() -> None:
               "dPrimary", "pPrimary", "dRename", "pRename", "dSeen", "pSeen", "vqaClosedCanDx", "vqaOpenCanDx",
               "covSeen", "covViol", "covNovel", "setSeen", "shareAnswer", "shareDiff", "shareEsc", "harmAnswer",
               "owCov", "owCovB", "owCovPooled", "owViol", "owSet", "owAnswer", "owDiff", "owEsc", "owHarm", "owTruth",
-              "owEscSeenCal"):
+              "owEscSeenCal", "rrStudent", "rrTop", "rrLearned", "rrLearnedSeen", "pLearnedTop", "lbCov", "lbSet",
+              "lbAnswer", "lbDiff", "lbEsc", "lbHarm", "lbTruth", "lbCovA", "lbEscA", "lsCov", "lsEsc"):
         print(f"  {k:<16} {m[k]}")
     if na:
         print("  n/a: " + " ".join(na))

@@ -88,3 +88,19 @@ unless the name ends in `B` (alpha = 0.2).
 | `\owHarm` | wrong direct answers (% of evaluated images) |
 | `\owTruth` | % of images whose set contains a real correct name |
 | `\owEscSeenCal` | escalation share of the pre-registered seen-calibrated differential (alpha = 0.1, calibrated on cal images) on novel images |
+
+## Addendum B (post hoc) — exploratory, written after the fold results were read
+Candidate re-ranking and learned scores (README Addendum B). Learned = conditional logit over the pool entries with
+features [memory similarity, gap to the top similarity, rank, student mean log-probability, greedy-answer match],
+fitted for each fold on the novel images of the other four folds (cross-fitting). CanDx pool, `full` memory, folds
+pooled.
+| Macro | Meaning |
+|---|---|
+| `\rrStudent` | novel images: top-1 accuracy (%) choosing the memory candidate with the highest student mean token log-prob |
+| `\rrTop` | novel images: memory top-1 candidate (by similarity) |
+| `\rrLearned` | novel images: top-1 of the learned scorer |
+| `\rrLearnedSeen` | seen-category test images: top-1 of the learned scorer |
+| `\pLearnedTop` | paired bootstrap p, learned vs memory top-1, novel images |
+| `\lbCov`, `\lbSet`, `\lbAnswer`, `\lbDiff`, `\lbEsc`, `\lbHarm`, `\lbTruth` | Addendum-A open-world procedure (NONE option, one image per calibration category) with the learned scores, alpha = 0.2: coverage, set size, action shares, wrong direct answers, truth in set (%) |
+| `\lbCovA`, `\lbEscA` | the same at alpha = 0.1: coverage, escalation share |
+| `\lsCov`, `\lsEsc` | pre-registered seen-calibrated LAC sets (calibrated on cal images) with the learned scores, alpha = 0.2, measured on novel images: coverage, escalation share |

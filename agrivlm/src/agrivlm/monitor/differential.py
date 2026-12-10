@@ -332,3 +332,61 @@ def category_splits(arr: OWArrays, groups, alphas=(0.1, 0.2), n_splits: int = 10
             out["subsample"][a].append(arr.evaluate(ti, lac_quantile(arr.score[pick], a)))
             out["weighted"][a].append(arr.evaluate(ti, weighted_lac_quantile(arr.score[ci], g[ci], a)))
     return out
+
+
+# ------------------------------------------------------------ Addendum B (post hoc): conditional-logit re-ranking
+def conditional_logit_probs(w, X) -> np.ndarray:
+    """Softmax over the pool entries of X @ w (X: entries x features)."""
+    return softmax(np.asarray(X, dtype=np.float64) @ np.asarray(w, dtype=np.float64))
+
+
+def _cl_objective(w, Xs, Cs, l2):
+    ll = 0.0
+    for X, c in zip(Xs, Cs):
+        z = X @ w
+        zmax = z.max()
+        lse = zmax + math.log(np.exp(z - zmax).sum())
+        zc = z[c]
+        ll += zc.max() + math.log(np.exp(zc - zc.max()).sum()) - lse
+    return -ll + 0.5 * l2 * float(w @ w)
+
+
+def fit_conditional_logit(Xs: Sequence, correct: Sequence, l2: float = 1e-3, iters: int = 100,
+                          tol: float = 1e-9) -> np.ndarray:
+    """Conditional logit (softmax over each item's pool entries; no intercept), maximising the log of the total
+    probability of the correct entries, L2 penalty l2. Newton steps with the Fisher information and step halving.
+    Items without a correct entry are ignored."""
+    Xs = [np.asarray(X, dtype=np.float64) for X in Xs]
+    Cs = [np.asarray(c, dtype=bool) for c in correct]
+    keep = [i for i, c in enumerate(Cs) if c.any() and c.size == len(Xs[i])]
+    Xs, Cs = [Xs[i] for i in keep], [Cs[i] for i in keep]
+    d = Xs[0].shape[1] if Xs else 0
+    w = np.zeros(d)
+    if not Xs:
+        return w
+    f = _cl_objective(w, Xs, Cs, l2)
+    for _ in range(iters):
+        g = l2 * w
+        H = l2 * np.eye(d) + 1e-9 * np.eye(d)
+        for X, c in zip(Xs, Cs):
+            p = softmax(X @ w)
+            q = np.where(c, p, 0.0)
+            q = q / q.sum() if q.sum() > 0 else np.where(c, 1.0 / c.sum(), 0.0)
+            g -= X.T @ (q - p)
+            mu = p @ X
+            H += (X * p[:, None]).T @ X - np.outer(mu, mu)
+        step = np.linalg.solve(H, g)
+        t = 1.0
+        while t > 1e-6:
+            w_new = w - t * step
+            f_new = _cl_objective(w_new, Xs, Cs, l2)
+            if f_new <= f + 1e-12:
+                break
+            t /= 2
+        if t <= 1e-6:
+            break
+        done = np.abs(w_new - w).max() < tol
+        w, f = w_new, f_new
+        if done:
+            break
+    return w
