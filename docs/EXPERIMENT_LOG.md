@@ -160,3 +160,11 @@ All raw predictions are in `agrivlm/outputs/` (except raw f06/f07 files, still o
   F1 (p 0.851), closed 88.8 vs 88.2. Full setting (3 seeds): CanDx 46.7/87.7 vs SFT 41.8/88.2 (open p 0.007). Held-out
   test images diagnosis: CanDx 35.1 vs retrained 29.6 (p 0.29, n 97). CPU (4 threads, 1 tile): 4.20 s plain, 4.99 s
   with candidates, encoder 0.64 s. Paper 4 rewritten on these numbers (8 pages).
+- 2026-12-11: **Addendum C (robustness) and D (probe) pre-registered** in `future/14_candx/README.md` before any run
+  (14a7e4e, later commits). Chain (serial on workq): 49085 C1 seeds 1–2 of the fold models (1B; first runs the
+  Qwen2.5-VL-3B smoke test — passed: LoRA train, merge, inference) → 49094 D probe (zero-shot VLMs see one stored photo
+  per candidate) → 49087 C2 Qwen2.5-VL-3B LoRA backbone → 49088 C3 phi-4 judge → 49091 C2b InternVL3-2B → 49092 judge
+  again; cpuq analyses 49086 (after C1), 49089 (after C3), 49093 (end) run `analysis_c.sh`. Unit tests 87/87 (49084).
+  Outputs: `outputs/f14` (seeds 1–2 added), `outputs/f14c` (3-seed analysis), `outputs/f14_q3b`, `outputs/f14_i2b`,
+  `outputs/f14_probe`, `outputs/f14_judge`. Mixture-of-experts backbone not run (none cached; would need new packages;
+  addresses no weakness of paper 4).
