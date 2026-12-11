@@ -180,3 +180,14 @@ Update (2026-12-11 ~11:20 IST, before any Addendum-C result): the optional Inter
 C2b: same models, contexts and endpoints as C2; the 1B recipe (full fine-tuning, lr 2e-5, frozen vision encoder) with
 micro-batch 4 x 4 (effective batch 16 as before) for memory; seed 0; outputs `outputs/f14_i2b/`. The judge (C3) is
 rerun afterwards on its files.
+
+## Addendum D — exploratory probe: let the VLM see the reference photos (2026-12-11 ~12:00 IST, before running)
+Question: the memory's top-1 name (52.5%) beats CanDx (36.1%) on new diseases, and CanDx only reads the candidates' names
+and similarity numbers. Can a VLM that SEES one stored photo per candidate pick the right one more often than the
+memory? Probe without training (`probe_visual.py`): new-disease photos of folds 0–4, `full` memory, CanDx's 5
+candidates, each with its most similar stored photo (448 x 448); letter choice by one forward pass. Variants: photos +
+names (similarity order / shuffled), names only (shuffled), photos only (shuffled). Zero-shot models: Qwen2.5-VL-7B
+and -3B, InternVL3-2B and -1B. Measures: top-1 vs memory top-1 (paired bootstrap), share of picks equal to the memory's
+first candidate, and a POST HOC cross-fitted combination with the similarity. Decision rule: only if a model beats
+the memory top-1 with shuffled order (p < 0.05) is a trained "visual CanDx" for the 1B student designed (as a new,
+separately pre-registered addendum); otherwise the probe is reported as a negative finding (discussion/log).

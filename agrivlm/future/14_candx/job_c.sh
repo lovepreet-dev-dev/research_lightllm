@@ -4,6 +4,7 @@
 #   STAGE=backbone  C2: Qwen2.5-VL-3B, LoRA (merged before inference), seed 0                 -> outputs/f14_q3b
 #                   BB=i2b: InternVL3-2B, full fine-tuning with the 1B recipe (optional run of C2) -> outputs/f14_i2b
 #   STAGE=smoke_bb  tiny C2 pipeline check (train 2 steps, merge, infer 6 rows) -> outputs/f14_q3b/.smoke_ok
+#   STAGE=probe     D: zero-shot visual-candidate probe (probe_visual.py; a tiny run first)  -> outputs/f14_probe
 #   STAGE=judge     C3: phi-4 judge of the endpoint files                                    -> outputs/f14_judge
 # Contexts, items and folds are shared with the pre-registered run (cache/f14, outputs/f14/folds.json).
 # One model on disk at a time; its weights are deleted after its inference (predictions kept).
@@ -116,6 +117,11 @@ backbone)
     run --seed 0 $H --rag-train $X/train_$S.jsonl
   done
   echo "C2 ($BASE) done $(date)"
+  ;;
+probe)
+  python future/14_candx/probe_visual.py --limit 8 --models ivl1b,qwen3b --out outputs/f14_probe/smoke
+  python future/14_candx/probe_visual.py
+  echo "D probe done $(date)"
   ;;
 judge)
   python future/14_candx/judge_c.py
