@@ -153,3 +153,10 @@ All raw predictions are in `agrivlm/outputs/` (except raw f06/f07 files, still o
   NONE option, category-level calibration): mean coverage 91.4% at alpha 0.1 (valid on average; 20.8% of splits
   below 1 − alpha − 0.05 with ~10 categories per half), still 95.5% escalation. Addendum B (post hoc re-ranking with a
   cross-fitted scorer) recorded before computing (af847d8).
+- 2026-12-10 21:58: **plan-14 GPU run complete** (48786, ~9.5 h; resume 48787 deleted, not needed); final analysis cpuq
+  48984 → `outputs/f14/` (copied to the Mac; `analysis_final.txt`). Renaming with all folds: +6.2 [1.7, 10.8], p 0.008
+  (full memory); photo1 −0.8 (p 0.68); seen memory −2.3 (p 0.025); seen images −4.1 (p 0.092); VQA novel open 41.4 vs
+  38.2 (p 0.139). **Retraining parity:** novel-category test questions, CanDx (folds) 41.4 vs full-setting SFT 41.8 open
+  F1 (p 0.851), closed 88.8 vs 88.2. Full setting (3 seeds): CanDx 46.7/87.7 vs SFT 41.8/88.2 (open p 0.007). Held-out
+  test images diagnosis: CanDx 35.1 vs retrained 29.6 (p 0.29, n 97). CPU (4 threads, 1 tile): 4.20 s plain, 4.99 s
+  with candidates, encoder 0.64 s. Paper 4 rewritten on these numbers (8 pages).

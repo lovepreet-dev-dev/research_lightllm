@@ -28,14 +28,15 @@ tower, Qwen2.5-0.5B language model). It is fine-tuned on the VQA-Bench training 
 model; vision tower frozen) for five epochs with AdamW, learning rate $2\times10^{-5}$ and effective batch 16, a
 recipe chosen earlier on the validation split. All models decode greedily after the instruction ``Answer the
 question using a single word or phrase.'' We train SFT (no context), CanDx ($\rho=0.5$) and CanDx without renaming
-($\rho=0$). Each fold uses seed 0; the full setting uses three seeds for SFT and CanDx. At the time of writing the
-$\rho=0$ students exist for part of the folds (\nRename{} novel images); comparisons with them use those folds only.
+($\rho=0$). Each fold uses seed 0; the full setting uses three seeds for SFT and CanDx. Pooled over the five folds, every
+test question of VQA-Bench concerns a held-out category exactly once, so the novel-category questions are the 429
+test questions, each answered by the fold model that never saw its category.
 
 \textbf{Baselines.} (i) SFT without context; (ii) SFT with raw cases, the five nearest photos' closest turns
 without a candidate list, which was the best memory method of our earlier study; (iii) SFT with the candidate
 context at test time only, a training-free use of the list; (iv) the memory's top-1 name, without a VLM;
-(v) CanDx with $\rho=0$. For novel test images, the full-setting SFT student, which was trained on all categories,
-is an upper reference. For the conformal step we compare two other pools: ten answers sampled from SFT at
+(v) CanDx with $\rho=0$. For novel-category test questions and images, the full-setting SFT student, which was
+trained on all categories, is the retrained reference. For the conformal step we compare two other pools: ten answers sampled from SFT at
 temperature 1, grouped by F1 $\ge0.5$ and scored by group frequency (sampled pools as in conformal language
 modelling~\cite{quach2024clm}), and the memory candidates scored by a softmax of their similarities (temperature
 0.05, fixed in advance).

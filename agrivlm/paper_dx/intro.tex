@@ -33,8 +33,8 @@ multimodal model. RAR, however, is evaluated on classification benchmarks whose 
 training. We need the opposite: a 0.9B model that answers questions about a disease it was never trained on, as
 soon as an expert stores a few of its photos. We call the method CanDx (candidate-grounded diagnosis). Its training
 also replaces the true category's name by a fresh invented name with probability $\rho=0.5$, a renaming variant of
-entity substitution~\cite{longpre2021entity} and symbol tuning~\cite{wei2023symbol}. We expected this to teach the
-model to pick from the list. An ablation with $\rho=0$ shows that it did not.
+entity substitution~\cite{longpre2021entity} and symbol tuning~\cite{wei2023symbol}, meant to make the model pick
+from the list. A pre-registered ablation with $\rho=0$ tests whether it matters.
 
 The memory can also tell the model when not to answer. KnowNo~\cite{ren2023knowno} builds split-conformal sets
 over options written by the language model and asks a human when the set holds more than one option. Our options
@@ -43,26 +43,29 @@ on seen categories, as we pre-registered, says nothing about such diseases. We t
 held-out \emph{categories}, which are exchangeable with a newly added one~\cite{fisch2021fewshotcp,dunn2023twolayer},
 and add an explicit ``none of these'' option for retrieval misses.
 
-The results separate what works from what does not. With the experts' photos stored, CanDx names a held-out disease
-for \dxNovCanDx\% of photos, \dPrimary\ points more than the student with raw cases (pre-registered primary
-endpoint), and answers all question types about it at close to the quality it reaches on trained diseases. But the
-memory's own top-1 name is right more often (\dxNovTop\%), and a post-hoc learned re-ranker that uses the student's
-scores does not beat it. The memory should name the disease and the model should explain it. The conformal
-differential is valid on average over new categories, but with the student's scores it escalates almost every photo.
+On five held-out category folds of VQA-Bench, CanDx answers questions about diseases it was never trained on as
+well as a student retrained on them: open F1 \vqaNovOpenCanDx{} against \vqaNovOpenRetrained{} (\pval{\pRetrained}),
+once an expert has stored photos of the new disease. It names such a disease for \dxNovCanDx\% of photos,
+\dPrimary\ points more than the student with raw cases (pre-registered primary endpoint), and renaming contributes
+\dRename\ of these points. Two results limit the claims. The memory's own top-1 name is right more often on the
+canonical question (\dxNovTop\%), and a post-hoc learned re-ranker does not beat it. The pre-registered conformal
+differential escalates every photo; calibrating on held-out categories makes it valid on average over new diseases,
+and with post-hoc learned scores it answers or lists a diagnosis for a minority of photos.
 
 Our contributions are:
 \begin{itemize}
-\item \textbf{Candidate names make new diseases usable without retraining.} A frozen-feature photo memory supplies
-candidate names and cases to a 0.9B student. On five held-out category folds, this raises naming accuracy and
-open-answer F1 on diseases absent from training well above raw retrieval (pre-registered;
-Section~\ref{sec:results}).
+\item \textbf{Retraining-level answers about new diseases without retraining.} A frozen-feature photo memory supplies
+candidate names and cases to a 0.9B student trained to use them. On diseases absent from its training, the student
+matches a retrained student on all question types and names them far more often than with raw retrieval
+(pre-registered; Section~\ref{sec:results}).
+\item \textbf{A renaming ablation.} Replacing the true name by invented names during training adds a modest,
+significant gain on new diseases when the experts' photos are stored, but not with a single photo, and not on seen
+diseases.
 \item \textbf{A category-held-out, image-level protocol.} VQA-Bench has only 38 identification test questions. We
 ask one canonical diagnosis question for every image and hold out five disjoint category folds, so each of the 482
 images is a new-disease query once (Section~\ref{sec:setup}).
-\item \textbf{An open-world conformal differential.} Calibration on held-out categories with a ``none of these''
-option gives coverage on new diseases on average over categories; we report its cost in escalations, and a post-hoc
-variant with learned scores that answers or lists for over a third of the photos.
-\item \textbf{Evidence on what does not help.} Renaming with invented names, the student's own choice among the
-candidates, and seen-category calibration all fail; every result is labelled as pre-registered, specified before
-results (Addendum A) or post hoc.
+\item \textbf{An open-world conformal differential with honest limits.} Calibration on held-out categories with a
+``none of these'' option gives coverage on new diseases on average over categories. We report its cost in
+escalations, the failure of seen-category calibration, and a post-hoc variant with learned scores. Every result is
+labelled as pre-registered, specified before results (Addendum A) or post hoc.
 \end{itemize}

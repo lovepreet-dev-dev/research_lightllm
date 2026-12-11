@@ -1,45 +1,50 @@
-\textbf{The memory names, the model explains.} The pre-registered comparison shows that candidate names help a 0.9B
-student far more than raw cases: once an expert stores photos of a new disease, the student names it more often and
-answers the other questions about it at close to its quality on trained diseases. The same data show where the
-names come from. The frozen memory's top-1 name is right more often than the student's answer, and neither the
-student's own choice among the candidates nor a learned re-ranker improves on it. This agrees with the finding that
-generative VLMs classify worse than the features they are built on~\cite{zhang2024whyvlm} and with MACE, where
-retrieved labels gave most of the gain~\cite{roy2026mace}. A deployed system should therefore take the name from the
-memory and use the trained student for symptoms, causes and control, which it answers well when the right name is in
-its context. The post-hoc hybrid follows this design; it needs confirmation on new data.
+\textbf{Storing photos instead of retraining.} The pre-registered results show that a 0.9B student trained to read
+candidate names answers questions about a disease it never trained on about as well as a student retrained on that
+disease, once an expert has stored its photos. Raw cases do not achieve this, because they rarely contain the name;
+an untrained student given the list does not either. Training with lists is what makes the memory usable. For an
+extension service this changes the cost of a new disease from a training run and a redeployment to labelling a few
+photos. The gain needs the photos: with a single stored photo it shrinks, and with none it disappears.
 
-\textbf{Renaming.} Replacing the true name with invented names was meant to force the student to read the list. On
-the folds analysed so far it did not improve naming of new diseases and lowered naming of seen ones. A likely reason
-is that the student already copies listed names when it is trained with lists; renaming then mainly removes useful
-name knowledge. Our earlier renaming of raw cases also failed. We report renaming as a negative ablation.
+\textbf{The memory names, the model explains.} On the canonical diagnosis question the frozen memory's top-1 name
+is right more often than the student's answer, and neither the student's own choice among the candidates nor a
+learned re-ranker improves on it. This agrees with Zhang et al.~\cite{zhang2024whyvlm} and with MACE~\cite{roy2026mace}.
+A deployed system should therefore show the memory's name as the diagnosis label. The student's value lies in the
+answers around the name, and on the benchmark's own identification questions it already matches the memory, so a
+post-hoc hybrid gives no further gain.
 
-\textbf{What the conformal step can and cannot promise.} Calibrating on seen categories, as pre-registered, is
-the wrong reference for new diseases and, with flat student scores and frequent retrieval misses, escalates
-everything. Calibrating on held-out categories with a \textsc{none} option is valid on average over new categories,
-because categories are exchangeable; but with only about ten categories per calibration half, coverage varies
-between splits, and it is not guaranteed for any particular disease. Useful set sizes need scores that separate the
-candidates. The memory similarities do; the student's probabilities do not. Even then most photos are escalated,
-which is the honest answer when only 3.8 photos per category are stored and the right name is missing from the list
-for more than a fifth of the photos.
+\textbf{Renaming.} Replacing the true name by invented names added \dRename\ points on new diseases with the full
+memory. It did not help with one stored photo, was slightly harmful without an expert photo, and did not
+significantly change seen-disease accuracy or open F1. A plausible reading is that renaming helps exactly when the
+list is likely to contain the right name and the model must prefer it over a familiar but wrong name. It is a modest
+addition to training with lists, not the main source of the gain.
+
+\textbf{What the conformal step can and cannot promise.} Calibrating on seen categories, as pre-registered, is the
+wrong reference for new diseases and, with flat student scores and frequent retrieval misses, escalates every photo.
+Calibrating on held-out categories with a \textsc{none} option is valid on average over new categories, because
+categories are exchangeable. With about ten categories per calibration half, coverage varies between splits, and it
+is not guaranteed for any particular disease. Small sets need scores that separate the candidates, which the memory
+similarities do and the student's probabilities do not. Even then most photos are escalated, as they should be when
+the right name is missing from the list for more than a fifth of the photos.
 
 \textbf{Limitations.} (i) The benchmark is small: 385 training and 97 test images, 3.8 training photos per category
-and only 38 identification test questions, which is why we evaluate one canonical question per image. (ii) We use one
-dataset; field photos with clutter, several symptoms or poor light may lower both retrieval and diagnosis. (iii)
+and only 38 identification test questions; the retrained comparison on test images rests on 97 photos. (ii) We use
+one dataset; field photos with clutter, several symptoms or poor light may lower both retrieval and diagnosis. (iii)
 Expert photos are simulated by other photos of the same dataset, which resemble the queries more than new photos from
-another region would. (iv) The memory's top-1 name beats the VLM at naming, so the VLM's value lies in the other
-questions. (v) Renaming did not help. (vi) The open-world differential escalates most photos, and its coverage holds
-on average over categories, not per disease; the post-hoc learned scores were chosen after seeing the fold results.
-(vii) The frozen DINOv2-L encoder adds 0.3B parameters and one forward pass. (viii) Fold students use one seed;
+another region would. (iv) The memory's top-1 name beats the VLM at naming, and the renaming gain is modest and
+limited to the full memory. (v) The open-world differential escalates most photos, its coverage holds on average
+over categories, not per disease, and the learned scores were chosen after seeing the fold results. (vi) The frozen
+DINOv2-L encoder adds 0.3B parameters and \cpuEncoder\,s per photo on a CPU. (vii) Fold students use one seed, and
 diagnosis is scored by token F1 against gold names, which can accept a name that shares words with the right one and
 reject a correct synonym.
 
 %======================================================================
 \section{Conclusion}
 %======================================================================
-A 0.9B vision--language model can answer questions about plant diseases it was never trained on once an expert
-stores a few labelled photos and the model is trained to read candidate names from a photo memory. On five held-out
-category folds of VQA-Bench, this raised naming accuracy from \dxNovSFTraw\% with raw cases to \dxNovCanDx\% and open
-F1 from \vqaNovOpenSFTraw{} to \vqaNovOpenCanDx{} (pre-registered). The memory alone names the disease better
-(\dxNovTop\%), renaming did not help, and an open-world conformal differential is valid on average but escalates most
-photos. The memory should name and the model should explain. Code, predictions and the analysis script that produces
-every number will be released.
+A 0.9B vision--language model trained to read candidate names from a photo memory answers questions about plant
+diseases it was never trained on as well as a model retrained on them (open F1 \vqaNovOpenCanDx{} vs
+\vqaNovOpenRetrained), once an expert stores labelled photos. On five held-out category folds of VQA-Bench it named
+such diseases for \dxNovCanDx\% of photos, against \dxNovSFTraw\% with raw cases (pre-registered), and renaming with
+invented names added a modest share of this gain. The memory alone names the disease better (\dxNovTop\%), so the
+memory should name and the model should explain. An open-world conformal differential is valid on average over new
+categories but escalates most photos. Code, predictions and the analysis script that produces every number will be
+released.
