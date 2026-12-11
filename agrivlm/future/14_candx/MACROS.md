@@ -132,3 +132,10 @@ alpha = 0.1 unless the name ends in `B` (alpha 0.2); in the `lb...A` names A = a
 | `\owViolB`, `\owTruthB`, `\owSetB`, `\owAnswerB`, `\owDiffB`, `\owEscB`, `\owHarmB` | Addendum A, subsampling, alpha 0.2 |
 | `\lbViolA`, `\lbTruthA`, `\lbSetA`, `\lbAnswerA`, `\lbDiffA`, `\lbHarmA` | Addendum B, learned scores, open-world subsampling, alpha 0.1 |
 | `\lbViol` | the same, violation share, alpha 0.2 |
+
+## Addendum C (robustness; README) — produced by analysis_c.sh, not part of numbers.tex
+- C1 (3 training seeds): `outputs/f14c/numbers.tex` — the same macros as `outputs/f14/numbers.tex`, computed with seeds
+  0–2 of the fold models (per-item correctness averaged over seeds). Conformal sections stay seed 0.
+- C2 (Qwen2.5-VL-3B): `outputs/f14_q3b/analysis/numbers.tex` — same macros; sections needing `cand`/`samples`
+  files are `n/a` (not run for C2).
+- C3 (phi-4 judge): `outputs/f14_judge/summary.json`, `tab_judge.tex`, `judge_analysis.txt`.

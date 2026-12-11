@@ -144,3 +144,35 @@ names and every image is escalated. Post-hoc analyses (no new GPU run, no change
    categories, subsampling and weighted versions) and the pre-registered seen-calibrated LAC sets, using (c).
 3. Report top-1 accuracy (novel / seen; full and photo1 memories), set size, coverage, truth-in-set and actions;
    always next to the pre-registered results. A confirmation on new data is future work.
+
+## Addendum C — robustness runs (2026-12-11 ~11:30 IST, written BEFORE any of these runs started)
+Purpose: check whether the fold results hold (C1) over training seeds, (C2) on a second backbone and (C3) under an LLM
+judge instead of token F1. No earlier number changes; the seed-0 run above stays reported as the pre-registered run.
+
+**C1 — training seeds.** Folds 0–4, InternVL3-1B, training seeds 1 and 2 of SFT, CanDx (rho 0.5) and CanDx rho 0;
+recipe, memories and contexts unchanged (job.sh task lists without the `cand` and `samples` tasks). Analysis: the
+unchanged `analysis.py` (it averages each item's correctness over the seeds present, then the same image-level paired
+bootstrap, 10k). Endpoints re-tested: primary (CanDx vs SFT + raw cases, novel images, `full` memory), renaming
+(rho 0.5 vs 0, `full`), retraining parity (novel-category test questions, open F1, vs full-setting SFT, 3 seeds), CanDx
+vs memory top-1. **Decision rule (fixed now):** the paper's headline fold numbers become the 3-seed means; the seed-0
+numbers stay in the paper as the pre-registered run; an endpoint whose direction or significance changes is reported
+as changed in the abstract and discussion.
+
+**C2 — second backbone.** `Qwen/Qwen2.5-VL-3B-Instruct` (3.8B; other model family and vision encoder), LoRA r 64 on the
+language model with the teacher's LoRA recipe (lr 1e-4, effective batch 16), plan-08 data (VQA train, 5 epochs,
+validation images excluded), seed 0, no tuning. The adapter is merged into a full checkpoint before inference
+(`merge_lora.py`). Same folds, memories and contexts (`cache/f14`). Models: per fold SFT, CanDx, CanDx rho 0; full
+setting SFT and CanDx. Endpoints as in C1 (one seed) plus full-setting CanDx vs SFT. Outputs `outputs/f14_q3b/`.
+Reported whatever the outcome; a failure to replicate is reported as such.
+
+**C3 — LLM judge.** phi-4 (paper 1's judge; same prompt for VQA) grades (a) the open VQA answers of the files used by
+the endpoints and (b) the image-level naming answers, with the prompt adapted to "does the candidate name the same pest
+or disease as the reference?" (reference = canonical gold name plus its other gold names); the memory's top-1 name is
+graded the same way. Endpoints re-tested with judged correctness (p_correct > 0.5), same bootstrap. Controls: gold
+references (should be near 100%) and shuffled references (should be low); agreement with F1 >= 0.5 is reported.
+Outputs `outputs/f14_judge/`.
+
+Order: C1 → C2 → C3 on workq (serial), then the analyses on cpuq; all before the HPC booking ends (~2026-12-16).
+Not run: InternVL3-2B (same family; only if time remains, with the C2 protocol unchanged) and mixture-of-experts
+backbones (none cached; no small MoE VLM loads in our transformers stack without new packages, and none addresses a
+weakness of this paper).
