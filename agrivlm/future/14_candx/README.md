@@ -176,3 +176,7 @@ Order: C1 → C2 → C3 on workq (serial), then the analyses on cpuq; all before
 Not run: InternVL3-2B (same family; only if time remains, with the C2 protocol unchanged) and mixture-of-experts
 backbones (none cached; no small MoE VLM loads in our transformers stack without new packages, and none addresses a
 weakness of this paper).
+Update (2026-12-11 ~11:20 IST, before any Addendum-C result): the optional InternVL3-2B run is queued after C3, as
+C2b: same models, contexts and endpoints as C2; the 1B recipe (full fine-tuning, lr 2e-5, frozen vision encoder) with
+micro-batch 4 x 4 (effective batch 16 as before) for memory; seed 0; outputs `outputs/f14_i2b/`. The judge (C3) is
+rerun afterwards on its files.

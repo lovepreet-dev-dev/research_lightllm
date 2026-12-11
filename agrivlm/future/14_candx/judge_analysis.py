@@ -25,7 +25,7 @@ IN = Path(os.environ.get("F14_IN", "."))
 J = Path(os.environ.get("F14_JUDGE", IN / "outputs/f14_judge"))
 C = IN / "cache/f14"
 DATA = Path(os.environ.get("F14_DATA", "~/data/agri_llava")).expanduser()
-TAGS = {"f14": "InternVL3-1B", "f14_q3b": "Qwen2.5-VL-3B"}
+TAGS = {"f14": "InternVL3-1B", "f14_q3b": "Qwen2.5-VL-3B", "f14_i2b": "InternVL3-2B"}
 NAMING = [("SFT", "sft", "items_none"), ("SFT + raw cases", "sft", "items_full_raw"),
           ("SFT + candidates", "sft", "items_full_candx"), ("CanDx rho=0", "candx0", "items_full_candx"),
           ("CanDx", "candx", "items_full_candx")]

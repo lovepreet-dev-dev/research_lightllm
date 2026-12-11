@@ -2,6 +2,7 @@
 #   STAGE=seeds     C1: folds 0-4, InternVL3-1B, training seeds 1-2 of sft / candx / candx0  -> outputs/f14/fold<k>
 #                   (first runs the C2 smoke test once; a smoke failure does not stop C1)
 #   STAGE=backbone  C2: Qwen2.5-VL-3B, LoRA (merged before inference), seed 0                 -> outputs/f14_q3b
+#                   BB=i2b: InternVL3-2B, full fine-tuning with the 1B recipe (optional run of C2) -> outputs/f14_i2b
 #   STAGE=smoke_bb  tiny C2 pipeline check (train 2 steps, merge, infer 6 rows) -> outputs/f14_q3b/.smoke_ok
 #   STAGE=judge     C3: phi-4 judge of the endpoint files                                    -> outputs/f14_judge
 # Contexts, items and folds are shared with the pre-registered run (cache/f14, outputs/f14/folds.json).
@@ -87,8 +88,13 @@ seeds)
   echo "C1 (seeds 1-2) done $(date)"
   ;;
 backbone)
-  [ -f outputs/f14_q3b/.smoke_ok ] || STAGE=smoke_bb bash future/14_candx/job_c.sh
-  O=outputs/f14_q3b; K=ckpt/f14_q3b; BASE=$QWEN; TRAIN=$QWEN_TRAIN; LORA=1
+  if [ "${BB:-q3b}" = i2b ]; then                     # 2.1B: micro-batch 4 x 4 (same effective batch 16) for memory
+    O=outputs/f14_i2b; K=ckpt/f14_i2b; BASE=OpenGVLab/InternVL3-2B-hf; LORA=0
+    TRAIN="--lr 2e-5 --batch-size 4 --grad-accum 4"
+  else
+    [ -f outputs/f14_q3b/.smoke_ok ] || STAGE=smoke_bb bash future/14_candx/job_c.sh
+    O=outputs/f14_q3b; K=ckpt/f14_q3b; BASE=$QWEN; TRAIN=$QWEN_TRAIN; LORA=1
+  fi
   mkdir -p $O; cp outputs/f14/folds.json $O/
   for k in 0 1 2 3 4; do                               # primary-endpoint models first
     S=fold$k; D=$O/$S; H="--exclude-categories $C/heldout_fold$k.json"
@@ -109,7 +115,7 @@ backbone)
     M=candx0_s0; T=(); t_vqa full candx; t_items full candx; t_items photo1 candx
     run --seed 0 $H --rag-train $X/train_$S.jsonl
   done
-  echo "C2 (Qwen2.5-VL-3B) done $(date)"
+  echo "C2 ($BASE) done $(date)"
   ;;
 judge)
   python future/14_candx/judge_c.py

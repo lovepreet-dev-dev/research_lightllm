@@ -5,13 +5,14 @@ set -euo pipefail
 #  C3: judge_analysis.py -> outputs/f14_judge
 mkdir -p outputs/f14c
 F14_WRITE=outputs/f14c python future/14_candx/analysis.py > outputs/f14c/analysis.txt 2>&1 || echo "C1 analysis failed (see outputs/f14c/analysis.txt)"
-if ls outputs/f14_q3b/fold0/*_items_*.jsonl >/dev/null 2>&1; then
-  mkdir -p views/q3b/outputs views/q3b/cache outputs/f14_q3b/analysis
-  ln -sfn "$PWD/outputs/f14_q3b" views/q3b/outputs/f14
-  ln -sfn "$PWD/cache/f14" views/q3b/cache/f14
-  F14_IN=views/q3b F14_WRITE=outputs/f14_q3b/analysis python future/14_candx/analysis.py \
-    > outputs/f14_q3b/analysis/analysis.txt 2>&1 || echo "C2 analysis failed (see outputs/f14_q3b/analysis/analysis.txt)"
-fi
+for bb in q3b i2b; do                               # C2 backbones through a view (outputs/f14 -> outputs/f14_<bb>)
+  ls outputs/f14_$bb/fold0/*_items_*.jsonl >/dev/null 2>&1 || continue
+  mkdir -p views/$bb/outputs views/$bb/cache outputs/f14_$bb/analysis
+  ln -sfn "$PWD/outputs/f14_$bb" views/$bb/outputs/f14
+  ln -sfn "$PWD/cache/f14" views/$bb/cache/f14
+  F14_IN=views/$bb F14_WRITE=outputs/f14_$bb/analysis python future/14_candx/analysis.py \
+    > outputs/f14_$bb/analysis/analysis.txt 2>&1 || echo "C2 analysis ($bb) failed (see outputs/f14_$bb/analysis/analysis.txt)"
+done
 if [ -d outputs/f14_judge ]; then
   python future/14_candx/judge_analysis.py > outputs/f14_judge/judge_analysis.txt 2>&1 || echo "C3 analysis failed"
 fi

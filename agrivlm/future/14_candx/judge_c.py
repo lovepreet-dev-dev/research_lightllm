@@ -6,7 +6,7 @@ Grades
          category's canonical gold name plus its other gold names; the memory's top-1 name is graded the same way.
 Controls: gold references (should be ~100%) and shuffled references (should be low), for both prompts.
 Output: outputs/f14_judge/<tag>/<setting>/<prediction file stem>.judge.jsonl with {id, p_correct} per graded row,
-where tag = f14 (InternVL3-1B) or f14_q3b (Qwen2.5-VL-3B); memtop1/<fold>/items_full.judge.jsonl; controls/*.
+where tag = f14 (InternVL3-1B), f14_q3b (Qwen2.5-VL-3B) or f14_i2b (InternVL3-2B); memtop1/<fold>/items_full.judge.jsonl; controls/*.
 """
 import argparse
 import glob
@@ -26,7 +26,7 @@ PROMPT_NAME = ("You are grading answers to questions about crop pests and plant 
                "Synonyms, common vs. scientific names and minor wording differences are acceptable; "
                "a different pest or disease, or only a broader group, is not. Answer only Yes or No.")
 NAME_Q = "What is the name of the pest or disease in the picture?"
-ROOTS = {"f14": "outputs/f14", "f14_q3b": "outputs/f14_q3b"}
+ROOTS = {"f14": "outputs/f14", "f14_q3b": "outputs/f14_q3b", "f14_i2b": "outputs/f14_i2b"}
 VQA_GLOBS = ["fold[0-9]/sft_s[0-9]_vqa_none.jsonl", "fold[0-9]/sft_s[0-9]_vqa_full_raw.jsonl",
              "fold[0-9]/candx_s[0-9]_vqa_full_candx.jsonl", "fold[0-9]/candx0_s[0-9]_vqa_full_candx.jsonl",
              "full/sft_s[0-9]_vqa_none.jsonl", "full/candx_s[0-9]_vqa_all_candx.jsonl"]
