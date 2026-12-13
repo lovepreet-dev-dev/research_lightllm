@@ -173,3 +173,11 @@ transfer: full FT makes the student forget (63.8 → 46–51%); WiSE-FT α=0.5 r
 ## Working rules
 - Commit to `main`, push to `origin` (private GitHub `lovepreet-dev-dev/research_lightllm`) after each step.
 - Save every result to the Mac and push; prefer few long PBS jobs (≤ 47 h) with an idempotent resume job.
+
+## Separate transfer study (2026-12-13)
+- `paper_transfer_audit/` holds the new study, its protocol, pinned prediction inputs, pilot analysis and two-page exploratory manuscript. Run and build commands are in `paper_transfer_audit/PLAN.md`. CanDx remains the recommended first conference submission after its replication checks.
+- Pilot PBS 49856 finished. On 771 AgMMU questions supervised tuning costs 9.2 points without images and reduces the added benefit of images by 6.9 points for the no-background prompt. External AgroBench confirmation needs gated dataset access (PBS 49858, HTTP 401) and restored checkpoints. Project tests passed on cpuq (49857).
+- Leave frozen `agrivlm/paper/final/`, `presentation/deck/` and the stray rsync directory alone. Ask before adding a new package or dependency.
+- Naming follows the containing module. Use snake_case for Python functions and variables.
+- Keep analysis scripts readable and preserve the original evaluation inputs.
+- Run the tests before you say it's done.

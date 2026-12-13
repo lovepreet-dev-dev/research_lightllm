@@ -1,0 +1,10 @@
+#!/bin/bash
+#PBS -N transfer_pilot
+#PBS -q cpuq
+#PBS -j oe
+#PBS -l select=1:ncpus=1:mem=2gb
+#PBS -l walltime=00:10:00
+set -euo pipefail
+cd "${PBS_O_WORKDIR:?}"
+export PYTHONNOUSERSITE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+"$HOME/agrivlm/.venv/bin/python" pilot.py "$HOME/agrivlm/outputs/p2/c1" pilot.json

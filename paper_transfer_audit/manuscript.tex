@@ -1,0 +1,57 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{booktabs,amsmath,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\begin{document}
+{\Large\bfseries What Changes When a Small Agricultural Vision--Language Model Loses Transfer Accuracy?}\par
+{\small Exploratory research note for supervisor review \hfill 13 December 2026}
+
+\section*{Abstract}
+A model fine-tuned to answer questions about agricultural images can improve on its training benchmark while losing accuracy on grower inquiries. What portion of this transfer gap is observable before the model sees a photograph? We reanalyse matched predictions for 771 AgMMU questions. With no background supplied, supervised tuning of InternVL3-1B reduced multiple-choice accuracy by 16.1 percentage points. The loss was already 9.2 points using the question and options alone. The additional gain from supplying the photographs fell by 6.9 points (paired 95\% interval $-11.5$ to $-2.3$). With a grower and environmental context prompt, the corresponding change in image gain was $-0.9$ points ($-4.9$ to $3.1$). These results describe a single training seed and provide a testable explanation for why a single transfer score gives an incomplete account of specialization.
+
+\section*{Question and design}
+AgMMU draws on grower inquiries to agricultural extension experts [1]. Our earlier work observed a transfer drop after supervised fine-tuning on Agri-LLaVA using the benchmark's original background prompt. Here we ask two narrower questions. Does accuracy already fall on the same items when the photograph is withheld? Does tuning change the incremental benefit of seeing the photograph?
+
+We used archived predictions from the project's AgMMU context experiment. Each model scored four option letters by next-token probability. The evaluation supplied up to three readable images per inquiry and used the same options and gold answers in each condition. In the primary comparison the prompt contained only the question and options. In a second comparison the prompt included the available grower description, metadata and weather summary. Within each comparison, the text stayed fixed as the images were added or removed. The original background prompt used in the earlier paper differs from both comparisons.
+
+For model $m$, let $T_m$ denote accuracy without photos and $I_m$ accuracy with photos. Define the net image gain $G_m=I_m-T_m$. The change in accuracy after tuning decomposes exactly as
+\[
+ I_{\rm tuned}-I_{\rm base}=(T_{\rm tuned}-T_{\rm base})+(G_{\rm tuned}-G_{\rm base}).
+\]
+The primary contrast is the second term. We matched all 771 rows across model and condition on question ID, inquiry ID, topic and gold letter. We resampled the 769 inquiries jointly across conditions 10,000 times, retaining all questions in each sampled inquiry. We report percentile intervals. These quantify sampling uncertainty conditional on the fitted checkpoints. Earlier aggregate results were known when we designed this retrospective analysis.
+
+\newpage
+\section*{Results}
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Checkpoint and prompt & Text only & Text + photo & Net image gain \\
+\midrule
+Base, question and choices &42.4&60.1&17.6\\
+Supervised, question and choices &33.2&44.0&10.8\\
+Base, with context &54.5&62.0&7.5\\
+Supervised, with context &43.3&49.9&6.6\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small Table 1. AgMMU accuracy (\%) and paired gain (percentage points). Each row uses the same 771 items. Differences were calculated before rounding.}
+
+Without background, the text-only change was $-9.2$ points (95\% interval $-13.2$ to $-5.3$), and the total change with photographs was $-16.1$ ($-20.0$ to $-12.2$). Both checkpoints benefited from photographs, but the tuned model gained less. With background, the text-only change was $-11.2$ ($-15.3$ to $-6.9$) and the total change was $-12.1$ ($-15.8$ to $-8.2$). These within-prompt intervals do not establish that the two prompts differ significantly from one another.
+
+An on-policy distilled student showed the same direction without background, with a 10.6-point text-only loss and a 9.7-point reduction in net image gain relative to the base model. After interpolation of that student's weights with the base model at equal weights [2], these differences were 1.2 and 2.9 points, respectively. The resulting checkpoint still scored 4.0 points below the base model with images ($-7.4$ to $-0.6$). These secondary comparisons reuse the same questions and base checkpoint.
+
+\section*{Interpretation and limits}
+The fine-tuned model loses accuracy even on identical questions presented without photos. The remaining drop measures a change in the net benefit of supplying photos, which also changes prompt length and token positions. Neither term isolates an internal mechanism. A mistaken answer could reflect disease recognition, agricultural knowledge, answer-letter preferences, or their interaction. AgMMU also includes management and species questions. The pooled result cannot establish a disease-specific deficit.
+
+Prior work measures multimodal gain in general VLM benchmarks [3] and shows how changes in task alignment can depress language-model scores [4]. A separate paper requires independent evidence about agricultural specialization. The proposed test compares correct and mismatched photos from the same crop, rotates answer order, and scores complete answer options across three training seeds on AgroBench [5]. This tests whether a photo-specific loss survives a change of answer interface. Until then the defensible conclusion concerns observed transfer accuracy on AgMMU.
+
+{\small\textbf{References}\par
+[1] Gauba et al. \href{https://arxiv.org/abs/2504.10568}{AgMMU}. 2025.\quad
+[2] Wortsman et al. \href{https://arxiv.org/abs/2109.01903}{Robust Fine-Tuning of Zero-Shot Models}. CVPR 2022.\par
+[3] Chen et al. \href{https://proceedings.nips.cc/paper_files/paper/2024/hash/2f8ee6a3d766b426d2618e555b5aeb39-Abstract-Conference.html}{Are We on the Right Way for Evaluating Large Vision-Language Models?} NeurIPS 2024.\par
+[4] \href{https://arxiv.org/abs/2501.13453}{Spurious Forgetting in Continual Learning of Language Models}. ICLR 2025.\quad
+[5] Shinoda et al. \href{https://dahlian00.github.io/AgroBenchPage/}{AgroBench}. ICCV 2025.\par
+Compute: High Performance Computing facility, Dr B. R. Ambedkar National Institute of Technology Jalandhar.}
+\end{document}
