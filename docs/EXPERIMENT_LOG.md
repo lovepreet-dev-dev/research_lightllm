@@ -168,3 +168,18 @@ All raw predictions are in `agrivlm/outputs/` (except raw f06/f07 files, still o
   Outputs: `outputs/f14` (seeds 1–2 added), `outputs/f14c` (3-seed analysis), `outputs/f14_q3b`, `outputs/f14_i2b`,
   `outputs/f14_probe`, `outputs/f14_judge`. Mixture-of-experts backbone not run (none cached; would need new packages;
   addresses no weakness of paper 4).
+- 2026-12-12/13: **first Addendum-C chain ended early.** 49085 (seeds) killed at fold 2 CanDx-rho-0 seed 2 (exit 137,
+  near the 32 GB RAM cap): seed 1 complete on all folds, seed 2 on folds 0–1 (+ part of 2). Interim check, seed 1
+  alone: naming CanDx 36.5 vs SFT + raw 13.5 (+23.0, p < 0.001); renaming +6.6 (p 0.002); photo1 26.8 vs 12.2 — the
+  primary endpoint replicates. 49094 **D probe done — negative** by its rule (memory top-1 44.4% on the probe's
+  category criterion; best zero-shot Qwen2.5-VL-7B photos + names, shuffled, 42.3%, p 0.46; all others lower); post hoc
+  Qwen-7B + similarity 48.8 (p 0.022). Exploratory seed-0 fusion of the 1B student's candidate scores with the
+  similarity (`explore_fusion.py`): never above memory top-1 (51.9 vs 52.5) → naming is left to the memory. 49087
+  (Qwen-3B) stopped in fold 1 (exit 1, empty log); fold 0 and fold-1 SFT done. 49088 judge did nothing (31 s); 49092
+  judge2 judged all files present: controls 100/0 (names) and 98.2/2.7 (VQA); judged naming primary +19.4 (p < 0.001),
+  rename +2.9 (p 0.068), parity 43.8 vs 44.2 (p 0.875), full CanDx 49.0 vs SFT 44.2 (p 0.027); agreement with F1 ≥ 0.5
+  89.8% (kappa 0.73); Qwen-3B fold 0: naming +15.3 (p 0.002). 49091 InternVL3-2B never started (no ≥ 44 GiB slice in
+  10 h) — not run. Interim multi-seed analysis (seeds 0–1, part of 2): primary +20.7 (p < 0.001), rename +4.7 (p 0.007).
+- 2026-12-13 ~15:30: resumed, unchanged, with `MALLOC_ARENA_MAX=2`: 49849 seeds → 49850 Qwen-3B → 49851 judge →
+  **49855 Addendum E** (pre-registered c9a1ceb: fine-tune on the new diseases only, from the fold SFT model; forgetting vs
+  CanDx) → cpuq 49852 `analysis_c.sh` (now also `analysis_e.py` → `outputs/f14e/analysis.txt`). Tests 89/89 (49854).
