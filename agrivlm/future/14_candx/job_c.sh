@@ -9,6 +9,8 @@
 # Contexts, items and folds are shared with the pre-registered run (cache/f14, outputs/f14/folds.json).
 # One model on disk at a time; its weights are deleted after its inference (predictions kept).
 source scripts/exp/lib.sh
+export MALLOC_ARENA_MAX=2   # 2026-12-13: the first seeds and Qwen runs were killed near the 32 GB RAM cap; fewer malloc
+                            # arenas lower host memory and do not change the computation
 STAGE=${STAGE:?set STAGE=seeds, backbone, smoke_bb or judge}
 C=cache/f14; X=$C/ctx
 VQA5="--sources vqa --epochs 5 --exclude-val"           # plan-08 recipe; validation images = calibration pool
@@ -126,6 +128,35 @@ probe)
 judge)
   python future/14_candx/judge_c.py
   echo "C3 judge done $(date)"
+  ;;
+seqft) # Addendum E: fine-tune on the new categories only, starting from the fold's SFT model (seed 0)
+  E=outputs/f14e; KE=ckpt/f14e; mkdir -p $E cache/f14e
+  [ -s cache/f14e/onlynew_fold4.json ] || python future/14_candx/seqft_sets.py
+  for k in 0 1 2 3 4; do
+    S=fold$k; D=$E/$S; mkdir -p $D
+    if ! missing $D/base_s0_vqa_none.jsonl $D/base_s0_items_none.jsonl $D/seq_s0_vqa_none.jsonl \
+                 $D/seq_s0_items_none.jsonl; then echo "skip E $S (done)"; continue; fi
+    echo "=== E $S ($(date))"
+    if [ ! -f $KE/$S/seq/model/model.safetensors ]; then
+      if [ ! -f $KE/$S/base/model/model.safetensors ]; then
+        space 3000
+        python scripts/train.py --model $STUDENT --out $KE/$S/base $STUDENT_TRAIN $VQA5 --seed 0 \
+          --exclude-categories $C/heldout_fold$k.json
+      fi
+      if missing $D/base_s0_vqa_none.jsonl $D/base_s0_items_none.jsonl; then
+        python future/14_candx/infer_items.py --model $KE/$S/base/model --items $C/items_$S.jsonl \
+          --task vqa:$D/base_s0_vqa_none.jsonl --task items:$D/base_s0_items_none.jsonl
+      fi
+      space 3000
+      python scripts/train.py --model $STUDENT --init $KE/$S/base/model --out $KE/$S/seq $STUDENT_TRAIN $VQA5 \
+        --seed 0 --exclude-categories cache/f14e/onlynew_fold$k.json
+      rm -rf $KE/$S/base/model
+    fi
+    python future/14_candx/infer_items.py --model $KE/$S/seq/model --items $C/items_$S.jsonl \
+      --task vqa:$D/seq_s0_vqa_none.jsonl --task items:$D/seq_s0_items_none.jsonl
+    rm -rf $KE/$S/seq/model
+  done
+  echo "E seqft done $(date)"
   ;;
 *) echo "unknown STAGE=$STAGE"; exit 2 ;;
 esac

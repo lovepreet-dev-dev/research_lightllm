@@ -191,3 +191,37 @@ and -3B, InternVL3-2B and -1B. Measures: top-1 vs memory top-1 (paired bootstrap
 first candidate, and a POST HOC cross-fitted combination with the similarity. Decision rule: only if a model beats
 the memory top-1 with shuffled order (p < 0.05) is a trained "visual CanDx" for the 1B student designed (as a new,
 separately pre-registered addendum); otherwise the probe is reported as a negative finding (discussion/log).
+
+## Status of Addenda C/D (2026-12-13, 15:00 IST)
+- **D (probe) done**, outcome by its rule: **negative**. No zero-shot model beats the memory's top-1 with shuffled
+  order (memory 44.4% on the probe's category criterion; best Qwen2.5-VL-7B photos + names 42.3%, p 0.46; every other
+  variant lower, p ≤ 0.03). No trained "visual CanDx" is designed. Post hoc only: Qwen-7B scores combined with the
+  similarity reach 48.8% (p 0.022 vs memory) — a 7B, zero-shot, post-hoc observation, not a claim. Exploratory seed-0
+  check of the 1B CanDx (`explore_fusion.py`, `outputs/f14/explore_fusion_s0.txt`): its candidate scores combined with
+  the similarity never beat the memory's top-1 (51.9 vs 52.5). Naming is therefore left to the memory in the paper.
+- **C1 (seeds)** stopped at fold 2 (CanDx rho 0, seed 2): the process was killed near the 32 GB RAM cap (exit 137).
+  Seed 1 is complete on all folds; seed 2 on folds 0–1 and part of fold 2. **C2 (Qwen-3B)** stopped in fold 1 (CanDx
+  training, exit 1, empty log); fold 0 and fold-1 SFT are complete. Both are resumed unchanged (idempotent driver) with
+  `MALLOC_ARENA_MAX=2` (host memory only; the computation is the same).
+- **C2b (InternVL3-2B) not run**: no free MIG slice ≥ 44 GiB in 10 h of waiting, and the booking ends ~2026-12-15/16.
+- **C3 (judge)** ran on everything present then; it is rerun (idempotent) after the resumed runs.
+
+## Addendum E — the obvious alternative: fine-tune on the new diseases only (2026-12-13 ~15:40 IST, before running)
+Question a reviewer will ask: instead of storing photos, why not fine-tune the deployed model on the new diseases'
+training data alone (cheap, no old data needed)? Expected cost: forgetting of the old diseases. Design (seed 0, folds
+0–4, InternVL3-1B, plan-08 recipe unchanged: VQA train turns, 5 epochs, lr 2e-5, effective batch 16, validation images
+excluded):
+1. *Before*: the fold's SFT model is retrained exactly as in the pre-registered run (seed 0, held-out categories
+   excluded); its outputs are stored as `base_s0` (a reproduction check against `sft_s0`).
+2. *After*: starting from that model (`--init`), the same recipe on the training turns of the fold's **new categories
+   only** (every other category excluded) → `seq_s0`. No memory, no context at test time.
+Evaluated without context: VQA-Bench test (novel and seen categories of the fold) and the image-level naming items.
+Outputs `outputs/f14e/fold<k>/{base,seq}_s0_{vqa,items}_none.jsonl`; analysis `analysis_e.py` →
+`outputs/f14e/analysis.txt`. Endpoints (paired bootstrap over pooled fold questions/images, as in the main analysis):
+- **E1 forgetting** (main): seen-category open F1 and closed accuracy, *after* vs *before*.
+- **E2 learning**: novel-category open F1 and novel naming, *after* vs CanDx (full memory, seed 0 files).
+- **E3**: seen-category naming, *after* vs *before*; and seen-category open F1, *after* vs CanDx.
+Interpretation fixed now: if *after* matches CanDx on new diseases (E2 not significantly lower) **and** loses less
+than 2 open-F1 points on old diseases (E1 not significant or > −2), the paper says plainly that fine-tuning on the new
+data alone is a viable alternative and narrows its claim to "no training step and no GPU needed". Otherwise the
+forgetting is reported as the cost of the alternative. Queued after C3; reported whatever the outcome.

@@ -17,3 +17,6 @@ if [ -d outputs/f14_judge ]; then
   python future/14_candx/judge_analysis.py > outputs/f14_judge/judge_analysis.txt 2>&1 || echo "C3 analysis failed"
 fi
 echo "Addendum C analyses done $(date)"
+if ls outputs/f14e/fold0/seq_s0_items_none.jsonl >/dev/null 2>&1; then
+  python future/14_candx/analysis_e.py > outputs/f14e/analysis.txt || echo "analysis_e failed"
+fi
