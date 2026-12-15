@@ -1,15 +1,26 @@
 plan 14 analysis: inputs /Data1/it_25201809/agrivlm/views/q3b, outputs /Data1/it_25201809/agrivlm/outputs/f14_q3b/analysis, VQA data /Data1/it_25201809/data/agri_llava, 1000 splits
-  [skip] views/q3b/cache/f14/names.json missing: gold names fall back to the category id as words
-  [skip] items_full.jsonl missing
-  [skip] items_fold0.jsonl missing
-  [skip] items_fold1.jsonl missing
-  [skip] items_fold2.jsonl missing
-  [skip] items_fold3.jsonl missing
-  [skip] items_fold4.jsonl missing
+  items: full 155, fold0 219, fold1 226, fold2 218, fold3 216, fold4 223
 
 == A. image-level diagnosis accuracy ==
-  [skip] A folds: no fold items
-  [skip] A full: items_full.jsonl missing
+  folds, memory full   novel SFT 13.8 (n 392)  SFT + raw cases 25.3 (n 392)  SFT + candidates 32.9 (n 392)  CanDx 39.8 (n 392)  CanDx, no context 4.6 (n 392)
+  folds, memory full   seen  SFT 40.6 (n 308)  SFT + raw cases 47.4 (n 308)  SFT + candidates 49.7 (n 308)  CanDx 47.7 (n 308)  CanDx, no context 10.4 (n 308)
+  folds, memory full   cal   SFT 31.8 (n 179)  SFT + raw cases 33.0 (n 179)  SFT + candidates 30.7 (n 179)  CanDx 36.3 (n 179)  CanDx, no context 7.3 (n 179)
+  folds, memory photo1 novel SFT 13.8 (n 392)  CanDx 31.9 (n 392)  CanDx, no context 4.6 (n 392)
+  folds, memory photo1 seen  SFT 40.6 (n 308)  CanDx 50.0 (n 308)  CanDx, no context 10.4 (n 308)
+  folds, memory photo1 cal   SFT 31.8 (n 179)  CanDx 38.5 (n 179)  CanDx, no context 7.3 (n 179)
+  folds, memory seen   novel SFT 13.8 (n 392)  CanDx, no context 4.6 (n 392)
+  folds, memory seen   seen  SFT 40.6 (n 308)  CanDx, no context 10.4 (n 308)
+  folds, memory seen   cal   SFT 31.8 (n 179)  CanDx, no context 7.3 (n 179)
+  test novel_full_primary           +14.5 pts [+9.4, +19.4] p <0.001 (n 392; 39.795918367346935 vs 25.255102040816325)
+  test novel_full_cand              +6.9 pts [+2.0, +12.0] p 0.007 (n 392; 39.795918367346935 vs 32.90816326530612)
+  test novel_full_raw_vs_sft        +11.5 pts [+7.7, +15.3] p <0.001 (n 392; 25.255102040816325 vs 13.77551020408163)
+  test novel_full_vs_sft_noctx      +26.0 pts [+20.9, +31.1] p <0.001 (n 392; 39.795918367346935 vs 13.77551020408163)
+  test seen_full_primary            +0.3 pts [-5.5, +6.2] p 0.972 (n 308; 47.72727272727273 vs 47.4025974025974)
+  test seen_full_cand               -1.9 pts [-7.8, +3.9] p 0.541 (n 308; 47.72727272727273 vs 49.67532467532468)
+  test seen_full_raw_vs_sft         +6.8 pts [+1.3, +12.3] p 0.016 (n 308; 47.4025974025974 vs 40.58441558441558)
+  test seen_full_vs_sft_noctx       +7.1 pts [+0.6, +13.6] p 0.035 (n 308; 47.72727272727273 vs 40.58441558441558)
+  test novel_photo1_vs_sft_noctx    +18.1 pts [+13.5, +22.7] p <0.001 (n 392; 31.887755102040817 vs 13.77551020408163)
+  test seen_photo1_vs_sft_noctx     +9.4 pts [+3.2, +15.6] p 0.004 (n 308; 50.0 vs 40.58441558441558)
 
 == B. VQA-Bench official scores ==
   [skip] B full: no VQA prediction files
@@ -36,18 +47,18 @@ plan 14 analysis: inputs /Data1/it_25201809/agrivlm/views/q3b, outputs /Data1/it
   [skip] C3: no candidate-pool files for the folds
 
 == D. tables, figures, numbers ==
-  wrote numbers.tex (149 macros, 132 n/a), tab_diagnosis/vqa/differential.tex, [], summary.json
+  wrote numbers.tex (149 macros, 119 n/a), tab_diagnosis/vqa/differential.tex, ['fig_memory.pdf'], summary.json
 
 == key numbers ==
-  dxNovSFT         n/a
-  dxNovSFTraw      n/a
-  dxNovSFTcand     n/a
+  dxNovSFT         13.8
+  dxNovSFTraw      25.3
+  dxNovSFTcand     32.9
   dxNovTop         n/a
-  dxNovCanDx       n/a
+  dxNovCanDx       39.8
   dxNovCanDxZero   n/a
   dxNovOracle      n/a
-  dPrimary         n/a
-  pPrimary         n/a
+  dPrimary         14.5
+  pPrimary         <0.001
   dRename          n/a
   pRename          n/a
   dSeen            n/a
@@ -89,4 +100,4 @@ plan 14 analysis: inputs /Data1/it_25201809/agrivlm/views/q3b, outputs /Data1/it
   lbEscA           n/a
   lsCov            n/a
   lsEsc            n/a
-  n/a: dxNovSFT dxNovSFTraw dxNovSFTcand dxNovTop dxNovCanDx dxNovCanDxZero dxNovRetrained dxNovCanDxTest dxNovOracle dxPhotoSFTraw dxPhotoTop dxPhotoCanDx dxNovSeenSFT dxNovSeenCanDx dxSeenSFT dxSeenSFTraw dxSeenTop dxSeenCanDx dxFullSFT dxFullTop dxFullCanDx recTopOneNov recTopFiveNov recTopOneSeen recTopFiveSeen dPrimary pPrimary dRename pRename dTop pTop dCand pCand dSeen pSeen ciSeen vqaClosedSFT vqaOpenSFT vqaClosedSFTraw vqaOpenSFTraw vqaClosedCanDx vqaOpenCanDx pVqaClosed pVqaOpen covSeen covSeenB covViol covNovel covNovelB setSeen setNovel shareAnswer shareDiff shareEsc harmAnswer covSampling setSampling covMemory truthNovel truthNovelB setMemory nNovelImages nSeenImages nCalImages nameInContext cpuPlain cpuCandx owCov owCovB owCovPooled owViol owSet owAnswer owDiff owEsc owHarm owTruth owEscSeenCal rrStudent rrTop rrLearned rrLearnedSeen pLearnedTop lbCov lbSet lbAnswer lbDiff lbEsc lbHarm lbTruth lbCovA lbEscA lsCov lsEsc vqaNovOpenSFTcand vqaNovClosedSFTcand vqaNovOpenRetrained vqaNovClosedRetrained pRetrained dRetrained vqaNovIdTop vqaNovOpenHybrid pHybrid vqaNovOpenCanDxZero vqaNovOpenCanDxSub pVqaRename vqaSeenOpenCanDx vqaSeenClosedCanDx nRename dRenameSeen pRenameSeen dxPhotoP pLearnedFree setNovelB shareAnswerB shareDiffB shareEscB harmAnswerB owViolB owTruthB owSetB owAnswerB owDiffB owEscB owHarmB lbViolA lbTruthA lbSetA lbAnswerA lbDiffA lbHarmA lbViol
+  n/a: dxNovTop dxNovCanDxZero dxNovRetrained dxNovCanDxTest dxNovOracle dxPhotoSFTraw dxPhotoTop dxNovSeenSFT dxNovSeenCanDx dxSeenSFTraw dxSeenTop dxSeenCanDx dxFullSFT dxFullTop dxFullCanDx recTopOneNov recTopFiveNov recTopOneSeen recTopFiveSeen dRename pRename dTop pTop dSeen pSeen ciSeen vqaClosedSFT vqaOpenSFT vqaClosedSFTraw vqaOpenSFTraw vqaClosedCanDx vqaOpenCanDx pVqaClosed pVqaOpen covSeen covSeenB covViol covNovel covNovelB setSeen setNovel shareAnswer shareDiff shareEsc harmAnswer covSampling setSampling covMemory truthNovel truthNovelB setMemory nameInContext cpuPlain cpuCandx owCov owCovB owCovPooled owViol owSet owAnswer owDiff owEsc owHarm owTruth owEscSeenCal rrStudent rrTop rrLearned rrLearnedSeen pLearnedTop lbCov lbSet lbAnswer lbDiff lbEsc lbHarm lbTruth lbCovA lbEscA lsCov lsEsc vqaNovOpenSFTcand vqaNovClosedSFTcand vqaNovOpenRetrained vqaNovClosedRetrained pRetrained dRetrained vqaNovIdTop vqaNovOpenHybrid pHybrid vqaNovOpenCanDxZero vqaNovOpenCanDxSub pVqaRename vqaSeenOpenCanDx vqaSeenClosedCanDx nRename dRenameSeen pRenameSeen dxPhotoP pLearnedFree setNovelB shareAnswerB shareDiffB shareEscB harmAnswerB owViolB owTruthB owSetB owAnswerB owDiffB owEscB owHarmB lbViolA lbTruthA lbSetA lbAnswerA lbDiffA lbHarmA lbViol

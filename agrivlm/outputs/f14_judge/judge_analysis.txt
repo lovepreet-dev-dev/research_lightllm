@@ -3,18 +3,32 @@
   control name_shuffled    0.0% (n 219)
   control vqa_reference    98.2% (n 223)
   control vqa_shuffled     2.7% (n 223)
-  InternVL3-1B naming novel 
-  InternVL3-1B naming seen  
-  [skip] agreement: [Errno 2] No such file or directory: 'cache/f14/names.json'
+  InternVL3-1B naming novel SFT 1.9  SFT + raw cases 9.1  SFT + candidates 6.3  CanDx rho=0 25.6  CanDx 28.2  Memory top-1 48.1
+    test primary  +19.1 [+15.2, +23.0] p <0.001 (n 482)
+    test rename   +2.6 [-0.4, +5.8] p 0.092 (n 482)
+    test top      -19.9 [-23.5, -16.4] p <0.001 (n 482)
+    test cand     +21.9 [+18.2, +25.7] p <0.001 (n 482)
+  InternVL3-1B naming seen  SFT 29.3  SFT + raw cases 34.2  SFT + candidates 29.9  CanDx rho=0 44.0  CanDx 38.1  Memory top-1 51.5
+    test primary  +4.0 [-0.8, +8.7] p 0.107 (n 388)
+    test rename   -5.8 [-8.9, -2.7] p <0.001 (n 388)
+    test top      -13.4 [-17.6, -9.4] p <0.001 (n 388)
+    test cand     +8.2 [+3.7, +12.8] p <0.001 (n 388)
+  InternVL3-1B naming agreement with F1>=0.5: 89.5% (kappa 0.73; judge yes 23.6%, F1 yes 28.1%; n 16530)
   InternVL3-1B VQA novel-category open, judged: SFT 30.2  SFT + raw cases 35.0  CanDx rho=0 43.3  CanDx 43.0  Retrained (full SFT) 44.2
     test vs_raw   +8.1 [+3.3, +13.2] p 0.001 (n 223)
     test parity   -1.2 [-6.3, +3.9] p 0.652 (n 223)
     test rename   -0.3 [-3.4, +3.0] p 0.823 (n 223)
     test vs_sft   +12.9 [+8.2, +17.6] p <0.001 (n 223)
   InternVL3-1B VQA full setting open, judged: CanDx 49.0 vs SFT 44.2 p 0.027 (n 223)
-  Qwen2.5-VL-3B naming novel 
-  Qwen2.5-VL-3B naming seen  
-  [skip] agreement: [Errno 2] No such file or directory: 'cache/f14/names.json'
+  Qwen2.5-VL-3B naming novel SFT 4.6  SFT + raw cases 20.4  SFT + candidates 29.6  CanDx 36.0  Memory top-1 48.1
+    test primary  +15.6 [+10.2, +20.9] p <0.001 (n 392)
+    test top      -13.0 [-17.9, -8.2] p <0.001 (n 392)
+    test cand     +6.4 [+1.5, +11.5] p 0.013 (n 392)
+  Qwen2.5-VL-3B naming seen  SFT 37.3  SFT + raw cases 41.6  SFT + candidates 45.8  CanDx 45.8  Memory top-1 51.5
+    test primary  +4.2 [-1.9, +10.4] p 0.207 (n 308)
+    test top      -5.8 [-11.4, -0.3] p 0.048 (n 308)
+    test cand     +0.0 [-6.2, +6.2] p 1.000 (n 308)
+  Qwen2.5-VL-3B naming agreement with F1>=0.5: 89.1% (kappa 0.76; judge yes 31.9%, F1 yes 35.4%; n 3516)
   Qwen2.5-VL-3B VQA novel-category open, judged: SFT 37.8  SFT + raw cases 48.1  CanDx 52.4
     test vs_raw   +4.3 [-3.2, +11.9] p 0.313 (n 185)
     test vs_sft   +14.6 [+7.0, +22.2] p <0.001 (n 185)

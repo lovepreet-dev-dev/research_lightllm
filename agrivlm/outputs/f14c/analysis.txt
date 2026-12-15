@@ -1,15 +1,51 @@
 plan 14 analysis: inputs /Data1/it_25201809/agrivlm, outputs /Data1/it_25201809/agrivlm/outputs/f14c, VQA data /Data1/it_25201809/data/agri_llava, 1000 splits
-  [skip] cache/f14/names.json missing: gold names fall back to the category id as words
-  [skip] items_full.jsonl missing
-  [skip] items_fold0.jsonl missing
-  [skip] items_fold1.jsonl missing
-  [skip] items_fold2.jsonl missing
-  [skip] items_fold3.jsonl missing
-  [skip] items_fold4.jsonl missing
+  items: full 155, fold0 219, fold1 226, fold2 218, fold3 216, fold4 223
 
 == A. image-level diagnosis accuracy ==
-  [skip] A folds: no fold items
-  [skip] A full: items_full.jsonl missing
+  folds, memory full   novel SFT 7.8 (n 482)  SFT + raw cases 15.1 (n 482)  SFT + candidates 13.6 (n 482)  CanDx rho=0 32.0 (n 482)  CanDx 35.8 (n 482)  CanDx, no context 2.2 (n 482)
+  folds, memory full   seen  SFT 30.8 (n 388)  SFT + raw cases 35.4 (n 388)  SFT + candidates 31.9 (n 388)  CanDx rho=0 48.9 (n 388)  CanDx 41.3 (n 388)  CanDx, no context 4.6 (n 388)
+  folds, memory full   cal   SFT 26.7 (n 232)  SFT + raw cases 23.4 (n 232)  SFT + candidates 21.6 (n 232)  CanDx rho=0 35.1 (n 232)  CanDx 29.9 (n 232)  CanDx, no context 4.6 (n 232)
+  folds, memory photo1 novel SFT 7.8 (n 482)  SFT + raw cases 12.0 (n 482)  SFT + candidates 10.0 (n 482)  CanDx rho=0 24.1 (n 482)  CanDx 23.4 (n 482)  CanDx, no context 2.2 (n 482)
+  folds, memory photo1 seen  SFT 30.8 (n 388)  SFT + raw cases 34.5 (n 388)  SFT + candidates 29.6 (n 388)  CanDx rho=0 51.1 (n 388)  CanDx 46.7 (n 388)  CanDx, no context 4.6 (n 388)
+  folds, memory photo1 cal   SFT 26.7 (n 232)  SFT + raw cases 24.3 (n 232)  SFT + candidates 20.4 (n 232)  CanDx rho=0 37.5 (n 232)  CanDx 33.2 (n 232)  CanDx, no context 4.6 (n 232)
+  folds, memory seen   novel SFT 7.8 (n 482)  SFT + raw cases 10.1 (n 482)  SFT + candidates 8.7 (n 482)  CanDx rho=0 12.8 (n 482)  CanDx 10.9 (n 482)  CanDx, no context 2.2 (n 482)
+  folds, memory seen   seen  SFT 30.8 (n 388)  SFT + raw cases 34.4 (n 388)  SFT + candidates 29.7 (n 388)  CanDx rho=0 51.0 (n 388)  CanDx 46.7 (n 388)  CanDx, no context 4.6 (n 388)
+  folds, memory seen   cal   SFT 26.7 (n 232)  SFT + raw cases 24.4 (n 232)  SFT + candidates 20.1 (n 232)  CanDx rho=0 37.4 (n 232)  CanDx 33.2 (n 232)  CanDx, no context 4.6 (n 232)
+  full setting test  SFT 29.6  SFT + raw cases 29.9  SFT + candidates 26.5  CanDx rho=0 29.9  CanDx 42.3  CanDx, no context 4.5  RAFT 38.1
+  full setting cal   SFT 24.7  SFT + raw cases 16.1  SFT + candidates 17.2  CanDx rho=0 20.7  CanDx 30.5  CanDx, no context 4.0  RAFT 22.4
+  test novel_full_primary           +20.7 pts [+16.7, +24.8] p <0.001 (n 482; 35.82295988934993 vs 15.076071922544953)
+  test novel_full_rename            +3.9 pts [+0.6, +7.1] p 0.021 (n 482; 35.82295988934993 vs 31.950207468879665)
+  test novel_full_cand              +22.2 pts [+18.4, +26.2] p <0.001 (n 482; 35.82295988934993 vs 13.623789764868603)
+  test novel_full_raw_vs_sft        +7.3 pts [+4.7, +10.0] p <0.001 (n 482; 15.076071922544953 vs 7.814661134163209)
+  test novel_full_vs_sft_noctx      +28.0 pts [+24.1, +32.1] p <0.001 (n 482; 35.82295988934993 vs 7.814661134163209)
+  test seen_full_primary            +5.9 pts [+1.7, +10.2] p 0.005 (n 388; 41.32302405498282 vs 35.39518900343642)
+  test seen_full_rename             -7.6 pts [-10.4, -4.6] p <0.001 (n 388; 41.32302405498282 vs 48.88316151202749)
+  test seen_full_cand               +9.5 pts [+5.2, +13.7] p <0.001 (n 388; 41.32302405498282 vs 31.872852233676973)
+  test seen_full_raw_vs_sft         +4.6 pts [+0.3, +9.0] p 0.040 (n 388; 35.39518900343642 vs 30.756013745704465)
+  test seen_full_vs_sft_noctx       +10.6 pts [+6.5, +14.7] p <0.001 (n 388; 41.32302405498282 vs 30.756013745704465)
+  test novel_photo1_primary         +11.5 pts [+8.4, +14.7] p <0.001 (n 482; 23.443983402489625 vs 11.964038727524203)
+  test novel_photo1_rename          -0.6 pts [-3.0, +1.8] p 0.599 (n 482; 23.443983402489625 vs 24.066390041493772)
+  test novel_photo1_cand            +13.5 pts [+10.4, +16.7] p <0.001 (n 482; 23.443983402489625 vs 9.95850622406639)
+  test novel_photo1_raw_vs_sft      +4.1 pts [+1.7, +6.6] p <0.001 (n 482; 11.964038727524203 vs 7.814661134163209)
+  test novel_photo1_vs_sft_noctx    +15.6 pts [+12.5, +18.9] p <0.001 (n 482; 23.443983402489625 vs 7.814661134163209)
+  test seen_photo1_primary          +12.3 pts [+8.2, +16.5] p <0.001 (n 388; 46.735395189003434 vs 34.450171821305844)
+  test seen_photo1_rename           -4.4 pts [-7.3, -1.5] p 0.003 (n 388; 46.735395189003434 vs 51.1168384879725)
+  test seen_photo1_cand             +17.1 pts [+12.8, +21.3] p <0.001 (n 388; 46.735395189003434 vs 29.63917525773196)
+  test seen_photo1_raw_vs_sft       +3.7 pts [-0.9, +8.2] p 0.102 (n 388; 34.450171821305844 vs 30.756013745704465)
+  test seen_photo1_vs_sft_noctx     +16.0 pts [+11.9, +20.3] p <0.001 (n 388; 46.735395189003434 vs 30.756013745704465)
+  test novel_seen_primary           +0.8 pts [-1.0, +2.8] p 0.396 (n 482; 10.926694329183958 vs 10.096818810511756)
+  test novel_seen_rename            -1.9 pts [-3.1, -0.7] p 0.001 (n 482; 10.926694329183958 vs 12.793914246196403)
+  test novel_seen_cand              +2.2 pts [+0.3, +4.2] p 0.023 (n 482; 10.926694329183958 vs 8.71369294605809)
+  test novel_seen_raw_vs_sft        +2.3 pts [+0.2, +4.4] p 0.027 (n 482; 10.096818810511756 vs 7.814661134163209)
+  test novel_seen_vs_sft_noctx      +3.1 pts [+0.9, +5.5] p 0.007 (n 482; 10.926694329183958 vs 7.814661134163209)
+  test seen_seen_primary            +12.4 pts [+8.2, +16.5] p <0.001 (n 388; 46.735395189003434 vs 34.36426116838488)
+  test seen_seen_rename             -4.3 pts [-7.2, -1.4] p 0.004 (n 388; 46.735395189003434 vs 51.03092783505154)
+  test seen_seen_cand               +17.0 pts [+12.7, +21.2] p <0.001 (n 388; 46.735395189003434 vs 29.725085910652915)
+  test seen_seen_raw_vs_sft         +3.6 pts [-0.9, +8.1] p 0.109 (n 388; 34.36426116838488 vs 30.756013745704465)
+  test seen_seen_vs_sft_noctx       +16.0 pts [+11.9, +20.3] p <0.001 (n 388; 46.735395189003434 vs 30.756013745704465)
+  test full_vs_sft                  +12.7 pts [+5.2, +20.3] p 0.001 (n 97; 42.2680412371134 vs 29.553264604810998)
+  test full_vs_raw                  +12.4 pts [+3.4, +21.0] p 0.007 (n 97; 42.2680412371134 vs 29.89690721649484)
+  retrained reference (novel test images, n 97): full SFT 29.6  CanDx 38.8  p 0.073
 
 == B. VQA-Bench official scores ==
   full SFT                  closed 88.2  open 41.8  (3 seeds)
@@ -49,7 +85,22 @@ plan 14 analysis: inputs /Data1/it_25201809/agrivlm, outputs /Data1/it_25201809/
   rename: {"candx0_open": 39.06874640058496, "candx_open_same": 40.76019645526372, "p": 0.2474, "n": 223, "diff": 1.691450054678754}
 
 == C. conformal differential (split-conformal LAC; guaranteed on seen categories, measured on novel) ==
-  [skip] C folds: no candidate-pool files
+  full   CanDx             a=0.1: seen cov 99.9 (viol 0.0%, size 4.67)  novel cov (measured) 100.0, truth in set 80.5 (size 4.61)  answer/diff/esc 0/0/100%  wrong answers 0.0%
+  full   CanDx             a=0.2: seen cov 87.4 (viol 1.5%, size 4.58)  novel cov (measured) 87.3, truth in set 80.5 (size 4.58)  answer/diff/esc 0/0/100%  wrong answers 0.0%
+  full   SFT + candidates  a=0.1: seen cov 99.9 (viol 0.0%, size 4.61)  novel cov (measured) 100.0, truth in set 80.5 (size 4.62)  answer/diff/esc 0/0/100%  wrong answers 0.0%
+  full   SFT + candidates  a=0.2: seen cov 88.3 (viol 0.6%, size 4.55)  novel cov (measured) 91.7, truth in set 79.9 (size 4.60)  answer/diff/esc 0/0/100%  wrong answers 0.0%
+  full   Sampling (SFT)    a=0.1: seen cov 100.0 (viol 0.0%, size 4.42)  novel cov (measured) 100.0, truth in set 18.0 (size 4.82)  answer/diff/esc 0/0/100%  wrong answers 0.0%
+  full   Sampling (SFT)    a=0.2: seen cov 100.0 (viol 0.0%, size 4.42)  novel cov (measured) 100.0, truth in set 18.0 (size 4.82)  answer/diff/esc 0/0/100%  wrong answers 0.0%
+  photo1 CanDx             a=0.1: seen cov 99.7 (viol 0.0%, size 4.75)  novel cov (measured) 100.0, truth in set 65.6 (size 4.73)  answer/diff/esc 0/0/100%  wrong answers 0.0%
+  photo1 CanDx             a=0.2: seen cov 84.8 (viol 2.3%, size 4.59)  novel cov (measured) 71.8, truth in set 64.7 (size 4.66)  answer/diff/esc 0/0/100%  wrong answers 0.0%
+  photo1 Sampling (SFT)    a=0.1: seen cov 100.0 (viol 0.0%, size 4.42)  novel cov (measured) 100.0, truth in set 18.0 (size 4.82)  answer/diff/esc 0/0/100%  wrong answers 0.0%
+  photo1 Sampling (SFT)    a=0.2: seen cov 100.0 (viol 0.0%, size 4.42)  novel cov (measured) 100.0, truth in set 18.0 (size 4.82)  answer/diff/esc 0/0/100%  wrong answers 0.0%
+  seen   CanDx             a=0.1: seen cov 99.7 (viol 0.0%, size 4.75)  novel cov (measured) 100.0, truth in set 22.2 (size 4.80)  answer/diff/esc 0/0/100%  wrong answers 0.0%
+  seen   CanDx             a=0.2: seen cov 84.8 (viol 2.3%, size 4.59)  novel cov (measured) 35.5, truth in set 21.8 (size 4.73)  answer/diff/esc 0/0/100%  wrong answers 0.0%
+  seen   SFT + candidates  a=0.1: seen cov 99.7 (viol 0.0%, size 4.69)  novel cov (measured) 100.0, truth in set 22.0 (size 4.79)  answer/diff/esc 0/0/100%  wrong answers 0.0%
+  seen   SFT + candidates  a=0.2: seen cov 85.5 (viol 1.6%, size 4.60)  novel cov (measured) 35.7, truth in set 22.0 (size 4.74)  answer/diff/esc 0/0/100%  wrong answers 0.0%
+  seen   Sampling (SFT)    a=0.1: seen cov 100.0 (viol 0.0%, size 4.42)  novel cov (measured) 100.0, truth in set 18.0 (size 4.82)  answer/diff/esc 0/0/100%  wrong answers 0.0%
+  seen   Sampling (SFT)    a=0.2: seen cov 100.0 (viol 0.0%, size 4.42)  novel cov (measured) 100.0, truth in set 18.0 (size 4.82)  answer/diff/esc 0/0/100%  wrong answers 0.0%
 
 == C2. Addendum A: open-world differential (NONE option, calibrated on held-out categories) ==
   [skip] C2: no candidate-pool files for the folds
@@ -58,32 +109,32 @@ plan 14 analysis: inputs /Data1/it_25201809/agrivlm, outputs /Data1/it_25201809/
   [skip] C3: no candidate-pool files for the folds
 
 == D. tables, figures, numbers ==
-  wrote numbers.tex (149 macros, 111 n/a), tab_diagnosis/vqa/differential.tex, [], summary.json
+  wrote numbers.tex (149 macros, 58 n/a), tab_diagnosis/vqa/differential.tex, ['fig_coverage.pdf', 'fig_memory.pdf'], summary.json
 
 == key numbers ==
-  dxNovSFT         n/a
-  dxNovSFTraw      n/a
-  dxNovSFTcand     n/a
+  dxNovSFT         7.8
+  dxNovSFTraw      15.1
+  dxNovSFTcand     13.6
   dxNovTop         n/a
-  dxNovCanDx       n/a
-  dxNovCanDxZero   n/a
+  dxNovCanDx       35.8
+  dxNovCanDxZero   32.0
   dxNovOracle      n/a
-  dPrimary         n/a
-  pPrimary         n/a
-  dRename          n/a
-  pRename          n/a
-  dSeen            n/a
-  pSeen            n/a
+  dPrimary         20.7
+  pPrimary         <0.001
+  dRename          3.9
+  pRename          0.021
+  dSeen            16.0
+  pSeen            <0.001
   vqaClosedCanDx   87.7
   vqaOpenCanDx     46.7
-  covSeen          n/a
-  covViol          n/a
-  covNovel         n/a
-  setSeen          n/a
-  shareAnswer      n/a
-  shareDiff        n/a
-  shareEsc         n/a
-  harmAnswer       n/a
+  covSeen          99.9
+  covViol          0.0
+  covNovel         100.0
+  setSeen          4.67
+  shareAnswer      0.0
+  shareDiff        0.0
+  shareEsc         100.0
+  harmAnswer       0.0
   owCov            n/a
   owCovB           n/a
   owCovPooled      n/a
@@ -94,7 +145,7 @@ plan 14 analysis: inputs /Data1/it_25201809/agrivlm, outputs /Data1/it_25201809/
   owEsc            n/a
   owHarm           n/a
   owTruth          n/a
-  owEscSeenCal     n/a
+  owEscSeenCal     100.0
   rrStudent        n/a
   rrTop            n/a
   rrLearned        n/a
@@ -111,4 +162,4 @@ plan 14 analysis: inputs /Data1/it_25201809/agrivlm, outputs /Data1/it_25201809/
   lbEscA           n/a
   lsCov            n/a
   lsEsc            n/a
-  n/a: dxNovSFT dxNovSFTraw dxNovSFTcand dxNovTop dxNovCanDx dxNovCanDxZero dxNovRetrained dxNovCanDxTest dxNovOracle dxPhotoSFTraw dxPhotoTop dxPhotoCanDx dxNovSeenSFT dxNovSeenCanDx dxSeenSFT dxSeenSFTraw dxSeenTop dxSeenCanDx dxFullSFT dxFullTop dxFullCanDx recTopOneNov recTopFiveNov recTopOneSeen recTopFiveSeen dPrimary pPrimary dRename pRename dTop pTop dCand pCand dSeen pSeen ciSeen covSeen covSeenB covViol covNovel covNovelB setSeen setNovel shareAnswer shareDiff shareEsc harmAnswer covSampling setSampling covMemory truthNovel truthNovelB setMemory nNovelImages nSeenImages nCalImages nameInContext owCov owCovB owCovPooled owViol owSet owAnswer owDiff owEsc owHarm owTruth owEscSeenCal rrStudent rrTop rrLearned rrLearnedSeen pLearnedTop lbCov lbSet lbAnswer lbDiff lbEsc lbHarm lbTruth lbCovA lbEscA lsCov lsEsc vqaNovIdTop vqaNovOpenHybrid pHybrid nRename dRenameSeen pRenameSeen dxPhotoP pLearnedFree setNovelB shareAnswerB shareDiffB shareEscB harmAnswerB owViolB owTruthB owSetB owAnswerB owDiffB owEscB owHarmB lbViolA lbTruthA lbSetA lbAnswerA lbDiffA lbHarmA lbViol
+  n/a: dxNovTop dxNovOracle dxPhotoTop dxSeenTop dxFullTop recTopOneNov recTopFiveNov recTopOneSeen recTopFiveSeen dTop pTop covMemory setMemory nameInContext owCov owCovB owCovPooled owViol owSet owAnswer owDiff owEsc owHarm owTruth rrStudent rrTop rrLearned rrLearnedSeen pLearnedTop lbCov lbSet lbAnswer lbDiff lbEsc lbHarm lbTruth lbCovA lbEscA lsCov lsEsc vqaNovIdTop vqaNovOpenHybrid pHybrid pLearnedFree owViolB owTruthB owSetB owAnswerB owDiffB owEscB owHarmB lbViolA lbTruthA lbSetA lbAnswerA lbDiffA lbHarmA lbViol
