@@ -183,3 +183,16 @@ All raw predictions are in `agrivlm/outputs/` (except raw f06/f07 files, still o
 - 2026-12-13 ~15:30: resumed, unchanged, with `MALLOC_ARENA_MAX=2`: 49849 seeds → 49850 Qwen-3B → 49851 judge →
   **49855 Addendum E** (pre-registered c9a1ceb: fine-tune on the new diseases only, from the fold SFT model; forgetting vs
   CanDx) → cpuq 49852 `analysis_c.sh` (now also `analysis_e.py` → `outputs/f14e/analysis.txt`). Tests 89/89 (49854).
+- 2026-12-13/14: **resumed chain finished.** 49849 C1 seeds done (3 seeds on all folds). 49850 Qwen-3B killed again in
+  fold 4 (memory); folds 0–3 complete. 49851 judge, **49855 Addendum E**, cpuq 49852 analyses → copied to the Mac (b68a03e).
+  **C1, 3 seeds (`outputs/f14c/analysis.txt`):** primary naming CanDx 35.8 vs SFT + raw 15.1 (+20.7 [16.7, 24.8],
+  p < 0.001); renaming +3.9 (p 0.021); vs memory top-1 −16.7; photo1 +11.5 (p < 0.001); novel-category VQA open F1
+  CanDx 40.8 vs SFT 27.3 (+13.5) and vs raw 31.6 (+9.1), both p < 0.001; parity with retraining 40.8 vs 41.8 (p 0.64);
+  VQA renaming +1.7 (p 0.25). **C2, Qwen2.5-VL-3B, folds 0–3 (n 392):** naming CanDx 39.8 vs raw 25.3 (+14.5,
+  p < 0.001); VQA novel open CanDx 45.3 vs SFT 30.4 (+14.9, p < 0.001), vs raw 41.1 (+4.2, p 0.195). **C3 judge:**
+  controls 100/0, 98.2/2.7; primary +19.1, parity −1.2 (p 0.65), vs raw +8.1 (p 0.001), renaming n.s. (+2.6, p 0.093);
+  Qwen naming +15.6 (p < 0.001); agreement with F1 89.5% (kappa 0.73). **E (fine-tune on new diseases only):** learns
+  them (novel naming 66.6 vs CanDx 36.1; novel open F1 47.9 vs 41.4, p 0.038) but forgets the old ones (seen open F1
+  41.1 → 27.3, −13.7, p < 0.001; seen naming 30.9 → 9.5); CanDx keeps old diseases at 43.3 / 39.2 → pre-registered
+  reading: not a free alternative. Base model reproduced the original SFT (41.1 vs 40.1, p 0.25).
+- 2026-12-15 ~16:00: Qwen fold 4 resumed with `NW=2` loader workers: 50537 → judge 50538 → cpuq 50539.
