@@ -1,0 +1,11 @@
+{
+ "model": "ckpt/f14/fold2/sft_s1/model",
+ "kind": "items",
+ "context": "cache/f14/ctx/items_fold2_seen_raw.jsonl",
+ "items": "cache/f14/items_fold2.jsonl",
+ "max_patches": 4,
+ "n": 218,
+ "seconds": 25.089354276657104,
+ "device": "NVIDIA H100 NVL MIG 1g.24gb",
+ "peak_mem_gib": 5.751515865325928
+}

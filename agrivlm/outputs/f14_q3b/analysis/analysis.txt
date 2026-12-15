@@ -1,0 +1,92 @@
+plan 14 analysis: inputs /Data1/it_25201809/agrivlm/views/q3b, outputs /Data1/it_25201809/agrivlm/outputs/f14_q3b/analysis, VQA data /Data1/it_25201809/data/agri_llava, 1000 splits
+  [skip] views/q3b/cache/f14/names.json missing: gold names fall back to the category id as words
+  [skip] items_full.jsonl missing
+  [skip] items_fold0.jsonl missing
+  [skip] items_fold1.jsonl missing
+  [skip] items_fold2.jsonl missing
+  [skip] items_fold3.jsonl missing
+  [skip] items_fold4.jsonl missing
+
+== A. image-level diagnosis accuracy ==
+  [skip] A folds: no fold items
+  [skip] A full: items_full.jsonl missing
+
+== B. VQA-Bench official scores ==
+  [skip] B full: no VQA prediction files
+  folds novel SFT                  closed 87.6  open 30.4  (n 355)
+  folds novel SFT + raw cases      closed 88.2  open 41.1  (n 355)
+  folds novel CanDx                closed 89.4  open 45.3  (n 355)
+  folds seen  SFT                  closed 88.7  open 46.3  (n 1361)
+  folds seen  SFT + raw cases      closed 88.7  open 45.6  (n 1361)
+  folds seen  CanDx                closed 88.2  open 47.8  (n 1361)
+  folds seen_seenmem SFT                  closed 88.7  open 46.3  (n 1361)
+  test folds novel: CanDx vs SFT: closed +1.8 p 0.568; open +14.9 p <0.001
+  test folds novel: CanDx vs SFT + raw cases: closed +1.2 p 0.731; open +4.2 p 0.195
+
+== B2. VQA extras on novel-category test questions (folds pooled) ==
+  types: {"id_n": 38, "SFT + raw cases": {"id": 26.435574229691873, "other": 44.34405550299589}, "CanDx": {"id": 52.355487649605294, "other": 43.68705981288762}, "Memory top-1": {"id": null}}
+
+== C. conformal differential (split-conformal LAC; guaranteed on seen categories, measured on novel) ==
+  [skip] C folds: no candidate-pool files
+
+== C2. Addendum A: open-world differential (NONE option, calibrated on held-out categories) ==
+  [skip] C2: no candidate-pool files for the folds
+
+== C3. Addendum B -- POST HOC (exploratory): candidate re-ranking and learned scores ==
+  [skip] C3: no candidate-pool files for the folds
+
+== D. tables, figures, numbers ==
+  wrote numbers.tex (149 macros, 132 n/a), tab_diagnosis/vqa/differential.tex, [], summary.json
+
+== key numbers ==
+  dxNovSFT         n/a
+  dxNovSFTraw      n/a
+  dxNovSFTcand     n/a
+  dxNovTop         n/a
+  dxNovCanDx       n/a
+  dxNovCanDxZero   n/a
+  dxNovOracle      n/a
+  dPrimary         n/a
+  pPrimary         n/a
+  dRename          n/a
+  pRename          n/a
+  dSeen            n/a
+  pSeen            n/a
+  vqaClosedCanDx   n/a
+  vqaOpenCanDx     n/a
+  covSeen          n/a
+  covViol          n/a
+  covNovel         n/a
+  setSeen          n/a
+  shareAnswer      n/a
+  shareDiff        n/a
+  shareEsc         n/a
+  harmAnswer       n/a
+  owCov            n/a
+  owCovB           n/a
+  owCovPooled      n/a
+  owViol           n/a
+  owSet            n/a
+  owAnswer         n/a
+  owDiff           n/a
+  owEsc            n/a
+  owHarm           n/a
+  owTruth          n/a
+  owEscSeenCal     n/a
+  rrStudent        n/a
+  rrTop            n/a
+  rrLearned        n/a
+  rrLearnedSeen    n/a
+  pLearnedTop      n/a
+  lbCov            n/a
+  lbSet            n/a
+  lbAnswer         n/a
+  lbDiff           n/a
+  lbEsc            n/a
+  lbHarm           n/a
+  lbTruth          n/a
+  lbCovA           n/a
+  lbEscA           n/a
+  lsCov            n/a
+  lsEsc            n/a
+  n/a: dxNovSFT dxNovSFTraw dxNovSFTcand dxNovTop dxNovCanDx dxNovCanDxZero dxNovRetrained dxNovCanDxTest dxNovOracle dxPhotoSFTraw dxPhotoTop dxPhotoCanDx dxNovSeenSFT dxNovSeenCanDx dxSeenSFT dxSeenSFTraw dxSeenTop dxSeenCanDx dxFullSFT dxFullTop dxFullCanDx recTopOneNov recTopFiveNov recTopOneSeen recTopFiveSeen dPrimary pPrimary dRename pRename dTop pTop dCand pCand dSeen pSeen ciSeen vqaClosedSFT vqaOpenSFT vqaClosedSFTraw vqaOpenSFTraw vqaClosedCanDx vqaOpenCanDx pVqaClosed pVqaOpen covSeen covSeenB covViol covNovel covNovelB setSeen setNovel shareAnswer shareDiff shareEsc harmAnswer covSampling setSampling covMemory truthNovel truthNovelB setMemory nNovelImages nSeenImages nCalImages nameInContext cpuPlain cpuCandx owCov owCovB owCovPooled owViol owSet owAnswer owDiff owEsc owHarm owTruth owEscSeenCal rrStudent rrTop rrLearned rrLearnedSeen pLearnedTop lbCov lbSet lbAnswer lbDiff lbEsc lbHarm lbTruth lbCovA lbEscA lsCov lsEsc vqaNovOpenSFTcand vqaNovClosedSFTcand vqaNovOpenRetrained vqaNovClosedRetrained pRetrained dRetrained vqaNovIdTop vqaNovOpenHybrid pHybrid vqaNovOpenCanDxZero vqaNovOpenCanDxSub pVqaRename vqaSeenOpenCanDx vqaSeenClosedCanDx nRename dRenameSeen pRenameSeen dxPhotoP pLearnedFree setNovelB shareAnswerB shareDiffB shareEscB harmAnswerB owViolB owTruthB owSetB owAnswerB owDiffB owEscB owHarmB lbViolA lbTruthA lbSetA lbAnswerA lbDiffA lbHarmA lbViol

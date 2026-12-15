@@ -1,0 +1,114 @@
+plan 14 analysis: inputs /Data1/it_25201809/agrivlm, outputs /Data1/it_25201809/agrivlm/outputs/f14c, VQA data /Data1/it_25201809/data/agri_llava, 1000 splits
+  [skip] cache/f14/names.json missing: gold names fall back to the category id as words
+  [skip] items_full.jsonl missing
+  [skip] items_fold0.jsonl missing
+  [skip] items_fold1.jsonl missing
+  [skip] items_fold2.jsonl missing
+  [skip] items_fold3.jsonl missing
+  [skip] items_fold4.jsonl missing
+
+== A. image-level diagnosis accuracy ==
+  [skip] A folds: no fold items
+  [skip] A full: items_full.jsonl missing
+
+== B. VQA-Bench official scores ==
+  full SFT                  closed 88.2  open 41.8  (3 seeds)
+  full SFT + raw cases      closed 87.4  open 38.1  (3 seeds)
+  full SFT + candidates     closed 88.0  open 39.1  (3 seeds)
+  full CanDx rho=0          closed 87.9  open 45.5  (1 seeds)
+  full CanDx                closed 87.7  open 46.7  (3 seeds)
+  full CanDx, no context    closed 86.2  open 27.9  (3 seeds)
+  full RAFT                 closed 85.4  open 42.9  (1 seeds)
+  folds novel SFT                  closed 87.5  open 27.3  (n 429)
+  folds novel SFT + raw cases      closed 86.6  open 31.6  (n 429)
+  folds novel SFT + candidates     closed 86.9  open 31.5  (n 429)
+  folds novel CanDx rho=0          closed 86.6  open 39.1  (n 429)
+  folds novel CanDx                closed 88.3  open 40.8  (n 429)
+  folds novel CanDx, no context    closed 85.1  open 25.0  (n 429)
+  folds seen  SFT                  closed 86.8  open 41.4  (n 1716)
+  folds seen  SFT + raw cases      closed 86.7  open 39.1  (n 1716)
+  folds seen  SFT + candidates     closed 87.6  open 41.1  (n 1716)
+  folds seen  CanDx rho=0          closed 87.4  open 44.5  (n 1716)
+  folds seen  CanDx                closed 86.9  open 43.8  (n 1716)
+  folds seen  CanDx, no context    closed 83.9  open 28.1  (n 1716)
+  folds seen_seenmem SFT                  closed 86.8  open 41.4  (n 1716)
+  folds seen_seenmem SFT + raw cases      closed 86.5  open 39.6  (n 1716)
+  folds seen_seenmem SFT + candidates     closed 87.3  open 40.4  (n 1716)
+  folds seen_seenmem CanDx rho=0          closed 87.4  open 45.7  (n 1716)
+  folds seen_seenmem CanDx                closed 87.1  open 45.4  (n 1716)
+  folds seen_seenmem CanDx, no context    closed 83.9  open 28.1  (n 1716)
+  test full: CanDx vs SFT: closed -0.5 p 0.624; open +4.9 p 0.007
+  test full: CanDx vs SFT + raw cases: closed +0.3 p 0.829; open +8.6 p <0.001
+  test full: SFT + raw cases vs SFT: closed -0.8 p 0.438; open -3.7 p 0.082
+  test folds novel: CanDx vs SFT: closed +0.8 p 0.495; open +13.5 p <0.001
+  test folds novel: CanDx vs SFT + raw cases: closed +1.8 p 0.148; open +9.1 p <0.001
+
+== B2. VQA extras on novel-category test questions (folds pooled) ==
+  retrained: {"closed": 88.18770226537218, "open": 41.79668778323487, "seeds": 3, "vs_candx_open": {"n": 223, "a": 40.76019645526372, "b": 41.79668778323487, "diff": -1.0364913279711478, "p": 0.6408}}
+  types: {"id_n": 38, "SFT + raw cases": {"id": 19.05458089668616, "other": 34.22207922207922}, "CanDx": {"id": 42.42411584516847, "other": 40.418418418418426}, "Memory top-1": {"id": null}}
+  rename: {"candx0_open": 39.06874640058496, "candx_open_same": 40.76019645526372, "p": 0.2474, "n": 223, "diff": 1.691450054678754}
+
+== C. conformal differential (split-conformal LAC; guaranteed on seen categories, measured on novel) ==
+  [skip] C folds: no candidate-pool files
+
+== C2. Addendum A: open-world differential (NONE option, calibrated on held-out categories) ==
+  [skip] C2: no candidate-pool files for the folds
+
+== C3. Addendum B -- POST HOC (exploratory): candidate re-ranking and learned scores ==
+  [skip] C3: no candidate-pool files for the folds
+
+== D. tables, figures, numbers ==
+  wrote numbers.tex (149 macros, 111 n/a), tab_diagnosis/vqa/differential.tex, [], summary.json
+
+== key numbers ==
+  dxNovSFT         n/a
+  dxNovSFTraw      n/a
+  dxNovSFTcand     n/a
+  dxNovTop         n/a
+  dxNovCanDx       n/a
+  dxNovCanDxZero   n/a
+  dxNovOracle      n/a
+  dPrimary         n/a
+  pPrimary         n/a
+  dRename          n/a
+  pRename          n/a
+  dSeen            n/a
+  pSeen            n/a
+  vqaClosedCanDx   87.7
+  vqaOpenCanDx     46.7
+  covSeen          n/a
+  covViol          n/a
+  covNovel         n/a
+  setSeen          n/a
+  shareAnswer      n/a
+  shareDiff        n/a
+  shareEsc         n/a
+  harmAnswer       n/a
+  owCov            n/a
+  owCovB           n/a
+  owCovPooled      n/a
+  owViol           n/a
+  owSet            n/a
+  owAnswer         n/a
+  owDiff           n/a
+  owEsc            n/a
+  owHarm           n/a
+  owTruth          n/a
+  owEscSeenCal     n/a
+  rrStudent        n/a
+  rrTop            n/a
+  rrLearned        n/a
+  rrLearnedSeen    n/a
+  pLearnedTop      n/a
+  lbCov            n/a
+  lbSet            n/a
+  lbAnswer         n/a
+  lbDiff           n/a
+  lbEsc            n/a
+  lbHarm           n/a
+  lbTruth          n/a
+  lbCovA           n/a
+  lbEscA           n/a
+  lsCov            n/a
+  lsEsc            n/a
+  n/a: dxNovSFT dxNovSFTraw dxNovSFTcand dxNovTop dxNovCanDx dxNovCanDxZero dxNovRetrained dxNovCanDxTest dxNovOracle dxPhotoSFTraw dxPhotoTop dxPhotoCanDx dxNovSeenSFT dxNovSeenCanDx dxSeenSFT dxSeenSFTraw dxSeenTop dxSeenCanDx dxFullSFT dxFullTop dxFullCanDx recTopOneNov recTopFiveNov recTopOneSeen recTopFiveSeen dPrimary pPrimary dRename pRename dTop pTop dCand pCand dSeen pSeen ciSeen covSeen covSeenB covViol covNovel covNovelB setSeen setNovel shareAnswer shareDiff shareEsc harmAnswer covSampling setSampling covMemory truthNovel truthNovelB setMemory nNovelImages nSeenImages nCalImages nameInContext owCov owCovB owCovPooled owViol owSet owAnswer owDiff owEsc owHarm owTruth owEscSeenCal rrStudent rrTop rrLearned rrLearnedSeen pLearnedTop lbCov lbSet lbAnswer lbDiff lbEsc lbHarm lbTruth lbCovA lbEscA lsCov lsEsc vqaNovIdTop vqaNovOpenHybrid pHybrid nRename dRenameSeen pRenameSeen dxPhotoP pLearnedFree setNovelB shareAnswerB shareDiffB shareEscB harmAnswerB owViolB owTruthB owSetB owAnswerB owDiffB owEscB owHarmB lbViolA lbTruthA lbSetA lbAnswerA lbDiffA lbHarmA lbViol

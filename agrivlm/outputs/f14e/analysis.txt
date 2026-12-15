@@ -1,0 +1,8 @@
+  [skip] cache/f14/names.json missing: gold names fall back to the category id as words
+  [skip] items_full.jsonl missing
+  [skip] items_fold0.jsonl missing
+  [skip] items_fold1.jsonl missing
+  [skip] items_fold2.jsonl missing
+  [skip] items_fold3.jsonl missing
+  [skip] items_fold4.jsonl missing
+== E. fine-tune on the new diseases only (seed 0, folds pooled) ==

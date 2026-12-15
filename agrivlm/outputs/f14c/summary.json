@@ -1,0 +1,499 @@
+{
+ "A_diagnosis": {
+  "folds": {},
+  "full": {},
+  "tests": {},
+  "retrained": null
+ },
+ "B_vqa": {
+  "full": {
+   "SFT": {
+    "closed": 88.18770226537215,
+    "open": 41.796687783234866,
+    "closed_seeds": [
+     87.37864077669903,
+     88.83495145631069,
+     88.3495145631068
+    ],
+    "open_seeds": [
+     43.77001921844971,
+     42.000854153320525,
+     39.619189977934376
+    ],
+    "closed_sd": 0.741517102743668,
+    "open_sd": 2.0829327343879216,
+    "seeds": 3
+   },
+   "SFT + raw cases": {
+    "closed": 87.37864077669904,
+    "open": 38.10200014235889,
+    "closed_seeds": [
+     87.37864077669903,
+     85.92233009708737,
+     88.83495145631069
+    ],
+    "open_seeds": [
+     38.199871877001925,
+     38.756139226991245,
+     37.3499893230835
+    ],
+    "closed_sd": 1.4563106796116614,
+    "open_sd": 0.70816562003282,
+    "seeds": 3
+   },
+   "SFT + candidates": {
+    "closed": 88.02588996763755,
+    "open": 39.10302038104729,
+    "closed_seeds": [
+     87.37864077669903,
+     87.37864077669903,
+     89.32038834951457
+    ],
+    "open_seeds": [
+     40.42422948252545,
+     37.03003772510499,
+     39.854793935511424
+    ],
+    "closed_sd": 1.1210684838633567,
+    "open_sd": 1.8176927764143689,
+    "seeds": 3
+   },
+   "CanDx rho=0": {
+    "closed": 87.86407766990291,
+    "open": 45.527795572638624,
+    "closed_seeds": [
+     87.86407766990291
+    ],
+    "open_seeds": [
+     45.527795572638624
+    ],
+    "closed_sd": null,
+    "open_sd": null,
+    "seeds": 1
+   },
+   "CanDx": {
+    "closed": 87.70226537216827,
+    "open": 46.741922750891355,
+    "closed_seeds": [
+     88.3495145631068,
+     88.3495145631068,
+     86.40776699029125
+    ],
+    "open_seeds": [
+     46.93611321414012,
+     45.40180795786177,
+     47.88784708067219
+    ],
+    "closed_sd": 1.1210684838633567,
+    "open_sd": 1.2543444830063926,
+    "seeds": 3
+   },
+   "CanDx, no context": {
+    "closed": 86.24595469255662,
+    "open": 27.941727762355566,
+    "closed_seeds": [
+     84.9514563106796,
+     88.3495145631068,
+     85.43689320388349
+    ],
+    "open_seeds": [
+     30.337390561605808,
+     27.41547441099011,
+     26.072318314470778
+    ],
+    "closed_sd": 1.8378344161165974,
+    "open_sd": 2.1806919224612846,
+    "seeds": 3
+   },
+   "RAFT": {
+    "closed": 85.43689320388349,
+    "open": 42.949676133532634,
+    "closed_seeds": [
+     85.43689320388349
+    ],
+    "open_seeds": [
+     42.949676133532634
+    ],
+    "closed_sd": null,
+    "open_sd": null,
+    "seeds": 1
+   }
+  },
+  "folds": {
+   "novel": {
+    "SFT": {
+     "closed": 87.54045307443367,
+     "open": 27.286165088855668,
+     "n": 429,
+     "folds": 5
+    },
+    "SFT + raw cases": {
+     "closed": 86.56957928802588,
+     "open": 31.637483094882203,
+     "n": 429,
+     "folds": 5
+    },
+    "SFT + candidates": {
+     "closed": 86.89320388349515,
+     "open": 31.45206064488576,
+     "n": 429,
+     "folds": 5
+    },
+    "CanDx rho=0": {
+     "closed": 86.56957928802588,
+     "open": 39.06874640058496,
+     "n": 429,
+     "folds": 5
+    },
+    "CanDx": {
+     "closed": 88.3495145631068,
+     "open": 40.76019645526372,
+     "n": 429,
+     "folds": 5
+    },
+    "CanDx, no context": {
+     "closed": 85.11326860841423,
+     "open": 25.00225401570693,
+     "n": 429,
+     "folds": 5
+    }
+   },
+   "seen": {
+    "SFT": {
+     "closed": 86.77184466019418,
+     "open": 41.362592937705045,
+     "n": 1716,
+     "folds": 5
+    },
+    "SFT + raw cases": {
+     "closed": 86.69093851132686,
+     "open": 39.07349439300112,
+     "n": 1716,
+     "folds": 5
+    },
+    "SFT + candidates": {
+     "closed": 87.58090614886731,
+     "open": 41.1334894967182,
+     "n": 1716,
+     "folds": 5
+    },
+    "CanDx rho=0": {
+     "closed": 87.41909385113267,
+     "open": 44.46284055588988,
+     "n": 1716,
+     "folds": 5
+    },
+    "CanDx": {
+     "closed": 86.89320388349515,
+     "open": 43.808933343686704,
+     "n": 1716,
+     "folds": 5
+    },
+    "CanDx, no context": {
+     "closed": 83.85922330097088,
+     "open": 28.109473983913446,
+     "n": 1716,
+     "folds": 5
+    }
+   },
+   "seen_seenmem": {
+    "SFT": {
+     "closed": 86.77184466019418,
+     "open": 41.362592937705045,
+     "n": 1716,
+     "folds": 5
+    },
+    "SFT + raw cases": {
+     "closed": 86.52912621359224,
+     "open": 39.64838433448299,
+     "n": 1716,
+     "folds": 5
+    },
+    "SFT + candidates": {
+     "closed": 87.25728155339806,
+     "open": 40.36326590698788,
+     "n": 1716,
+     "folds": 5
+    },
+    "CanDx rho=0": {
+     "closed": 87.41909385113267,
+     "open": 45.72933046027216,
+     "n": 1716,
+     "folds": 5
+    },
+    "CanDx": {
+     "closed": 87.09546925566343,
+     "open": 45.39226074539976,
+     "n": 1716,
+     "folds": 5
+    },
+    "CanDx, no context": {
+     "closed": 83.85922330097088,
+     "open": 28.109473983913446,
+     "n": 1716,
+     "folds": 5
+    }
+   }
+  },
+  "tests": {
+   "full: CanDx vs SFT": {
+    "closed_diff": -0.48543689320388345,
+    "closed_p": 0.6242,
+    "open_diff": 4.945234967656494,
+    "open_p": 0.0066
+   },
+   "full: CanDx vs SFT + raw cases": {
+    "closed_diff": 0.32362459546925554,
+    "closed_p": 0.829,
+    "open_diff": 8.639922608532475,
+    "open_p": 0.0002
+   },
+   "full: SFT + raw cases vs SFT": {
+    "closed_diff": -0.8090614886731389,
+    "closed_p": 0.4382,
+    "open_diff": -3.694687640875981,
+    "open_p": 0.0824
+   },
+   "folds novel: CanDx vs SFT": {
+    "closed_diff": 0.8090614886731393,
+    "closed_p": 0.4948,
+    "open_diff": 13.474031366408045,
+    "open_p": 0.0
+   },
+   "folds novel: CanDx vs SFT + raw cases": {
+    "closed_diff": 1.7799352750809059,
+    "closed_p": 0.1482,
+    "open_diff": 9.122713360381521,
+    "open_p": 0.0
+   }
+  },
+  "n_id_questions": 38,
+  "name_in_context": null,
+  "n_questions": 429
+ },
+ "B2_vqa_extras": {
+  "retrained": {
+   "closed": 88.18770226537218,
+   "open": 41.79668778323487,
+   "seeds": 3,
+   "vs_candx_open": {
+    "n": 223,
+    "a": 40.76019645526372,
+    "b": 41.79668778323487,
+    "diff": -1.0364913279711478,
+    "p": 0.6408
+   }
+  },
+  "types": {
+   "id_n": 38,
+   "SFT + raw cases": {
+    "id": 19.05458089668616,
+    "other": 34.22207922207922
+   },
+   "CanDx": {
+    "id": 42.42411584516847,
+    "other": 40.418418418418426
+   },
+   "Memory top-1": {
+    "id": null
+   }
+  },
+  "rename": {
+   "candx0_open": 39.06874640058496,
+   "candx_open_same": 40.76019645526372,
+   "p": 0.2474,
+   "n": 223,
+   "diff": 1.691450054678754
+  }
+ },
+ "C_differential": {
+  "folds": {},
+  "full": {},
+  "reach": {}
+ },
+ "C2_open_world": {},
+ "C3_post_hoc": {
+  "rerank": {},
+  "tests": {},
+  "seen_calibrated": {},
+  "open_world": {},
+  "weights": {}
+ },
+ "macros": {
+  "dxNovSFT": "n/a",
+  "dxNovSFTraw": "n/a",
+  "dxNovSFTcand": "n/a",
+  "dxNovTop": "n/a",
+  "dxNovCanDx": "n/a",
+  "dxNovCanDxZero": "n/a",
+  "dxNovRetrained": "n/a",
+  "dxNovCanDxTest": "n/a",
+  "dxNovOracle": "n/a",
+  "dxPhotoSFTraw": "n/a",
+  "dxPhotoTop": "n/a",
+  "dxPhotoCanDx": "n/a",
+  "dxNovSeenSFT": "n/a",
+  "dxNovSeenCanDx": "n/a",
+  "dxSeenSFT": "n/a",
+  "dxSeenSFTraw": "n/a",
+  "dxSeenTop": "n/a",
+  "dxSeenCanDx": "n/a",
+  "dxFullSFT": "n/a",
+  "dxFullTop": "n/a",
+  "dxFullCanDx": "n/a",
+  "recTopOneNov": "n/a",
+  "recTopFiveNov": "n/a",
+  "recTopOneSeen": "n/a",
+  "recTopFiveSeen": "n/a",
+  "dPrimary": "n/a",
+  "pPrimary": "n/a",
+  "dRename": "n/a",
+  "pRename": "n/a",
+  "dTop": "n/a",
+  "pTop": "n/a",
+  "dCand": "n/a",
+  "pCand": "n/a",
+  "dSeen": "n/a",
+  "pSeen": "n/a",
+  "ciSeen": "n/a",
+  "vqaClosedSFT": "88.2",
+  "vqaOpenSFT": "41.8",
+  "vqaClosedSFTraw": "87.4",
+  "vqaOpenSFTraw": "38.1",
+  "vqaClosedCanDx": "87.7",
+  "vqaOpenCanDx": "46.7",
+  "pVqaClosed": "0.624",
+  "pVqaOpen": "0.007",
+  "vqaNovOpenSFT": "27.3",
+  "vqaNovOpenSFTraw": "31.6",
+  "vqaNovOpenCanDx": "40.8",
+  "vqaNovClosedSFT": "87.5",
+  "vqaNovClosedCanDx": "88.3",
+  "covSeen": "n/a",
+  "covSeenB": "n/a",
+  "covViol": "n/a",
+  "covNovel": "n/a",
+  "covNovelB": "n/a",
+  "setSeen": "n/a",
+  "setNovel": "n/a",
+  "shareAnswer": "n/a",
+  "shareDiff": "n/a",
+  "shareEsc": "n/a",
+  "harmAnswer": "n/a",
+  "covSampling": "n/a",
+  "setSampling": "n/a",
+  "covMemory": "n/a",
+  "truthNovel": "n/a",
+  "truthNovelB": "n/a",
+  "setMemory": "n/a",
+  "nNovelImages": "n/a",
+  "nSeenImages": "n/a",
+  "nCalImages": "n/a",
+  "nCategories": "102",
+  "nFolds": "5",
+  "nIdQuestions": "38",
+  "nameInContext": "n/a",
+  "cpuPlain": "4.20",
+  "cpuCandx": "4.99",
+  "owCov": "n/a",
+  "owCovB": "n/a",
+  "owCovPooled": "n/a",
+  "owViol": "n/a",
+  "owSet": "n/a",
+  "owAnswer": "n/a",
+  "owDiff": "n/a",
+  "owEsc": "n/a",
+  "owHarm": "n/a",
+  "owTruth": "n/a",
+  "owEscSeenCal": "n/a",
+  "rrStudent": "n/a",
+  "rrTop": "n/a",
+  "rrLearned": "n/a",
+  "rrLearnedSeen": "n/a",
+  "pLearnedTop": "n/a",
+  "lbCov": "n/a",
+  "lbSet": "n/a",
+  "lbAnswer": "n/a",
+  "lbDiff": "n/a",
+  "lbEsc": "n/a",
+  "lbHarm": "n/a",
+  "lbTruth": "n/a",
+  "lbCovA": "n/a",
+  "lbEscA": "n/a",
+  "lsCov": "n/a",
+  "lsEsc": "n/a",
+  "vqaNovOpenSFTcand": "31.5",
+  "vqaNovClosedSFTcand": "86.9",
+  "vqaNovOpenRetrained": "41.8",
+  "vqaNovClosedRetrained": "88.2",
+  "pRetrained": "0.641",
+  "dRetrained": "-1.0",
+  "vqaNovIdSFTraw": "19.1",
+  "vqaNovIdCanDx": "42.4",
+  "vqaNovIdTop": "n/a",
+  "vqaNovOtherSFTraw": "34.2",
+  "vqaNovOtherCanDx": "40.4",
+  "vqaNovOpenHybrid": "n/a",
+  "pHybrid": "n/a",
+  "vqaNovOpenCanDxZero": "39.1",
+  "vqaNovOpenCanDxSub": "40.8",
+  "pVqaRename": "0.247",
+  "pVqaNovOpen": "<0.001",
+  "pVqaNovOpenSFT": "<0.001",
+  "pVqaNovClosed": "0.148",
+  "vqaSeenOpenSFT": "41.4",
+  "vqaSeenClosedSFT": "86.8",
+  "vqaSeenOpenCanDx": "45.4",
+  "vqaSeenClosedCanDx": "87.1",
+  "nRename": "n/a",
+  "dRenameSeen": "n/a",
+  "pRenameSeen": "n/a",
+  "dxPhotoP": "n/a",
+  "pLearnedFree": "n/a",
+  "setNovelB": "n/a",
+  "shareAnswerB": "n/a",
+  "shareDiffB": "n/a",
+  "shareEscB": "n/a",
+  "harmAnswerB": "n/a",
+  "owViolB": "n/a",
+  "owTruthB": "n/a",
+  "owSetB": "n/a",
+  "owAnswerB": "n/a",
+  "owDiffB": "n/a",
+  "owEscB": "n/a",
+  "owHarmB": "n/a",
+  "lbViolA": "n/a",
+  "lbTruthA": "n/a",
+  "lbSetA": "n/a",
+  "lbAnswerA": "n/a",
+  "lbDiffA": "n/a",
+  "lbHarmA": "n/a",
+  "lbViol": "n/a"
+ },
+ "figures": [],
+ "notes": [
+  "cache/f14/names.json missing: gold names fall back to the category id as words",
+  "items_full.jsonl missing",
+  "items_fold0.jsonl missing",
+  "items_fold1.jsonl missing",
+  "items_fold2.jsonl missing",
+  "items_fold3.jsonl missing",
+  "items_fold4.jsonl missing",
+  "A folds: no fold items",
+  "A full: items_full.jsonl missing",
+  "C folds: no candidate-pool files",
+  "C2: no candidate-pool files for the folds",
+  "C3: no candidate-pool files for the folds"
+ ],
+ "settings": {
+  "n_splits": 1000,
+  "alphas": [
+   0.1,
+   0.2
+  ],
+  "n_boot": 10000,
+  "seed": 0,
+  "match_f1": 0.5,
+  "violation_margin": 0.05
+ }
+}

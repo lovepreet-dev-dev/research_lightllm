@@ -1,0 +1,11 @@
+{
+ "model": "ckpt/f14_q3b/fold0/candx_s0/model",
+ "kind": "items",
+ "context": "cache/f14/ctx/items_fold0_photo1_candx.jsonl",
+ "items": "cache/f14/items_fold0.jsonl",
+ "max_patches": 4,
+ "n": 219,
+ "seconds": 34.26927161216736,
+ "device": "NVIDIA H100 PCIe MIG 3g.40gb",
+ "peak_mem_gib": 10.135034084320068
+}

@@ -225,3 +225,7 @@ Interpretation fixed now: if *after* matches CanDx on new diseases (E2 not signi
 than 2 open-F1 points on old diseases (E1 not significant or > −2), the paper says plainly that fine-tuning on the new
 data alone is a viable alternative and narrows its claim to "no training step and no GPU needed". Otherwise the
 forgetting is reported as the cost of the alternative. Queued after C3; reported whatever the outcome.
+- 2026-12-15: C1 complete (3 seeds); C3 rerun; E done. C2 (Qwen-3B) was killed again by host memory in fold 4 (folds
+  0–3 complete for SFT and CanDx). Fold 4 (then the full setting and rho 0, as far as the booking allows) is resumed
+  with 2 data-loader workers instead of 6 (`NW=2`): lower host memory; the renaming draws inside the loader workers
+  may differ, the recipe is otherwise unchanged. Qwen results are reported for the folds that finish.

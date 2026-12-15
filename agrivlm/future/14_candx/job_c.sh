@@ -15,7 +15,7 @@ STAGE=${STAGE:?set STAGE=seeds, backbone, smoke_bb or judge}
 C=cache/f14; X=$C/ctx
 VQA5="--sources vqa --epochs 5 --exclude-val"           # plan-08 recipe; validation images = calibration pool
 QWEN=Qwen/Qwen2.5-VL-3B-Instruct
-QWEN_TRAIN="--lora --lr 1e-4 --batch-size 4 --grad-accum 4"   # teacher's LoRA recipe (r 64), effective batch 16
+QWEN_TRAIN="--lora --lr 1e-4 --batch-size 4 --grad-accum 4 --num-workers ${NW:-6}"   # teacher's LoRA recipe (r 64), effective batch 16
 space() { # space [MB]: wait (up to 6 h) until the shared disk has that much free (default 500 MB)
   local i need=$(( ${1:-500} * 1024 ))
   for i in $(seq 36); do

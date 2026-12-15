@@ -1,0 +1,11 @@
+{
+ "model": "ckpt/f14e/fold0/seq/model",
+ "kind": "vqa",
+ "context": null,
+ "items": "cache/f14/items_fold0.jsonl",
+ "max_patches": 4,
+ "n": 429,
+ "seconds": 55.219640254974365,
+ "device": "NVIDIA H100 PCIe MIG 3g.40gb",
+ "peak_mem_gib": 5.751382827758789
+}

@@ -1,0 +1,11 @@
+{
+ "model": "ckpt/f14/fold0/candx_s1/model",
+ "kind": "vqa",
+ "context": "cache/f14/ctx/vqa_fold0_full_candx.jsonl",
+ "items": "cache/f14/items_fold0.jsonl",
+ "max_patches": 4,
+ "n": 429,
+ "seconds": 71.4809639453888,
+ "device": "NVIDIA H100 NVL MIG 1g.24gb",
+ "peak_mem_gib": 5.751515865325928
+}

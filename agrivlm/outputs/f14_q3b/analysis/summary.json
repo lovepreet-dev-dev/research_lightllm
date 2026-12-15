@@ -1,0 +1,285 @@
+{
+ "A_diagnosis": {
+  "folds": {},
+  "full": {},
+  "tests": {},
+  "retrained": null
+ },
+ "B_vqa": {
+  "full": {},
+  "folds": {
+   "novel": {
+    "SFT": {
+     "closed": 87.6470588235294,
+     "open": 30.402831402831403,
+     "n": 355,
+     "folds": 4
+    },
+    "SFT + raw cases": {
+     "closed": 88.23529411764706,
+     "open": 41.052767052767045,
+     "n": 355,
+     "folds": 4
+    },
+    "CanDx": {
+     "closed": 89.41176470588236,
+     "open": 45.28017628017628,
+     "n": 355,
+     "folds": 4
+    }
+   },
+   "seen": {
+    "SFT": {
+     "closed": 88.68501529051987,
+     "open": 46.321815855054886,
+     "n": 1361,
+     "folds": 4
+    },
+    "SFT + raw cases": {
+     "closed": 88.68501529051987,
+     "open": 45.61482678880134,
+     "n": 1361,
+     "folds": 4
+    },
+    "CanDx": {
+     "closed": 88.2262996941896,
+     "open": 47.75656137042276,
+     "n": 1361,
+     "folds": 4
+    }
+   },
+   "seen_seenmem": {
+    "SFT": {
+     "closed": 88.68501529051987,
+     "open": 46.321815855054886,
+     "n": 1361,
+     "folds": 4
+    }
+   }
+  },
+  "tests": {
+   "folds novel: CanDx vs SFT": {
+    "closed_diff": 1.7647058823529411,
+    "closed_p": 0.568,
+    "open_diff": 14.877344877344878,
+    "open_p": 0.0
+   },
+   "folds novel: CanDx vs SFT + raw cases": {
+    "closed_diff": 1.1764705882352942,
+    "closed_p": 0.7308,
+    "open_diff": 4.227409227409227,
+    "open_p": 0.1954
+   }
+  },
+  "n_id_questions": 38,
+  "name_in_context": null,
+  "n_questions": 429
+ },
+ "B2_vqa_extras": {
+  "types": {
+   "id_n": 38,
+   "SFT + raw cases": {
+    "id": 26.435574229691873,
+    "other": 44.34405550299589
+   },
+   "CanDx": {
+    "id": 52.355487649605294,
+    "other": 43.68705981288762
+   },
+   "Memory top-1": {
+    "id": null
+   }
+  }
+ },
+ "C_differential": {
+  "folds": {},
+  "full": {},
+  "reach": {}
+ },
+ "C2_open_world": {},
+ "C3_post_hoc": {
+  "rerank": {},
+  "tests": {},
+  "seen_calibrated": {},
+  "open_world": {},
+  "weights": {}
+ },
+ "macros": {
+  "dxNovSFT": "n/a",
+  "dxNovSFTraw": "n/a",
+  "dxNovSFTcand": "n/a",
+  "dxNovTop": "n/a",
+  "dxNovCanDx": "n/a",
+  "dxNovCanDxZero": "n/a",
+  "dxNovRetrained": "n/a",
+  "dxNovCanDxTest": "n/a",
+  "dxNovOracle": "n/a",
+  "dxPhotoSFTraw": "n/a",
+  "dxPhotoTop": "n/a",
+  "dxPhotoCanDx": "n/a",
+  "dxNovSeenSFT": "n/a",
+  "dxNovSeenCanDx": "n/a",
+  "dxSeenSFT": "n/a",
+  "dxSeenSFTraw": "n/a",
+  "dxSeenTop": "n/a",
+  "dxSeenCanDx": "n/a",
+  "dxFullSFT": "n/a",
+  "dxFullTop": "n/a",
+  "dxFullCanDx": "n/a",
+  "recTopOneNov": "n/a",
+  "recTopFiveNov": "n/a",
+  "recTopOneSeen": "n/a",
+  "recTopFiveSeen": "n/a",
+  "dPrimary": "n/a",
+  "pPrimary": "n/a",
+  "dRename": "n/a",
+  "pRename": "n/a",
+  "dTop": "n/a",
+  "pTop": "n/a",
+  "dCand": "n/a",
+  "pCand": "n/a",
+  "dSeen": "n/a",
+  "pSeen": "n/a",
+  "ciSeen": "n/a",
+  "vqaClosedSFT": "n/a",
+  "vqaOpenSFT": "n/a",
+  "vqaClosedSFTraw": "n/a",
+  "vqaOpenSFTraw": "n/a",
+  "vqaClosedCanDx": "n/a",
+  "vqaOpenCanDx": "n/a",
+  "pVqaClosed": "n/a",
+  "pVqaOpen": "n/a",
+  "vqaNovOpenSFT": "30.4",
+  "vqaNovOpenSFTraw": "41.1",
+  "vqaNovOpenCanDx": "45.3",
+  "vqaNovClosedSFT": "87.6",
+  "vqaNovClosedCanDx": "89.4",
+  "covSeen": "n/a",
+  "covSeenB": "n/a",
+  "covViol": "n/a",
+  "covNovel": "n/a",
+  "covNovelB": "n/a",
+  "setSeen": "n/a",
+  "setNovel": "n/a",
+  "shareAnswer": "n/a",
+  "shareDiff": "n/a",
+  "shareEsc": "n/a",
+  "harmAnswer": "n/a",
+  "covSampling": "n/a",
+  "setSampling": "n/a",
+  "covMemory": "n/a",
+  "truthNovel": "n/a",
+  "truthNovelB": "n/a",
+  "setMemory": "n/a",
+  "nNovelImages": "n/a",
+  "nSeenImages": "n/a",
+  "nCalImages": "n/a",
+  "nCategories": "102",
+  "nFolds": "5",
+  "nIdQuestions": "38",
+  "nameInContext": "n/a",
+  "cpuPlain": "n/a",
+  "cpuCandx": "n/a",
+  "owCov": "n/a",
+  "owCovB": "n/a",
+  "owCovPooled": "n/a",
+  "owViol": "n/a",
+  "owSet": "n/a",
+  "owAnswer": "n/a",
+  "owDiff": "n/a",
+  "owEsc": "n/a",
+  "owHarm": "n/a",
+  "owTruth": "n/a",
+  "owEscSeenCal": "n/a",
+  "rrStudent": "n/a",
+  "rrTop": "n/a",
+  "rrLearned": "n/a",
+  "rrLearnedSeen": "n/a",
+  "pLearnedTop": "n/a",
+  "lbCov": "n/a",
+  "lbSet": "n/a",
+  "lbAnswer": "n/a",
+  "lbDiff": "n/a",
+  "lbEsc": "n/a",
+  "lbHarm": "n/a",
+  "lbTruth": "n/a",
+  "lbCovA": "n/a",
+  "lbEscA": "n/a",
+  "lsCov": "n/a",
+  "lsEsc": "n/a",
+  "vqaNovOpenSFTcand": "n/a",
+  "vqaNovClosedSFTcand": "n/a",
+  "vqaNovOpenRetrained": "n/a",
+  "vqaNovClosedRetrained": "n/a",
+  "pRetrained": "n/a",
+  "dRetrained": "n/a",
+  "vqaNovIdSFTraw": "26.4",
+  "vqaNovIdCanDx": "52.4",
+  "vqaNovIdTop": "n/a",
+  "vqaNovOtherSFTraw": "44.3",
+  "vqaNovOtherCanDx": "43.7",
+  "vqaNovOpenHybrid": "n/a",
+  "pHybrid": "n/a",
+  "vqaNovOpenCanDxZero": "n/a",
+  "vqaNovOpenCanDxSub": "n/a",
+  "pVqaRename": "n/a",
+  "pVqaNovOpen": "0.195",
+  "pVqaNovOpenSFT": "<0.001",
+  "pVqaNovClosed": "0.731",
+  "vqaSeenOpenSFT": "46.3",
+  "vqaSeenClosedSFT": "88.7",
+  "vqaSeenOpenCanDx": "n/a",
+  "vqaSeenClosedCanDx": "n/a",
+  "nRename": "n/a",
+  "dRenameSeen": "n/a",
+  "pRenameSeen": "n/a",
+  "dxPhotoP": "n/a",
+  "pLearnedFree": "n/a",
+  "setNovelB": "n/a",
+  "shareAnswerB": "n/a",
+  "shareDiffB": "n/a",
+  "shareEscB": "n/a",
+  "harmAnswerB": "n/a",
+  "owViolB": "n/a",
+  "owTruthB": "n/a",
+  "owSetB": "n/a",
+  "owAnswerB": "n/a",
+  "owDiffB": "n/a",
+  "owEscB": "n/a",
+  "owHarmB": "n/a",
+  "lbViolA": "n/a",
+  "lbTruthA": "n/a",
+  "lbSetA": "n/a",
+  "lbAnswerA": "n/a",
+  "lbDiffA": "n/a",
+  "lbHarmA": "n/a",
+  "lbViol": "n/a"
+ },
+ "figures": [],
+ "notes": [
+  "views/q3b/cache/f14/names.json missing: gold names fall back to the category id as words",
+  "items_full.jsonl missing",
+  "items_fold0.jsonl missing",
+  "items_fold1.jsonl missing",
+  "items_fold2.jsonl missing",
+  "items_fold3.jsonl missing",
+  "items_fold4.jsonl missing",
+  "A folds: no fold items",
+  "A full: items_full.jsonl missing",
+  "B full: no VQA prediction files",
+  "C folds: no candidate-pool files",
+  "C2: no candidate-pool files for the folds",
+  "C3: no candidate-pool files for the folds"
+ ],
+ "settings": {
+  "n_splits": 1000,
+  "alphas": [
+   0.1,
+   0.2
+  ],
+  "n_boot": 10000,
+  "seed": 0,
+  "match_f1": 0.5,
+  "violation_margin": 0.05
+ }
+}
