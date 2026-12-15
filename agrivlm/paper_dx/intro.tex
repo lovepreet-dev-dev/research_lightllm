@@ -8,21 +8,14 @@ fine-tuned on a fixed set of categories cannot produce the name of a disease it 
 redeploying the edge model for each new disease is slow and needs labelled data and GPUs that extension services
 rarely have.
 
-A natural remedy is retrieval: keep a memory of labelled photos and show the model similar cases. In our own
-earlier attempt this did not work well. We placed the question--answer turns of the most similar training photos
-in the prompt of a 0.9B student and fine-tuned it to read them, with and without counterfactual renaming of the
-category in the retrieved cases. On questions about withheld categories, neither variant beat plain retrieval at
-test time, and all stayed eight to nine F1 points below retraining on those categories. A diagnosis of that failure showed why. Raw
-cases rarely contain the name of the category: the retrieved context of a new-category test question named its
-category for only \nameInContext\% of the questions. A model cannot copy a name that is not there.
-
-The same diagnosis showed that the memory itself is often right. In an exploratory probe on the 38
-identification questions of the test set (one seed; these are the only identification questions VQA-Bench has),
-the fine-tuned student named the category correctly for 37--44\% of the questions about seen categories. The
-category of the most similar stored photo, under a frozen DINOv2 encoder~\cite{oquab2024dinov2}, was correct for
-53--63\%, and one of the three most similar photos had the right category for 72--85\%. For withheld categories
-whose photos had been stored, the student was correct for 0--25\% and the top-three memory categories for
-50--78\%. A recent training-free agricultural system with a large frozen model also found that retrieved
+A natural remedy is retrieval: keep a memory of labelled photos and show the model similar cases. In our earlier
+attempt, a 0.9B student fine-tuned to read the question--answer turns of the most similar training photos, with or
+without counterfactual renaming of the category, did not beat plain retrieval on withheld categories and stayed eight
+to nine F1 points below retraining on them. The retrieved cases named the category of a new-category question for
+only \nameInContext\% of the questions, and a model cannot copy a name that is not there. Yet the memory itself was
+often right: in an exploratory probe, the category of the most similar stored photo under a frozen DINOv2
+encoder~\cite{oquab2024dinov2} was correct more often than the fine-tuned student (53--63\% against 37--44\% on seen
+categories). A recent training-free agricultural system with a large frozen model also found that retrieved
 \emph{labels} give most of its gain~\cite{roy2026mace}. Names supplied by the memory, not more cases, are what a
 small model lacks.
 
@@ -43,14 +36,16 @@ on seen categories, as we pre-registered, says nothing about such diseases. We t
 held-out \emph{categories}, which are exchangeable with a newly added one~\cite{fisch2021fewshotcp,dunn2023twolayer},
 and add an explicit ``none of these'' option for retrieval misses.
 
-On five held-out category folds of VQA-Bench, CanDx answers questions about diseases it was never trained on as
-well as a student retrained on them: open F1 \vqaNovOpenCanDx{} against \vqaNovOpenRetrained{} (\pval{\pRetrained}),
-once an expert has stored photos of the new disease. It names such a disease for \dxNovCanDx\% of photos,
-\dPrimary\ points more than the student with raw cases (pre-registered primary endpoint), and renaming contributes
-\dRename\ of these points. Two results limit the claims. The memory's own top-1 name is right more often on the
-canonical question (\dxNovTop\%), and a post-hoc learned re-ranker does not beat it. The pre-registered conformal
-differential escalates every photo; calibrating on held-out categories makes it valid on average over new diseases,
-and with post-hoc learned scores it answers or lists a diagnosis for a minority of photos.
+On five held-out category folds of VQA-Bench (means over three training seeds), CanDx answers questions about
+diseases it was never trained on as well as a student retrained on them: open F1 \vqaNovOpenCanDx{} against
+\vqaNovOpenRetrained{} (\pval{\pRetrained}), once an expert has stored photos of the new disease. It names such a
+disease for \dxNovCanDx\% of photos, \dPrimary\ points more than the student with raw cases (pre-registered primary
+endpoint); renaming contributes \dRename\ of these points, and less consistently across seeds. The result holds for
+each seed, with a Qwen2.5-VL-3B backbone and under an LLM judge. The obvious alternative, fine-tuning the deployed
+student on the new diseases' photos alone, learns the new names but forgets the old diseases. Two results limit the
+claims: the memory's own top-1 name is right more often on the canonical question (\dxNovTop\%), and neither a
+post-hoc re-ranker nor zero-shot VLMs that see the stored photos beat it; and the conformal differential escalates
+most photos, even when calibrated on held-out categories.
 
 Our contributions are:
 \begin{itemize}
@@ -58,14 +53,14 @@ Our contributions are:
 candidate names and cases to a 0.9B student trained to use them. On diseases absent from its training, the student
 matches a retrained student on all question types and names them far more often than with raw retrieval
 (pre-registered; Section~\ref{sec:results}).
-\item \textbf{A renaming ablation.} Replacing the true name by invented names during training adds a modest,
-significant gain on new diseases when the experts' photos are stored, but not with a single photo, and not on seen
-diseases.
+\item \textbf{A renaming ablation and robustness checks.} Replacing the true name by invented names adds a modest
+gain on new diseases when the experts' photos are stored, which varies across seeds. The main result is checked
+over three seeds, a second backbone and an LLM judge, and against fine-tuning on the new diseases alone, which
+forgets the old ones.
 \item \textbf{A category-held-out, image-level protocol.} VQA-Bench has only 38 identification test questions. We
 ask one canonical diagnosis question for every image and hold out five disjoint category folds, so each of the 482
 images is a new-disease query once (Section~\ref{sec:setup}).
 \item \textbf{An open-world conformal differential with honest limits.} Calibration on held-out categories with a
-``none of these'' option gives coverage on new diseases on average over categories. We report its cost in
-escalations, the failure of seen-category calibration, and a post-hoc variant with learned scores. Every result is
-labelled as pre-registered, specified before results (Addendum A) or post hoc.
+``none of these'' option gives coverage on new diseases on average over categories, at the cost of many escalations.
+Every result is labelled as pre-registered, specified before its results (Addenda A, C, E) or post hoc.
 \end{itemize}

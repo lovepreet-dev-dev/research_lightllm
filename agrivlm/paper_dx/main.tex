@@ -1,7 +1,8 @@
 % Paper 4 (plan 14, CanDx). Draft written 2026-12-10, before any result of this design.
 % Every number from the new experiments is a macro (agrivlm/future/14_candx/MACROS.md). Until the analysis has
 % run, generated/numbers.tex defines them as ?? and generated/tab_*.tex are placeholders.
-% Fill: cp ../outputs/f14/numbers.tex ../outputs/f14/tab_*.tex ../outputs/f14/fig_*.pdf generated/
+% Fill: python3 make_generated.py   (3-seed fold numbers from outputs/f14c, memory-only and conformal values from
+%       outputs/f14, Qwen2.5-VL-3B macros with prefix qb; robustness values: numbers_robust.tex)
 % Build: tectonic -X compile main.tex   (double-blind build: submission.tex)
 %
 % Title options (picked the first; rewritten 2026-12-10 after the fold results):
@@ -25,11 +26,14 @@
 
 \input{generated/numbers.tex}
 \input{numbers_interim.tex}   % interim values not yet written by the analysis (all \providecommand)
+\input{generated/seed0.tex}  % the pre-registered single run (seed 0), prefix sz
+\input{numbers_robust.tex}    % Addenda C, D, E (seeds, Qwen backbone, judge, probe, fine-tuning on new diseases)
 \providecommand{\ciSeen}{[??, ??]}   % 95% bootstrap interval of \dSeen (non-inferiority, margin -3)
 % Labels for the three levels of evidence (setup, "Evidence levels").
 \newcommand{\lvPre}{\textsc{pre}}     % pre-registered (fixed before any result)
 \newcommand{\lvAdd}{\textsc{add-a}}   % Addendum A (specified after training, before any CanDx result was read)
 \newcommand{\lvPost}{\textsc{post}}   % post hoc (after reading the fold results; exploratory)
+\newcommand{\lvC}{\textsc{add-c}}     % Addenda C and E (fixed after the main results, before these runs)
 \providecommand{\anonymous}{0}   % 1 = double-blind submission build (see submission.tex)
 \newcommand{\eg}{e.g.,\ }
 \newcommand{\ie}{i.e.,\ }
@@ -67,14 +71,14 @@ Small vision--language models (VLMs) fit on farm devices, but they cannot name a
 training data, and retraining for each new disease is costly. We give a 0.9B student, with every photo, the names of
 the five categories whose stored photos are most similar under a frozen image encoder. An expert adds a disease by
 storing labelled photos. CanDx trains the student with these candidate lists and sometimes replaces the true name by
-an invented one. On Agri-LLaVA VQA-Bench with five held-out category folds and pre-registered endpoints, CanDx
-answers questions about diseases it never trained on as well as a student retrained on them (open F1
-\vqaNovOpenCanDx{} vs \vqaNovOpenRetrained, \pval{\pRetrained}). It names these diseases in \dxNovCanDx\% of
+an invented one. On Agri-LLaVA VQA-Bench with five held-out category folds, pre-registered endpoints and three
+training seeds, CanDx answers questions about diseases it never trained on as well as a student retrained on them
+(open F1 \vqaNovOpenCanDx{} vs \vqaNovOpenRetrained, \pval{\pRetrained}). It names these diseases in \dxNovCanDx\% of
 \nNovelImages{} photos, against \dxNovSFTraw\% with raw retrieved cases (\pval{\pPrimary}); renaming adds
-\dRename\ points (\pval{\pRename}). On trained diseases, open F1 rises from \vqaOpenSFT{} to \vqaOpenCanDx. Two
-limits remain. The memory's top-1 name alone is right for \dxNovTop\% of the photos, and the pre-registered conformal
-differential escalated every photo. Calibrated on held-out categories and with post-hoc learned scores, it answers
-\lbAnswer\%, lists \lbDiff\% and escalates \lbEsc\% of the photos at $\alpha=0.2$.
+\dRename\ points (\pval{\pRename}). The gain replicates with a Qwen2.5-VL-3B backbone and under an LLM judge.
+Fine-tuning the student on the new diseases alone names them more often, but its open F1 on the old diseases falls
+from \eBeforeSeenOpen{} to \eAfterSeenOpen; CanDx keeps them. Two limits remain: the memory's top-1 name alone is
+right for \dxNovTop\% of the photos, and the conformal differential escalates most photos.
 \end{abstract}
 
 \begin{IEEEkeywords}

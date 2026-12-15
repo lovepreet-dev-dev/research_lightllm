@@ -1,0 +1,27 @@
+% Robustness results (plan 14, Addenda C, D, E), copied by hand on 2026-12-15. Sources:
+%   seeds:  per-seed primary/renaming differences, novel photos, full memory (outputs/f14/fold*/{candx,sft,candx0}_s{0,1,2}_*)
+%   Qwen:   outputs/f14_q3b/analysis/analysis.txt (folds 0-3); memory top-1 on the same photos from its run of 2026-12-14
+%   judge:  outputs/f14_judge/judge_analysis.txt     probe: outputs/f14_probe (job 49094 log)
+%   E:      outputs/f14e/analysis.txt
+\newcommand{\seedPrimA}{19.7}\newcommand{\seedPrimB}{23.0}\newcommand{\seedPrimC}{19.5}
+\newcommand{\seedRenA}{6.2}\newcommand{\seedRenB}{6.6}\newcommand{\seedRenC}{-1.2}
+\newcommand{\qbImgN}{392}\newcommand{\qbQN}{355}\newcommand{\qbTopSub}{52.3}
+\newcommand{\qbdVqaSFT}{14.9}\newcommand{\qbpVqaSFT}{<0.001}
+\newcommand{\jgCanDx}{28.2}\newcommand{\jgRaw}{9.1}\newcommand{\jgTop}{48.1}
+\newcommand{\jgdPrimary}{19.1}\newcommand{\jgpPrimary}{<0.001}
+\newcommand{\jgdRename}{2.6}\newcommand{\jgpRename}{0.092}
+\newcommand{\jgVqaCanDx}{43.0}\newcommand{\jgVqaRaw}{35.0}\newcommand{\jgVqaRetrained}{44.2}
+\newcommand{\jgpParity}{0.652}\newcommand{\jgpVqaRaw}{0.001}
+\newcommand{\jgAgree}{89.5}\newcommand{\jgKappa}{0.73}
+\newcommand{\jgQbCanDx}{36.0}\newcommand{\jgQbRaw}{20.4}\newcommand{\jgQbdPrimary}{15.6}
+\newcommand{\prMem}{44.4}\newcommand{\prBest}{42.3}\newcommand{\prpBest}{0.462}
+\newcommand{\prPost}{48.8}\newcommand{\prpPost}{0.022}
+\newcommand{\eBeforeNovName}{8.3}\newcommand{\eBeforeNovOpen}{26.7}
+\newcommand{\eBeforeSeenName}{30.9}\newcommand{\eBeforeSeenOpen}{41.1}
+\newcommand{\eAfterNovName}{66.6}\newcommand{\eAfterNovOpen}{47.9}
+\newcommand{\eAfterSeenName}{9.5}\newcommand{\eAfterSeenOpen}{27.3}
+\newcommand{\eCanDxNovName}{36.1}\newcommand{\eCanDxNovOpen}{41.4}
+\newcommand{\eCanDxSeenName}{39.2}\newcommand{\eCanDxSeenOpen}{43.3}
+\newcommand{\edSeenOpen}{-13.7}\newcommand{\epSeenOpen}{<0.001}
+\newcommand{\edSeenName}{-21.4}\newcommand{\edNovOpen}{6.5}\newcommand{\epNovOpen}{0.038}
+\newcommand{\eSeenClosedBefore}{86.7}\newcommand{\eSeenClosedAfter}{85.3}\newcommand{\epSeenClosed}{0.213}

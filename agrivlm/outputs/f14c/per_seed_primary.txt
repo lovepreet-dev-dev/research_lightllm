@@ -1,0 +1,4 @@
+Per-seed naming on the 482 new-disease photos, full memory (correct = max official F1 >= 0.5 vs gold names)
+seed 0: CanDx 36.1  SFT+raw 16.4  primary diff +19.7   CanDx rho0 29.9  renaming +6.2  (n 482)
+seed 1: CanDx 36.5  SFT+raw 13.5  primary diff +23.0   CanDx rho0 29.9  renaming +6.6  (n 482)
+seed 2: CanDx 34.9  SFT+raw 15.4  primary diff +19.5   CanDx rho0 36.1  renaming -1.2  (n 482)

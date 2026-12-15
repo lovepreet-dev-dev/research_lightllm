@@ -5,8 +5,8 @@ the weights lack. RAR retrieves the top-$k$ class names with CLIP and fine-tunes
 them~\cite{liu2024rar}. Visual RAG and DeepTaxon give retrieved labelled examples to large
 models~\cite{bonomo2025visualrag,wang2026deeptaxon}, and TUNA adds retrieved tags during instruction
 tuning~\cite{qi2024tuna}. RAP adds personal concepts by editing a retrieval database~\cite{hao2025rap}, unlike
-learned concept tokens~\cite{nguyen2024yollava,alaluf2024myvlm}. RA-VQA trains retriever and generator jointly for
-knowledge-based VQA~\cite{lin2022ravqa}, and RAFT trains on retrieved documents with distractors~\cite{zhang2024raft}.
+learned concept tokens~\cite{nguyen2024yollava,alaluf2024myvlm}; RA-VQA and RAFT train
+on retrieved content~\cite{lin2022ravqa,zhang2024raft}.
 We use the retrieve-then-choose design for a 0.9B model and test it on categories never seen in training.
 
 \textbf{Training models to read the context.} Models often ignore context that conflicts with their memory.

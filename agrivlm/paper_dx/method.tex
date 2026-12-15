@@ -126,31 +126,24 @@ when $S(x)\le\hat q$, so if calibration and test photos are exchangeable~\cite{a
 The pre-registered version calibrates on validation photos of seen categories. This certifies coverage for seen
 categories only; a photo of a category added after training is not exchangeable with them.
 
-\textbf{Open-world calibration (\lvAdd).} Two changes, specified after the fold models were trained but before any
-CanDx result was read, target new diseases directly. First, the label space becomes $P(x)\cup\{\textsc{none}\}$, and
-the true label is \textsc{none} when $P^{+}(x)=\emptyset$, so a retrieval miss is a label the set can contain.
-$\hat p(\textsc{none}\mid x)$ is a logistic function of the top memory similarity and the top student probability,
-fitted on the novel images of the other four folds; pool entries keep their student probabilities scaled by
-$1-\hat p(\textsc{none}\mid x)$. Second, calibration uses held-out categories. The categories of a fold are split
-at random into a calibration half and a test half. Categories were assigned to folds at random and the fold model
-was trained on none of them, so calibration and test \emph{categories} are exchangeable. Taking one random photo
-per calibration category then gives coverage $\ge1-\alpha$ for a photo of a newly added category, on average over
-categories~\cite{dunn2023twolayer,fisch2021fewshotcp}; it does not guarantee coverage for each disease.
-
-\textbf{Learned scores (\lvPost).} After reading the fold results we replaced the student probabilities by a
-conditional-logit scorer over the pool entries. Its features are the memory similarity, the gap to the top
-similarity, the rank, the student's mean log-probability and a match with the greedy answer. For fold $k$ it is
-fitted on the novel images of the other four folds (cross-fitting) and used inside both procedures above.
+\textbf{Open-world calibration (\lvAdd).} Two changes, specified before any CanDx result was read, target new
+diseases directly. First, the label space becomes $P(x)\cup\{\textsc{none}\}$, and the true label is \textsc{none}
+when $P^{+}(x)=\emptyset$; $\hat p(\textsc{none}\mid x)$ is a logistic function of the top memory similarity and the
+top student probability, fitted on the other four folds, and the pool entries keep their probabilities scaled by
+$1-\hat p(\textsc{none}\mid x)$. Second, calibration uses held-out categories: the categories of a fold are split at
+random into a calibration and a test half. They were assigned to folds at random and the fold model trained on none
+of them, so calibration and test \emph{categories} are exchangeable, and one random photo per calibration category
+gives coverage $\ge1-\alpha$ for a newly added category on average over categories~\cite{dunn2023twolayer,fisch2021fewshotcp},
+not for each disease. \textbf{Learned scores (\lvPost).} After reading the fold results we also replaced the student
+probabilities by a conditional-logit scorer (memory similarity, gap to the top similarity, rank, student
+log-probability, match with the greedy answer), cross-fitted over folds.
 
 \textbf{Actions.} A set with a single name is \emph{answered}; two or three names are returned as a
 \emph{differential} for the farmer or an expert to confirm; an empty set, a larger set, a set containing
 \textsc{none} or $\hat q=+\infty$ is \emph{escalated} to an expert. A wrong direct answer is the harm we count.
-The three actions follow the bounded-autonomy agent of Sharma et al.~\cite{sharma2026agentic}, which routed a
-plant-disease classifier with fixed confidence thresholds and named a calibrated routing policy as future work.
+The actions follow the bounded-autonomy agent of Sharma et al.~\cite{sharma2026agentic}, which routed a
+plant-disease classifier with fixed confidence thresholds.
 
-\subsection{Cost on the edge}
-Per query, CanDx adds one forward pass of the frozen DINOv2-L encoder (0.3B parameters), one dot product with the
-$n$ stored 1024-dimensional vectors, and a longer prompt (five candidate lines and three cases). The memory of the
-385 VQA-Bench training photos takes about 1.6\,MB. The conformal step scores at most six short names with the
-same prompt prefix, and the decision itself is a threshold comparison. We measure the CPU time in
-Section~\ref{sec:results}.
+\textbf{Cost on the edge.} Per query, CanDx adds one forward pass of the frozen DINOv2-L encoder (0.3B parameters),
+one dot product with the stored 1024-dimensional vectors (about 1.6\,MB for the 385 training photos) and a longer
+prompt; the conformal step scores at most six short names.

@@ -1,15 +1,15 @@
-% Values the paper uses that generated/numbers.tex (149 macros) does not define. Copied by hand on 2026-12-10 from
-% outputs/f14/analysis_final.txt (final run). All \providecommand: a definition in generated/numbers.tex wins.
+% Values the paper uses that generated/numbers.tex does not define. Copied by hand on 2026-12-15 from
+% outputs/f14c/analysis.txt (fold models, three training seeds; restored run of job 50563). All \providecommand.
 % TODO (analysis): emit these in numbers.tex, then delete this file.
-\providecommand{\ciPrimary}{[14.9, 24.5]}     % line 16
-\providecommand{\ciRename}{[1.7, 10.8]}       % line 17
-\providecommand{\dRenamePhoto}{-0.8}         % line 29, novel images, photo1 memory
-\providecommand{\pRenamePhoto}{0.676}
-\providecommand{\dRenameNoPhoto}{-2.3}       % line 41, novel images, seen memory (no expert photo)
-\providecommand{\pRenameNoPhoto}{0.025}
-\providecommand{\pNovTest}{0.290}            % line 55, held-out test images (n = 97): CanDx vs retrained full SFT
+\providecommand{\ciPrimary}{[16.7, 24.8]}     % test novel_full_primary
+\providecommand{\ciRename}{[0.6, 7.1]}        % test novel_full_rename
+\providecommand{\dRenamePhoto}{-0.6}          % test novel_photo1_rename
+\providecommand{\pRenamePhoto}{0.599}
+\providecommand{\dRenameNoPhoto}{-1.9}        % test novel_seen_rename (no expert photo)
+\providecommand{\pRenameNoPhoto}{0.001}
+\providecommand{\pNovTest}{0.073}             % retrained reference (held-out test images, n = 97): CanDx vs full SFT
 \providecommand{\nNovTest}{97}
-\providecommand{\dFullDx}{12.7}              % line 52, full setting, test images: CanDx minus SFT
+\providecommand{\dFullDx}{12.7}               % test full_vs_sft (full setting, test images)
 \providecommand{\pFullDx}{0.001}
-\providecommand{\dVqaRename}{3.1}            % line 94, novel-category open F1: rho 0.5 minus rho 0
-\providecommand{\cpuEncoder}{0.64}           % DINOv2-L memory encoder, s per photo, 4 threads (plan-14 bench, outputs/f14/bench_cpu.json)
+\providecommand{\dVqaRename}{1.7}             % B2 rename: novel-category open F1, rho 0.5 minus rho 0
+\providecommand{\cpuEncoder}{0.64}            % DINOv2-L memory encoder, s per photo, 4 threads (outputs/f14/bench_cpu.json)
