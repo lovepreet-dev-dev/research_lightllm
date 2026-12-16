@@ -1,0 +1,585 @@
+{
+  "candx_naming": {
+    "n": 1164,
+    "photos": 97,
+    "before": 46.7354,
+    "after": 41.323,
+    "delta": -5.4124,
+    "losses": 85,
+    "repairs": 22,
+    "prior_correct": 544,
+    "both_correct": 459,
+    "both_wrong": 598,
+    "image_ci": [
+      -7.818,
+      -3.179
+    ],
+    "category_ci": [
+      -7.726,
+      -3.212
+    ]
+  },
+  "candx_unique_alias": {
+    "n": 1164,
+    "photos": 97,
+    "before": 34.4502,
+    "after": 29.5533,
+    "delta": -4.8969,
+    "losses": 74,
+    "repairs": 17,
+    "prior_correct": 401,
+    "both_correct": 327,
+    "both_wrong": 746,
+    "image_ci": [
+      -6.959,
+      -3.007
+    ],
+    "category_ci": [
+      -6.858,
+      -3.053
+    ]
+  },
+  "candx_ambiguous": {
+    "n": 1164,
+    "photos": 97,
+    "before": 0.6873,
+    "after": 0.5155,
+    "delta": -0.1718,
+    "losses": 4,
+    "repairs": 2,
+    "prior_correct": 8,
+    "both_correct": 4,
+    "both_wrong": 1154,
+    "image_ci": [
+      -1.031,
+      0.515
+    ],
+    "category_ci": [
+      -1.031,
+      0.49
+    ]
+  },
+  "candx_open": {
+    "n": 2676,
+    "photos": 95,
+    "before": 45.3923,
+    "after": 43.8089,
+    "delta": -1.5833,
+    "losses": 56,
+    "repairs": 24,
+    "prior_correct": 1004,
+    "both_correct": 939,
+    "both_wrong": 1411,
+    "image_ci": [
+      -2.53,
+      -0.689
+    ],
+    "category_ci": [
+      -2.528,
+      -0.662
+    ]
+  },
+  "candx_closed": {
+    "n": 2472,
+    "photos": 95,
+    "before": 87.0955,
+    "after": 86.8932,
+    "delta": -0.2023,
+    "losses": 12,
+    "repairs": 7,
+    "prior_correct": 2153,
+    "both_correct": 2141,
+    "both_wrong": 312,
+    "image_ci": [
+      -0.566,
+      0.159
+    ],
+    "category_ci": [
+      -0.568,
+      0.157
+    ]
+  },
+  "candx0_naming": {
+    "n": 1164,
+    "photos": 97,
+    "before": 51.0309,
+    "after": 48.8832,
+    "delta": -2.1478,
+    "losses": 54,
+    "repairs": 29,
+    "prior_correct": 594,
+    "both_correct": 540,
+    "both_wrong": 541,
+    "image_ci": [
+      -4.381,
+      0.0
+    ],
+    "category_ci": [
+      -4.293,
+      0.0
+    ]
+  },
+  "candx0_unique_alias": {
+    "n": 1164,
+    "photos": 97,
+    "before": 38.3162,
+    "after": 35.9107,
+    "delta": -2.4055,
+    "losses": 58,
+    "repairs": 30,
+    "prior_correct": 446,
+    "both_correct": 388,
+    "both_wrong": 688,
+    "image_ci": [
+      -4.553,
+      -0.344
+    ],
+    "category_ci": [
+      -4.601,
+      -0.258
+    ]
+  },
+  "candx0_ambiguous": {
+    "n": 1164,
+    "photos": 97,
+    "before": 0.6873,
+    "after": 0.2577,
+    "delta": -0.4296,
+    "losses": 5,
+    "repairs": 0,
+    "prior_correct": 8,
+    "both_correct": 3,
+    "both_wrong": 1156,
+    "image_ci": [
+      -0.945,
+      -0.086
+    ],
+    "category_ci": [
+      -0.935,
+      -0.083
+    ]
+  },
+  "candx0_open": {
+    "n": 2676,
+    "photos": 95,
+    "before": 45.7293,
+    "after": 44.4628,
+    "delta": -1.2665,
+    "losses": 51,
+    "repairs": 21,
+    "prior_correct": 1013,
+    "both_correct": 957,
+    "both_wrong": 1389,
+    "image_ci": [
+      -2.161,
+      -0.483
+    ],
+    "category_ci": [
+      -2.142,
+      -0.473
+    ]
+  },
+  "candx0_closed": {
+    "n": 2472,
+    "photos": 95,
+    "before": 87.4191,
+    "after": 87.4191,
+    "delta": 0.0,
+    "losses": 10,
+    "repairs": 10,
+    "prior_correct": 2161,
+    "both_correct": 2151,
+    "both_wrong": 301,
+    "image_ci": [
+      -0.341,
+      0.347
+    ],
+    "category_ci": [
+      -0.342,
+      0.33
+    ]
+  },
+  "strata": {
+    "candx_naming_seed0": [
+      45.361,
+      39.175
+    ],
+    "candx_naming_seed1": [
+      47.165,
+      40.464
+    ],
+    "candx_naming_seed2": [
+      47.68,
+      44.33
+    ],
+    "candx_naming_fold0": [
+      49.573,
+      41.453
+    ],
+    "candx_naming_fold1": [
+      48.649,
+      47.297
+    ],
+    "candx_naming_fold2": [
+      45.022,
+      41.558
+    ],
+    "candx_naming_fold3": [
+      45.992,
+      38.397
+    ],
+    "candx_naming_fold4": [
+      44.583,
+      38.333
+    ],
+    "candx_unique_alias_seed0": [
+      34.021,
+      27.835
+    ],
+    "candx_unique_alias_seed1": [
+      35.052,
+      29.124
+    ],
+    "candx_unique_alias_seed2": [
+      34.278,
+      31.701
+    ],
+    "candx_unique_alias_fold0": [
+      36.325,
+      29.06
+    ],
+    "candx_unique_alias_fold1": [
+      36.036,
+      34.234
+    ],
+    "candx_unique_alias_fold2": [
+      28.571,
+      26.84
+    ],
+    "candx_unique_alias_fold3": [
+      35.865,
+      28.27
+    ],
+    "candx_unique_alias_fold4": [
+      35.417,
+      29.583
+    ],
+    "candx_ambiguous_seed0": [
+      0.515,
+      0.515
+    ],
+    "candx_ambiguous_seed1": [
+      1.031,
+      0.515
+    ],
+    "candx_ambiguous_seed2": [
+      0.515,
+      0.515
+    ],
+    "candx_ambiguous_fold0": [
+      0.855,
+      0.427
+    ],
+    "candx_ambiguous_fold1": [
+      0.901,
+      1.351
+    ],
+    "candx_ambiguous_fold2": [
+      1.299,
+      0.0
+    ],
+    "candx_ambiguous_fold3": [
+      0.422,
+      0.844
+    ],
+    "candx_ambiguous_fold4": [
+      0.0,
+      0.0
+    ],
+    "candx_open_seed0": [
+      45.308,
+      43.27
+    ],
+    "candx_open_seed1": [
+      44.871,
+      43.624
+    ],
+    "candx_open_seed2": [
+      45.997,
+      44.533
+    ],
+    "candx_open_fold0": [
+      47.208,
+      43.62
+    ],
+    "candx_open_fold1": [
+      43.276,
+      43.16
+    ],
+    "candx_open_fold2": [
+      44.049,
+      41.911
+    ],
+    "candx_open_fold3": [
+      45.607,
+      45.562
+    ],
+    "candx_open_fold4": [
+      46.638,
+      44.71
+    ],
+    "candx_closed_seed0": [
+      87.136,
+      87.136
+    ],
+    "candx_closed_seed1": [
+      87.379,
+      86.893
+    ],
+    "candx_closed_seed2": [
+      86.772,
+      86.65
+    ],
+    "candx_closed_fold0": [
+      85.098,
+      85.098
+    ],
+    "candx_closed_fold1": [
+      86.412,
+      86.2
+    ],
+    "candx_closed_fold2": [
+      88.05,
+      88.47
+    ],
+    "candx_closed_fold3": [
+      87.897,
+      87.5
+    ],
+    "candx_closed_fold4": [
+      88.039,
+      87.255
+    ],
+    "candx0_naming_seed0": [
+      49.485,
+      47.938
+    ],
+    "candx0_naming_seed1": [
+      51.031,
+      49.485
+    ],
+    "candx0_naming_seed2": [
+      52.577,
+      49.227
+    ],
+    "candx0_naming_fold0": [
+      55.556,
+      50.427
+    ],
+    "candx0_naming_fold1": [
+      54.054,
+      49.099
+    ],
+    "candx0_naming_fold2": [
+      48.052,
+      49.784
+    ],
+    "candx0_naming_fold3": [
+      53.586,
+      51.055
+    ],
+    "candx0_naming_fold4": [
+      44.167,
+      44.167
+    ],
+    "candx0_unique_alias_seed0": [
+      37.113,
+      36.082
+    ],
+    "candx0_unique_alias_seed1": [
+      37.629,
+      34.794
+    ],
+    "candx0_unique_alias_seed2": [
+      40.206,
+      36.856
+    ],
+    "candx0_unique_alias_fold0": [
+      41.026,
+      35.043
+    ],
+    "candx0_unique_alias_fold1": [
+      40.991,
+      36.486
+    ],
+    "candx0_unique_alias_fold2": [
+      31.169,
+      32.468
+    ],
+    "candx0_unique_alias_fold3": [
+      41.772,
+      39.241
+    ],
+    "candx0_unique_alias_fold4": [
+      36.667,
+      36.25
+    ],
+    "candx0_ambiguous_seed0": [
+      1.031,
+      0.515
+    ],
+    "candx0_ambiguous_seed1": [
+      0.0,
+      0.0
+    ],
+    "candx0_ambiguous_seed2": [
+      1.031,
+      0.258
+    ],
+    "candx0_ambiguous_fold0": [
+      0.427,
+      0.0
+    ],
+    "candx0_ambiguous_fold1": [
+      0.901,
+      0.901
+    ],
+    "candx0_ambiguous_fold2": [
+      2.165,
+      0.433
+    ],
+    "candx0_ambiguous_fold3": [
+      0.0,
+      0.0
+    ],
+    "candx0_ambiguous_fold4": [
+      0.0,
+      0.0
+    ],
+    "candx0_open_seed0": [
+      46.325,
+      44.885
+    ],
+    "candx0_open_seed1": [
+      45.771,
+      44.483
+    ],
+    "candx0_open_seed2": [
+      45.092,
+      44.02
+    ],
+    "candx0_open_fold0": [
+      46.561,
+      44.11
+    ],
+    "candx0_open_fold1": [
+      45.679,
+      44.156
+    ],
+    "candx0_open_fold2": [
+      42.927,
+      41.541
+    ],
+    "candx0_open_fold3": [
+      47.073,
+      46.905
+    ],
+    "candx0_open_fold4": [
+      46.343,
+      45.523
+    ],
+    "candx0_closed_seed0": [
+      87.015,
+      86.893
+    ],
+    "candx0_closed_seed1": [
+      87.743,
+      87.621
+    ],
+    "candx0_closed_seed2": [
+      87.5,
+      87.743
+    ],
+    "candx0_closed_fold0": [
+      85.098,
+      85.49
+    ],
+    "candx0_closed_fold1": [
+      87.473,
+      87.473
+    ],
+    "candx0_closed_fold2": [
+      88.26,
+      88.679
+    ],
+    "candx0_closed_fold3": [
+      88.095,
+      88.095
+    ],
+    "candx0_closed_fold4": [
+      88.235,
+      87.451
+    ]
+  },
+  "retrieval": {
+    "new_top": 47,
+    "removed": 1,
+    "unchanged_order": 157,
+    "exact_loss": 17,
+    "exact_prior": 197,
+    "exact_after": 180,
+    "count": 388
+  },
+  "memory": [
+    44.3983,
+    52.4896,
+    77.3859
+  ],
+  "update": {
+    "all": {
+      "n": 482,
+      "base": 8.299,
+      "seq": 66.598,
+      "candx": 36.1
+    },
+    "training": {
+      "n": 327,
+      "base": 8.257,
+      "seq": 77.982,
+      "candx": 36.391
+    },
+    "validation": {
+      "n": 58,
+      "base": 6.897,
+      "seq": 29.31,
+      "candx": 36.207
+    },
+    "test": {
+      "n": 97,
+      "base": 9.278,
+      "seq": 50.515,
+      "candx": 35.052
+    }
+  },
+  "cross_split_pixel_matches": 0,
+  "update_test_comparison": {
+    "n": 97,
+    "photos": 97,
+    "before": 35.0515,
+    "after": 50.5155,
+    "delta": 15.4639,
+    "losses": 10,
+    "repairs": 25,
+    "prior_correct": 34,
+    "both_correct": 24,
+    "both_wrong": 38,
+    "image_ci": [
+      4.124,
+      26.804
+    ],
+    "category_ci": [
+      4.082,
+      27.368
+    ]
+  }
+}

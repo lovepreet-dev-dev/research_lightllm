@@ -1,0 +1,7 @@
+private/
+__pycache__/
+.pytest_cache/
+*.o[0-9]*
+*.tmp
+*.npz
+*.partial
