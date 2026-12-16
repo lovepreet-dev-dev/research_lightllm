@@ -12,8 +12,11 @@ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false
 export CUDA_VISIBLE_DEVICES=""
 mkdir -p private results
 case "$TASK" in
+    pilot) python study.py --dataset plantwild
+           python study.py --dataset paddy ;;
     prepare) python prepare.py ;;
     fetch) python fetch.py ;;
+    replay) python replay.py ;;
     audit) python audit.py ;;
     tests) python -m pytest -q -p no:cacheprovider "$HOME/agrivlm/tests" test_study.py ;;
     *) echo "Unknown task $TASK" >&2; exit 2 ;;

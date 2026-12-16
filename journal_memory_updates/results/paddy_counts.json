@@ -1,0 +1,61 @@
+{
+  "source": 10407,
+  "read": 10407,
+  "skipped": [],
+  "flagged": 5705,
+  "kept": 7255,
+  "conflicts": 23,
+  "classes": {
+    "bacterial_leaf_blight": {
+      "val": 87,
+      "test": 66,
+      "train": 213
+    },
+    "bacterial_leaf_streak": {
+      "test": 37,
+      "val": 36,
+      "train": 123
+    },
+    "bacterial_panicle_blight": {
+      "val": 60,
+      "train": 168,
+      "test": 48
+    },
+    "blast": {
+      "train": 727,
+      "val": 243,
+      "test": 242
+    },
+    "brown_spot": {
+      "val": 141,
+      "train": 373,
+      "test": 113
+    },
+    "dead_heart": {
+      "test": 235,
+      "train": 638,
+      "val": 194
+    },
+    "downy_mildew": {
+      "train": 225,
+      "val": 55,
+      "test": 67
+    },
+    "hispa": {
+      "train": 638,
+      "test": 207,
+      "val": 177
+    },
+    "normal": {
+      "train": 791,
+      "test": 287,
+      "val": 287
+    },
+    "tungro": {
+      "val": 171,
+      "train": 457,
+      "test": 149
+    }
+  },
+  "manifest": "a3169e5afb590b2e06b658d652bcdd5825bee83f8559b52b492eeb06e52681e0"
+}

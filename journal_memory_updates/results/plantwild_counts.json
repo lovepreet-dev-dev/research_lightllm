@@ -1,0 +1,456 @@
+{
+  "source": 18542,
+  "read": 18542,
+  "skipped": [],
+  "flagged": 909,
+  "kept": 14942,
+  "conflicts": 764,
+  "classes": {
+    "apple black rot": {
+      "train": 99,
+      "test": 27,
+      "val": 14
+    },
+    "apple leaf": {
+      "train": 276,
+      "test": 85,
+      "val": 42
+    },
+    "apple mosaic virus": {
+      "train": 103,
+      "test": 32,
+      "val": 15
+    },
+    "apple rust": {
+      "test": 56,
+      "train": 161,
+      "val": 27
+    },
+    "apple scab": {
+      "train": 150,
+      "test": 46,
+      "val": 24
+    },
+    "banana leaf": {
+      "train": 161,
+      "test": 48,
+      "val": 24
+    },
+    "banana panama disease": {
+      "val": 19,
+      "train": 124,
+      "test": 41
+    },
+    "basil downy mildew": {
+      "train": 47,
+      "test": 16,
+      "val": 5
+    },
+    "basil leaf": {
+      "train": 349,
+      "test": 112,
+      "val": 54
+    },
+    "bean halo blight": {
+      "train": 58,
+      "test": 17,
+      "val": 7
+    },
+    "bean leaf": {
+      "train": 164,
+      "test": 42,
+      "val": 20
+    },
+    "bean mosaic virus": {
+      "train": 65,
+      "val": 8,
+      "test": 20
+    },
+    "bean rust": {
+      "train": 90,
+      "test": 27,
+      "val": 13
+    },
+    "bell pepper leaf": {
+      "train": 157,
+      "test": 46,
+      "val": 24
+    },
+    "bell pepper leaf spot": {
+      "val": 9,
+      "train": 67,
+      "test": 18
+    },
+    "blueberry leaf": {
+      "train": 168,
+      "val": 24,
+      "test": 56
+    },
+    "blueberry rust": {
+      "train": 55,
+      "test": 21,
+      "val": 10
+    },
+    "broccoli downy mildew": {
+      "train": 31,
+      "test": 8,
+      "val": 3
+    },
+    "broccoli leaf": {
+      "val": 24,
+      "test": 52,
+      "train": 168
+    },
+    "cabbage alternaria leaf spot": {
+      "train": 49,
+      "test": 14,
+      "val": 6
+    },
+    "cabbage leaf": {
+      "train": 278,
+      "test": 81,
+      "val": 44
+    },
+    "carrot cavity spot": {
+      "test": 14,
+      "train": 51,
+      "val": 7
+    },
+    "cauliflower alternaria leaf spot": {
+      "train": 33,
+      "test": 12,
+      "val": 4
+    },
+    "cauliflower leaf": {
+      "train": 123,
+      "val": 19,
+      "test": 37
+    },
+    "celery anthracnose": {
+      "train": 30,
+      "test": 8,
+      "val": 2
+    },
+    "celery early blight": {
+      "train": 27,
+      "test": 9,
+      "val": 3
+    },
+    "celery leaf": {
+      "val": 20,
+      "train": 133,
+      "test": 38
+    },
+    "cherry leaf": {
+      "train": 157,
+      "val": 27,
+      "test": 52
+    },
+    "cherry leaf spot": {
+      "train": 130,
+      "test": 38,
+      "val": 18
+    },
+    "cherry powdery mildew": {
+      "train": 66,
+      "test": 17,
+      "val": 8
+    },
+    "citrus canker": {
+      "train": 268,
+      "val": 41,
+      "test": 98
+    },
+    "citrus greening disease": {
+      "val": 20,
+      "train": 152,
+      "test": 42
+    },
+    "coffee leaf": {
+      "train": 90,
+      "val": 13,
+      "test": 26
+    },
+    "coffee leaf rust": {
+      "test": 29,
+      "train": 91,
+      "val": 15
+    },
+    "corn gray leaf spot": {
+      "test": 24,
+      "train": 100,
+      "val": 11
+    },
+    "corn leaf": {
+      "test": 31,
+      "train": 104,
+      "val": 14
+    },
+    "corn northern leaf blight": {
+      "train": 102,
+      "test": 22,
+      "val": 14
+    },
+    "corn rust": {
+      "train": 117,
+      "val": 15,
+      "test": 37
+    },
+    "corn smut": {
+      "train": 163,
+      "test": 55,
+      "val": 27
+    },
+    "cucumber angular leaf spot": {
+      "train": 136,
+      "test": 42,
+      "val": 19
+    },
+    "cucumber bacterial wilt": {
+      "val": 13,
+      "train": 82,
+      "test": 25
+    },
+    "cucumber leaf": {
+      "train": 218,
+      "test": 62,
+      "val": 33
+    },
+    "cucumber powdery mildew": {
+      "test": 37,
+      "train": 106,
+      "val": 17
+    },
+    "eggplant cercospora leaf spot": {
+      "train": 41,
+      "test": 13,
+      "val": 5
+    },
+    "eggplant leaf": {
+      "train": 150,
+      "test": 48,
+      "val": 18
+    },
+    "garlic leaf": {
+      "train": 143,
+      "test": 44,
+      "val": 19
+    },
+    "garlic leaf blight": {
+      "test": 24,
+      "train": 75,
+      "val": 13
+    },
+    "garlic rust": {
+      "train": 79,
+      "test": 28,
+      "val": 15
+    },
+    "ginger leaf": {
+      "test": 33,
+      "train": 113,
+      "val": 17
+    },
+    "ginger leaf spot": {
+      "train": 44,
+      "test": 12,
+      "val": 5
+    },
+    "ginger sheath blight": {
+      "test": 12,
+      "train": 41,
+      "val": 6
+    },
+    "grape black rot": {
+      "test": 40,
+      "train": 122,
+      "val": 15
+    },
+    "grape downy mildew": {
+      "test": 69,
+      "train": 191,
+      "val": 26
+    },
+    "grape leaf": {
+      "train": 129,
+      "val": 20,
+      "test": 38
+    },
+    "grape leaf spot": {
+      "train": 55,
+      "test": 17,
+      "val": 6
+    },
+    "grapevine leafroll disease": {
+      "train": 77,
+      "test": 25,
+      "val": 11
+    },
+    "lettuce downy mildew": {
+      "train": 70,
+      "val": 8,
+      "test": 15
+    },
+    "lettuce leaf": {
+      "train": 159,
+      "test": 46,
+      "val": 23
+    },
+    "lettuce mosaic virus": {
+      "test": 18,
+      "train": 56,
+      "val": 7
+    },
+    "maple leaf": {
+      "train": 203,
+      "test": 62,
+      "val": 29
+    },
+    "maple tar spot": {
+      "train": 76,
+      "test": 24,
+      "val": 14
+    },
+    "peach leaf": {
+      "train": 100,
+      "val": 14,
+      "test": 31
+    },
+    "peach leaf curl": {
+      "val": 17,
+      "test": 43,
+      "train": 121
+    },
+    "plum leaf": {
+      "train": 207,
+      "test": 63,
+      "val": 31
+    },
+    "plum pocket disease": {
+      "train": 52,
+      "test": 15,
+      "val": 5
+    },
+    "potato early blight": {
+      "test": 26,
+      "train": 82,
+      "val": 8
+    },
+    "potato late blight": {
+      "train": 98,
+      "test": 41,
+      "val": 19
+    },
+    "potato leaf": {
+      "test": 48,
+      "train": 161,
+      "val": 22
+    },
+    "raspberry leaf": {
+      "val": 16,
+      "train": 113,
+      "test": 34
+    },
+    "rice blast": {
+      "test": 24,
+      "train": 85,
+      "val": 11
+    },
+    "rice leaf": {
+      "train": 154,
+      "test": 46,
+      "val": 23
+    },
+    "rice sheath blight": {
+      "train": 124,
+      "test": 38,
+      "val": 18
+    },
+    "soybean leaf": {
+      "val": 24,
+      "train": 141,
+      "test": 44
+    },
+    "squash leaf": {
+      "train": 265,
+      "test": 82,
+      "val": 37
+    },
+    "squash powdery mildew": {
+      "val": 22,
+      "train": 139,
+      "test": 49
+    },
+    "strawberry anthracnose": {
+      "train": 58,
+      "test": 18,
+      "val": 9
+    },
+    "strawberry leaf": {
+      "train": 128,
+      "val": 19,
+      "test": 39
+    },
+    "strawberry leaf scorch": {
+      "val": 7,
+      "test": 15,
+      "train": 36
+    },
+    "tobacco leaf": {
+      "train": 44,
+      "test": 14,
+      "val": 7
+    },
+    "tobacco mosaic virus": {
+      "train": 52,
+      "test": 16,
+      "val": 9
+    },
+    "tomato bacterial leaf spot": {
+      "train": 112,
+      "test": 34,
+      "val": 15
+    },
+    "tomato early blight": {
+      "train": 133,
+      "val": 20,
+      "test": 45
+    },
+    "tomato late blight": {
+      "train": 141,
+      "test": 40,
+      "val": 22
+    },
+    "tomato leaf": {
+      "train": 140,
+      "test": 37,
+      "val": 19
+    },
+    "tomato leaf mold": {
+      "train": 107,
+      "test": 39,
+      "val": 17
+    },
+    "tomato mosaic virus": {
+      "train": 95,
+      "val": 12,
+      "test": 33
+    },
+    "tomato septoria leaf spot": {
+      "train": 81,
+      "test": 26,
+      "val": 12
+    },
+    "tomato yellow leaf curl virus": {
+      "test": 23,
+      "val": 9,
+      "train": 86
+    },
+    "zucchini yellow mosaic virus": {
+      "test": 32,
+      "train": 92,
+      "val": 12
+    }
+  },
+  "manifest": "0f0a5625a7396a72666688be2ff92fe78f7779b79b926d6b82148d27724538bb"
+}
