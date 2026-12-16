@@ -2,6 +2,11 @@
 
 Context for any coding agent or later session. Keep this current; update it at the end of every session.
 
+## Current journal direction · 2026-12-16
+- Start with [journal_memory_updates/README.md](journal_memory_updates/README.md). Plan only so far. Preserve Paper 4 and all older materials. Use this new folder for the journal work, including the manuscript and run records.
+- Next is the paired CPU audit in [EXECUTION.md](journal_memory_updates/EXECUTION.md). Same CanDx weights on familiar cases, original vs expanded library, give 46.7 → 41.3 naming and 45.4 → 43.8 open F1. These are descriptive. Check the new-only training overlap, then test the proposed decision rule on disjoint photos. Treat 40.8 vs 41.8 as an observed difference. The earlier parity wording is unproven.
+- In an HPC cpuq allocation run `cd ~/agrivlm && PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m pytest -q -p no:cacheprovider tests`. Existing suite passed 89/89 (51148). The new study has no implementation or experimental runs yet.
+
 ## What this is
 M.Tech thesis research (NIT Jalandhar) by Lovepreet: *a lightweight LLM framework with cross-modal adaptive
 monitoring for plant disease detection*. The repo holds thesis documents (synopsis, literature reviews,
