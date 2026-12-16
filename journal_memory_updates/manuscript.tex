@@ -1,0 +1,213 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=14pt]{geometry}
+\usepackage{amsmath,booktabs,microtype,xcolor,fancyhdr}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\definecolor{ink}{HTML}{183C37}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}AGRICULTURAL VISION AND LANGUAGE}
+\fancyhead[R]{\small\color{ink}Research draft \quad 16 December 2026}
+\fancyfoot[L]{\small\color{ink}Photo library updates \quad / \quad Exploratory evidence}
+\fancyfoot[R]{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\heading}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par}
+\newcommand{\lead}[1]{\textbf{#1}\enspace}
+\makeatletter
+\let\rawinput\@@input
+\makeatother
+\begin{document}
+{\color{ink}\LARGE\bfseries When a photo library grows,\\which plant diagnoses change?\par}
+{\large A paired study of retrieval updates in a small vision--language model\par}
+\smallskip
+\lead{Abstract}
+An advisory service can add a newly reported pest to an image library without retraining its assistant. We ask how often that change breaks an answer the assistant previously got right. We paired outputs from a 0.9-billion-parameter model on 97 Agri-LLaVA test photographs across five category folds and three training seeds. Expanding the library increased name agreement for added categories from 12.7\% to 38.8\%. For familiar categories it broke 85 of 544 previously correct predictions and repaired 22 errors. The net change was $-5.41$ percentage points (95\% photo-cluster bootstrap interval $-7.82$ to $-3.18$). In 50 of the 85 losses, the highest-ranked category stayed the same. Using the larger library only when an added category ranked first reduced losses to 35, at a cost of 5.15 points on added categories. The first retrieved name alone scored 55.7\% on added cases, although nine accepted names had a different category ID. We also correct a fine-tuning comparison that included training photos. We propose a way to measure cumulative losses over four releases and evaluate its feasibility on training partitions of two further datasets. The evidence concerns agreement with benchmark answers. It does not establish field accuracy or a safe operating threshold.
+
+\heading{1 \quad Why a library update deserves its own evaluation}
+A farmer sends a photograph of a condition the service has identified before. Since the last query, an extension officer has added examples of a similar condition. The assistant's weights are unchanged. Its prompt may now contain a different list of diagnoses, different example answers or both. An average accuracy gain on newly covered conditions gives the officer little information about what happened to earlier cases.
+
+Retrieval and ranking can narrow a multimodal model's candidate set \cite{rar}. Work on model updates studies \emph{negative flips}, in which a previously correct prediction becomes wrong \cite{yan}. Our setting isolates an editable component of the system. Within each comparison the query, model checkpoint and decoding procedure stay fixed while the set of available reference records changes. We measure losses and repairs separately and ask whether the first retrieved category identifies the losses.
+
+\heading{2 \quad Paired observations}
+We use the Agri-LLaVA VQA benchmark \cite{agri} and archived CanDx experiments. CanDx fine-tunes InternVL3-1B \cite{intern} with candidate names and reference examples. Some training examples use invented replacement names to encourage reading the supplied labels. The control omits this renaming. A frozen DINOv2-L encoder \cite{dino} ranks categories by their best cosine match. Each prompt includes five candidate names and scores, plus three retrieved question--answer examples. The historical retriever excludes near-copies at a CLIP cosine of 0.95 or higher \cite{clip}. The update supplies labelled answers as well as photographs.
+
+\lead{Scope of the comparison}
+Identification and open question answering require different evidence. An index can return a name directly. Answering a question about where a pest feeds can require information absent from the name. We therefore score the index itself on identification and evaluate the assistant on both tasks. A higher score on one task cannot establish an improvement on the other.
+
+\newpage
+\heading{3 \quad Effects of changing the reference library}
+Five folds divide 102 categories. Each test photo appears in four folds as a familiar case and once as a newly added case. Three seeds yield 1,164 familiar and 291 added naming pairs. Each pair compares a library restricted to the familiar categories with the expanded library. These observations come from 97 photographs. We draw 10,000 bootstrap samples of photographs with replacement, keeping all questions, seeds, folds and both outcomes together. Intervals are conditional on the fitted systems and observed category partitions.
+
+\lead{Measures}
+The historical naming rule accepts a token F1 of at least 0.5 against any reference name. Reference names can include test-derived aliases. We therefore repeat the analysis requiring the normalized output to match a unique training alias for the target category. Open questions use the official token F1 and closed questions use the official accuracy. Neither naming rule establishes that a specialist would endorse a diagnosis.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Familiar cases & Pairs & Original & Expanded & Change [95\% interval]\\
+\midrule
+Name agreement & 1,164 & 46.74 & 41.32 & $-5.41$ [$-7.82$, $-3.18$]\\
+Unique training alias & 1,164 & 34.45 & 29.55 & $-4.90$ [$-6.96$, $-3.01$]\\
+Open F1 & 2,676 & 45.39 & 43.81 & $-1.58$ [$-2.53$, $-0.69$]\\
+Closed accuracy & 2,472 & 87.10 & 86.89 & $-0.20$ [$-0.57$, $0.16$]\\
+\addlinespace
+No renaming, name agreement & 1,164 & 51.03 & 48.88 & $-2.15$ [$-4.38$, $0.00$]\\
+No renaming, open F1 & 2,676 & 45.73 & 44.46 & $-1.27$ [$-2.16$, $-0.48$]\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\lead{Table 1.} Scores on a 0--100 scale. Changes use unrounded scores. The 429 questions comprise 223 open and 206 closed items. Each question contributes 12 familiar pairs.}
+
+\lead{What the net change conceals}
+Of the familiar naming predictions, 459 stayed correct and 598 stayed wrong. The 85 losses and 22 repairs yield $(22-85)/1164=-5.41$ points. Among previously correct predictions the loss fraction was $85/544=15.6\%$. Resampling categories instead of photos gave a net interval of $-7.73$ to $-3.21$ points. On added cases, expansion repaired 84 errors and broke eight correct answers, for a gain of 26.12 points [17.53, 34.71]. Added-case open F1 rose from 29.86 to 40.76.
+
+\lead{When the leading match stayed fixed}
+The retrieved list is shared across the three seeds. In 141 familiar appearances, the first category changed. This group accounts for 35 losses among 56 initially correct answers. In 552 appearances only lower ranks changed, with 48 losses among 278 initially correct answers. In 471 appearances the ordered category list stayed fixed, with two losses and two repairs among 210 initially correct answers. Across the 388 distinct photo--fold combinations, the true category disappeared from the top five only once. The archive preserves ranks but lacks the complete rendered contexts. These strata locate the disagreements without isolating the effect of a particular prompt element.
+
+\begin{center}
+\small
+\begin{tabular}{@{}l@{\quad}l@{\quad}r@{}}
+First category changed & \textcolor{ink}{\rule{70pt}{8pt}} & 35\\
+Only lower ranks changed & \textcolor{ink}{\rule{96pt}{8pt}} & 48\\
+Same ordered categories & \textcolor{ink}{\rule{4pt}{8pt}} & 2
+\end{tabular}
+\end{center}
+{\small\lead{Figure 1.} Distribution of the 85 familiar naming losses. Bars represent counts. The first group has the highest loss rate, while the larger second group contributes the most losses.}
+
+\newpage
+\heading{4 \quad What can a rank-based rule recover?}
+For each query, let $j$ be the earliest position of any newly added category in the expanded five-name list. Use the expanded prompt when $j\le k$, and the original prompt otherwise. If no addition appears, keep the original prompt. We replay both archived branches with the same rule for every query. The cutoffs were recorded after the initial paired audit and before this exploratory replay. No true category enters the decision.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Name agreement} & \multicolumn{2}{c}{Familiar transitions} & \multicolumn{2}{c}{Open F1}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Library rule & Familiar & Added & Losses & Repairs & Familiar & Added\\
+\midrule
+Original only & 46.74 & 12.71 & 0 & 0 & 45.39 & 29.86\\
+First position & 43.99 & 33.68 & 35 & 3 & 44.29 & 39.17\\
+First three & 41.49 & 38.14 & 71 & 10 & 43.95 & 40.54\\
+First five & 41.32 & 38.83 & 83 & 20 & 43.85 & 40.76\\
+Always expanded & 41.32 & 38.83 & 85 & 22 & 43.81 & 40.76\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\lead{Table 2.} All transitions are relative to the original library. Identical net scores in the last two naming rows conceal different sets of affected cases.}
+
+Compared with unrestricted expansion, the first-position rule improved familiar name agreement by 2.66 points [1.03, 4.38] and reduced added-category agreement by 5.15 points [$-9.28$, $-1.72$]. It prevented 50 regressions but also forfeited 19 repairs. Its familiar loss fraction of $35/544=6.4\%$ still exceeds the 2\% research target considered below. For open answers, the corresponding changes were $+0.48$ [$-0.17$, $1.14$] and $-1.59$ [$-3.36$, $-0.15$]. A rule based on the first match therefore offers an incomplete remedy.
+
+\heading{5 \quad A test-only comparison with weight updates}
+An earlier experiment fine-tuned a supervised model on the added categories alone. Its pooled 66.6\% naming figure included 327 photographs used for that update, 58 validation photographs and 97 official test photographs. Agreement was 78.0\%, 29.3\% and 50.5\% in the respective subsets. No decoded pixel hash crossed these subsets. A 64-bit perceptual hash screen found no pair within six bits. Neither check rules out repeated scenes.
+
+On the same 97 test photographs at seed zero, new-only fine-tuning scored 50.52\% and expanded CanDx scored 35.05\%. The difference was 15.46 points [4.12, 26.80]. For added open questions, the corresponding scores were 47.88 and 41.37, a difference of 6.52 points [$-0.20$, $13.20$]. The new-only model's familiar open F1 fell from 41.06 to 27.34 after updating ($-13.72$ [$-17.73$, $-9.92$]). The methods differ in training and context. Only the before--after comparison within a method isolates its update. These single-seed results cannot establish which strategy is generally superior.
+
+\lead{Sensitivity to the naming rule}
+With the unique-alias criterion, new-only fine-tuning and CanDx scored 42.27\% and 24.74\%, respectively, on the same test cases. The paired difference was 17.53 points [5.16, 29.90]. Both rules favor fine-tuning on this subset, but the pooled estimate overstates the absolute level of performance a reader could expect on held-out photographs.
+
+\newpage
+\heading{6 \quad Choosing a library over four planned releases}
+A service might accept a small risk of losing familiar cases in return for covering more diseases. We study a 2\% cumulative target as an illustrative design choice. Let $f_0$ denote the original answer and $f_t$ the expanded answer at release $t$. A score $s_t$ selects $f_t$ when it exceeds a common threshold $\tau$. For every originally correct case, define
+\[
+ H_i=\max_{t\in\{1,\ldots,4\}:\, f_t(x_i)\ne y_i} s_t(x_i),
+ \qquad \max\emptyset=-\infty .
+\]
+The selected answer becomes wrong at least once exactly when $H_i>\tau$. A repair in a later release does not erase an earlier loss. This reduction permits a single calibration step for the entire specified sequence.
+
+\lead{Calibration}
+Using $n$ independent, originally correct calibration cases, choose the smallest one-based rank $k$ with $\Pr\{\operatorname{Bin}(n,0.98)\ge k\}\le0.05$ and set $\tau=H_{(k)}$. When no rank qualifies, retain the original library. At least 149 cases are needed because $0.98^{149}<0.05<0.98^{148}$. This is the Neyman--Pearson order-statistic rule \cite{tong}. For a frozen policy and release plan, the chance that calibration yields a population loss fraction above 2\% is at most 5\% under independent, identically distributed sampling. Indeed, that failure requires at least $k$ scores strictly below the population 98th percentile. Ties make the strict switch conservative. Correlated sources, adaptive additions or a change in the case distribution can defeat this interpretation.
+
+\lead{Scores}
+An index holds 20 original examples per class and adds five per incoming class. The baseline compares the best incoming and original cosine similarities, $m=a-b$. A learned global control also uses $b$, the two within-library first--second gaps, the mean of the best two similarities to the winning incoming class, and the number of additions. We reserve ten more photographs per original class and keep the set $R$ recognized correctly by the original index. For the winning incoming class $c$, let $d_c(r)$ be its similarity advantage over the original winner on $r$. The local model adds the displacement fraction $\Pr_R(d_c>0)$ and the negative log of
+\[
+ u_c(x)=\frac{1+\sum_{r\in R}\mathbf{1}\{d_c(r)\ge m(x)\}}{1+|R|}.
+\]
+This feature distinguishes a strong match from a class that often displaces correct answers. We repeat the two statistics for the predicted crop with 20 observations of shrinkage toward the pooled rates, omitting this duplicate information for rice.
+
+Both learners use balanced logistic loss, a squared slope penalty of 0.001 and 40 simulated updates on original training categories. A switch that newly solves a case is positive and one that breaks a correct answer is negative. Each simulation hides one third of the categories, uses disjoint reference and query images, and fits no parameters on the actual incoming classes. We withhold learner results below 30 distinct contributors per outcome.
+
+\lead{A concrete release history}
+Consider an originally correct case that expansion would break only at releases two and four. If the corresponding scores are 0.3 and 0.8, then $H_i=0.8$. A threshold of 0.5 protects the second release but allows one loss at the fourth. A threshold of 0.2 allows two wrong predictions. Both thresholds count this case once in cumulative risk. With a threshold of 0.8 the original answer survives throughout because the switch is strict.
+
+\newpage
+\heading{7 \quad A training-only feasibility study}
+We used the official training partition of PlantWild v1 \cite{plant} and an internal training partition of a 10,407-image rice subset associated with Paddy Doctor \cite{paddy}. We grouped identical pixels, shared source links and perceptual hashes within six bits by connected components. We excluded mixed-label components, retained one representative per component and prioritized test over validation over training. This conservative procedure retained 14,942 of 18,542 PlantWild images and 7,255 rice images across all splits. Shared links can merge distinct photographs. A source and duplicate review remains necessary.
+
+For this pilot we froze the vision tower of a previously fine-tuned InternVL3 student, averaged final patch features and normalized them. Calibration and evaluation proxies came entirely from unused training groups. We changed the assigned categories, supports and release order over ten schedules. Rice adds one category per release. In PlantWild we spread additions across host crops. The endpoint is the mean of the final accuracies of the added classes. The risk denominator consists of familiar cases that the original index recognized correctly.
+
+\begin{center}
+\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Dataset & Rule & Schedules & Added accuracy & Loss fraction & Within 2\%\\
+\midrule
+\rawinput results/schedule_rows.tex
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\lead{Table 3.} Training-only pilot. Accuracy and cumulative loss are percentages averaged over available schedules. The last column counts schedules meeting the empirical target. Schedules reuse images and are not independent replications.}
+
+The local rule gained 1.17 points over the margin on PlantWild and lost 2.26 on rice. Its advantage over the global learner on PlantWild was only 0.23 points. On the first PlantWild schedule both local and margin lost 21 of 1,480 initially correct proxy cases. The one-sided 95\% binomial upper bound was 2.04\%. The paired 10,000-draw bootstrap interval for the accuracy difference, resampling added classes and images within class, was $-0.11$ to $3.13$ points. On rice the interval was $-5.30$ to $4.30$ across just four added classes. The pilot gives no consistent reason to favor the more complex rule.
+
+\lead{Available precision}
+The encoder processed 10,270 PlantWild and 4,353 rice training images. On the first schedule, 1,491 and 617 correctly recognized familiar groups were available for calibration, respectively. The added-class evaluation used 1,832 photos in 28 classes and 863 photos in four classes. Using the standard deviation of paired class differences divided by the square root of the number of classes, the approximate 80\% detectable differences at two-sided 5\% size are 1.96 and 7.66 points. This normal approximation is particularly uncertain for four classes. The rice comparison has limited precision for a three-point benefit.
+
+\newpage
+\heading{8 \quad How strong are simpler alternatives?}
+\lead{A name without a generated answer}
+On the 97 added test photos the first retrieved name received credit on 54 (55.67\%). Expanded CanDx reached 38.83\% averaged over seeds, a paired gap favoring retrieval of 16.84 points [8.59, 25.43]. This comparison uses the same expanded candidate lists. The retrieval answer repeats across seeds. The photo bootstrap keeps those repeats together.
+
+Of the 54 accepted retrieval answers, 45 had the right category identifier. Nine matched a reference name closely enough to pass despite a different identifier. Before expansion, none of the 97 target IDs was available, yet 16 retrieved names passed. Overlapping words and variation in label spelling complicate interpretation. Requiring a unique training alias still favored retrieval, 45.36\% versus 26.80\%, a difference of 18.56 points [9.97, 27.50]. A retrieved label is a strong naming baseline. It cannot by itself answer a question about symptoms.
+
+\lead{Changing the classifier}
+We ran additional exploratory controls after inspecting the student pilot. Every rule uses a separately calibrated incoming-minus-familiar score margin. Centroids use cosine similarity to normalized class means. Voting averages $\exp(20(s-1))$ over similarities $s$ within a class. Ridge refits one-hot targets with unit squared-weight penalty, summed squared loss and no intercept at each release. The five- and thirty-photo variants vary the original index size, keeping five incoming photographs per class.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+&\multicolumn{3}{c}{PlantWild}&\multicolumn{3}{c}{Rice}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Index & Original & Added & Loss & Original & Added & Loss\\
+\midrule
+Nearest, 5 & 34.28 & 7.62 & 1.47 & 46.96 & 10.81 & 0.69\\
+Nearest, 20 & 46.84 & 9.60 & 1.39 & 62.75 & 16.95 & 1.21\\
+Nearest, 30 & 49.77 & 10.03 & 1.45 & 67.49 & 18.86 & 1.30\\
+Centroid, 20 & 48.21 & 12.73 & 1.70 & 51.62 & 10.11 & 0.97\\
+Vote, 20 & 39.59 & 9.27 & 1.50 & 47.71 & 8.87 & 0.96\\
+Ridge, 20 & 51.45 & 0.02 & 1.02 & 50.36 & 0.00 & 0.83\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\lead{Table 4.} Means over ten training-only schedules in percent. Original is initial familiar-case accuracy. Added is final macro accuracy. Loss is conditional on each classifier's own correct cases. A low loss can accompany almost no recognition of incoming categories.}
+
+\heading{9 \quad Interpretation and limits}
+The clearest finding concerns what to measure after a library update. Checking only the first retrieved label would miss most broken assistant answers in this archive. An evaluation should retain both predictions and the full retrieved context, count previously correct cases lost and show the resulting benefit on incoming categories. The observed changes in agreement do not measure the consequences of erroneous advice.
+
+The four-release pilot uses exact category classification, whereas the retrospective experiment scores generated text. The pilot cannot establish that a calibrated choice of library protects open answers. The intended evaluation reserves a separate encoder, reviewed duplicates, held-out calibration and test groups, and comparisons with established incremental classifiers. A claim of practical benefit requires evidence on independent cases, uncertainty by crop and expert review of consequential errors.
+
+\newpage
+\heading{Reproducibility and scope}
+The retrospective analysis uses the five archived fold definitions, saved rankings and paired outputs. It checks unique identifiers, question coverage, category membership and agreement with the archived aggregate scores. The accompanying research repository records input hashes, photo-level transitions, the rank replay, seed-level results and the training-only feature manifests. Images and model weights are excluded. The study uses previously collected data and makes no claim of independent field validation.
+
+The retrospective questions were motivated by inspection of the earlier results. The release rule and its targets are a prospective design for the reserved evaluation. Repeated schedules quantify sensitivity to the particular library and category assignment. They cannot increase the number of independent images. The confidence intervals in Sections 3--5 are descriptive and do not account for selection among exploratory comparisons.
+
+\heading{Research status}
+This working paper reports a reanalysis and a feasibility experiment. The earlier CanDx manuscript and its predictions are from the same project. Any submission must disclose this overlap, reconcile the corrected comparison and distinguish the new evaluation from prior reporting. The authors must review the analysis, dataset permissions and manuscript before submission. AI assistance was used in software development, analysis and drafting.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{4pt}
+\bibitem{rar} Z. Liu et al. RAR: Retrieving and ranking augmented MLLMs for visual recognition. \href{https://arxiv.org/abs/2403.13805}{arXiv:2403.13805}, 2024, revised 2026.
+\bibitem{yan} S. Yan et al. Positive-congruent training: Towards regression-free model updates. \href{https://openaccess.thecvf.com/content/CVPR2021/html/Yan_Positive-Congruent_Training_Towards_Regression-Free_Model_Updates_CVPR_2021_paper.html}{CVPR}, 2021.
+\bibitem{agri} L. Wang et al. Agri-LLaVA: Knowledge-infused large multimodal assistant on agricultural pests and diseases. \href{https://arxiv.org/abs/2412.02158}{arXiv:2412.02158}, 2024.
+\bibitem{intern} J. Zhu et al. InternVL3: Exploring advanced training and test-time recipes for open-source multimodal models. \href{https://arxiv.org/abs/2504.10479}{arXiv:2504.10479}, 2025.
+\bibitem{dino} M. Oquab et al. DINOv2: Learning robust visual features without supervision. \emph{Transactions on Machine Learning Research}, 2024.
+\bibitem{clip} A. Radford et al. Learning transferable visual models from natural language supervision. \emph{ICML}, 2021.
+\bibitem{tong} X. Tong, Y. Feng and J. J. Li. Neyman--Pearson classification algorithms and NP receiver operating characteristics. \href{https://pubmed.ncbi.nlm.nih.gov/29423442/}{Science Advances}, 2018.
+\bibitem{plant} T. Wei, Z. Chen, Z. Huang and X. Yu. Benchmarking in-the-wild multimodal plant disease recognition and a versatile baseline. \href{https://tqwei05.github.io/PlantWild/}{ACM Multimedia}, 2024.
+\bibitem{paddy} Petchiammal A, Briskline Kiruba S, D. Murugan and Pandarasamy A. Paddy Doctor: A visual image dataset for automated paddy disease classification and benchmarking. \href{https://doi.org/10.1145/3570991.3570994}{CODS-COMAD}, 2023.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -181,6 +181,128 @@
       "repaired": 2
     }
   },
+  "retrieval": {
+    "seen_memory_minus_candx": {
+      "n": 1164,
+      "photos": 97,
+      "before": 41.323,
+      "after": 55.6701,
+      "delta": 14.3471,
+      "losses": 52,
+      "repairs": 219,
+      "prior_correct": 481,
+      "both_correct": 429,
+      "both_wrong": 464,
+      "image_ci": [
+        7.99,
+        20.876
+      ],
+      "category_ci": [
+        7.56,
+        21.277
+      ]
+    },
+    "seen_memory_name": {
+      "n": 388,
+      "photos": 97,
+      "before": 58.7629,
+      "after": 55.6701,
+      "delta": -3.0928,
+      "losses": 14,
+      "repairs": 2,
+      "prior_correct": 228,
+      "both_correct": 214,
+      "both_wrong": 158,
+      "image_ci": [
+        -5.155,
+        -1.289
+      ],
+      "category_ci": [
+        -5.147,
+        -1.099
+      ]
+    },
+    "seen_memory_category": {
+      "n": 388,
+      "photos": 97,
+      "before": 50.7732,
+      "after": 46.3918,
+      "delta": -4.3814,
+      "losses": 17,
+      "repairs": 0,
+      "prior_correct": 197,
+      "both_correct": 180,
+      "both_wrong": 191,
+      "image_ci": [
+        -6.443,
+        -2.577
+      ],
+      "category_ci": [
+        -6.378,
+        -2.525
+      ]
+    },
+    "novel_memory_minus_candx": {
+      "n": 291,
+      "photos": 97,
+      "before": 38.8316,
+      "after": 55.6701,
+      "delta": 16.8385,
+      "losses": 14,
+      "repairs": 63,
+      "prior_correct": 113,
+      "both_correct": 99,
+      "both_wrong": 115,
+      "image_ci": [
+        8.591,
+        25.43
+      ],
+      "category_ci": [
+        8.251,
+        25.725
+      ]
+    },
+    "novel_memory_name": {
+      "n": 97,
+      "photos": 97,
+      "before": 16.4948,
+      "after": 55.6701,
+      "delta": 39.1753,
+      "losses": 0,
+      "repairs": 38,
+      "prior_correct": 16,
+      "both_correct": 16,
+      "both_wrong": 43,
+      "image_ci": [
+        29.897,
+        48.454
+      ],
+      "category_ci": [
+        29.0,
+        49.474
+      ]
+    },
+    "novel_memory_category": {
+      "n": 97,
+      "photos": 97,
+      "before": 0.0,
+      "after": 46.3918,
+      "delta": 46.3918,
+      "losses": 0,
+      "repairs": 45,
+      "prior_correct": 0,
+      "both_correct": 0,
+      "both_wrong": 52,
+      "image_ci": [
+        36.082,
+        55.67
+      ],
+      "category_ci": [
+        36.264,
+        56.383
+      ]
+    }
+  },
   "first_minus_all": {
     "seen_naming": {
       "n": 1164,

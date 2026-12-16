@@ -5,6 +5,7 @@ from pathlib import Path
 
 from agrivlm.data import load_vqa_bench
 from agrivlm.eval.agri_vqa import score_official
+from agrivlm.monitor.differential import is_correct
 from audit import CACHE, DATA, HASHES, OUT, ROOT, index, load, summarize
 from replay import collect
 
@@ -15,6 +16,8 @@ def analyze():
     gold = index(q, "question_id")
     groups = defaultdict(list)
     strata = {}
+    top = defaultdict(list)
+    names = json.loads((CACHE / "names.json").read_text())["gold"]
     for fold in range(5):
         items = load(CACHE / f"items_fold{fold}.jsonl", "item_id")
         folder = ROOT / f"outputs/f14e/fold{fold}"
@@ -34,12 +37,24 @@ def analyze():
                  for view in ("seen","full")]
         for i in items:
             a,b = [[r["category"] for r in p[i]["pool"] if r["source"] == "memory"] for p in pools]
+            if items[i]["split"] == "test":
+                first = [next(r for r in p[i]["pool"] if r["source"] == "memory") for p in pools]
+                cat = items[i]["category"]
+                top[fold,i] = ([int(is_correct(c["name"], names[cat])) for c in first],
+                               [int(c["category"] == cat) for c in first])
             strata[fold,i] = "same_list" if a == b else "same_first" if a[0] == b[0] else "changed_first"
     paired = defaultdict(list)
     counts = defaultdict(Counter)
+    retrieval = defaultdict(list)
     for r in collect():
         if r["model"] != "candx":
             continue
+        if r["metric"] == "naming":
+            agreement, exact = top[r["fold"], r["image"]]
+            retrieval[r["role"]+"_memory_minus_candx"].append(dict(r, before=r["after"], after=agreement[1]))
+            if r["seed"] == 0:
+                for label, scores in (("name", agreement), ("category", exact)):
+                    retrieval[r["role"]+"_memory_"+label].append(dict(r, before=scores[0], after=scores[1]))
         if r["role"] == "seen" and r["metric"] == "naming":
             key = strata[r["fold"],r["image"]]
             counts[key]["appearances"] += 1
@@ -51,6 +66,7 @@ def analyze():
     if sum(c["broken"] for c in counts.values()) != 85:
         raise ValueError("Broken-case count changed")
     output = dict(sequential={k:summarize(v) for k,v in groups.items()}, strata=counts,
+                  retrieval={k:summarize(v) for k,v in retrieval.items()},
                   first_minus_all={k:summarize(v) for k,v in paired.items()}, inputs=HASHES)
     tmp = Path("results/diagnostics.tmp")
     tmp.write_text(json.dumps(output, indent=2)+"\n")

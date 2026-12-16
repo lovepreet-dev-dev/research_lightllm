@@ -4,6 +4,7 @@ import numpy as np
 import pytest
 
 from audit import index
+from controls import predict
 from prepare import group
 from replay import first_added
 from router import compare, fit, lower_tail, threshold, upper_bound
@@ -123,3 +124,10 @@ def test_precision_by_class():
     assert "status" in precision(labels, np.zeros(4))
     p = precision(labels, np.array([1,0,-1,0]))
     assert np.isclose(p["se_points"], 50) and p["disagreement_pct"] == 50
+
+
+@pytest.mark.parametrize("method", ["nearest", "vote", "centroid", "ridge"])
+def test_unequal_support_sizes(method):
+    x = np.eye(3)[[0,0,1,2,2,2,0,1,2]]
+    classes, matrix = predict(x, [6,7,8], {4:[2], 7:[0,1], 9:[3,4,5]}, method)
+    assert classes[matrix.argmax(1)].tolist() == [7,4,9]

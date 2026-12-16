@@ -14,6 +14,8 @@ mkdir -p private results
 case "$TASK" in
     weights) test "${RESTORE_CONFIRMED:-}" = yes
              python weights.py ;;
+    specificity) python specificity.py ;;
+    controls) python controls.py ;;
     summary) python summarize.py ;;
     diagnostics) python diagnostics.py ;;
     student) for dataset in plantwild paddy; do

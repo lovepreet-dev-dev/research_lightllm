@@ -1,6 +1,6 @@
 # Execution and manuscript plan
 
-**Status on 16 December 2026.** Only the evidence review, study design and project checks are complete. The following stages belong to implementation. Start at Stage 0. The new scripts, release manifests, runs and article will all live under `journal_memory_updates/`.
+**Status on 16 December 2026.** This document preserves the original sequence. The archive audit, rank replay, CPU and GPU pilots, controls and research draft are complete. See [RUNS.md](RUNS.md) for results, changes and the exact restart point before confirmatory evaluation.
 
 ## Verified starting point
 

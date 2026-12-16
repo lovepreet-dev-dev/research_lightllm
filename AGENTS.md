@@ -3,9 +3,10 @@
 Context for any coding agent or later session. Keep this current; update it at the end of every session.
 
 ## Current journal direction · 2026-12-16
-- Start with [journal_memory_updates/README.md](journal_memory_updates/README.md). Plan only so far. Preserve Paper 4 and all older materials. Use this new folder for the journal work, including the manuscript and run records.
-- Next is the paired CPU audit in [EXECUTION.md](journal_memory_updates/EXECUTION.md). Same CanDx weights on familiar cases, original vs expanded library, give 46.7 → 41.3 naming and 45.4 → 43.8 open F1. These are descriptive. Check the new-only training overlap, then test the proposed decision rule on disjoint photos. Treat 40.8 vs 41.8 as an observed difference. The earlier parity wording is unproven.
-- In an HPC cpuq allocation run `cd ~/agrivlm && PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m pytest -q -p no:cacheprovider tests`. Existing suite passed 89/89 (51148). The new study has no implementation or experimental runs yet.
+- Start with [the new manuscript](journal_memory_updates/manuscript.pdf) and [handoff](journal_memory_updates/RUNS.md). Preserve all older work. Keep journal code, results and future drafts in `journal_memory_updates/` on both machines.
+- The paired CanDx archive audit found 85 familiar naming losses and 22 repairs across 1,164 repeated predictions on 97 photos. On added test photos the top retrieved name scored 55.7% versus CanDx 38.8% across seeds. Correct Paper 4's new-only comparison before any submission. Its 66.6% pooled result includes 327 training photos. Official test only, seed 0, gives 50.5% vs 35.1% for CanDx. The earlier parity claim remains unproven.
+- HPC jobs 51188, 51190 and 51192 used the surviving f09 student encoder for training-only pilots. Local minus simple margin over ten schedules averaged +1.17 points on PlantWild and −2.26 on rice. Hold submission. No external test scoring yet. Model restoration permission is pending. Follow RUNS.md for source checks, duplicate review, controls and the version freeze. No models were downloaded.
+- HPC tests from `~/journal_memory_updates` via `/opt/pbs/bin/qsub -N jm_tests -v TASK=tests run.pbs` passed 104/104 (51196). Mac build from repo root with `cd journal_memory_updates && tectonic -X compile manuscript.tex`. Checked seven pages. Never add private data, logs or weights to Git.
 
 ## What this is
 M.Tech thesis research (NIT Jalandhar) by Lovepreet: *a lightweight LLM framework with cross-modal adaptive
