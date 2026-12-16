@@ -1,0 +1,13 @@
+{
+  "dataset": "plantwild",
+  "encoder": "student",
+  "train_only": true,
+  "images": 10270,
+  "model_sha256": "d33a99d9d16f99863627be9463f92a5008f3a6b32f2619dcf975ed8bbea8e5e0",
+  "records_sha256": "0f0a5625a7396a72666688be2ff92fe78f7779b79b926d6b82148d27724538bb",
+  "features_sha256": "ef3f186ebd3ab7de1a6b13ee58fa1f4dd833ab6743433f709e728c56831b4c10",
+  "seconds": 174.714,
+  "gpu": "NVIDIA H100 NVL MIG 3g.47gb",
+  "peak_bytes": 1876418560,
+  "torch": "2.6.0+cu124"
+}

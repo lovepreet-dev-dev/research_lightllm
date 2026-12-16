@@ -4,6 +4,7 @@ from collections import defaultdict
 import hashlib
 import json
 from pathlib import Path
+from statistics import NormalDist
 
 import numpy as np
 
@@ -93,6 +94,34 @@ def benefit_ci(y, difference):
     return np.round(100*np.percentile(boot, [2.5, 97.5]), 3).tolist()
 
 
+def precision(labels, delta):
+    # Sensitivity for a two-sided, paired class-level comparison. No pooling across schedules.
+    class_delta = np.array([delta[labels == c].mean() for c in np.unique(labels)])
+    se = float(class_delta.std(ddof=1) / np.sqrt(len(class_delta)))
+    result = dict(classes=len(class_delta), disagreement_pct=float(100*np.mean(delta != 0)))
+    if se == 0:
+        return dict(result, status="No estimated between-class variance")
+    normal = NormalDist()
+    z = normal.inv_cdf(.975)
+    return dict(result, se_points=100*se, mde80_points=100*(z+normal.inv_cdf(.8))*se,
+                power_3pt=1-normal.cdf(z-.03/se)+normal.cdf(-z-.03/se))
+
+
+def verify_freeze(path, dataset, encoder, seed, shots, records_hash, features_hash):
+    if encoder not in ("dino", "clip") or not path.is_file():
+        raise ValueError("External scoring requires reviewed v1.0 and a planned encoder")
+    spec = json.loads(path.read_text())
+    key = dataset + "_" + encoder
+    if (spec.get("version") != "1.0" or spec.get("duplicate_review") != "complete" or
+            not spec.get("code_commit") or seed not in spec["seeds"] or shots not in spec["shots"] or
+            spec["records"][dataset] != records_hash or spec["features"][key] != features_hash):
+        raise ValueError("Unreviewed or mismatched release manifest")
+    for name in ("study.py", "router.py", "prepare.py", "embed.py", "PROTOCOL.md"):
+        if hashlib.sha256(Path(name).read_bytes()).hexdigest() != spec["files"][name]:
+            raise ValueError("Frozen file mismatch " + name)
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
 def evaluate(base, expanded, scores, truth, cal_count, new_mask, alpha):
     correct = base == truth
     calibration = (np.arange(len(truth)) < cal_count) & correct
@@ -122,7 +151,10 @@ def evaluate(base, expanded, scores, truth, cal_count, new_mask, alpha):
             new_macro=round(float(np.mean(list(by_class.values()))), 4), new_class_accuracy=by_class)
     summary = dict(calibration_correct=int(calibration.sum()), new_count=len(labels), methods=output)
     if "local" in new_hits:
-        summary["local_minus_margin_ci"] = benefit_ci(labels, new_hits["local"] - new_hits["margin"])
+        delta = new_hits["local"] - new_hits["margin"]
+        summary["local_minus_margin_ci"] = benefit_ci(labels, delta)
+        summary["sensitivity"] = precision(labels, delta)
+        summary["local_minus_global_ci"] = benefit_ci(labels, new_hits["local"] - new_hits["global"])
     return summary, decisions
 
 
@@ -133,7 +165,14 @@ def run(dataset, encoder, seed, shots, pilot):
     features = np.load(directory / (encoder + ".npy"), allow_pickle=False)
     if len(features) != len(rows) or not np.isfinite(features).all():
         raise ValueError("Invalid feature matrix")
+    records_hash = hashlib.sha256(raw).hexdigest()
+    features_hash = hashlib.sha256(features.tobytes()).hexdigest()
+    frozen = None if pilot else verify_freeze(Path("freeze_v1.json"), dataset, encoder, seed, shots,
+                                               records_hash, features_hash)
     names, hosts, labels, pool, new, support, cal, test, rng = design(rows, dataset, seed, shots, pilot)
+    used = np.concatenate([cal, test, *pool.values(), *support.values()])
+    if not np.allclose(np.linalg.norm(features[used], axis=1), 1, atol=1e-4):
+        raise ValueError("Missing or unnormalized embeddings")
     learners, counts = simulate(features, hosts, pool, labels, rng)
     base = {c:ids[:20] for c, ids in pool.items()}
     reference = np.concatenate([ids[20:] for ids in pool.values()])
@@ -151,8 +190,9 @@ def run(dataset, encoder, seed, shots, pilot):
     expanded = np.column_stack(expanded)
     manifest = dict(dataset=dataset, seed=seed, shots=shots, encoder=encoder, pilot=pilot, classes=names.tolist(),
                     training_counts=counts, release_order=new, calibration=len(cal), evaluation=len(test),
-                    records_sha256=hashlib.sha256(raw).hexdigest(),
-                    features_sha256=hashlib.sha256(features.tobytes()).hexdigest())
+                    records_sha256=records_hash, features_sha256=features_hash, freeze_sha256=frozen,
+                    study_sha256=hashlib.sha256(Path("study.py").read_bytes()).hexdigest(),
+                    router_sha256=hashlib.sha256(Path("router.py").read_bytes()).hexdigest())
     record = {"ids":queries, "base":original, "expanded":expanded, "truth":labels[queries], **scores}
     for alpha in (.01, .02, .05):
         result, decisions = evaluate(original, expanded, scores, labels[queries], len(cal),
@@ -173,12 +213,10 @@ def run(dataset, encoder, seed, shots, pilot):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--encoder", default="colour", choices=["colour", "dino", "clip"])
+    parser.add_argument("--encoder", default="colour", choices=["colour", "student", "dino", "clip"])
     parser.add_argument("--dataset", choices=["plantwild", "paddy"], required=True)
     parser.add_argument("--seed", type=int, default=20261216)
     parser.add_argument("--shots", type=int, choices=[1, 5, 10], default=5)
     parser.add_argument("--external", action="store_true")
     args = parser.parse_args()
-    if args.external:
-        raise SystemExit("External test scoring requires the reviewed version 1.0 manifest")
     run(args.dataset, args.encoder, args.seed, args.shots, not args.external)

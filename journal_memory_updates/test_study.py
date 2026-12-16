@@ -7,7 +7,7 @@ from audit import index
 from prepare import group
 from replay import first_added
 from router import compare, fit, lower_tail, threshold, upper_bound
-from study import evaluate
+from study import design, evaluate, precision, verify_freeze
 
 
 def test_boundary_and_ties():
@@ -88,3 +88,38 @@ def test_simulated_calibration():
     exact = lower_tail(n, .02, n-1-order)
     assert abs(observed-exact) < .012
     assert np.mean(samples < .99) > observed
+
+
+def test_freeze_missing_or_ineligible(tmp_path):
+    path = tmp_path / "freeze_v1.json"
+    with pytest.raises(ValueError):
+        verify_freeze(path, "paddy", "dino", 20261216, 5, "a", "b")
+    path.write_text('{"version":"0.1"}')
+    for name in ("dino", "student"):
+        with pytest.raises(ValueError):
+            verify_freeze(path, "paddy", name, 20261216, 5, "a", "b")
+
+
+def test_training_only_and_nested_shots():
+    rows = []
+    for label in ("normal", "a", "b", "c", "d", "e"):
+        for split, n in (("train", 50), ("val", 3), ("test", 5)):
+            for _ in range(n):
+                rows.append(dict(label=label, host="rice", split=split, keep=True, group=len(rows)))
+    a, b = [design(rows, "paddy", 20261216, k, True) for k in (1, 10)]
+    assert a[4] == b[4]
+    for c in a[4]:
+        assert a[5][c][0] == b[5][c][0]
+    assert all(rows[i]["split"] == "train" for i in np.concatenate([a[6], a[7]]))
+    assert not np.intersect1d(a[6], a[7]).size
+    for r in rows:
+        r["group"] = 0
+    with pytest.raises(ValueError, match="overlap"):
+        design(rows, "paddy", 20261216, 5, False)
+
+
+def test_precision_by_class():
+    labels = np.array([0,0,1,1])
+    assert "status" in precision(labels, np.zeros(4))
+    p = precision(labels, np.array([1,0,-1,0]))
+    assert np.isclose(p["se_points"], 50) and p["disagreement_pct"] == 50

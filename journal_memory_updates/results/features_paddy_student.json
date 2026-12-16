@@ -1,0 +1,13 @@
+{
+  "dataset": "paddy",
+  "encoder": "student",
+  "train_only": true,
+  "images": 4353,
+  "model_sha256": "d33a99d9d16f99863627be9463f92a5008f3a6b32f2619dcf975ed8bbea8e5e0",
+  "records_sha256": "a3169e5afb590b2e06b658d652bcdd5825bee83f8559b52b492eeb06e52681e0",
+  "features_sha256": "584e5a2300adf89aff5b70e12b9a8b8b97f6af68a53458181fdd6475b9d024e8",
+  "seconds": 43.621,
+  "gpu": "NVIDIA H100 NVL MIG 3g.47gb",
+  "peak_bytes": 1876418560,
+  "torch": "2.6.0+cu124"
+}

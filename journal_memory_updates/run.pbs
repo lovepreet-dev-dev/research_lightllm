@@ -12,6 +12,15 @@ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false
 export CUDA_VISIBLE_DEVICES=""
 mkdir -p private results
 case "$TASK" in
+    weights) test "${RESTORE_CONFIRMED:-}" = yes
+             python weights.py ;;
+    summary) python summarize.py ;;
+    diagnostics) python diagnostics.py ;;
+    student) for dataset in plantwild paddy; do
+                 for seed in {20261216..20261225}; do
+                     python study.py --dataset "$dataset" --encoder student --seed "$seed"
+                 done
+             done ;;
     pilot) python study.py --dataset plantwild
            python study.py --dataset paddy ;;
     prepare) python prepare.py ;;

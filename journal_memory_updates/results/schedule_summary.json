@@ -1,0 +1,200 @@
+{
+  "plantwild": {
+    "expanded": {
+      "n": 10,
+      "mean_accuracy": 15.43127,
+      "mean_risk": 3.70416,
+      "meets_target": 0
+    },
+    "margin": {
+      "n": 10,
+      "mean_accuracy": 9.59837,
+      "mean_risk": 1.38782,
+      "meets_target": 10
+    },
+    "global": {
+      "n": 10,
+      "mean_accuracy": 10.54046,
+      "mean_risk": 1.18375,
+      "meets_target": 10
+    },
+    "local": {
+      "n": 10,
+      "mean_accuracy": 10.76653,
+      "mean_risk": 1.11967,
+      "meets_target": 10
+    },
+    "paired": [
+      {
+        "seed": 20261216,
+        "local_minus_margin": 1.4425,
+        "both_within": true,
+        "margin": 10.7261,
+        "local": 12.1686
+      },
+      {
+        "seed": 20261217,
+        "local_minus_margin": 0.302,
+        "both_within": true,
+        "margin": 11.3303,
+        "local": 11.6323
+      },
+      {
+        "seed": 20261218,
+        "local_minus_margin": 2.0021,
+        "both_within": true,
+        "margin": 11.526,
+        "local": 13.5281
+      },
+      {
+        "seed": 20261219,
+        "local_minus_margin": 1.5255,
+        "both_within": true,
+        "margin": 9.1571,
+        "local": 10.6826
+      },
+      {
+        "seed": 20261220,
+        "local_minus_margin": -0.0285,
+        "both_within": true,
+        "margin": 9.5757,
+        "local": 9.5472
+      },
+      {
+        "seed": 20261221,
+        "local_minus_margin": 0.8718,
+        "both_within": true,
+        "margin": 11.1439,
+        "local": 12.0157
+      },
+      {
+        "seed": 20261222,
+        "local_minus_margin": 1.5124,
+        "both_within": true,
+        "margin": 7.3492,
+        "local": 8.8616
+      },
+      {
+        "seed": 20261223,
+        "local_minus_margin": 1.0299,
+        "both_within": true,
+        "margin": 10.4995,
+        "local": 11.5294
+      },
+      {
+        "seed": 20261224,
+        "local_minus_margin": 0.3858,
+        "both_within": true,
+        "margin": 7.8679,
+        "local": 8.2537
+      },
+      {
+        "seed": 20261225,
+        "local_minus_margin": 2.6381,
+        "both_within": true,
+        "margin": 6.808,
+        "local": 9.4461
+      }
+    ],
+    "paired_delta": 1.16816
+  },
+  "paddy": {
+    "expanded": {
+      "n": 10,
+      "mean_accuracy": 29.04693,
+      "mean_risk": 6.215,
+      "meets_target": 1
+    },
+    "margin": {
+      "n": 10,
+      "mean_accuracy": 16.94952,
+      "mean_risk": 1.21395,
+      "meets_target": 9
+    },
+    "global": {
+      "n": 10,
+      "mean_accuracy": 14.91315,
+      "mean_risk": 1.11392,
+      "meets_target": 9
+    },
+    "local": {
+      "n": 10,
+      "mean_accuracy": 14.69398,
+      "mean_risk": 1.06326,
+      "meets_target": 9
+    },
+    "paired": [
+      {
+        "seed": 20261216,
+        "local_minus_margin": -0.8,
+        "both_within": true,
+        "margin": 24.192,
+        "local": 23.392
+      },
+      {
+        "seed": 20261217,
+        "local_minus_margin": -5.1926,
+        "both_within": true,
+        "margin": 10.0778,
+        "local": 4.8852
+      },
+      {
+        "seed": 20261218,
+        "local_minus_margin": -1.5172,
+        "both_within": true,
+        "margin": 13.3909,
+        "local": 11.8737
+      },
+      {
+        "seed": 20261219,
+        "local_minus_margin": 1.6144,
+        "both_within": true,
+        "margin": 18.7974,
+        "local": 20.4118
+      },
+      {
+        "seed": 20261220,
+        "local_minus_margin": -1.3299,
+        "both_within": true,
+        "margin": 12.0428,
+        "local": 10.7129
+      },
+      {
+        "seed": 20261221,
+        "local_minus_margin": -0.8468,
+        "both_within": true,
+        "margin": 12.3577,
+        "local": 11.5109
+      },
+      {
+        "seed": 20261222,
+        "local_minus_margin": -1.4445,
+        "both_within": true,
+        "margin": 11.8677,
+        "local": 10.4232
+      },
+      {
+        "seed": 20261223,
+        "local_minus_margin": -11.7811,
+        "both_within": true,
+        "margin": 38.629,
+        "local": 26.8479
+      },
+      {
+        "seed": 20261224,
+        "local_minus_margin": -2.06,
+        "both_within": false,
+        "margin": 19.0655,
+        "local": 17.0055
+      },
+      {
+        "seed": 20261225,
+        "local_minus_margin": 0.8023,
+        "both_within": true,
+        "margin": 9.0744,
+        "local": 9.8767
+      }
+    ],
+    "paired_delta": -2.25554
+  }
+}

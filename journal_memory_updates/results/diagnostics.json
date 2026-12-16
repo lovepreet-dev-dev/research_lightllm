@@ -1,0 +1,413 @@
+{
+  "sequential": {
+    "seen_open_seq_minus_base": {
+      "n": 892,
+      "photos": 95,
+      "before": 41.0554,
+      "after": 27.3367,
+      "delta": -13.7187,
+      "losses": 147,
+      "repairs": 29,
+      "prior_correct": 311,
+      "both_correct": 149,
+      "both_wrong": 472,
+      "image_ci": [
+        -17.732,
+        -9.915
+      ],
+      "category_ci": [
+        -17.637,
+        -9.964
+      ]
+    },
+    "seen_open_seq_minus_candx": {
+      "n": 892,
+      "photos": 95,
+      "before": 43.2703,
+      "after": 27.3367,
+      "delta": -15.9336,
+      "losses": 164,
+      "repairs": 30,
+      "prior_correct": 321,
+      "both_correct": 146,
+      "both_wrong": 448,
+      "image_ci": [
+        -20.079,
+        -12.034
+      ],
+      "category_ci": [
+        -20.314,
+        -11.843
+      ]
+    },
+    "seen_closed_seq_minus_base": {
+      "n": 824,
+      "photos": 95,
+      "before": 86.6505,
+      "after": 85.3155,
+      "delta": -1.335,
+      "losses": 41,
+      "repairs": 30,
+      "prior_correct": 714,
+      "both_correct": 673,
+      "both_wrong": 80,
+      "image_ci": [
+        -3.521,
+        0.718
+      ],
+      "category_ci": [
+        -3.342,
+        0.622
+      ]
+    },
+    "seen_closed_seq_minus_candx": {
+      "n": 824,
+      "photos": 95,
+      "before": 87.1359,
+      "after": 85.3155,
+      "delta": -1.8204,
+      "losses": 57,
+      "repairs": 42,
+      "prior_correct": 718,
+      "both_correct": 661,
+      "both_wrong": 64,
+      "image_ci": [
+        -4.302,
+        0.503
+      ],
+      "category_ci": [
+        -4.079,
+        0.362
+      ]
+    },
+    "novel_closed_seq_minus_base": {
+      "n": 206,
+      "photos": 95,
+      "before": 86.4078,
+      "after": 85.9223,
+      "delta": -0.4854,
+      "losses": 7,
+      "repairs": 6,
+      "prior_correct": 178,
+      "both_correct": 171,
+      "both_wrong": 22,
+      "image_ci": [
+        -4.147,
+        3.333
+      ],
+      "category_ci": [
+        -3.791,
+        3.0
+      ]
+    },
+    "novel_closed_seq_minus_candx": {
+      "n": 206,
+      "photos": 95,
+      "before": 88.835,
+      "after": 85.9223,
+      "delta": -2.9126,
+      "losses": 9,
+      "repairs": 3,
+      "prior_correct": 183,
+      "both_correct": 174,
+      "both_wrong": 20,
+      "image_ci": [
+        -6.573,
+        0.49
+      ],
+      "category_ci": [
+        -6.422,
+        0.49
+      ]
+    },
+    "novel_open_seq_minus_base": {
+      "n": 223,
+      "photos": 95,
+      "before": 26.7389,
+      "after": 47.8817,
+      "delta": 21.1428,
+      "losses": 8,
+      "repairs": 56,
+      "prior_correct": 43,
+      "both_correct": 34,
+      "both_wrong": 103,
+      "image_ci": [
+        14.551,
+        27.704
+      ],
+      "category_ci": [
+        14.047,
+        28.248
+      ]
+    },
+    "novel_open_seq_minus_candx": {
+      "n": 223,
+      "photos": 95,
+      "before": 41.3666,
+      "after": 47.8817,
+      "delta": 6.5151,
+      "losses": 18,
+      "repairs": 34,
+      "prior_correct": 74,
+      "both_correct": 54,
+      "both_wrong": 94,
+      "image_ci": [
+        -0.196,
+        13.2
+      ],
+      "category_ci": [
+        -0.721,
+        13.736
+      ]
+    }
+  },
+  "strata": {
+    "same_first": {
+      "appearances": 552,
+      "prior_correct": 278,
+      "broken": 48,
+      "repaired": 17
+    },
+    "changed_first": {
+      "appearances": 141,
+      "prior_correct": 56,
+      "broken": 35,
+      "repaired": 3
+    },
+    "same_list": {
+      "appearances": 471,
+      "prior_correct": 210,
+      "broken": 2,
+      "repaired": 2
+    }
+  },
+  "first_minus_all": {
+    "seen_naming": {
+      "n": 1164,
+      "photos": 97,
+      "before": 41.323,
+      "after": 43.9863,
+      "delta": 2.6632,
+      "losses": 19,
+      "repairs": 50,
+      "prior_correct": 481,
+      "both_correct": 462,
+      "both_wrong": 633,
+      "image_ci": [
+        1.031,
+        4.381
+      ],
+      "category_ci": [
+        0.935,
+        4.507
+      ]
+    },
+    "novel_naming": {
+      "n": 291,
+      "photos": 97,
+      "before": 38.8316,
+      "after": 33.677,
+      "delta": -5.1546,
+      "losses": 16,
+      "repairs": 1,
+      "prior_correct": 113,
+      "both_correct": 97,
+      "both_wrong": 177,
+      "image_ci": [
+        -9.278,
+        -1.718
+      ],
+      "category_ci": [
+        -9.15,
+        -1.701
+      ]
+    },
+    "seen_open": {
+      "n": 2676,
+      "photos": 95,
+      "before": 43.8089,
+      "after": 44.2938,
+      "delta": 0.4849,
+      "losses": 19,
+      "repairs": 26,
+      "prior_correct": 967,
+      "both_correct": 945,
+      "both_wrong": 1448,
+      "image_ci": [
+        -0.174,
+        1.137
+      ],
+      "category_ci": [
+        -0.196,
+        1.13
+      ]
+    },
+    "novel_open": {
+      "n": 669,
+      "photos": 95,
+      "before": 40.7602,
+      "after": 39.1681,
+      "delta": -1.592,
+      "losses": 13,
+      "repairs": 2,
+      "prior_correct": 214,
+      "both_correct": 201,
+      "both_wrong": 391,
+      "image_ci": [
+        -3.356,
+        -0.147
+      ],
+      "category_ci": [
+        -3.273,
+        -0.127
+      ]
+    }
+  },
+  "inputs": {
+    "agrivlm/cache/f14/items_fold0.jsonl": "d0f86e168d77f81229d03bbc0db78d9a5f7047d69fecb9360985a69181dc8c91",
+    "agrivlm/outputs/f14e/fold0/base_s0_vqa_none.jsonl": "fb1032b6094e16687e85bb5387af022e289d237a3c8b8a0728ff7b107076db2b",
+    "agrivlm/outputs/f14e/fold0/seq_s0_vqa_none.jsonl": "8620d1e42ad7ec07c24c68fd764f5cdf3435464902297a8a4d5a9fc117677e7a",
+    "agrivlm/outputs/f14/fold0/candx_s0_vqa_full_candx.jsonl": "0e5fa097cad3704dd2699a52661d2d91b61b58c947234aa67dddc33f98ec818f",
+    "agrivlm/outputs/f14/fold0/candx_s0_cand_seen.jsonl": "5cff15b2f485b77b77714bc87d27883a0220dce748d6b9930ec1acaddb2b15fc",
+    "agrivlm/outputs/f14/fold0/candx_s0_cand_full.jsonl": "accdd1673a05a38e452fb629471d1048a1d650a4c9f861cab1edf4395a136b90",
+    "agrivlm/cache/f14/items_fold1.jsonl": "e5f0f3174be6aee902b5cc5a0ba03f82b624070ef1231337bfb3a47040094794",
+    "agrivlm/outputs/f14e/fold1/base_s0_vqa_none.jsonl": "3a5ae9a023c8b0c8e4074cd1ed5681dc5a892afe1296112bd2e0eac7f9bf9ab1",
+    "agrivlm/outputs/f14e/fold1/seq_s0_vqa_none.jsonl": "30e5b245a3ac2f7d022d1caaed17103a6994182739aa0442817b67d0d63257a8",
+    "agrivlm/outputs/f14/fold1/candx_s0_vqa_full_candx.jsonl": "82e21edc1853b6b61ec6f3b5055ed0f487a7308b941e9cd1c5ccaf794312714e",
+    "agrivlm/outputs/f14/fold1/candx_s0_cand_seen.jsonl": "e888f367e5390dc1e7454da231f0b6ad9bb8c3ed5023f5d6bdabbf75de62a69d",
+    "agrivlm/outputs/f14/fold1/candx_s0_cand_full.jsonl": "df30f7d014de7611e4d88ba961236c0d1fa625c8737fea2dab61eba1ca2f9002",
+    "agrivlm/cache/f14/items_fold2.jsonl": "e1acf742cd3bf79557d3f60b5fc46d041f566d6ddc47dc7004ab0655715d1076",
+    "agrivlm/outputs/f14e/fold2/base_s0_vqa_none.jsonl": "cc5cb63828d4ac774e20b23b63cc7f1bbb0a493be534d0fd72713c16025f8d30",
+    "agrivlm/outputs/f14e/fold2/seq_s0_vqa_none.jsonl": "73597d5bf0c7ef805a390a752dc4de4803c690a2963e10aec46d6fe5a8379be6",
+    "agrivlm/outputs/f14/fold2/candx_s0_vqa_full_candx.jsonl": "6ed5dbb96c0ae195560436ac3ce3ffd0589c81074641df490510db303e4aecdb",
+    "agrivlm/outputs/f14/fold2/candx_s0_cand_seen.jsonl": "a2a0bd06fd059ef9ab8c62a63d09c7adbf8ef4050abc373c27e5b14a97484f50",
+    "agrivlm/outputs/f14/fold2/candx_s0_cand_full.jsonl": "052b56dbb95c868a50ec4cade89db9b9b057317d270ac75de4d51ba149dc13fb",
+    "agrivlm/cache/f14/items_fold3.jsonl": "9343a7c54add04f9b7faed12253475266fd9535f70ce90fa9b206440f2eab762",
+    "agrivlm/outputs/f14e/fold3/base_s0_vqa_none.jsonl": "985c62cd42ddac5e3fce0387c2a158c4a890d01e5c24322198f6e1bc3cb85004",
+    "agrivlm/outputs/f14e/fold3/seq_s0_vqa_none.jsonl": "4f163572cbd854ccf702c1a952568a45e8d09fd2d5a54d8bb03c4230458053dc",
+    "agrivlm/outputs/f14/fold3/candx_s0_vqa_full_candx.jsonl": "d3d27ab2a502499d0c753dcea40e78e565c55d128c686b950196650fbeb6f1d0",
+    "agrivlm/outputs/f14/fold3/candx_s0_cand_seen.jsonl": "040edb8e59537face800b3c5eaa693887061848ffa002de6f8afba74d936ec1e",
+    "agrivlm/outputs/f14/fold3/candx_s0_cand_full.jsonl": "666768d7f8f8d16f06b9f510d75d1506e05cf97eb5ea0d80d04cb57df605ff9e",
+    "agrivlm/cache/f14/items_fold4.jsonl": "512c4a83bc554482dc146cc913a9b6a7893d052ead133228be4dc8c3b8abd96f",
+    "agrivlm/outputs/f14e/fold4/base_s0_vqa_none.jsonl": "0b6125bda83ee1ddcac86b3e2ae93157e72f8799b5d8b438c47774d363e3a6a1",
+    "agrivlm/outputs/f14e/fold4/seq_s0_vqa_none.jsonl": "97fa1b9057576244f9d63ad59457e5b074e9c32a924cfac97f7e12b46cf75130",
+    "agrivlm/outputs/f14/fold4/candx_s0_vqa_full_candx.jsonl": "5d2e2e21ae45dd6c5967e0436d5131864fa8f8440dab9f4889ca2c95309f2f91",
+    "agrivlm/outputs/f14/fold4/candx_s0_cand_seen.jsonl": "7c304b9b6f096425a8853aa7e4c0e144420946b6064052f1c56dd3352ff51b10",
+    "agrivlm/outputs/f14/fold4/candx_s0_cand_full.jsonl": "8cbef04c17f3ed7c56db0fb74f2818563f950c6a40d99183c2825036acbab02f",
+    "agrivlm/outputs/f14/fold0/candx_s0_items_seen_candx.jsonl": "eefa30f72eb2d5a9284eee585598c8fc9426fe51b8488108e371a19e04b80745",
+    "agrivlm/outputs/f14/fold0/candx_s0_vqa_seen_candx.jsonl": "fdc33f431831d8d1ff5448613fe3ddc44abe259f8afcc1f0479ae64bde3fddf1",
+    "agrivlm/outputs/f14/fold0/candx_s0_items_full_candx.jsonl": "1f07677c3efd9b51e5888b274b4a02d39931988bd7d6231f90ecdd0f2496e424",
+    "agrivlm/outputs/f14/fold0/candx_s1_items_seen_candx.jsonl": "98dc1938ffdc2d82297fe90b25ea59c23a6b3e06a98ee96d13b58ba0159dfafc",
+    "agrivlm/outputs/f14/fold0/candx_s1_vqa_seen_candx.jsonl": "c926c60fd0ff4366394192cb70647876b7bc1e25ca04bba0daecbe2790d9a1b8",
+    "agrivlm/outputs/f14/fold0/candx_s1_items_full_candx.jsonl": "4064dc155d0301773968eb5bf79c685d861fa5d408043df7a46b08beee841bcd",
+    "agrivlm/outputs/f14/fold0/candx_s1_vqa_full_candx.jsonl": "331e28a6a08a714f790c7a9286dcd8025c5d0d4ac5ff71deaa81de24e48b17e7",
+    "agrivlm/outputs/f14/fold0/candx_s2_items_seen_candx.jsonl": "56bce6af9fd88999af385da9a5c165fc76e45a8edd40eb0111e6bf1a7f895f37",
+    "agrivlm/outputs/f14/fold0/candx_s2_vqa_seen_candx.jsonl": "339994416f417ec4f3a8b16f4b84c8dbeee397527643fa495191604d2d2849dc",
+    "agrivlm/outputs/f14/fold0/candx_s2_items_full_candx.jsonl": "10b7ff79933ed9ecddde6fb42af418a026d795f1a803927607a84f5071d3dc12",
+    "agrivlm/outputs/f14/fold0/candx_s2_vqa_full_candx.jsonl": "103ed2d37bc7d07ff7ca90502051b1a8003d9d50cd6afbe1671a589ce176cf19",
+    "agrivlm/outputs/f14/fold0/candx0_s0_items_seen_candx.jsonl": "bc333a64fa903549321d029c0e877f3fa0eeb6ae2508333ab3f386c68a2e1f02",
+    "agrivlm/outputs/f14/fold0/candx0_s0_vqa_seen_candx.jsonl": "36d0aede822514ad0b7d3d4f86fb1be23db707892e6260bacbd91c1adbd11cab",
+    "agrivlm/outputs/f14/fold0/candx0_s0_items_full_candx.jsonl": "ab74078838788164043ec351ebec147f67cfea8babda8e5bcf16146fa7368cd2",
+    "agrivlm/outputs/f14/fold0/candx0_s0_vqa_full_candx.jsonl": "7a895887a5f70fa26c2cda4cda9078c35588a8e014c94c479e4b50c1398e7af4",
+    "agrivlm/outputs/f14/fold0/candx0_s1_items_seen_candx.jsonl": "1233d7daf44b515c2d8abe7404db53bc64c20aca1b23fb5267345d6c2e678e1a",
+    "agrivlm/outputs/f14/fold0/candx0_s1_vqa_seen_candx.jsonl": "c0de5fb4d6df4ebd545ee1fcce425a55b8aa20a6f44581ae2d460231b25394bb",
+    "agrivlm/outputs/f14/fold0/candx0_s1_items_full_candx.jsonl": "5e62f4e8040b03b3d3bfe490c01cedede09be8a390a9f96148d738dc366d0103",
+    "agrivlm/outputs/f14/fold0/candx0_s1_vqa_full_candx.jsonl": "38a11cfe68f7d1801a198bb86613600519f7e8a33020911f42814d985f3e838a",
+    "agrivlm/outputs/f14/fold0/candx0_s2_items_seen_candx.jsonl": "c5d6512acb64b817c74cb31db470f16e3481148a517ebe244a3936b6be487e5d",
+    "agrivlm/outputs/f14/fold0/candx0_s2_vqa_seen_candx.jsonl": "b1de2a4a5346661df62ebad0aa8bd8694fdd09e318ecf6eeeb8c8316a6d6cdd8",
+    "agrivlm/outputs/f14/fold0/candx0_s2_items_full_candx.jsonl": "80dee5b108e7a8ae3ccf3f112c2157ebe1deaed2467853da7b1318930cb69fb9",
+    "agrivlm/outputs/f14/fold0/candx0_s2_vqa_full_candx.jsonl": "b09b7035f7f333d203aa659a5b9bbce1efa7fab4cbc562f0993142a11b695ec0",
+    "agrivlm/outputs/f14/fold1/candx_s0_items_seen_candx.jsonl": "c750070de3e92306fa5f9b0c4a41d4bc0ae4f3af3d4898e08e62b2483dccd017",
+    "agrivlm/outputs/f14/fold1/candx_s0_vqa_seen_candx.jsonl": "f7613a5021a95c3be67c4ed13a1ab1d41cd7432cef4a11a38e35f5e1d5b13575",
+    "agrivlm/outputs/f14/fold1/candx_s0_items_full_candx.jsonl": "944dd8d37584c892f36e7d13eb86221ce14cf7577b9d0dd2c1e810a9459a30f5",
+    "agrivlm/outputs/f14/fold1/candx_s1_items_seen_candx.jsonl": "551201d4b9bca0361dd78c8c73882fde509d9c8d6816c4d2670e6274812c374c",
+    "agrivlm/outputs/f14/fold1/candx_s1_vqa_seen_candx.jsonl": "fd99d08fe0d6d4331a01c88be8c9788ba922eaf238a903e29a18fdb0d1e13f8e",
+    "agrivlm/outputs/f14/fold1/candx_s1_items_full_candx.jsonl": "0b1abf4fc1409a0315874b1ea3f7c55273de0d438829209f00dd5cdeb2c1d939",
+    "agrivlm/outputs/f14/fold1/candx_s1_vqa_full_candx.jsonl": "b198abd45c4020466c4b963e91fa291484de5183cc98fba36e609d025dcb732f",
+    "agrivlm/outputs/f14/fold1/candx_s2_items_seen_candx.jsonl": "3b605b44d8d48ac8a41be3cb45c1ed3b4fb96fb0c4b2da1a4ce43f61fcfaee5d",
+    "agrivlm/outputs/f14/fold1/candx_s2_vqa_seen_candx.jsonl": "ef35a8d28ee03724f2d911321433af8691a17a97ec8d49f49e653acd859a38a3",
+    "agrivlm/outputs/f14/fold1/candx_s2_items_full_candx.jsonl": "138c0595c031bee0ddbd809c4400634bc5575a786251b78121965204cf796365",
+    "agrivlm/outputs/f14/fold1/candx_s2_vqa_full_candx.jsonl": "843785fb1aa49e908aa250fa6e9478a209ed0923e1191155fdf1f5c08c4f2e21",
+    "agrivlm/outputs/f14/fold1/candx0_s0_items_seen_candx.jsonl": "23b5226262d278be3eff17a07cac104c0afe87bb515b66c4b5a6affb34192d07",
+    "agrivlm/outputs/f14/fold1/candx0_s0_vqa_seen_candx.jsonl": "da4b4710c2af83d660bf679d25ced05aa7dd40dc539f3b17fcbcaff560f9ac4b",
+    "agrivlm/outputs/f14/fold1/candx0_s0_items_full_candx.jsonl": "c8da981a1e4bb6d478fb5e18c57b6ec7c553d1b6d33203412328ecefd547d2e5",
+    "agrivlm/outputs/f14/fold1/candx0_s0_vqa_full_candx.jsonl": "6df43e6cc0b7155453fb67af7a2f71cb9e3a20dabbb49ad7caca5f0afd554a24",
+    "agrivlm/outputs/f14/fold1/candx0_s1_items_seen_candx.jsonl": "87f9eacb8aaa8fade26b800be1fde0aed6c6834e28ea48396084ecb51a4d62fa",
+    "agrivlm/outputs/f14/fold1/candx0_s1_vqa_seen_candx.jsonl": "439adf3d97969f038564402bcceb3a822ec66fab2377e7b9760cf8ad73648cd9",
+    "agrivlm/outputs/f14/fold1/candx0_s1_items_full_candx.jsonl": "c4bcf8e1ad886fc6223949200902746e7f0c47f62af2ff336ad61cbd7cba6925",
+    "agrivlm/outputs/f14/fold1/candx0_s1_vqa_full_candx.jsonl": "8ff2ceb9662015cabd293d01a9bc4f7a9910b9526c6ade180b5658fa1bc9ab7d",
+    "agrivlm/outputs/f14/fold1/candx0_s2_items_seen_candx.jsonl": "c503a089e24e2d2d24600474c5942e235070da797a8debebf621826db485971e",
+    "agrivlm/outputs/f14/fold1/candx0_s2_vqa_seen_candx.jsonl": "9ca05df99457f81e2077a99bce14b62905399f7348f325324195727b3c5348c0",
+    "agrivlm/outputs/f14/fold1/candx0_s2_items_full_candx.jsonl": "87ce18e5dd3c74e01cf1b75f079d9856ed9d50e6b54bd933b627b3aca9baf2e8",
+    "agrivlm/outputs/f14/fold1/candx0_s2_vqa_full_candx.jsonl": "4a2ae21d3f60a547f55b6952949683f3fa8c5f0487b3d005b62571c5e61d762a",
+    "agrivlm/outputs/f14/fold2/candx_s0_items_seen_candx.jsonl": "b142f4f68903abf85c37428c8b8f14c8772f9a9a02e9801f8e281fec1d7dc56d",
+    "agrivlm/outputs/f14/fold2/candx_s0_vqa_seen_candx.jsonl": "26110fcc3e27804abd2d23b02fd223dce6b2919ec9e6e9ca9121371e7c730046",
+    "agrivlm/outputs/f14/fold2/candx_s0_items_full_candx.jsonl": "be5b3adb668f42cf8f503dfc0a5566f44747887e61737ef8398c7f970073f029",
+    "agrivlm/outputs/f14/fold2/candx_s1_items_seen_candx.jsonl": "1d6f991f871b8fc9ba9f6e5db933eac99881e1151dc30924d0b741d3ec2edd95",
+    "agrivlm/outputs/f14/fold2/candx_s1_vqa_seen_candx.jsonl": "62116aa572cbcc8156ef071d3561f836498728492a7509ebc6896371cf99994c",
+    "agrivlm/outputs/f14/fold2/candx_s1_items_full_candx.jsonl": "f35b8c216fd4d110c33b47cbd98dead920707ea80c38beb83164745ec2290c0a",
+    "agrivlm/outputs/f14/fold2/candx_s1_vqa_full_candx.jsonl": "4012de5ee2c480afb5fef63d6e45a55125b7bff7768d0b1c43466b2ba1651367",
+    "agrivlm/outputs/f14/fold2/candx_s2_items_seen_candx.jsonl": "3ae342741308f95cb03a457fbff518ad609961a4f9966249c1291872e66fd9c5",
+    "agrivlm/outputs/f14/fold2/candx_s2_vqa_seen_candx.jsonl": "52e9f575079b3b08ed7ccf6d971ab2f4812e4debc872f6ae2fde954de40928c3",
+    "agrivlm/outputs/f14/fold2/candx_s2_items_full_candx.jsonl": "705d807cb49124973df5cb927621b62c09e196ae3d0b13118bf34c50b05e4bf4",
+    "agrivlm/outputs/f14/fold2/candx_s2_vqa_full_candx.jsonl": "a28e87b3cf4ed1cc1ab9ce83ef7a1549cc58fa09239f45e73bc331436dec6bf4",
+    "agrivlm/outputs/f14/fold2/candx0_s0_items_seen_candx.jsonl": "389bb9bac8b8cb1f99416bd6fd02eee2004b1cdf6c54aad2658bf3c9414bd2c6",
+    "agrivlm/outputs/f14/fold2/candx0_s0_vqa_seen_candx.jsonl": "c2d2d0183687cbf8557abe7d44074e303fdf061964b1eae93b3299db63d853f2",
+    "agrivlm/outputs/f14/fold2/candx0_s0_items_full_candx.jsonl": "b3aae0a432c9d94e33ad8c219f28275f17c10a3d6d3a6e382d34d2b03d8cb941",
+    "agrivlm/outputs/f14/fold2/candx0_s0_vqa_full_candx.jsonl": "4e42c34be0bd521cc882118995beab198a69243fa6910431bee11b20498f2ea7",
+    "agrivlm/outputs/f14/fold2/candx0_s1_items_seen_candx.jsonl": "21a78236afc3737c3ff42e107a089b27cf3bf0ebff3face33bb5e9a4f1380fef",
+    "agrivlm/outputs/f14/fold2/candx0_s1_vqa_seen_candx.jsonl": "ed682bdab4fd2a5f8dc2ee6b90987eb97bac1ef00fd575a210e2bb549340e0a0",
+    "agrivlm/outputs/f14/fold2/candx0_s1_items_full_candx.jsonl": "3131ee16f41742620421224df60bb3c3e9bf1b6b58fce225e589df634e0eb397",
+    "agrivlm/outputs/f14/fold2/candx0_s1_vqa_full_candx.jsonl": "f4b2a9244d3a54348d63fe1b83c146e9f91facf380a32b7b6b452384f7ad130f",
+    "agrivlm/outputs/f14/fold2/candx0_s2_items_seen_candx.jsonl": "181410feb93f2d3f86cb7e6a20c4be6d07d845d513bcddca1b9a6e67542959fc",
+    "agrivlm/outputs/f14/fold2/candx0_s2_vqa_seen_candx.jsonl": "703245a0001af9a7f17f08049ea0143abbf77bb445a8006588b8e21996b51f9f",
+    "agrivlm/outputs/f14/fold2/candx0_s2_items_full_candx.jsonl": "1fee976e4a84776c0e89e7fbe395c3daa2aca21ab45f4bf5c96a896c0e872d84",
+    "agrivlm/outputs/f14/fold2/candx0_s2_vqa_full_candx.jsonl": "27d33fa8688ad01a41d52f8039b5fd71a9f16fa63c693beb063aff13e004aa4c",
+    "agrivlm/outputs/f14/fold3/candx_s0_items_seen_candx.jsonl": "a51c23a733431c20e90277870e28a7c5f9b0ceabaf5e6aa80d3e2f2cccafc5b9",
+    "agrivlm/outputs/f14/fold3/candx_s0_vqa_seen_candx.jsonl": "4381631376f5423e5c9c2c723cb170c6802ee889caf7e8eb379ea11481c773da",
+    "agrivlm/outputs/f14/fold3/candx_s0_items_full_candx.jsonl": "ed18224fe8bd6780d24b4ec30e3dcc9df7d27f3df1c77ea36347d2aa2cbc673e",
+    "agrivlm/outputs/f14/fold3/candx_s1_items_seen_candx.jsonl": "8f992cc484808aa229dca314fb7a13e54804a7a31e0821e8103ae0195fe94e70",
+    "agrivlm/outputs/f14/fold3/candx_s1_vqa_seen_candx.jsonl": "86290af6476d89477e7860ec436c3507481f71baf05b7b60ddb98625e10f1ede",
+    "agrivlm/outputs/f14/fold3/candx_s1_items_full_candx.jsonl": "6129d2630a81088245ffd605f22b32aef0787a12570b0c20ceaa22305cdf617a",
+    "agrivlm/outputs/f14/fold3/candx_s1_vqa_full_candx.jsonl": "5a8576f32ba7936d91720921cc2bce2777986883fb85e9f0b8853afda1ba023d",
+    "agrivlm/outputs/f14/fold3/candx_s2_items_seen_candx.jsonl": "240c4886d954a0ff1cbf860212ec110236c1327eb469c584ca6ac232752b8fb9",
+    "agrivlm/outputs/f14/fold3/candx_s2_vqa_seen_candx.jsonl": "d6897c2e5a714a35dc9ac74f7d220b8aeb629db5d6424e68e9a3e16e29982cda",
+    "agrivlm/outputs/f14/fold3/candx_s2_items_full_candx.jsonl": "6ca2134e51a48cad9cc92a74d803623a4c5db7f79840cd331c65fbbc720b7495",
+    "agrivlm/outputs/f14/fold3/candx_s2_vqa_full_candx.jsonl": "ef887f6425f760c8cd8eb41501c8e15cf8fbd883774d7f840a3ff9d7b619d24f",
+    "agrivlm/outputs/f14/fold3/candx0_s0_items_seen_candx.jsonl": "7b3376d2be83eceb89a6254ddb5124f2b0a933afaf549af0c12393e530983977",
+    "agrivlm/outputs/f14/fold3/candx0_s0_vqa_seen_candx.jsonl": "a3bbbec63921ff42b1627319b0be102ad322fd41f4d229fd13af0439a903e89c",
+    "agrivlm/outputs/f14/fold3/candx0_s0_items_full_candx.jsonl": "16fa46860ad002d10a5718e2bd1d3a185e3a91cbe6c03ee4ed6207cffcf291e4",
+    "agrivlm/outputs/f14/fold3/candx0_s0_vqa_full_candx.jsonl": "cd35ed6b01fd759d20d8e3fbe1c372ac80a95c33a40af00375e46163f1728b7e",
+    "agrivlm/outputs/f14/fold3/candx0_s1_items_seen_candx.jsonl": "c1a362ab0bab81ffc28bd60ce48260cd84fd264e41f59acb26028a15bda7a5d1",
+    "agrivlm/outputs/f14/fold3/candx0_s1_vqa_seen_candx.jsonl": "8e8a534e7a95dab6af80e428372f6383aee68212da90a8cd9b93d3326d2e75fb",
+    "agrivlm/outputs/f14/fold3/candx0_s1_items_full_candx.jsonl": "511ce63846b0d4b4472194592d270ac3c1291e93504df55c2f6eed90cb9c70b8",
+    "agrivlm/outputs/f14/fold3/candx0_s1_vqa_full_candx.jsonl": "601419be6677dc94b67970a2643c30a94b3b1c4a03eadd23b7e691c718f084ca",
+    "agrivlm/outputs/f14/fold3/candx0_s2_items_seen_candx.jsonl": "da091d2d3fe6e4453d12361598ea1e293d6057e2da094e73bfad05085bbb1b98",
+    "agrivlm/outputs/f14/fold3/candx0_s2_vqa_seen_candx.jsonl": "a84a7ad27af8393b33c6548e68ba4fa07dc287194d11bf972d99ed99bacd476e",
+    "agrivlm/outputs/f14/fold3/candx0_s2_items_full_candx.jsonl": "54fa82b05cdf625183f4f14b1c9562c4e9b85f682f0f52d90928e4cf169a005c",
+    "agrivlm/outputs/f14/fold3/candx0_s2_vqa_full_candx.jsonl": "8fddb69ab81189db6b39cbc7ada370ebca689b03ed7bc0068087806cf0fbf40a",
+    "agrivlm/outputs/f14/fold4/candx_s0_items_seen_candx.jsonl": "c98cdea8829a537db9fdddda34010c716554659cc287f94cc8719a732dd0af5a",
+    "agrivlm/outputs/f14/fold4/candx_s0_vqa_seen_candx.jsonl": "dca8551f4af61770902ebec6cab919c722219bae5ab390f86ab12eaac84eafec",
+    "agrivlm/outputs/f14/fold4/candx_s0_items_full_candx.jsonl": "913e9d7bd9c0945489f567f9fa304172b96735c6c322c12cac579b422f417d2b",
+    "agrivlm/outputs/f14/fold4/candx_s1_items_seen_candx.jsonl": "cdc041adf98acfb6ef2e68e55ec5f9fb981c1c9f2c1123e0dcfe10c7ad239754",
+    "agrivlm/outputs/f14/fold4/candx_s1_vqa_seen_candx.jsonl": "6ed2405d621d5c4299ab77aa22d92a906e92ce91e1bf238d82a51c6249eee417",
+    "agrivlm/outputs/f14/fold4/candx_s1_items_full_candx.jsonl": "26793316639cc0e29c4008a4af34322cbb5a0fd5d63cc4dce27fe0fd30b403b5",
+    "agrivlm/outputs/f14/fold4/candx_s1_vqa_full_candx.jsonl": "6543a04169a90c90124943261cdf705b7a5440defac93f2855121aba152e3093",
+    "agrivlm/outputs/f14/fold4/candx_s2_items_seen_candx.jsonl": "6fe2907171729ccd3a12e1ec347c17576593aaf10a15af8741a0e68f70d6f5d0",
+    "agrivlm/outputs/f14/fold4/candx_s2_vqa_seen_candx.jsonl": "32bd7c973f8365ea16e050e3469984067d8db5b312931628df1d8372e8a8a53a",
+    "agrivlm/outputs/f14/fold4/candx_s2_items_full_candx.jsonl": "51c7e2277fe7e31992d7c0dcb7f7f94fed2a8785e903008e713a32f1529a85d2",
+    "agrivlm/outputs/f14/fold4/candx_s2_vqa_full_candx.jsonl": "9f134813a949751c266e75eb35473f96223fe7941a26eec240e8dbe665c4cf2d",
+    "agrivlm/outputs/f14/fold4/candx0_s0_items_seen_candx.jsonl": "bcb3398814abce6173eec9fb49a719ac4d5bc41845873665ac6450ec5b54a404",
+    "agrivlm/outputs/f14/fold4/candx0_s0_vqa_seen_candx.jsonl": "1b9af4cfd8d91610dcb800d74c38b05089aafc4410850aaa85aac20a231c8d6a",
+    "agrivlm/outputs/f14/fold4/candx0_s0_items_full_candx.jsonl": "6fb13c51f8f8edf5251f6f76a5c658a9f788d4e04b3e0e8cc673b4e72363e7fe",
+    "agrivlm/outputs/f14/fold4/candx0_s0_vqa_full_candx.jsonl": "e169c2fbf8dada3bad0ef784907e501c8ecb0c4ca1286c7742c4ecb989557db6",
+    "agrivlm/outputs/f14/fold4/candx0_s1_items_seen_candx.jsonl": "34a65f4c6cbb93489168db27979b43d85d92683dbe0c01b75b88aed8f7a0e33a",
+    "agrivlm/outputs/f14/fold4/candx0_s1_vqa_seen_candx.jsonl": "3cd196856a357137678aea755d7a354a245418c9df5cd8d7a7624e6beabfeddc",
+    "agrivlm/outputs/f14/fold4/candx0_s1_items_full_candx.jsonl": "ff45153e4dd5efaeee1b28488996ddfc18b4e088ee95f72d952c30d7c88fe54e",
+    "agrivlm/outputs/f14/fold4/candx0_s1_vqa_full_candx.jsonl": "4ba31cec9864c4933a221c5e17ecfbadb514b855f8335c10fe7af42d2f8205e7",
+    "agrivlm/outputs/f14/fold4/candx0_s2_items_seen_candx.jsonl": "10a432d2d70c0f4f2e0f2c23aee0faf520f625a79efc24aae9ab7fe166c6b114",
+    "agrivlm/outputs/f14/fold4/candx0_s2_vqa_seen_candx.jsonl": "705bc8202a490d25dea6a5cb0e55089a98369440a5849cc3f5f648b55afcd2fa",
+    "agrivlm/outputs/f14/fold4/candx0_s2_items_full_candx.jsonl": "516223380a6f4b5f8f89a8086233ac4fddd338540470418fb6deef0aeb16e839",
+    "agrivlm/outputs/f14/fold4/candx0_s2_vqa_full_candx.jsonl": "1c76cff08610b46dba657098701192fbe04565730b40b140047ce91166de0450"
+  }
+}
