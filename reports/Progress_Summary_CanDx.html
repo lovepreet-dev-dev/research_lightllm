@@ -1,0 +1,80 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Progress summary: adding new plant diseases to a small AI model</title>
+<style>
+@page{size:A4;margin:16mm 17mm}
+body{font-family:Arial,Helvetica,sans-serif;font-size:10.3pt;line-height:1.38;color:#000;text-align:justify}
+h1{font-size:15pt;margin:0 0 2px;text-align:left}
+.by{color:#444;font-size:9.5pt;margin-bottom:8px}
+h2{font-size:11.8pt;margin:11px 0 4px;border-bottom:1px solid #000;padding-bottom:1px;text-align:left}
+p{margin:3px 0 5px} ol,ul{margin:3px 0 5px;padding-left:20px} li{margin:1px 0}
+table{border-collapse:collapse;width:100%;font-size:9.3pt;margin:5px 0 7px;text-align:left}
+th,td{border:1px solid #000;padding:2.5px 5px;vertical-align:top}
+th{background:#DDEBF7}
+td.n{text-align:right;white-space:nowrap}
+.note{font-size:9pt;color:#333}
+</style></head><body>
+<h1>Progress summary: adding new plant diseases to a small AI model</h1>
+<div class="by">Lovepreet Sharma · M.Tech (IT), NIT Jalandhar · 18 December 2026</div>
+
+<h2>Summary</h2>
+<p>We built <b>CanDx</b>, a way to teach a small (0.9-billion-parameter) vision–language model a new plant disease by storing a few labelled photos of it, with no retraining. On diseases the model never saw in training, CanDx names the disease correctly <b>2.4 times as often</b> as the standard retrieval approach (35.8% vs 15.1% of 482 photos). The gain held in all three training runs, with a second model family and under an independent AI grader. A full 8-page conference paper (paper 4) is drafted. An internal audit found two comparisons that must be corrected before submission (see Drawbacks). A follow-up journal study has started, on how adding new diseases affects answers about old ones.</p>
+
+<h2>What we did and how</h2>
+<p><b>The problem.</b> A small AI model that runs on a farm phone or laptop cannot name a disease that was absent from its training data. New pests and diseases keep appearing, and retraining the model for each one needs data, a GPU and an expert.</p>
+<p><b>Our idea.</b> Keep a photo library (“memory”) of labelled disease photos. For every farmer's photo, the system finds the five most similar diseases in the library and shows their names and a few example cases to the model. The model is trained to read this list. A new disease is added by storing its photos; the model itself is not changed.</p>
+<p><b>Techniques used:</b></p>
+<ol>
+<li><b>Photo memory:</b> photos are compared with a frozen DINOv2-L image encoder; adding a disease means adding its photos.</li>
+<li><b>Candidate list in the prompt:</b> the five most similar disease names, their similarity scores and three example question–answer cases.</li>
+<li><b>Candidate-list training (CanDx):</b> InternVL3-1B (0.9B parameters) is fine-tuned on Agri-LLaVA questions with these lists, so it learns to use them.</li>
+<li><b>Renaming during training:</b> in half of the cases the true disease name is replaced by an invented one, so the model must read the name from the list instead of memorising it.</li>
+<li><b>Answer, short-list or ask an expert:</b> a conformal-prediction rule decides whether to give one name, a short list, or pass the photo to an expert.</li>
+<li><b>Fair evaluation:</b> the 102 disease categories were split into 5 groups; each group was hidden from training once, giving 482 photos of “new” diseases. The main test was written down before running (pre-registered). We used 3 training runs, paired statistical tests, a second model family (Qwen2.5-VL-3B) and an independent AI grader (phi-4).</li>
+</ol>
+
+<h2>Main results</h2>
+<p>CanDx clearly beats the standard retrieval approach on diseases the model never trained on. Numbers are averages over 3 training runs unless stated. “Naming” = share of photos where the model names the disease correctly; “answer score” = official word-overlap score (open F1) on written answers.</p>
+<table>
+<tr><th>Test (new diseases unless stated)</th><th>Baseline</th><th>CanDx</th><th>Gain</th><th>Significance</th></tr>
+<tr><td>Naming, 482 photos</td><td>15.1% (plain retrieval)</td><td class="n">35.8%</td><td><b>+20.7 points (2.4×)</b></td><td>p &lt; 0.001; +19.5 to +23.0 in every run</td></tr>
+<tr><td>Naming, only 1 stored photo per disease</td><td>12.0%</td><td class="n">23.4%</td><td>+11.5 points</td><td>p &lt; 0.001</td></tr>
+<tr><td>Naming, graded by the phi-4 AI grader</td><td>9.1%</td><td class="n">28.2%</td><td>+19.1 points</td><td>p &lt; 0.001</td></tr>
+<tr><td>Naming, second model (Qwen2.5-VL-3B, 4 of 5 groups, 392 photos)</td><td>25.3%</td><td class="n">39.8%</td><td>+14.5 points</td><td>p &lt; 0.001</td></tr>
+<tr><td>Answer score, 223 questions</td><td>27.3 (no memory)</td><td class="n">40.8</td><td><b>+13.5</b></td><td>p &lt; 0.001</td></tr>
+<tr><td>Answer score vs plain retrieval</td><td>31.6</td><td class="n">40.8</td><td>+9.1</td><td>p &lt; 0.001</td></tr>
+<tr><td>Answer score vs model retrained on all diseases</td><td>41.8</td><td class="n">40.8</td><td>−1.0</td><td>no significant difference (p = 0.64)</td></tr>
+<tr><td>Answer score on trained diseases (all 102 categories)</td><td>41.8 (standard training)</td><td class="n">46.7</td><td>+4.9</td><td>p = 0.007</td></tr>
+<tr><td>Effect of renaming during training (naming)</td><td>32.0%</td><td class="n">35.8%</td><td>+3.9 points</td><td>p = 0.021; varies by run</td></tr>
+</table>
+<p><b>Storing photos vs fine-tuning on the new photos alone</b> (one run, 97 untouched test photos). Fine-tuning learns the new disease names better, but badly damages what the model knew. CanDx keeps old diseases intact.</p>
+<table style="width:78%">
+<tr><th>Measure</th><th>Fine-tuned on new photos only</th><th>CanDx (no training)</th></tr>
+<tr><td>Naming new diseases</td><td>50.5%</td><td>35.1%</td></tr>
+<tr><td>Answer score, new diseases</td><td>47.9</td><td>41.4</td></tr>
+<tr><td>Answer score, old diseases</td><td>27.3 (down from 41.1)</td><td>43.3</td></tr>
+<tr><td>Naming old diseases</td><td>9.5% (down from 30.9%)</td><td>39.2%</td></tr>
+</table>
+
+<h2>Why it matters</h2>
+<p>Adding a new disease becomes as simple as an expert storing a few labelled photos: no GPU, no retraining run, no redeployment. The model is small enough to run on an ordinary CPU (about 5 seconds per answer, plus 0.6 seconds to compare the photo with the library). This suits Indian extension services, where new pests such as the fall armyworm spread quickly and computing power is limited.</p>
+<p>The evidence is careful for this field: the main test was fixed before running, and the result was repeated over three training runs, a second model family and an independent AI grader. Negative results are reported too. Together these give the paper a realistic chance at an applied agriculture-AI conference.</p>
+
+<h2>Drawbacks</h2>
+<ul>
+<li><b>Photo search alone names diseases better.</b> The most similar stored photo gives the right name for 52.5% of new-disease photos, vs 35.8% for CanDx. So the library should give the name and the model should explain it (symptoms, causes, control).</li>
+<li><b>Equality with retraining is not proven.</b> “No significant difference” on 223 questions (40.8 vs 41.8) does not prove the two are equal; the paper must say this carefully.</li>
+<li><b>Growing the library costs some accuracy on old diseases.</b> When new diseases are added, CanDx's naming of already-known diseases drops from 46.7% to 41.3%, even though the model itself is unchanged.</li>
+<li><b>One comparison was overstated and must be corrected.</b> The fine-tuning comparison first reported 66.6% because it also counted photos used for that fine-tuning. On untouched test photos it is 50.5% (shown above).</li>
+<li><b>Small, single dataset.</b> Agri-LLaVA has 385 training and 97 test images, about 4 photos per disease, and no real field photos from Indian farms.</li>
+<li><b>The “ask an expert” rule is too cautious.</b> Even in its best version it sends most photos (63%) to an expert.</li>
+<li><b>Incomplete checks.</b> The second model covers only 4 of 5 groups, and a larger InternVL3 model could not be run. On 14 December the HPC's downloaded models and cache files were wiped (cause unknown); results were restored, but models must be downloaded again before new GPU runs.</li>
+</ul>
+
+<h2>Future plans</h2>
+<ol>
+<li><b>Finish paper 4 for a conference.</b> Correct the fine-tuning comparison, state the retraining result as “no significant difference”, report the small loss on old diseases, then submit after your review and our choice of venue.</li>
+<li><b>Journal study on safe library updates.</b> Measure how often adding new diseases breaks correct answers about old ones, and design a rule that limits this. First pilots on two public datasets (PlantWild and a rice-disease set) gave small, mixed effects (+1.2 and −2.3 points), so this is still exploratory. Possible target: <i>Artificial Intelligence in Agriculture</i>.</li>
+<li><b>Test on real field photos.</b> An external dataset, and ideally photos collected locally, to show the method works outside the benchmark.</li>
+<li><b>Restore the HPC setup.</b> Renew the booking and re-download the models (with your approval), then complete the missing runs.</li>
+<li><b>Write the thesis chapters</b> from this work.</li>
+</ol>
+</body></html>
