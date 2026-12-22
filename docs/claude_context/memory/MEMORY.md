@@ -1,0 +1,3 @@
+- [NITJ HPC access](nitj-hpc-access.md) — SSH login, PBS queues, MIG pinning, HPC rules to follow
+- [agrivlm experiments](agrivlm-experiments.md) — paper-level runs only on HPC, never on Mac; follow PLAN.md protocol
+- [Short deck only](presentation-short-deck-only.md) — Dec 2026 presentation: edit only deck-short; white/black style, no paper numbers

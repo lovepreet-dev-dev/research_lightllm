@@ -14,6 +14,15 @@
         "value": "arial",
         "createdAt": "2026-12-06T15:40:59.340Z",
         "reason": "Claude: the college cover copies the Phase I synopsis front page, which is set in Arial (checked in its slide XML); the user asked for an exact copy of that page"
+      },
+      {
+        "rule": "oversized-h1",
+        "value": "*",
+        "files": [
+          "reports/Progress_Summary_CanDx.html"
+        ],
+        "createdAt": "2026-12-18T09:10:02.124Z",
+        "reason": "Claude: print-only A4 report; h1 is 15pt document title, not a web hero"
       }
     ]
   }
