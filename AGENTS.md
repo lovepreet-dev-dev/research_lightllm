@@ -2,6 +2,14 @@
 
 Context for any coding agent or later session. Keep this current; update it at the end of every session.
 
+## Conference paper and next experiments · 2026-12-23 (start here)
+- `conference_paper/` holds the paper to submit: "Adding Plant Diseases to a Small Vision–Language Model by Storing Photos: Gains and Regressions" (`paper/main.pdf` named, 6 pages; `paper/submission.pdf` anonymous, 5 pages). It replaces `agrivlm/paper_dx` (never submit both). The journal study must become an extension that cites it. Target: an applied IEEE conference or workshop, not a top-tier main track (97 test photos, one dataset). Open: supervisor approval, venue, the authors' own read-through.
+- Decisions: `conference_paper/STATUS.md`. Experiments A–G with endpoints fixed on 2026-12-23: `conference_paper/experiments/PLAN.md`. **HPC guide: `conference_paper/RUN_ON_H100.md`** (push → check → tests → restore → prepare → smoke → gpu → pull; every step is `bash submit.sh <step>`).
+- **The new experiment code has never been executed** (HPC unreachable, no compute on the Mac). Done so far: syntax checks, interfaces read against `agrivlm/`, and the shell drivers run with a stub `python`. Run `submit.sh tests` and `submit.sh smoke` before the real jobs. The model download (step restore) needs Lovepreet's own confirmation.
+- Rebuild the PDFs on the Mac: `cd conference_paper/paper && python3 make_numbers.py && tectonic -X compile main.tex && tectonic -X compile submission.tex`. Numbers come only from saved results.
+- Never claim parity with retraining and never use the 66.6% new-only fine-tuning figure (it includes training photos). PlantWild validation/test and rice validation/test stay reserved for the journal protocol.
+- Never touch: `agrivlm/paper/final/`, `presentation/deck/`, `agrivlm/it_25201809@10.10.11.201grivlm/`; on the HPC `outputs/f14*` and `ckpt/e4` are read-only.
+
 ## Current journal direction · 2026-12-22
 - H100 booking confirmed by Lovepreet. Off campus, follow [the remote access plan](journal_memory_updates/REMOTE_ACCESS.md). Claude on a campus laptop (Plan A): [setup guide](docs/REMOTE_LAPTOP_SETUP.md), `scripts/remote/setup_laptop.sh` / `cleanup_laptop.sh` (laptop gets its own key, registered with the user's own password; the Mac key is never copied), start prompt and copied Claude context in `docs/claude_context/`. Check the official VPN or gateway first. The last verified HPC state is from 16 December. No new jobs, model downloads, device pairings or credential changes on 22 December.
 - Start with [the new manuscript](journal_memory_updates/manuscript.pdf) and [handoff](journal_memory_updates/RUNS.md). Preserve all older work. Keep journal code, results and future drafts in `journal_memory_updates/` on both machines.

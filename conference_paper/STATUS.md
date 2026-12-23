@@ -60,7 +60,9 @@ Paper 1: text edits only (add plan-08 ablation), no new GPU run. Paper 3 (CCT): 
 - GPU jobs strictly serial (-W depend=afterany); max 47 h; idempotent drivers; weights deleted after inference.
 
 ## Progress
-- [ ] paper: make_numbers.py, main.tex, submission.tex, refs.bib, PDFs
-- [ ] experiments: PLAN.md, code, tests, jobs, submit_all.sh
-- [ ] RUN_ON_H100.md, push_to_hpc.sh, pull_results.sh, README.md
-- [ ] AGENTS.md update, commit, push
+- [x] paper: make_numbers.py, main.tex, submission.tex, refs.bib, PDFs (6 pages named, 5 pages anonymous)
+- [x] experiments: PLAN.md, code, tests, jobs, submit.sh (syntax-checked; drivers run with a stub python; NOT executed)
+- [x] RUN_ON_H100.md, push_to_hpc.sh, pull_results.sh, README.md
+- [x] AGENTS.md update, commit, push
+- [ ] HPC: tests, restore (owner's confirmation), prepare + verify, smoke, gpu chain, analysis
+- [ ] authors: read-through, supervisor approval, venue
