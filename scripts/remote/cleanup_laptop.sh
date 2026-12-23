@@ -8,6 +8,7 @@
 set -uo pipefail
 
 KEY="$HOME/.ssh/nitj_hpc_laptop"
+export SSH_AUTH_SOCK="$HOME/.ssh/nitj_agent.sock"
 REPO="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
 ask() { read -r -p "$1 [y/N] " a; [ "${a:-}" = y ] || [ "${a:-}" = Y ]; }
 
@@ -20,7 +21,7 @@ if [ -f "$KEY.pub" ]; then
   PUB="$(cut -d' ' -f2 "$KEY.pub")"
   ssh -o ConnectTimeout=15 nitj-hpc "{ grep -vF '$PUB' ~/.ssh/authorized_keys || true; } > ~/.ssh/ak.tmp && mv ~/.ssh/ak.tmp ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys && echo 'HPC: laptop key removed'" \
     || echo "Could not reach the HPC: remove the key line ending in '$(cut -d' ' -f3 "$KEY.pub")' from ~/.ssh/authorized_keys later."
-  ssh-add -d "$KEY" 2>/dev/null
+  ssh-add -D 2>/dev/null; pkill -f "ssh-agent -a $SSH_AUTH_SOCK" 2>/dev/null; rm -f "$SSH_AUTH_SOCK"
   rm -f "$KEY" "$KEY.pub" && echo "laptop key deleted"
 fi
 

@@ -16,6 +16,7 @@ set -euo pipefail
 HPC_USER=it_25201809
 HPC_HOST=10.10.11.201
 KEY="$HOME/.ssh/nitj_hpc_laptop"
+SOCK="$HOME/.ssh/nitj_agent.sock"     # fixed place, so that Claude's own shells find the unlocked key too
 TAG="nitj-hpc-laptop-$(date +%Y%m%d)"
 REPO="$(git rev-parse --show-toplevel 2>/dev/null || true)"
 
@@ -33,6 +34,7 @@ if [ -f "$KEY" ]; then
   echo "exists: $KEY"
 else
   echo "Creating $KEY. A passphrase is recommended (you will type it once per login session via ssh-add)."
+  echo "Choose it yourself: the owner of this computer must not know it."
   ssh-keygen -t ed25519 -f "$KEY" -C "$TAG"
 fi
 
@@ -47,7 +49,8 @@ else
 Host nitj-hpc
     HostName $HPC_HOST
     User $HPC_USER
-    IdentityFile $KEY
+    IdentityFile ~/.ssh/nitj_hpc_laptop
+    IdentityAgent ~/.ssh/nitj_agent.sock
     IdentitiesOnly yes
     ServerAliveInterval 60
     ServerAliveCountMax 5
@@ -55,9 +58,12 @@ Host nitj-hpc
 EOF
   echo "added"
 fi
-# load the key into the agent so later non-interactive ssh calls (Claude's) work without prompts
-if [ -z "${SSH_AUTH_SOCK:-}" ]; then eval "$(ssh-agent -s)" >/dev/null; fi
-ssh-add "$KEY" 2>/dev/null || ssh-add "$KEY"
+# Unlock the key once per login. The agent listens at a fixed place named in ~/.ssh/config, so later ssh calls from any
+# shell (Claude's included) work without a prompt. After a restart of the computer, run this script again.
+export SSH_AUTH_SOCK="$SOCK"
+state=0; ssh-add -l >/dev/null 2>&1 || state=$?              # 0 key loaded, 1 agent without keys, 2 no agent
+if [ "$state" = 2 ]; then rm -f "$SOCK"; ssh-agent -a "$SOCK" >/dev/null; fi
+[ "$state" = 0 ] || ssh-add "$KEY"
 
 say "4. Register the key on the HPC"
 if ssh -o BatchMode=yes -o ConnectTimeout=10 nitj-hpc true 2>/dev/null; then
@@ -78,6 +84,7 @@ fi
 
 say "5. Test connection and scheduler"
 ssh -o ConnectTimeout=15 nitj-hpc 'hostname; df -h "$HOME" | tail -1; /opt/pbs/bin/qstat -u "$USER" | tail -5; ls -ld ~/agrivlm ~/journal_memory_updates 2>&1'
+if ssh -o BatchMode=yes -o ConnectTimeout=15 nitj-hpc true; then echo "Claude can reach the HPC without a prompt."; fi
 
 say "6. Claude instructions and memory"
 mkdir -p "$HOME/.claude"

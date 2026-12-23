@@ -1,17 +1,20 @@
 #!/bin/bash
-# Copy the predictions and tables of the new experiments back to this machine (college network needed):
+# Copy the predictions and tables of the new experiments to this computer (college network, only git and ssh needed):
 #   bash conference_paper/pull_results.sh
 # Copies text results only: no photos, no weights, no contexts, no smoke-test output. PlantWild manifests stay on the HPC.
 set -euo pipefail
-HOST=${HPC_HOST:-it_25201809@10.10.11.201}
-KEY=${HPC_KEY:-$HOME/.ssh/id_ed25519}
 HERE=$(cd "$(dirname "$0")" && pwd)
-SSH="ssh -i $KEY -o ConnectTimeout=10"
+source "$HERE/connection.sh"
+RESULTS="$HERE/experiments/results"; mkdir -p "$RESULTS"
+hpc true || { echo "The HPC does not answer. Connect to the college network and check that the booking is active."; exit 1; }
 for d in conf conf_pw conf_f; do
-  mkdir -p "$HERE/experiments/results/$d"
-  rsync -avz -e "$SSH" --include '*/' --include '*.json' --include '*.jsonl' --include '*.md' --include '*.txt' --exclude '*' \
-    "$HOST:agrivlm/outputs/$d/" "$HERE/experiments/results/$d/" || echo "outputs/$d is not there yet"
+  if ! hpc "test -d ~/agrivlm/outputs/$d"; then echo "outputs/$d is not there yet"; continue; fi
+  hpc "cd ~/agrivlm/outputs && find $d -type f \\( -name '*.json' -o -name '*.jsonl' -o -name '*.md' -o -name '*.txt' \\) | tar czf - -T -" \
+    | tar xzf - -C "$RESULTS"
+  echo "$d: $(find "$RESULTS/$d" -type f | wc -l) files here"
 done
-rsync -avz -e "$SSH" "$HOST:agrivlm/cache/conf/context_stats.json" "$HERE/experiments/results/conf/" || true
+if hpc 'test -s ~/agrivlm/cache/conf/context_stats.json'; then
+  mkdir -p "$RESULTS/conf"; hpc 'cat ~/agrivlm/cache/conf/context_stats.json' > "$RESULTS/conf/context_stats.json"
+fi
 echo "Tables: conference_paper/experiments/results/conf/analysis/report.md"
 echo "Look at 'git status' before you commit: results are text only, never photos or weights."
