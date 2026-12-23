@@ -16,11 +16,11 @@ left (bookings last 15 days). Then, from the repository folder:
 bash conference_paper/push_to_hpc.sh
 ```
 
-It copies only the experiment code. It also lists `agrivlm` files that differ between the Mac and the HPC. The expected
+It copies only the committed experiment code. It also lists `agrivlm` files that differ between the Mac and the HPC. The expected
 answer is `none`. If files are listed, look at them before going on, because the new code uses them.
 
-On a campus laptop instead of the Mac, follow [the laptop guide](../docs/REMOTE_LAPTOP_SETUP.md) first and put
-`HPC_KEY=<that laptop's key>` in front of the command.
+On a friend's PC in college instead of the Mac, follow [this guide](../docs/REMOTE_LAPTOP_SETUP.md) first. The same
+command then uses that PC's own key, and `ssh nitj-hpc` replaces the long command in step 2.
 
 ## 2. Log in and check
 
