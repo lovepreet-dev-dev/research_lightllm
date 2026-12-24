@@ -1,0 +1,489 @@
+% Conference paper built from the CanDx experiments (agrivlm/outputs/f14*) and the library-update audit
+% (journal_memory_updates/results). Supersedes agrivlm/paper_dx: never submit both.
+% Numbers: python3 make_numbers.py   (copies saved results into generated/numbers.tex)
+% Build:   tectonic -X compile main.tex      double-blind: tectonic -X compile submission.tex
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{amsmath,amssymb}
+\usepackage{newtxtext,newtxmath}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{cite}
+\usepackage[hidelinks]{hyperref}
+\input{generated/numbers.tex}
+\providecommand{\anonymous}{0}
+\newcommand{\eg}{e.g.,\ }
+\newcommand{\ie}{i.e.,\ }
+\makeatletter
+\newcommand{\pval}[1]{\edef\pv@tmp{#1}\expandafter\pv@check\pv@tmp\@nil}
+\def\pv@check#1#2\@nil{\ifx<#1$p<#2$\else$p=#1#2$\fi}
+\makeatother
+
+\begin{document}
+
+\title{Gains and Regressions in a Small Vision--Language Model as a Plant Health Library Grows}
+
+\ifnum\anonymous=1
+\author{\IEEEauthorblockN{Anonymous Authors}\IEEEauthorblockA{Paper under double-blind review}}
+\else
+\author{\IEEEauthorblockN{Lovepreet Sharma}
+\IEEEauthorblockA{Department of Information Technology\\
+Dr B R Ambedkar National Institute of Technology\\
+Jalandhar, India\\
+lovepreets.da.25@nitj.ac.in}
+\and
+\IEEEauthorblockN{Jaspal Kaur Saini}
+\IEEEauthorblockA{Department of Information Technology\\
+Dr B R Ambedkar National Institute of Technology\\
+Jalandhar, India}}
+\fi
+
+\maketitle
+
+\begin{abstract}
+Adding labelled photos to a retrieval library changes the evidence a vision--language model sees even when its weights stay fixed.
+We reanalyse predictions from five category folds of Agri-LLaVA VQA-Bench and three fine-tuning seeds.
+For a 0.9B model trained with retrieved candidate names and reference answers, expanding the library raised naming
+accuracy for held-out pests and diseases from \aNameBefore\% to \aNameAfter\% on 97 official test photos.
+For familiar categories the same update reduced accuracy from \uNameBefore\% to \uNameAfter\%
+(95\% photo-cluster interval for the change, \uNameCI{} points).
+Across repeated fold and seed evaluations, \uNameLost{} of \uNamePrior{} correct names became wrong and \uNameFixed{} wrong names became correct.
+The first retrieved category stayed the same in \stUnchangedTop{} of the \uNameLost{} losses.
+Returning the first retrieved name directly scored \memNew\% on held-out categories, ahead of the model, although
+only \memExact\% of the retrieved category identifiers were correct. For open questions about held-out categories,
+the model's token F1 rose from \aOpenBefore{} to \aOpenAfter.
+These results separate the value of retrieval for naming from its value for answering questions and show why library
+updates need paired checks on familiar categories.
+\end{abstract}
+
+\begin{IEEEkeywords}
+plant disease diagnosis, vision--language models, retrieval augmentation, model updates, smart agriculture
+\end{IEEEkeywords}
+
+\section{Introduction}
+A plant health assistant can retrieve similar photographs and use their labels when answering a question.
+Suppose an agronomist adds examples of a pest that the assistant did not encounter during supervised fine-tuning.
+The next query about that pest may now retrieve a useful example. A query about a familiar pest can also retrieve
+the newly added example, displacing evidence that previously supported a correct answer.
+
+This second effect is difficult to see in an average accuracy score. If a library update corrects one answer and
+breaks another, the average stays constant. In practice these changes concern different photographs and can affect
+different users. A nearest-neighbour check may also miss a change when the model receives several candidates and
+reference answers.
+
+We study this problem using archived predictions from CanDx (candidate diagnoses), a 0.9B vision--language model
+(VLM) fine-tuned to read a ranked list of names and three reference question--answer pairs. The archive lets us
+distinguish three questions.
+\begin{enumerate}
+\item How does a frozen reader respond to an expanded library on the same photos, separately for familiar and added categories?
+\item How many previously correct names are lost, and how often does the first retrieved category change in those cases?
+\item How does the reader compare with returning a retrieved label directly or continuing supervised fine-tuning?
+\end{enumerate}
+
+We make the 97 official test photos the common basis of the update audit and comparisons with fine-tuning.
+We also report the original 482-photo category-holdout experiment, which includes training-partition photos queried
+against other photos. The two populations answer different questions. The update audit is exploratory and uses existing
+runs throughout. We use \emph{new} to mean withheld during task fine-tuning. The model may have encountered these
+categories in pretraining.
+
+\section{Related Work}
+\textbf{Retrieved labels for VLMs.} Generative VLMs classify fine-grained images worse than contrastive models, although
+their visual features contain the information~\cite{zhang2024whyvlm}. RAR retrieves class names and trains a multimodal
+model to rank them~\cite{liu2024rar}. Visual RAG and DeepTaxon give retrieved labelled examples to large
+models~\cite{bonomo2025visualrag,wang2026deeptaxon}, TUNA adds retrieved tags during instruction
+tuning~\cite{qi2024tuna}, and RAP adds personal concepts by editing a database~\cite{hao2025rap}. These studies report
+the accuracy obtained with a library. We also measure what changes when the library grows.
+
+\textbf{Reading the context.} Language models often ignore a context that conflicts with what they learned. Replacing
+entities exposes this behaviour~\cite{longpre2021entity}, and training on changed contexts reduces
+it~\cite{li2023kaft,neeman2023disentqa}. Symbol tuning replaces labels by arbitrary symbols~\cite{wei2023symbol}, and
+RAFT trains with retrieved passages~\cite{zhang2024raft}. CanDx applies fresh invented names to a list of visual
+candidates.
+
+\textbf{Regressions after updates.} A new model can be better on average and still fail on inputs that the old one
+handled. Yan et al.\ call these negative flips and train image classifiers to avoid them~\cite{yan2021positive}. RAGFlip
+measures them for text retrieval when the retriever is replaced on a fixed collection~\cite{irankhah2026ragflip}. Here the collection grows while both components stay fixed.
+
+\textbf{Agricultural VLMs.} Agri-LLaVA, AgroGPT and Farm-LightSeek are trained on fixed sets of
+categories~\cite{wang2024agrillava,awais2024agrogpt,jiang2025farmlightseek}. Open-world classifiers reject unknown
+diseases and learn them later with new heads~\cite{dong2023openworld}. MACE and Agri-MRAG add retrieval to large or
+frozen models~\cite{roy2026mace,liu2026agrimrag}, and the Snap and Diagnose system returns similar images~\cite{wei2024snap}. Our comparison holds the reader and retrieval encoder fixed while adding classes to the library.
+This separates changes caused by the library update from changes introduced by fitting a new model.
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize, >=Stealth, node distance=6mm,
+  box/.style={draw, align=center, minimum height=10mm, inner sep=4pt},
+  shade/.style={box, fill=gray!12}, new/.style={box, dashed, thick}]
+\node[box] (q) {query photo\\and question};
+\node[box, right=of q] (enc) {frozen image\\encoder};
+\node[shade, right=10mm of enc] (lib) {photo library:\\known diseases};
+\node[new, below=3mm of lib] (add) {photos of a new\\disease (expert)};
+\node[box, right=12mm of lib, align=left] (list) {1. tomato leaf mold (0.71)\\2. tomato septoria leaf spot (0.66)\\
+\ldots\ five names, three stored answers};
+\node[box, right=8mm of list] (stu) {0.9B student\\(weights fixed)};
+\node[box, right=of stu] (ans) {answer};
+\draw[->] (q) -- (enc);
+\draw[->] (enc) -- node[above]{search} (lib);
+\draw[->] (lib) -- node[above]{top 5} (list);
+\draw[->] (list) -- (stu);
+\draw[->] (stu) -- (ans);
+\draw[->, dashed, thick] (add) -- (lib);
+\draw[->] (q.north) -- ++(0,3.5mm) -| (stu.north);
+\node[align=left, anchor=west] at ($(add.east)+(12mm,0)$) {The update (dashed) changes the list for new diseases and also for known ones.};
+\end{tikzpicture}
+\caption{The system and its update. The names of five categories and three stored question--answer pairs are placed
+in the prompt. The update adds labelled photos and reference answers while holding the encoder and student fixed. The names and
+similarities shown are illustrative.}
+\label{fig:overview}
+\end{figure*}
+
+\section{Method}
+\subsection{Photo library and candidate list}
+The library stores, for each labelled photo, a normalised embedding, its category and its question--answer turns. The
+embedding is the CLS token of a frozen DINOv2-L encoder~\cite{oquab2024dinov2}. For a query photo, each category is
+scored by the cosine similarity of its closest stored photo. The five best categories form the candidate list, written
+as five lines with name and similarity (Fig.~\ref{fig:prompt}). Below the list the prompt contains three reference
+cases. These come from the three closest photos, and from each photo we take the turn whose question is most similar to
+the query question in CLIP text space. We truncate each reference answer to 30 words. Photos whose CLIP embedding~\cite{radford2021clip} has cosine similarity of at least
+0.95 with the query are never retrieved, because a new field photo is rarely a copy of a stored one. Adding a disease
+means storing its photos with their labels and answers.
+
+Distinct candidates cover more categories than raw cases. With all photos of the new diseases stored, the correct category is
+among the five candidates for \listHasIt\% of the new photos, but among five raw retrieved cases for \casesHaveIt\%.
+
+\begin{figure}[t]
+\centering
+\fbox{\parbox{0.94\columnwidth}{\ttfamily\scriptsize\raggedright
+Possible diagnoses from similar reference photos (use them only if they match the image):\\
+1. tomato leaf mold (similarity 0.71)\\
+2. tomato septoria leaf spot (similarity 0.66)\\
+3. to 5. \ldots\\
+Reference cases:\\
+1. Q: What is wrong with this tomato leaf? A: \ldots\\
+2. to 3. \ldots\\
+Now answer the question about the new image.\\
+\textit{question of the user}\\
+Answer the question using a single word or phrase.}}
+\caption{Prompt with the candidate list. The names, similarities and case are illustrative, the fixed text is the one
+used in the experiments. During training with renaming, the true name is replaced by the same invented name in the
+question, the answer, its line in the list and its own cases.}
+\label{fig:prompt}
+\end{figure}
+
+\subsection{Training with the list}
+Each training turn receives a list from the training library, without the turn's own photo and its near-duplicates, so
+that training prompts resemble test prompts. If the correct category is missing from the list, the turn stays as it is.
+If it is present, then with probability $\rho=0.5$ every mention of its name is replaced by a fresh invented name (for
+example ``Kamorvu selti'') in the question, the answer, the matching line and its own cases. The photo and the other
+lines do not change. Names are drawn anew at each eligible use. They can also occur in the question or a reference case, so correct copying does not establish visual identification.
+The loss is the usual cross-entropy on the answer. The variant with $\rho=0$ sees the same lists with the true names
+only, which isolates the effect of renaming. The value of $\rho$, the five candidates and the three cases were fixed
+before the original category-fold runs.
+
+\section{Experimental Setup}
+\textbf{Data.} Agri-LLaVA VQA-Bench~\cite{wang2024agrillava} has 1,839 training turns on 385 photos of 102 pest and
+disease categories (3.8 photos per category) and 429 test questions (206 closed, 223 open) on 97 photos. We withhold 58 training photos from gradient updates. Their turns remain eligible as retrieved evidence, including in training prompts.
+We shuffle the 102 categories with seed 2026 and allocate them round-robin to five folds. For
+each fold, a student is trained on the other categories only. The held-out categories are the \emph{new} diseases of
+that fold and the others are its \emph{known} diseases.
+
+\textbf{Naming.} A question-pattern rule identifies \nIdQ{} open test questions asking for names. We therefore ask every photo
+the same question, ``What is the name of the pest or disease in the picture?'' All 482 photos are new exactly once. The
+97 test photos also serve as known cases in the four other folds (388 photo--fold pairs). The original criterion accepts token F1 of at least 0.5 against any reference name. Scoring aliases come from category identifiers, variants with the crop prefix removed and short identification answers from both benchmark partitions. Test answers enter this scoring dictionary only. Display names come from the most frequent eligible training identification answer, with lexical tie breaking and the category identifier as fallback. A stricter analysis requires an exact normalized alias unique to one category in the training partition.
+
+\textbf{Questions.} We use the benchmark scorer for closed accuracy and open token F1. Its closed rule checks for a yes/no substring and can credit ambiguous text. Pooled over folds, each of the 429 questions is a new-disease question once.
+
+\textbf{Models.} The student is InternVL3-1B~\cite{zhu2025internvl3} (0.9B parameters), trained for five epochs with
+learning rate $2\times10^{-5}$ and effective batch size 16. The vision tower stays frozen. We evaluate a supervised
+fine-tuning (SFT) baseline without context, with five raw cases at inference, and with the CanDx prompt at inference.
+CanDx trains with this prompt at $\rho=0$ or $0.5$. Each InternVL3 fold uses seeds 0, 1 and 2. An SFT model trained
+on all categories serves as a retrained reference.
+
+\textbf{Library states.} A known-only library contains training-partition photos from the other four folds.
+The full update adds all training photos from the withheld fold. Both states exclude the query and its near-duplicates.
+An additional historical condition, denoted oracle-1, selects the first eligible training photo of the query's true
+withheld class in filename order, if one exists. It uses information unavailable at deployment. Its results cannot
+estimate performance with one fixed example per new class.
+
+\textbf{Paired analysis.} Let $b_i$ and $a_i$ denote binary correctness before and after expansion for the same
+image, fold and seed. Among $N$ paired evaluations we count losses $L=\sum_i b_i(1-a_i)$ and repairs
+$R=\sum_i (1-b_i)a_i$. The change in percentage points is $100(R-L)/N$. The fraction of prior successes lost is
+$L/\sum_i b_i$. We average continuous open F1 differences directly.
+
+Table~\ref{tab:gain} uses the original paired bootstrap over photos for naming. For the update audit we resample
+photos with replacement 10,000 times, carrying all associated folds, seeds and questions together. We report
+percentile 95\% intervals. Naming uses 97 test photos. Each question type spans \nQuestionPhotos{} photos.
+A sensitivity analysis resamples categories. Intervals are conditional on the fitted models and split, with no
+multiplicity adjustment. Historical question-level tests ignore within-photo correlation, so we treat those
+comparisons as descriptive. Differences use unrounded scores.
+
+\textbf{Order of decisions.} The comparison of CanDx with SFT and raw cases on new photos was written down as the primary
+endpoint in a private protocol before the first fold results. The effect of renaming was a secondary
+endpoint. Two more seeds, the second backbone, the judge model and the fine-tuning comparison were specified after the
+first results and before their own runs. The update audit was planned after we had seen the gains and is exploratory.
+
+\section{Results}
+\subsection{Naming and answering for new diseases}
+\begin{table}[t]
+\centering
+\caption{Five category folds, three seeds. Naming on 482 held-out-category photos (\%) and full-library scores on 429 test questions. Oracle-1 uses the true class. }
+\label{tab:gain}
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+& \multicolumn{3}{c}{Naming, library state} & \multicolumn{2}{c}{Questions}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-6}
+System & old & oracle-1 & full & closed & open F1\\
+\midrule
+SFT, no context & \newSFT & \newSFT & \newSFT & \qNewClosedSFT & \qNewOpenSFT\\
+SFT + raw cases & \zeroRaw & \oneRaw & \newRaw & \qNewClosedRaw & \qNewOpenRaw\\
+SFT + list at test & \zeroList & \oneList & \newList & \qNewClosedList & \qNewOpenList\\
+CanDx, $\rho=0$ & \zeroZero & \oneZero & \newZero & \qNewClosedZero & \qNewOpenZero\\
+CanDx, $\rho=0.5$ & \zeroCanDx & \oneCanDx & \newCanDx & \qNewClosedCanDx & \qNewOpenCanDx\\
+\midrule
+First retrieved name & -- & \memOne & \textbf{\memAllNew} & -- & --\\
+All-category SFT & -- & -- & -- & \qRetrainedClosed & \qRetrained\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:gain} shows the gain on new diseases. With all photos stored, CanDx names \newCanDx\% of the new photos and
+SFT with raw cases \newRaw\% (\dPrimary{} points, \ciPrimary, \pval{\pPrimary}). The original seed-0 scores were \originalCanDx\% and \originalRaw\%. The gain is similar in the three seeds
+(\seedPrimA, \seedPrimB{} and \seedPrimC{} points). An SFT model given the list only at inference scores \newList\%.
+The main contrast changes both training and prompting. It cannot isolate the effect of listing distinct categories.
+The oracle-1 difference is \dOne{} points (\ciOne). With the known-only library the corresponding scores are
+\zeroCanDx\% and \zeroRaw\%.
+
+Renaming adds \dRename{} points with the full library (\ciRename, \pval{\pRename}). The sign varies by seed
+(\seedRenA, \seedRenB{} and \seedRenC). The oracle-1 contrast is \dOneRename{} points (\ciOneRename).
+
+On questions about held-out categories, open F1 is \qNewOpenRaw{} for SFT with raw cases and \qNewOpenCanDx{}
+for CanDx. The all-category SFT reference reaches \qRetrained. The difference of \dRetrained{} points does not
+establish equivalence. Closed accuracy differs little across systems.
+
+\subsection{What the update does to known diseases}
+\begin{table*}[t]
+\centering
+\caption{The same questions answered with the same weights before and after the photos of new diseases are stored.
+Each pair is one photo or question in one fold and seed. Intervals resample photos. Retrieval has no training seed.}
+\label{tab:audit}
+\begin{tabular}{@{}llrrrlrr@{}}
+\toprule
+& & Pairs & Before & After & Change [95\% interval] & Lost / correct before & Repaired\\
+\midrule
+Known diseases & Naming & \uNameN & \uNameBefore & \uNameAfter & \uNameDelta{} \uNameCI & \uNameLost{} / \uNamePrior & \uNameFixed\\
+CanDx, $\rho=0.5$ & Naming, strict match & \uAliasN & \uAliasBefore & \uAliasAfter & \uAliasDelta{} \uAliasCI & \uAliasLost{} / \uAliasPrior & \uAliasFixed\\
+& Open questions, F1 & \uOpenN & \uOpenBefore & \uOpenAfter & \uOpenDelta{} \uOpenCI & -- & --\\
+& Closed questions & \uClosedN & \uClosedBefore & \uClosedAfter & \uClosedDelta{} \uClosedCI & \uClosedLost{} / \uClosedPrior & \uClosedFixed\\
+First retrieved name & Naming & \topKnownN & \topKnownBefore & \topKnownAfter & \topKnownDelta{} \topKnownCI & \topKnownLost{} / \topKnownPrior & \topKnownFixed\\
+\midrule
+Known diseases & Naming & \zNameN & \zNameBefore & \zNameAfter & \zNameDelta{} \zNameCI & \zNameLost{} / \zNamePrior & \zNameFixed\\
+CanDx, $\rho=0$ & Open questions, F1 & \zOpenN & \zOpenBefore & \zOpenAfter & \zOpenDelta{} \zOpenCI & -- & --\\
+\midrule
+New diseases & Naming & \aNameN & \aNameBefore & \aNameAfter & \aNameDelta{} \aNameCI & \aNameLost{} / \aNamePrior & \aNameFixed\\
+CanDx, $\rho=0.5$ & Open questions, F1 & \aOpenN & \aOpenBefore & \aOpenAfter & \aOpenDelta{} \aOpenCI & -- & --\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+For familiar categories, Table~\ref{tab:audit} shows a net change of \uNameDelta{} points. The category-cluster
+interval is \uCategoryCI. The net number of lost successes is smaller than the \uNameLost{} losses because
+\uNameFixed{} other predictions improved. The conditional loss rate is \uNameRate\%. Strict matching also shows
+a decline. Naming falls in each of the five folds and for each training seed
+(\fromSeedA\% to \toSeedA\%, \fromSeedB\% to \toSeedB\%, and \fromSeedC\% to \toSeedC\%).
+Open F1 changes by \uOpenDelta{} points and the interval for closed accuracy includes zero.
+For the same test photos in their held-out folds, naming improves by \aNameDelta{} points and open F1 by
+\aOpenDelta.
+
+Without renaming, \zNameLost{} of \zNamePrior{} correct names are lost (\zNameRate\%). This variant starts higher and
+ends higher on known categories. The two loss rates condition on different initially correct sets, so their difference
+cannot by itself identify an effect on the same examples.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize, x=0.42mm, y=0.9mm]
+\foreach \y/\lab/\rate/\num in {
+  18/{first category changed}/\stFirstRate/{\stFirstLost{} of \stFirstPrior},
+   9/{only lower ranks changed}/\stLowerRate/{\stLowerLost{} of \stLowerPrior},
+   0/{same categories, same order}/\stSameRate/{\stSameLost{} of \stSamePrior}}{
+  \node[anchor=east] at (-1,\y+2.5) {\lab};
+  \fill[gray!55] (0,\y) rectangle (\rate,\y+5);
+  \node[anchor=west] at (\rate+0.5,\y+2.5) {\rate\% (\num)};
+}
+\draw (0,-1.5) -- (0,25);
+\end{tikzpicture}
+\caption{Share of previously correct names of known diseases that are lost after the update, by how the retrieved list
+changed (CanDx, $\rho=0.5$).}
+\label{fig:strata}
+\end{figure}
+
+\textbf{Where the losses occur.} Fig.~\ref{fig:strata} groups the known cases by the change in their list. If a new
+category takes the first place, \stFirstRate\% of the correct answers are lost. The first place changes in only \stFirstN{} of \uNameN{} evaluations. More losses
+(\stLowerLost) come from the larger group in which only lower ranks changed. In total, \stUnchangedTop{} of the
+\uNameLost{} losses happen although the first category stayed the same. The correct category left the list in only \nRemoved{} of
+the 388 photo--fold pairs, so a missing name does not explain the losses. The saved files do not show whether the names, the similarities or the reference cases are responsible.
+
+\begin{table}[t]
+\centering
+\caption{Using the updated library only if a new category appears among the first $k$ candidates (CanDx, $\rho=0.5$, 97
+test photos).}
+\label{tab:gate}
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+& \multicolumn{2}{c}{Naming} & \multicolumn{2}{c}{Open F1} & Known names\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Library used & known & new & known & new & lost / repaired\\
+\midrule
+Before the update & \gNoneFam & \gNoneNew & \gNoneFamOpen & \gNoneNewOpen & 0 / 0\\
+$k=1$ & \gTopFam & \gTopNew & \gTopFamOpen & \gTopNewOpen & \gTopLost{} / \gTopFixed\\
+$k=3$ & \gThreeFam & \gThreeNew & \gThreeFamOpen & \gThreeNewOpen & \gThreeLost{} / \gThreeFixed\\
+After, always & \gAllFam & \gAllNew & \gAllFamOpen & \gAllNewOpen & \gAllLost{} / \gAllFixed\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{A simple rule.} One could use the updated library only when a new category reaches the first $k$ places, and the
+old library otherwise. Table~\ref{tab:gate} replays saved answers with this exploratory rule. Both library versions must be available. For $k=1$ the losses fall from
+\gAllLost{} to \gTopLost. Compared with always using the updated library, known naming gains \gFamDelta{} points \gFamCI{}
+and new naming changes by \gNewDelta{} points \gNewCI. The rule offers a choice between the two goals and does not remove the
+conflict.
+
+\subsection{Comparison with two simple alternatives}
+\begin{table}[t]
+\centering
+\caption{Alternatives on the 97 official test photos, which no system used for training or as stored photos. First seed.}
+\label{tab:alt}
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+& \multicolumn{2}{c}{New diseases} & \multicolumn{2}{c}{Known diseases}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+System & naming & open F1 & naming & open F1\\
+\midrule
+SFT before the update & \ftTestBase & \ftNewOpenBase & \ftBaseFamName & \ftBaseFamOpen\\
+SFT fine-tuned on new photos & \ftTest & \textbf{\ftNewOpen} & \ftFamName & \ftFamOpen\\
+CanDx, photos stored & \ftTestCanDx & \ftNewOpenCanDx & \ftFamNameCanDx & \textbf{\ftFamOpenCanDx}\\
+First retrieved name & \textbf{\memNew} & -- & \textbf{\memFam} & --\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{The first retrieved name.} Returning the top category's display name requires no language model. On the
+97 test photos it receives credit for \memNew\% of the held-out queries, against \memNewCanDx\% for CanDx over three seeds (\dMem{}
+points, \ciMem). With the strict match the values are \memAlias\% and \memAliasCanDx\%. The strict advantage has a 95\% interval of \aliasCI{} points.
+
+\textbf{Scoring can inflate apparent recognition.} Only \nExactID{} of 97 top matches have the right category identifier
+(\memExact\%). Another \nIncorrectID{} have a different identifier but enough word overlap for credit. Before expansion,
+no held-out category can be retrieved, yet \nOldHit{} of the 97 retrieved names already receive credit.
+This is why we distinguish name agreement from diagnostic accuracy. Direct retrieval also loses \topKnownLost{}
+previously correct names across \topKnownN{} familiar photo--fold pairs while repairing \topKnownFixed.
+Its identical post-update naming scores for new and familiar cases follow from applying the same full library to
+the same photos, independent of fold.
+
+A retrieved name alone cannot answer questions about symptoms or management. On open questions outside the
+identification subset, CanDx scores \qOtherCanDx{} compared with \qOtherRaw{} for SFT with raw cases. These
+are measures of textual overlap. Expert assessment of the proposed advice remains necessary.
+
+\textbf{Updating the weights.} Starting from each fold's SFT model, we continued training for five epochs on the
+new categories alone. This uses \ftTrainN{} of the 482 photos as optimization examples. We therefore compare
+the methods only on the 97 official test photos (Table~\ref{tab:alt}), with seed 0 throughout.
+Fine-tuning improves new naming relative to CanDx by \dFt{} points (\ciFt). The difference in new open F1 is
+\dFtNewOpen{} (\ciFtNewOpen). On familiar categories, naming falls from \ftBaseFamName\% to \ftFamName\%
+and open F1 changes by \dFtFamOpen{} points (\ciFtFamOpen) relative to the same SFT model before updating.
+This experiment measures sequential fine-tuning without replay. It does not bound the performance achievable
+when earlier data can be reused.
+
+\subsection{Other checks}
+\begin{table}[t]
+\centering
+\caption{Naming accuracy (\%) on new diseases with another scorer and a larger student, all photos stored.}
+\label{tab:robust}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Student & Scorer & SFT + raw cases & CanDx & First name\\
+\midrule
+InternVL3-1B & token F1 & \newRaw & \newCanDx & \memAllNew\\
+(482 photos, 3 seeds) & judge & \jgRaw & \jgCanDx & \jgTop\\
+\midrule
+Qwen2.5-VL-3B & token F1 & \qbNewRaw & \qbNewCanDx & --\\
+(\qbImgN{} photos, 1 seed) & judge & \jgQbRaw & \jgQbCanDx & --\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{A larger student.} We repeated the experiment with Qwen2.5-VL-3B~\cite{bai2025qwen25vl} using rank-64 low-rank adaptation on four folds with one
+seed (Table~\ref{tab:robust}). CanDx names \qbNewCanDx\% of the new photos, SFT with raw cases \qbNewRaw\% (\pval{\qbpPrimary})
+and SFT with the untrained list \qbNewList\% (\pval{\qbpList}). Cache loss prevented the fifth fold. We omit top-name comparisons without a matched four-fold record. Open F1 is \qbOpenCanDx{} against \qbOpenRaw{}
+with raw cases (\pval{\qbpOpenRaw}).
+
+\textbf{Another scorer.} Token F1 can reject correct synonyms and accept wrong names that share words. A phi-4
+judge~\cite{abdin2024phi4} that sees only the text agrees with it in \jgAgree\% of \jgCount{} repeated InternVL3 naming decisions
+($\kappa=\jgKappa$). The stricter judge scores \jgCanDx\% for CanDx, \jgRaw\% for SFT with
+raw cases (\pval{\jgpPrimary}) and \jgTop\% for the first retrieved name. Under the judge the effect of renaming is not
+significant (\pval{\jgpRename}).
+
+\textbf{Training with raw cases.} In Table~\ref{tab:gain} the student that receives raw cases was not trained with them.
+In an earlier experiment with three other category splits, a student trained with raw cases reached an open F1 of
+\oldRaftNew{} on new diseases, against \oldUntrainedNew{} for the student that was not. Those splits and outcomes differ from the present naming task. The matched raw-trained comparison remains open.
+
+\textbf{Cost.} We timed the original InternVL3 model on four CPU threads over 30 examples. Mean generation times with and without context were
+\cpuCandx{} and \cpuPlain{} seconds for one image tile, and \cpuFour{} and \cpuFourPlain{} seconds for four tiles.
+The DINOv2 encoder took \cpuEncoder{} seconds separately. These component timings exclude the full retrieval pipeline
+and do not establish latency on a field device.
+
+\section{Discussion}
+\textbf{What to check after an update.} Both the retriever and the reader lose correct names. The failure modes
+differ. For an exact nearest-category decision, a previously correct top match can be displaced by a new entry.
+If the familiar category remains first, that decision stays correct. The reader, however, also sees lower ranks
+and reference cases. Testing only whether the first match changed would miss \stUnchangedTop{} reader losses.
+A useful regression suite should therefore retain familiar images, the complete prompts, and the old answers.
+It should record absolute accuracy and transitions for both retrieval and generation.
+
+\textbf{When to use the reader.} The strongest naming baseline in the full-library experiment simply returns
+the retrieved name. The reader's potential value lies in answering questions that a label alone cannot resolve.
+In a post hoc seed-0 check, returning the top name for identification questions and using CanDx elsewhere
+gave \hybridOpen{} open F1 on added categories, against \ftNewOpenCanDx{} for CanDx alone. A higher score on a
+uniform naming prompt need not improve responses to naturally worded questions.
+
+\textbf{Limitations.} The benchmark is small, with 97 test photos and 3.8 training photos per category, and all results
+come from one dataset. The photos that simulate an expert's contribution come from the same source as the queries, and
+field conditions may differ. Storing examples with question--answer turns requires additional expert work.
+Repeated predictions on the same photos cannot substitute for independent field validation. No specialist
+confirmed the generated diagnoses. The fine-tuning comparison uses one seed. We also tried to let the student decide when to
+refer a photo to an expert, using conformal prediction with settings fixed in advance. This rule referred every photo.
+
+\textbf{Next steps.} The audit suggests training with libraries of varying content, so that the student sees the same
+question with different lists and learns to keep its answer when an irrelevant entry appears. We also plan a control
+trained with raw cases on the same folds, fine-tuning with replay, and a repetition on a second dataset with more photos
+per disease.
+
+\section{Conclusion}
+Expanding the library improved naming on held-out categories and reduced it on familiar ones. Of the
+\uNameLost{} lost correct predictions, \stUnchangedTop{} occurred with the same first retrieved category.
+A direct retrieval baseline outperformed the reader on naming but also regressed on familiar photos.
+Reporting both losses and repairs alongside absolute scores makes this trade-off visible even when
+the reader's weights never change.
+
+\section*{Acknowledgment}
+\ifnum\anonymous=0
+The authors gratefully acknowledge the High Performance Computing (HPC) facility provided by Dr.\ B.\ R.\ Ambedkar
+National Institute of Technology Jalandhar (NIT Jalandhar) for supporting the computational requirements of this research
+work.
+\fi
+The authors used Claude (Anthropic) and Codex (OpenAI) for code development, manuscript drafting and revision.
+The authors are responsible for the analysis and interpretation.
+
+\ifnum\anonymous=1
+\IEEEtriggeratref{19}
+\else
+\IEEEtriggeratref{17}
+\fi
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}
