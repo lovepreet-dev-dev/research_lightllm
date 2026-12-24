@@ -4,7 +4,7 @@ set -euo pipefail
 source ../conference_paper/experiments/jobs/lib.sh
 O=outputs/conf_f$SUFFIX
 mkdir -p "$O"
-limit=()
+limit=(--batch-size 4)
 if [ "$SMOKE" = 1 ]; then limit=(--limit 8); fi
 python "$E/readout.py" --model "$STUDENT" --out "$O/base.jsonl" "${limit[@]}"
 for s in $SEED_LIST; do

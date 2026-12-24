@@ -181,6 +181,48 @@ def complete(value):
         raise ValueError("nonfinite result")
 
 
+def fit_record(folder, seed):
+    """Keep numerical training history without paths, shell logs or private inputs."""
+    args = read(folder / "args.json")
+    if (args["seed"] != seed or args["limit"] is not None or args["max_steps"] is not None
+            or args["epochs"] != (2 if folder.parent.name == "conf_f" else 5)):
+        raise ValueError(f"wrong training settings in {folder}")
+    keys = ("step", "lr", "elapsed_min", "mem_gib", "loss", "ce", "kd")
+    curve = [{k: row[k] for k in keys} for row in read_jsonl(folder / "train_log.jsonl")]
+    if (not curve or curve[0]["step"] != 1 or
+            any(a["step"] >= b["step"] for a, b in zip(curve, curve[1:])) or
+            any(type(v) not in (int, float) or not math.isfinite(v) for r in curve for v in r.values())):
+        raise ValueError(f"invalid optimizer history in {folder}")
+    settings = ("seed", "epochs", "lr", "warmup", "batch_size", "grad_accum", "cct", "max_patches")
+    return {"settings": {k: args[k] for k in settings}, "curve": curve}
+
+
+def training_history(part):
+    fits = {}
+    if part == "readout":
+        existing = read(OUT / "rebuild/run.json")["checkpoints"]
+        for seed in SEEDS:
+            name = f"sft_s{seed}"
+            if existing[str(seed)] == "retrain from base":
+                folder = AGRI / "ckpt/conf_f" / name
+                fits[name] = fit_record(folder, seed)
+                fits[name]["sha256"] = digest(folder / "model/model.safetensors")
+            else:
+                fits[name] = {"reused_sha256": existing[str(seed)]}
+    else:
+        for rel in expected(part):
+            if "_items_" not in rel.name:
+                continue
+            stem = rel.parent / rel.name.split("_items_")[0]
+            if str(stem) not in fits:
+                fits[str(stem)] = fit_record(AGRI / "ckpt" / stem, int(part[-1]))
+        if len(fits) != (15 if part.startswith("matched") else 25):
+            raise ValueError(f"wrong number of fits in {part}")
+    rel = Path(f"conf/analysis/training_{part}.json")
+    write_text(AGRI / "outputs" / rel, json.dumps(fits, indent=1, allow_nan=False))
+    return rel
+
+
 def exports(part):
     if part == "setup":
         for name in ("run", "support", "models", "verify", "folds", "candidate_stats", "context_stats", "plant_stats"):
@@ -201,6 +243,7 @@ def exports(part):
         validate(rel)
         yield rel
         yield Path(str(rel) + ".meta.json")
+    yield training_history(part)
 
 
 def package(part):
