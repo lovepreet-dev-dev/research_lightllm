@@ -3,6 +3,8 @@
 *Developing a Lightweight LLM Framework with Cross-Modal Adaptive Monitoring for Plant Disease Detection*
 Lovepreet Sharma · Supervisor: Dr. Jaspal Kaur Saini
 
+**[Continue the H100 study from a new computer](HPC_HANDOFF.md)** — current research questions, differences between the two plans, Windows login, launch, recovery and results.
+
 | Folder | What is in it |
 |---|---|
 | `AGENTS.md` | **Start here.** Project summary, current status, how to run, next steps (hand-off for any agent or session) |

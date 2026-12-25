@@ -5,10 +5,10 @@
 ## One-time setup by Lovepreet
 
 1. Check the booking in ERP, preferably with the full 15 days left. Allow roughly four GPU days plus queue delays and any AgMMU refits. The login check requires 15 GiB free on the HPC. Aim for 25 GiB because shared storage and transient checkpoints vary. Allow several GB on the laptop for the clone and verified text results. Keep it plugged in and awake while copying.
-2. Use Git Bash on Windows or Terminal on macOS/Linux. Use an owner-authenticated Git credential manager with short-lived write access only to the private project. Sign in to Codex yourself if using the prompt. A terminal alone also works. Do the following in a **fresh, dedicated clone**.
+2. Use Git Bash on Windows or Terminal on macOS/Linux. See [Windows setup and Mac approval](../HPC_HANDOFF.md#windows-setup) for GitHub CLI, or use an owner-authenticated Git credential manager with project-scoped access. A terminal alone works. Skip cloning if the dedicated checkout is already present.
 
 ```bash
-git clone https://github.com/lovepreet-dev-dev/research_lightllm.git
+git clone -c core.autocrlf=false https://github.com/lovepreet-dev-dev/research_lightllm.git
 cd research_lightllm
 git config --local user.name 'Lovepreet Sharma'
 git config --local user.email 'lovepreets.da.25@nitj.ac.in'
@@ -16,12 +16,10 @@ git config --local core.autocrlf false
 git push --dry-run origin HEAD:main
 ```
 
-3. If the campus machine lacks its own SSH configuration, run `bash scripts/remote/setup_laptop.sh` as the owner in that separate account. It also copies Claude settings in its last step. To set up only SSH, use the command below instead. Verify the HPC host fingerprint with the centre before accepting it. Enter secrets only at the trusted sign-in prompts. Use a passphrase. Never copy your Mac key. On an already configured machine skip setup.
+3. In the owner's separate account, configure the laptop's SSH key if needed. Verify the HPC host fingerprint with the centre before accepting it. Enter secrets only at the trusted sign-in prompts. Use a passphrase. Never copy your Mac key. On an already configured machine test batch access first.
 
 ```bash
-mkdir -p h100_study/.local
-sed '/^say "6\. Claude instructions/,$d' scripts/remote/setup_laptop.sh > h100_study/.local/setup_ssh.sh
-bash h100_study/.local/setup_ssh.sh
+bash scripts/remote/setup_laptop.sh --ssh-only
 ```
 
 4. Confirm the SSH key works without a prompt, the scheduler is reachable and the booking is active. Only the HPC needs Python, the existing environment and data.

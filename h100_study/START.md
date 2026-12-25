@@ -1,4 +1,6 @@
-# Owner command for Codex
+# Start the H100 study from a campus checkout
+
+For a fresh machine, begin with the [project handoff](../HPC_HANDOFF.md). Git Bash, Codex and Claude Code use the same checkout and commands.
 
 When Lovepreet says **start** or **Start execution on HPC** in the campus clone, read [RUN_ON_H100.md](RUN_ON_H100.md) and [PLAN.md](PLAN.md). Do not ask for the model decision again. [The approval](RESTORE.md) covers the three pinned downloads in this run after tests pass. Do not share credentials. Require owner authentication and the active booking. No local Python experiments.
 

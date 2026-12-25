@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Plan A: prepare a campus laptop (macOS, Linux, or Git Bash on Windows) so a Claude Code session there can reach
 # the NITJ HPC. Run it INSIDE your own clone of the repo, logged into your own temporary OS account on that laptop:
-#     bash scripts/remote/setup_laptop.sh
+#     bash scripts/remote/setup_laptop.sh --ssh-only   # Git Bash, Codex or any terminal
+#     bash scripts/remote/setup_laptop.sh              # also install the older Claude settings
 # What it does (each step asks first or is safe to repeat):
 #   1. checks git and ssh;
 #   2. makes a NEW key for this laptop (never copy the Mac's key: the NITJ manual forbids sharing keys);
@@ -12,6 +13,11 @@
 #   6. copies your Claude instructions and project memory from docs/claude_context into ~/.claude.
 # Undo everything afterwards with scripts/remote/cleanup_laptop.sh.
 set -euo pipefail
+case "$#:${1:-}" in
+  0:) ssh_only=no ;;
+  1:--ssh-only) ssh_only=yes ;;
+  *) echo "Usage: bash scripts/remote/setup_laptop.sh [--ssh-only]" >&2; exit 2 ;;
+esac
 
 HPC_USER=it_25201809
 HPC_HOST=10.10.11.201
@@ -84,7 +90,13 @@ fi
 
 say "5. Test connection and scheduler"
 ssh -o ConnectTimeout=15 nitj-hpc 'hostname; df -h "$HOME" | tail -1; /opt/pbs/bin/qstat -u "$USER" | tail -5; ls -ld ~/agrivlm ~/journal_memory_updates 2>&1'
-if ssh -o BatchMode=yes -o ConnectTimeout=15 nitj-hpc true; then echo "Claude can reach the HPC without a prompt."; fi
+if ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=15 nitj-hpc true; then
+  echo "The HPC accepts non-interactive SSH from this session."
+else
+  echo "Batch SSH failed. Check the host fingerprint, laptop key and SSH agent before launching." >&2
+  exit 1
+fi
+if [ "$ssh_only" = yes ]; then exit 0; fi
 
 say "6. Claude instructions and memory"
 mkdir -p "$HOME/.claude"

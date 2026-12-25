@@ -1,5 +1,7 @@
 # Running the experiments from a friend's PC in college
 
+**Archived setup for the 23 December plan.** Use the [current Windows and HPC handoff](../HPC_HANDOFF.md) for the H100 study, including GitHub device login and SSH-only setup.
+
 Updated 23 December 2026. The PC only gives you a place inside the college network. **You** sign in and start the work,
 from your Mac or phone. The computing happens on the HPC.
 

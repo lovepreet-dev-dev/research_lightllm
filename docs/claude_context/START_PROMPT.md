@@ -1,4 +1,6 @@
-# First message for the Claude session on the campus PC
+# Archived first message for the earlier conference plan
+
+The [current H100 handoff](../../HPC_HANDOFF.md) replaces this launch sequence. The text below records the 23 December procedure.
 
 Send everything below the line, yourself, through Remote Control.
 

@@ -1,0 +1,9 @@
+Set up my NIT Jalandhar plant disease study on this campus Windows PC in my dedicated Windows profile. Use Git Bash. Check Git, GitHub CLI, OpenSSH and campus connectivity. I will operate the login prompts from my Mac.
+
+Check the active GitHub identity with gh api user --jq .login. If signed out, launch gh auth login --hostname github.com --git-protocol https --web in a separate visible Windows terminal so I can approve my own request at https://github.com/login/device. Keep codes and passwords in the terminal. Verify lovepreet-dev-dev and private write access to lovepreet-dev-dev/research_lightllm. Use gh auth setup-git --hostname github.com in this profile.
+
+Clone https://github.com/lovepreet-dev-dev/research_lightllm.git into ~/research/research_lightllm with core.autocrlf=false, or inspect the existing checkout and preserve its work and run ID. Read HPC_HANDOFF.md, AGENTS.md, h100_study/START.md, h100_study/PLAN.md and h100_study/RUN_ON_H100.md. Set the documented local Git identity, verify main and test a dry-run push.
+
+Check the nitj-hpc alias with batch SSH. For first-time setup open an interactive Git Bash terminal at the repo root for me to run bash scripts/remote/setup_laptop.sh --ssh-only. Verify batch SSH again, check the booking with me, inspect storage, data paths, existing runs, PBS jobs and watchers, and preview the 28 jobs. Report the current run ID, progress and next action. If a terminal cannot be opened, give me the exact command and working directory.
+
+When I say START EXECUTION ON HPC, follow h100_study/START.md. Recover any existing run first. For a new run launch the combined study once, verify the PBS ledger, keep one watcher and collect all 13 verified batches on private main. Report the last verified stage, any failure and the final report paths.
