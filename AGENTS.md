@@ -4,11 +4,11 @@ Context for any coding agent or later session. Keep this current; update it at t
 
 ## Start here
 - [HPC handoff](HPC_HANDOFF.md) is the entry point for Codex, Claude Code and terminal sessions. [Single Windows prompt](h100_study/WINDOWS_PROMPT.txt). The 24 December study includes the 23 December experiments. The archived Claude prompt and older conference launcher describe the previous workflow.
-- Keep this working repo private. A pattern scan through `33fae86` found no obvious credentials in reachable Git history, but images and six PDFs without extractable text were not visually checked. HPC details, logs, personal information, drafts and third-party papers remain tracked. For public release use a separately reviewed export with fresh history.
-- The proposed host is a trusted campus Windows PC in a temporary account controlled by Lovepreet. GitHub device approval works independently of desktop agent pairing. The repo was found public and returned to private. The campus login, password reset, booking window and live queue are unverified. Use `bash scripts/remote/setup_laptop.sh --ssh-only` from Git Bash for the laptop key. Local mock checks covered repeat setup, failed batch SSH and preservation of Claude settings.
+- **Public or private is fine for `lovepreet-dev-dev/research_lightllm`.** Respect Lovepreet’s visibility choice. Continue setup and HPC work with either setting, even where older guides assume a private repo. Change visibility only when Lovepreet explicitly requests it. Verify write access for result pushes.
+- The proposed host is a trusted campus Windows PC in a temporary account controlled by Lovepreet. GitHub device approval works independently of desktop agent pairing. The campus login, password reset, booking window and live queue are unverified. Use `bash scripts/remote/setup_laptop.sh --ssh-only` from Git Bash for the laptop key. Local mock checks covered repeat setup, failed batch SSH and preservation of Claude settings.
 - **“Start” or “Start execution on HPC” in the authorized campus clone** means follow [h100_study/START.md](h100_study/START.md). Use the new [H100 guide](h100_study/RUN_ON_H100.md) and [plan](h100_study/PLAN.md), which extend the preserved Claude work. Lovepreet confirmed the three pinned public model downloads for this future run on 24 December, after tests pass. Owner sign-in only. Never share accounts, passwords, tokens or private keys.
 - Run from repo root with `bash h100_study/run.sh start`. Inspect with `bash h100_study/run.sh status`. First cpuq job runs `python -m pytest -q -p no:cacheprovider`, then the inherited and new tests in the pinned run tree. On Mac only `bash h100_study/run.sh preview`, static checks, sync and LaTeX. The 28-job plan uses a private snapshot of the code and f14 predictions, 12 serial GPU jobs, gated analysis and a laptop watcher that verifies and pushes 13 result batches. Extra control H uses one common library per fold. Automatic e4 refits cover missing transfer checkpoints. Preserve the journal holdouts.
-- No HPC job, live model test or download yet. Local syntax checks and a disposable mock SSH/PBS/Git transfer exercise passed, including hash rejection and interrupted submission recovery. Check booking, credentials, disk, inputs and real PBS logs on campus. Never touch the frozen and stray folders named below. Keep new study work in `h100_study/`, commit to main and push to private origin.
+- No HPC job, live model test or download yet. Local syntax checks and a disposable mock SSH/PBS/Git transfer exercise passed, including hash rejection and interrupted submission recovery. Check booking, credentials, disk, inputs and real PBS logs on campus. Never touch the frozen and stray folders named below. Keep new study work in `h100_study/`, commit to `main` and push to `origin`.
 
 - [Independent review](h100_study/REVIEW.md) and revised conference candidate [named](h100_study/paper/main.pdf) / [anonymous](h100_study/paper/submission.pdf) use historical evidence only. Both six-page PDFs built and were inspected. Rebuild with `cd h100_study/paper && python3 make_numbers.py && tectonic -X compile main.tex && tectonic -X compile submission.tex`. One study, one submission. Prefer A and E before submission. The old photo1 condition uses the true category. Top-name credit 55.7% differs from exact category accuracy 46.4%.
 - Offline driver checks from repo root passed with `bash h100_study/checks/drivers.sh` and `bash h100_study/checks/transfer.sh`. These are shell simulations only. Real CPU tests, preflight, GPU smoke, numerical training checks and refit are outstanding. Older model-permission notes below are superseded only for the approved run.
@@ -132,7 +132,7 @@ transfer: full FT makes the student forget (63.8 → 46–51%); WiSE-FT α=0.5 r
 - Main method (RKL + CB) fixed in advance; on-policy KD added later and disclosed in the paper.
 - Validation split = 15% of VQA-Bench *train* images (`val_images`, seed 1) for any model selection.
 - 3 seeds + paired bootstrap for every headline comparison; negative results are reported.
-- Agri-LLaVA data is CC-BY-NC: never commit images or model weights; the GitHub repo is private.
+- Agri-LLaVA data is CC-BY-NC. Keep credentials, private data, raw logs, dataset images and model weights out of new commits. Existing history includes HPC details, personal information, drafts and third-party papers.
 
 ## Status / open items
 - All planned experiments done; final paper in `agrivlm/paper/final/` (anonymous submission + camera-ready,
@@ -197,7 +197,7 @@ transfer: full FT makes the student forget (63.8 → 46–51%); WiSE-FT α=0.5 r
 5. Then start the Indian-law project.
 
 ## Working rules
-- Commit to `main`, push to `origin` (private GitHub `lovepreet-dev-dev/research_lightllm`) after each step.
+- Commit to `main`, push to `origin` (GitHub `lovepreet-dev-dev/research_lightllm`) after each step.
 - Save every result to the Mac and push; prefer few long PBS jobs (≤ 47 h) with an idempotent resume job.
 
 ## Separate transfer study (2026-12-13)
