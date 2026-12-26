@@ -2,7 +2,7 @@
 
 Updated automatically when a stage changes. Run `ebb7b48c5de1`.
 
-**7 of 28 stages finished. 0 of 13 result batches verified and published.**
+**7 of 28 stages finished. 2 of 13 result batches verified and published.**
 
 | Stage | State | Finished (UTC) |
 |---|---|---|
