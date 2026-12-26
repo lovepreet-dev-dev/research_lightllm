@@ -19,11 +19,11 @@ Updated automatically when a stage changes. Run `ebb7b48c5de1`.
 | check_matched1 | not queued |  |
 | matched2 | not queued |  |
 | check_matched2 | not queued |  |
-| plant0 | not queued |  |
+| plant0 | queued |  |
 | check_plant0 | not queued |  |
-| plant1 | not queued |  |
+| plant1 | queued |  |
 | check_plant1 | not queued |  |
-| plant2 | not queued |  |
+| plant2 | queued |  |
 | check_plant2 | not queued |  |
 | updates0 | not queued |  |
 | check_updates0 | not queued |  |
@@ -31,8 +31,8 @@ Updated automatically when a stage changes. Run `ebb7b48c5de1`.
 | check_updates1 | not queued |  |
 | updates2 | not queued |  |
 | check_updates2 | not queued |  |
-| readout | not queued |  |
+| readout | queued |  |
 | check_readout | not queued |  |
-| final | not queued |  |
+| final | queued |  |
 
 This page shows progress only. Results are in `h100_study/results/` once their checks pass.
