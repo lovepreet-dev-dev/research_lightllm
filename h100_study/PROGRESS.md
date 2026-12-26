@@ -2,7 +2,7 @@
 
 Updated automatically when a stage changes. Run `ebb7b48c5de1`.
 
-**7 of 28 stages finished. 2 of 13 result batches verified and published.**
+**9 of 28 stages finished. 3 of 13 result batches verified and published.**
 
 | Stage | State | Finished (UTC) |
 |---|---|---|
@@ -13,9 +13,9 @@ Updated automatically when a stage changes. Run `ebb7b48c5de1`.
 | check_smoke | finished | 2026-12-25T10:29:39Z |
 | refit | finished | 2026-12-25T11:31:18Z |
 | check_refit | finished | 2026-12-25T11:31:20Z |
-| matched0 | running |  |
-| check_matched0 | queued |  |
-| matched1 | queued |  |
+| matched0 | finished | 2026-12-26T12:09:21Z |
+| check_matched0 | finished | 2026-12-26T12:09:23Z |
+| matched1 | running |  |
 | check_matched1 | queued |  |
 | matched2 | queued |  |
 | check_matched2 | queued |  |
