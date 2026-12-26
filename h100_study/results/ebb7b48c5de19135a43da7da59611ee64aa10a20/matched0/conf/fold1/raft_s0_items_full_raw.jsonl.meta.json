@@ -1,0 +1,11 @@
+{
+ "model": "ckpt/conf/fold1/raft_s0/model",
+ "kind": "items",
+ "context": "cache/conf/ctx/items_fold1_full_raw.jsonl",
+ "items": "cache/conf/items_fold1.jsonl",
+ "max_patches": 4,
+ "n": 226,
+ "seconds": 31.04594349861145,
+ "device": "NVIDIA H100 NVL MIG 3g.47gb",
+ "peak_mem_gib": 8.301136016845703
+}

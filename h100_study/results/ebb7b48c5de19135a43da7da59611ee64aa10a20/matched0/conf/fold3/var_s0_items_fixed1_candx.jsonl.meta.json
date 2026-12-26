@@ -1,0 +1,11 @@
+{
+ "model": "ckpt/conf/fold3/var_s0/model",
+ "kind": "items",
+ "context": "cache/conf/ctx/items_fold3_fixed1_candx.jsonl",
+ "items": "cache/conf/items_fold3.jsonl",
+ "max_patches": 4,
+ "n": 216,
+ "seconds": 24.57042121887207,
+ "device": "NVIDIA H100 PCIe MIG 3g.40gb",
+ "peak_mem_gib": 4.657872200012207
+}

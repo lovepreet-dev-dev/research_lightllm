@@ -1,0 +1,11 @@
+{
+ "model": "ckpt/conf/fold1/var_s0/model",
+ "kind": "items",
+ "context": "cache/conf/ctx/items_fold1_fixed1_candx.jsonl",
+ "items": "cache/conf/items_fold1.jsonl",
+ "max_patches": 4,
+ "n": 226,
+ "seconds": 30.12464666366577,
+ "device": "NVIDIA H100 NVL MIG 3g.47gb",
+ "peak_mem_gib": 4.657870769500732
+}

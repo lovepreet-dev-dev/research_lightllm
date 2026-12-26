@@ -1,0 +1,11 @@
+{
+ "model": "ckpt/conf/fold4/raft_s0/model",
+ "kind": "vqa",
+ "context": "cache/conf/ctx/vqa_fold4_seen_raw.jsonl",
+ "items": "cache/conf/items_fold4.jsonl",
+ "max_patches": 4,
+ "n": 429,
+ "seconds": 60.955528020858765,
+ "device": "NVIDIA H100 PCIe MIG 3g.40gb",
+ "peak_mem_gib": 5.7514872550964355
+}
