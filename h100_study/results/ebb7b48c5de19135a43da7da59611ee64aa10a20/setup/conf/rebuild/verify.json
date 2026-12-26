@@ -1,0 +1,94 @@
+{
+ "fold0/seen": {
+  "n": 219,
+  "first": 1.0,
+  "order": 1.0,
+  "names": 1.0
+ },
+ "fold0/photo1": {
+  "n": 219,
+  "first": 1.0,
+  "order": 1.0,
+  "names": 1.0
+ },
+ "fold0/full": {
+  "n": 219,
+  "first": 1.0,
+  "order": 1.0,
+  "names": 1.0
+ },
+ "fold1/seen": {
+  "n": 226,
+  "first": 1.0,
+  "order": 1.0,
+  "names": 1.0
+ },
+ "fold1/photo1": {
+  "n": 226,
+  "first": 1.0,
+  "order": 1.0,
+  "names": 1.0
+ },
+ "fold1/full": {
+  "n": 226,
+  "first": 1.0,
+  "order": 1.0,
+  "names": 1.0
+ },
+ "fold2/seen": {
+  "n": 218,
+  "first": 1.0,
+  "order": 1.0,
+  "names": 1.0
+ },
+ "fold2/photo1": {
+  "n": 218,
+  "first": 1.0,
+  "order": 1.0,
+  "names": 1.0
+ },
+ "fold2/full": {
+  "n": 218,
+  "first": 1.0,
+  "order": 1.0,
+  "names": 1.0
+ },
+ "fold3/seen": {
+  "n": 216,
+  "first": 1.0,
+  "order": 1.0,
+  "names": 1.0
+ },
+ "fold3/photo1": {
+  "n": 216,
+  "first": 1.0,
+  "order": 1.0,
+  "names": 1.0
+ },
+ "fold3/full": {
+  "n": 216,
+  "first": 1.0,
+  "order": 1.0,
+  "names": 1.0
+ },
+ "fold4/seen": {
+  "n": 223,
+  "first": 1.0,
+  "order": 1.0,
+  "names": 1.0
+ },
+ "fold4/photo1": {
+  "n": 223,
+  "first": 1.0,
+  "order": 1.0,
+  "names": 1.0
+ },
+ "fold4/full": {
+  "n": 223,
+  "first": 1.0,
+  "order": 1.0,
+  "names": 1.0
+ },
+ "note": "reference cases of the archived run were not saved and cannot be compared",
+ "pass": true
+}

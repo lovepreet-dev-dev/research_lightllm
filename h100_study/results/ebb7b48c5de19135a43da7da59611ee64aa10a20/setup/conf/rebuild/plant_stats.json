@@ -1,0 +1,225 @@
+{
+ "folds": [
+  [
+   "apple_black_rot",
+   "apple_mosaic_virus",
+   "banana_panama_disease",
+   "bean_mosaic_virus",
+   "carrot_cavity_spot",
+   "celery_anthracnose",
+   "corn_northern_leaf_blight",
+   "garlic_leaf_blight",
+   "grape_leaf_spot",
+   "lettuce_downy_mildew",
+   "maple_tar_spot",
+   "tomato_mosaic_virus"
+  ],
+  [
+   "basil_downy_mildew",
+   "bean_rust",
+   "bell_pepper_leaf_spot",
+   "blueberry_rust",
+   "celery_early_blight",
+   "corn_gray_leaf_spot",
+   "corn_smut",
+   "lettuce_mosaic_virus",
+   "potato_late_blight",
+   "tomato_late_blight",
+   "tomato_septoria_leaf_spot",
+   "zucchini_yellow_mosaic_virus"
+  ],
+  [
+   "apple_scab",
+   "cauliflower_alternaria_leaf_spot",
+   "cherry_powdery_mildew",
+   "corn_rust",
+   "cucumber_angular_leaf_spot",
+   "eggplant_cercospora_leaf_spot",
+   "grapevine_leafroll_disease",
+   "potato_early_blight",
+   "rice_blast",
+   "strawberry_leaf_scorch",
+   "tobacco_mosaic_virus",
+   "tomato_early_blight"
+  ],
+  [
+   "apple_rust",
+   "bean_halo_blight",
+   "cherry_leaf_spot",
+   "citrus_canker",
+   "citrus_greening_disease",
+   "garlic_rust",
+   "ginger_leaf_spot",
+   "ginger_sheath_blight",
+   "grape_downy_mildew",
+   "strawberry_anthracnose",
+   "tomato_bacterial_leaf_spot",
+   "tomato_yellow_leaf_curl_virus"
+  ],
+  [
+   "broccoli_downy_mildew",
+   "cabbage_alternaria_leaf_spot",
+   "coffee_leaf_rust",
+   "cucumber_bacterial_wilt",
+   "cucumber_powdery_mildew",
+   "grape_black_rot",
+   "peach_leaf_curl",
+   "plum_pocket_disease",
+   "rice_sheath_blight",
+   "squash_powdery_mildew",
+   "tomato_leaf_mold"
+  ]
+ ],
+ "stats": {
+  "fold0/seen/novel": {
+   "n": 120,
+   "top1": 0.0,
+   "top5": 0.0
+  },
+  "fold0/seen/seen": {
+   "n": 769,
+   "top1": 0.611183355006502,
+   "top5": 0.9154746423927178
+  },
+  "fold0/five/novel": {
+   "n": 120,
+   "top1": 0.3333333333333333,
+   "top5": 0.7833333333333333
+  },
+  "fold0/five/seen": {
+   "n": 769,
+   "top1": 0.5981794538361509,
+   "top5": 0.9128738621586476
+  },
+  "fold0/full/novel": {
+   "n": 120,
+   "top1": 0.6416666666666667,
+   "top5": 0.9083333333333333
+  },
+  "fold0/full/seen": {
+   "n": 769,
+   "top1": 0.5838751625487646,
+   "top5": 0.9076723016905072
+  },
+  "fold1/seen/novel": {
+   "n": 119,
+   "top1": 0.0,
+   "top5": 0.0
+  },
+  "fold1/seen/seen": {
+   "n": 770,
+   "top1": 0.6324675324675325,
+   "top5": 0.925974025974026
+  },
+  "fold1/five/novel": {
+   "n": 119,
+   "top1": 0.24369747899159663,
+   "top5": 0.7647058823529411
+  },
+  "fold1/five/seen": {
+   "n": 770,
+   "top1": 0.6220779220779221,
+   "top5": 0.9168831168831169
+  },
+  "fold1/full/novel": {
+   "n": 119,
+   "top1": 0.5294117647058824,
+   "top5": 0.8907563025210085
+  },
+  "fold1/full/seen": {
+   "n": 770,
+   "top1": 0.6012987012987013,
+   "top5": 0.9103896103896104
+  },
+  "fold2/seen/novel": {
+   "n": 120,
+   "top1": 0.0,
+   "top5": 0.0
+  },
+  "fold2/seen/seen": {
+   "n": 769,
+   "top1": 0.635890767230169,
+   "top5": 0.9245773732119635
+  },
+  "fold2/five/novel": {
+   "n": 120,
+   "top1": 0.325,
+   "top5": 0.7833333333333333
+  },
+  "fold2/five/seen": {
+   "n": 769,
+   "top1": 0.6254876462938882,
+   "top5": 0.9167750325097529
+  },
+  "fold2/full/novel": {
+   "n": 120,
+   "top1": 0.525,
+   "top5": 0.9083333333333333
+  },
+  "fold2/full/seen": {
+   "n": 769,
+   "top1": 0.6020806241872562,
+   "top5": 0.9076723016905072
+  },
+  "fold3/seen/novel": {
+   "n": 120,
+   "top1": 0.0,
+   "top5": 0.0
+  },
+  "fold3/seen/seen": {
+   "n": 769,
+   "top1": 0.6280884265279584,
+   "top5": 0.9232769830949284
+  },
+  "fold3/five/novel": {
+   "n": 120,
+   "top1": 0.275,
+   "top5": 0.7083333333333334
+  },
+  "fold3/five/seen": {
+   "n": 769,
+   "top1": 0.6189856957087126,
+   "top5": 0.9141742522756827
+  },
+  "fold3/full/novel": {
+   "n": 120,
+   "top1": 0.48333333333333334,
+   "top5": 0.9
+  },
+  "fold3/full/seen": {
+   "n": 769,
+   "top1": 0.6085825747724317,
+   "top5": 0.9089726918075423
+  },
+  "fold4/seen/novel": {
+   "n": 110,
+   "top1": 0.0,
+   "top5": 0.0
+  },
+  "fold4/seen/seen": {
+   "n": 779,
+   "top1": 0.6238767650834403,
+   "top5": 0.9229781771501926
+  },
+  "fold4/five/novel": {
+   "n": 110,
+   "top1": 0.3181818181818182,
+   "top5": 0.7636363636363637
+  },
+  "fold4/five/seen": {
+   "n": 779,
+   "top1": 0.6148908857509627,
+   "top5": 0.9178433889602053
+  },
+  "fold4/full/novel": {
+   "n": 110,
+   "top1": 0.509090909090909,
+   "top5": 0.8909090909090909
+  },
+  "fold4/full/seen": {
+   "n": 779,
+   "top1": 0.6033376123234917,
+   "top5": 0.9101412066752247
+  }
+ }
+}

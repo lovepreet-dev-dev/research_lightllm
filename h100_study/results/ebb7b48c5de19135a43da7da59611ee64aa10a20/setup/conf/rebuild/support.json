@@ -1,0 +1,32 @@
+{
+  "0": {
+    "missing_classes": 0,
+    "support": 21,
+    "new_test": 19,
+    "available": 17
+  },
+  "1": {
+    "missing_classes": 0,
+    "support": 21,
+    "new_test": 23,
+    "available": 23
+  },
+  "2": {
+    "missing_classes": 0,
+    "support": 20,
+    "new_test": 20,
+    "available": 18
+  },
+  "3": {
+    "missing_classes": 0,
+    "support": 20,
+    "new_test": 18,
+    "available": 17
+  },
+  "4": {
+    "missing_classes": 0,
+    "support": 20,
+    "new_test": 17,
+    "available": 16
+  }
+}

@@ -1,0 +1,20 @@
+{
+ "facebook/dinov2-large": {
+  "revision": "47b73eefe95e8d44ec3623f8890bd894b6ea2d6c",
+  "sha256": {
+   "model.safetensors": "399fba97a95f22c36834418bc69373364a99af3a1153da1c0fb31db567c92e23"
+  }
+ },
+ "openai/clip-vit-large-patch14": {
+  "revision": "32bd64288804d66eefd0ccbe215aa642df71cc41",
+  "sha256": {
+   "model.safetensors": "a2bf730a0c7debf160f7a6b50b3aaf3703e7e88ac73de7a314903141db026dcb"
+  }
+ },
+ "OpenGVLab/InternVL3-1B-hf": {
+  "revision": "014c0583a0d4bedf29fbe2dbff4f865eb998e171",
+  "sha256": {
+   "model.safetensors": "fdf8d51c7db5e31938300642b1bebce7f28592a2adefafc931cb8c21a8395517"
+  }
+ }
+}

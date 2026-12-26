@@ -1,0 +1,37 @@
+{
+ "fold0": {
+  "train_turns": 1256,
+  "new_turns": 306,
+  "own_in_list_fixed": 0.76671974522293,
+  "own_in_list_variable": 0.8174761146496815,
+  "distinct_lists_per_turn": 3.578025477707006
+ },
+ "fold1": {
+  "train_turns": 1227,
+  "new_turns": 335,
+  "own_in_list_fixed": 0.8003259983700082,
+  "own_in_list_variable": 0.8343520782396088,
+  "distinct_lists_per_turn": 3.573757131214344
+ },
+ "fold2": {
+  "train_turns": 1265,
+  "new_turns": 297,
+  "own_in_list_fixed": 0.7731225296442688,
+  "own_in_list_variable": 0.8122529644268774,
+  "distinct_lists_per_turn": 3.549407114624506
+ },
+ "fold3": {
+  "train_turns": 1269,
+  "new_turns": 293,
+  "own_in_list_fixed": 0.7762017336485422,
+  "own_in_list_variable": 0.8217100078802206,
+  "distinct_lists_per_turn": 3.5760441292356187
+ },
+ "fold4": {
+  "train_turns": 1231,
+  "new_turns": 331,
+  "own_in_list_fixed": 0.7936636880584891,
+  "own_in_list_variable": 0.8385458976441917,
+  "distinct_lists_per_turn": 3.6027619821283507
+ }
+}
