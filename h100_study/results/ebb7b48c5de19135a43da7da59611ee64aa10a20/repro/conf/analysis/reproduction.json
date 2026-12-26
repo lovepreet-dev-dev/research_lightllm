@@ -1,0 +1,47 @@
+{
+  "same_answer": 60.7,
+  "novel": {
+    "n": 98,
+    "photos": 98,
+    "before": 37.76,
+    "after": 33.67,
+    "delta": -4.08,
+    "photo_ci95": [
+      -11.22,
+      3.06
+    ],
+    "photo_ci90": [
+      -10.2,
+      2.04
+    ],
+    "category_ci95": [
+      -11.49,
+      2.04
+    ],
+    "prior_correct": 37,
+    "lost": 9,
+    "repaired": 5
+  },
+  "seen": {
+    "n": 78,
+    "photos": 78,
+    "before": 41.03,
+    "after": 37.18,
+    "delta": -3.85,
+    "photo_ci95": [
+      -12.82,
+      3.85
+    ],
+    "photo_ci90": [
+      -10.26,
+      2.56
+    ],
+    "category_ci95": [
+      -12.2,
+      4.05
+    ],
+    "prior_correct": 32,
+    "lost": 7,
+    "repaired": 4
+  }
+}
